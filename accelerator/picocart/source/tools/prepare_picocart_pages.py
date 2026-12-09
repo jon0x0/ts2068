@@ -58,6 +58,11 @@ def markdown(text):
             body='<thead><tr>'+''.join('<th scope="col">'+inline(c)+'</th>' for c in rows[0])+'</tr></thead><tbody>'
             body+=''.join('<tr>'+''.join('<td>'+inline(c)+'</td>' for c in row)+'</tr>' for row in rows[1:])
             out.append('<div class="table-scroll"><table>'+body+'</tbody></table></div>')
+        elif line.startswith('- '):
+            items=[]
+            while i<len(lines) and lines[i].startswith('- '):
+                items.append('<li>'+inline(lines[i][2:])+'</li>');i+=1
+            out.append('<ul>'+''.join(items)+'</ul>')
         else:
             para=[line];i+=1
             while i<len(lines) and lines[i].strip() and not lines[i].startswith(('#','|','```')):para.append(lines[i]);i+=1
@@ -85,7 +90,8 @@ def prepare():
     sources['licenses/tinyusb.txt']=(ROOT/'pico-sdk/lib/tinyusb/LICENSE').read_bytes()
     sources['licenses/fatfs.txt']=(ROOT/'pico-sdk/lib/tinyusb/lib/fatfs/source/ff.c').read_bytes().split(b'#include',1)[0]
     # Preserve relative documentation links in the browsable source snapshot.
-    for p in sorted((ROOT/'docs').glob('*.md')):sources[p.relative_to(ROOT).as_posix()]=p.read_bytes()
+    for p in sorted((ROOT/'docs').iterdir()):
+        if p.is_file() and p.suffix in ['.md','.txt']:sources[p.relative_to(ROOT).as_posix()]=p.read_bytes()
     archive(SITE/'downloads/picocart-accelerator-source-v2.1.zip',sources)
     for name,data in sources.items():put(SITE/'source'/name,data)
     runtime=(BUILD/'picocart-runtime-v2.1.uf2').read_bytes()
@@ -139,7 +145,10 @@ def prepare():
     article=(ROOT/'docs/picocart-acceleration-article.md').read_text(encoding='utf-8')
     put(SITE/'article.md',article)
     put(SITE/'build.html',page('Source and build guide',markdown((ROOT/'docs/picocart-source-build.md').read_text(encoding='utf-8'))))
-    put(SITE/'index.html',page('Loadable PicoCart acceleration',INTRO+'<section id="downloads">'+DOWNLOADS+'</section><section id="examples">'+EXAMPLES+'</section><article id="article">'+markdown(article)+'</article><section id="evidence"><h2>Evidence and implementation</h2><p><a href="evidence/push-transfer-z80.json">Full-frame transfer cycles</a> · <a href="evidence/push-transfer-z80.txt">Z80 test log</a> · <a href="evidence/vu3d-rotation-performance.json">VU-3D frame estimates</a> · <a href="source/firmware/picocart/compiled_frame.inc">PUSH compiler source</a> · <a href="build.html">Build instructions and source map</a></p></section>'))
+    article_html=markdown(article)
+    article_html=re.sub(r'href="((?:[^"/:]+\.(?:md|txt))(?:#[^"]*)?)"',lambda m:'href="source/docs/'+m[1]+'"',article_html)
+    article_html=article_html.replace('href="../upstream/docs/picovideo-merge.md"','href="https://github.com/timex-sinclair-projects/TS-2068-Megabank/blob/main/docs/picovideo-merge.md"')
+    put(SITE/'index.html',page('Loadable PicoCart acceleration',INTRO+'<section id="downloads">'+DOWNLOADS+'</section><section id="examples">'+EXAMPLES+'</section><article id="article">'+article_html+'</article><section id="evidence"><h2>Evidence and implementation</h2><p><a href="evidence/push-transfer-z80.json">Full-frame transfer cycles</a> · <a href="evidence/push-transfer-z80.txt">Z80 test log</a> · <a href="evidence/vu3d-rotation-performance.json">VU-3D frame estimates</a> · <a href="source/firmware/picocart/compiled_frame.inc">PUSH compiler source</a> · <a href="build.html">Build instructions and source map</a></p></section>'))
     put(SITE/'README.md',INSTALL+'\n\n'+(ROOT/'docs/picocart-source-build.md').read_text(encoding='utf-8'))
     manifest={p.relative_to(SITE).as_posix():dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(SITE.rglob('*')) if p.is_file() and p.name not in ['manifest.json','SHA256SUMS.txt']}
     put(SITE/'manifest.json',json.dumps(manifest,indent=2)+'\n')

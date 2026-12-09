@@ -80,19 +80,111 @@ These figures come from executing the transfer instructions in the Z80 emulator 
 
 For the representative frame, PUSH is about **2.6 times faster than LDIR**, and about twice as fast as unrolled LDI. Even random data is about 1.9 times faster than LDIR. Very repetitive full screens approach a 3.6-fold gain. Small changed regions can cost much less, but skipping an unchanged image is not equivalent to drawing a new full frame at an enormous frame rate.
 
+The difference between roughly 28 and 38 ms comes from the image contents. The compiler keeps two 16-bit values in registers. Reusing either value costs only an 11-clock PUSH; a new value needs a 10-clock register load as well. Terrain's sky, repeated colour attributes and dither patterns therefore draw faster than random bytes. On subsequent frames, unchanged rows and unchanged row edges can reduce the work further. These are full-screen ECM tests, including both bitmap and attributes, not VU-3D's smaller viewport. The 64-byte palette and protocol work are outside these transfer figures. The earlier test notes quote 28.54 and 38.00 ms at 3.5 MHz; the table above scales those results to 3.528 MHz.
+
+## Pipelining: what full-frame rate is achievable?
+
+PicoCart can render the next frame while the Z80 draws the current one. The live instruction stream remains stable until drawing finishes; publication of the next stream waits for both sides. In steady state the approximate budget is:
+
+**Frame period ≈ max(next-frame ARM rendering, current-frame Z80 drawing) + instruction compilation and publication/host overhead.**
+
+This is throughput after the pipeline fills. The first frame still has to be rendered and prepared before it can be drawn, and pipelining does not remove input-to-display latency or synchronize writes to video refresh.
+
+If rendering fits below the drawing time, the representative full ECM frame leaves a drawing-only ceiling around **35 frames/s**; random full-frame data leaves around **26 frames/s**. Those are useful targets for the pipeline, rather than rates obtained by adding render and draw times. Compilation and other overhead must fit the remaining budget. If ARM rendering instead takes 50 ms, rendering alone limits throughput to about 20 frames/s before that overhead, regardless of whether drawing takes 28 or 38 ms. The repetitive-screen figure is a favourable transfer bound, not a general terrain frame-rate claim.
+
+## How a Megabank accelerator compares
+
+Megabank can communicate with its processor without the processor directly accessing the external banked SRAM. The Z80 selects a register through FDh and reads or writes its data through FCh. The custom accelerator firmware adds module upload, activation, input/control, run/status and result-stream registers. The processor computes in internal SRAM; the Z80 reads the returned picture into display memory. Stock Megabank firmware does not acquire these features automatically.
+
+| Property | PicoCart accelerator | Current Megabank accelerator |
+|---|---|---|
+| Processor-to-Z80 results | Mapped cartridge memory, including executable drawing code | FCh register stream |
+| Full 12 KiB ECM presentation | Roughly 28–38 ms with compiled PUSH for the tested workloads | Roughly 73 ms using INIR, before contention/overhead |
+| Why the difference | Z80 executes generated code directly from DOCK and reuses register words | Z80 must read each result byte through the port and write it to HOME |
+| Current overlap | Next render overlaps current draw through explicit prepare/publish ownership | Current client serializes rendering and reading; equivalent overlap would require adapter/client changes and stable buffers |
+| Small calculations and results | Low transfer volume can make computation dominant | Also a practical use: the full-screen transfer penalty need not dominate |
+
+INIR is approximately 21 clocks per byte, so its full-frame cost is close to ordinary LDIR. PicoCart's advantage comes from executing generated PUSH code directly, not merely from using memory instead of ports. Reading generated instructions through Megabank into HOME and then executing them would incur an initial transfer cost that PicoCart avoids. Module/model uploads do not automatically gain the same PUSH speedup.
+
+For these full-frame workloads PicoCart's Z80 drawing stage is about **1.9–2.6 times faster** than the Megabank stream. Overall application speed depends on processing and overlap too. Even a future pipelined Megabank implementation retaining this full-frame INIR path would have a transfer ceiling around 13.7 frames/s before overhead. The current serialized path adds rendering to that transfer. Compact commands, coordinates, partial images or other small results could make Megabank much more effective than the full-screen comparison suggests; these would need suitable protocols and clients. The present VU-3D packet/PUSH bridge is PicoCart-specific.
+
+## What this suggests for a future PicoVideo
+
+A processor-equipped PicoVideo has another obligation: it must keep the HDMI output running on time. Rendering, input capture, scanout buffers, memory bandwidth and any DMA or output-engine resources must be budgeted together. A core available for application work on PicoCart cannot simply be assumed available on a video board. Reserving a core alone also does not eliminate contention for shared SRAM and peripheral resources.
+
+Two output paths would have different costs. If the accelerator must update the TS2068's HOME display memory, a Z80 copy or a separately designed bus-master path is still required; HDMI output does not provide that access. If it can render into a framebuffer consumed directly by its own HDMI pipeline, it could avoid the Z80 full-frame return transfer for that output. That would require explicit buffer ownership and a safe handoff to scanout, plus a decision about how locally rendered graphics combine with the Timex display. A local HDMI image would not automatically update HOME RAM for BASIC, screen saves or other software that reads it.
+
+This is also a reason to consider a **Z80-readable memory interface** on a future PicoVideo. If the processor can publish a stable buffer or executable instruction stream in a selected memory window, the Z80 could fetch results directly, including PicoCart-style PUSH code, without first streaming it through a port. Connecting address lines for passive video snooping is insufficient: the board needs address decoding, a selected read-response path, data-bus drivers and a timing-correct way to serve the buffer. Executable code also needs a mapping that leaves the destination HOME display RAM visible. This could improve both graphics return and general bulk-data exchange. Ordinary LDIR from that window would still cost about 73 ms for 12 KiB; the larger gain comes from PUSH, compact results or another optimized consumer.
+
+That interface would have to coexist with PicoCart and other memory responders. Use an exclusive selection/window and prevent multiple devices driving the data bus at once. Buffer publication must remain safe while HDMI scans out and the accelerator renders. Whether bus service can meet Z80 timing alongside video output is a hardware/resource question, not just another firmware mailbox.
+
+The architecture should therefore reserve the video system's deadline and memory requirements first, expose the remaining accelerator capacity honestly, and keep long application work from blocking scanout service. Possible approaches include bounded rendering steps, carefully partitioned hardware resources or a separate application processor. These are design choices for the actual board, not features of the present runtime. A direct HDMI framebuffer could remove the 28–38 ms Z80 drawing stage, but HDMI refresh, scanout bandwidth and rendering would then set the limits. Neither PicoCart's current full-frame rates nor its 208 KiB module allocation should be promised for a future PicoVideo without that budget and hardware validation.
+
+## A potential DMA path
+
+A bus-master DMA design would take a different approach: obtain the Z80 bus, drive addresses and data, and write the result into HOME display memory itself. The Z80 would not execute a copy loop or PUSH program. This requires bus request/acknowledge handling, isolation of competing drivers, valid memory-control timing and compatibility with SCLD/video access. Merely exposing a readable memory window does not provide DMA.
+
+For 12,288 bytes at a 3.528 MHz reference clock, the following are illustrative **effective cycles per delivered byte**, including source access if it cannot overlap the destination write. They are design budgets, not timings of an implemented DMA engine:
+
+| Proposed DMA budget | Full ECM transfer | Transfer-only capacity |
+|---|---|---|
+| 4 Z80-equivalent cycles/byte | 13.9 ms | 71.8 frames/s |
+| 6 cycles/byte | 20.9 ms | 47.9 frames/s |
+| 8 cycles/byte | 27.9 ms | 35.9 frames/s |
+
+Arbitration, setup, wait states, source bandwidth and display contention can increase these figures. At four effective cycles per byte DMA would be roughly twice as fast as the representative PUSH transfer, but that target needs an actual electrical/timing design. The transfer-only capacities are not HDMI refresh rates or application frame rates.
+
+The processor could render another frame while a sufficiently independent DMA engine transfers the current one, using stable buffers. As with PUSH, throughput would depend on the slower stage plus synchronization overhead. However, a conventional bus-master burst holds the Z80 stopped during ownership; it removes Z80 copy instructions without giving the Z80 those bus cycles for other work. Shorter bursts could trade transfer throughput against CPU availability. Video generation must keep running throughout, and writes into the visible display can still tear unless presentation is coordinated.
+
+This leaves three distinct future PicoVideo choices: a selected memory window lets the Z80 consume data or execute PUSH code; bus-master DMA writes HOME directly; a local framebuffer feeds HDMI without returning the full picture through the TS2068 bus. A board could support more than one, but each needs its own timing, ownership and compatibility contract. The [upstream integration exploration](../upstream/docs/picovideo-merge.md) discusses a private SRAM/video path and possible later bus mastering; those remain proposals rather than capabilities of current Megabank or this accelerator runtime.
+
+## VU-3D uses a smaller viewport
+
 VU-3D draws a clipped viewport and keeps the surrounding controls intact. In the captured workflow, the two-plane PUSH stage takes roughly **19 ms**, a transfer-only capacity of about 52 updates per second. Current complete Gouraud-frame estimates are approximately **16 frames/s for four-gray ECM**, **13.5 for eight-shade colour ECM**, and **11 for 512-pixel highres**. Those include rendering, compilation and Z80 work for the tested views; model complexity and the amount of changed screen data affect the result.
 
 The 52-updates figure is neither a complete application frame rate nor a video-synchronized presentation rate. Screen updates can tear, and long interrupt-disabled transfers affect interrupt-driven activity. These are experimental software timings, not measured sustained frame rates from a physical PicoCart.
 
-## Two demonstrations
+## VU-3D: from waiting for a picture to live shaded rotation
 
-**Terrain Flight** loads its flight physics, terrain generation, mesh rendering, shading, dithering and palette into the ARM module. The Timex client reads keyboard or native joystick input and presents the returned picture. The default Fast mesh and optional Detail mesh use the same display resolution; Detail spends more processing time on geometry. A small optional Pattern module produces an unrelated animation and palette on the same firmware, demonstrating that the runtime is not a terrain engine.
+The accelerated VU-3D retains the original Z80 modeller, figure editor, menus, camera and colour controls. The application sends its vertices, polygons, camera and light to the native module, which performs transformation, projection, clipping, triangulation, visibility and rasterization. Geometry is cached so a camera change need not resend the model. The resulting drawing stream updates the picture while retaining the surrounding controls.
 
-**VU-3D-PicoCartAccel** keeps the original Z80 modelling application and adds a native renderer. It supports wireframe, hidden lines and live shaded rotation, including Gouraud lighting. Compatible enhanced-video hardware adds dithered four-gray or eight-shade colour ramps. Its highres viewer renders genuine 512-pixel graphics and shading with native 64-column text. Without compatible ULA+, Gouraud still works through Bayer dithering in the normal display and selected ink/paper colours.
+The change is particularly striking with fully shaded rotation: holding the rotation keys keeps generating shaded views in real time, rather than requiring a separate long picture calculation after each adjustment. Shading remains selected during rotation, magnification and distance changes. Fine rotation is available with CAPS SHIFT. This is interactive rotation of the actual model, not playback of precomputed images.
+
+The built-in wineglass gives a concrete comparison. The saved execution report records about **1.85 seconds for the original wireframe**, versus **84 ms for the accelerated first view**, including upload, and about **22 ms for cached wireframe updates**. The original shaded-picture operation takes about **34 seconds**, versus about **35 ms for the accelerated normal-display shaded operation** in that report—roughly a thousandfold reduction for that operation. A 35 ms update corresponds to about 29 updates/s if repeated at that cost, but is not a sustained benchmark of every style or model. The native rasterizer differs from the original, so these compare application operations, not identical pixels.
+
+Enhanced views do more work. The tested complete Gouraud updates described above are about **16 fps in four-gray ECM**, **13.5 fps in eight-shade colour ECM**, and **11 fps in 512-pixel highres**. These are cycle-model estimates, not physical-board frame rates. They distinguish the faster normal-display path from the cost of richer shading and highres; the full-screen PUSH ceilings must not be substituted for these application timings.
+
+Acceleration also adds display and rendering features:
+
+- **Gouraud shading:** area-weighted vertex normals, preserved hard creases and perspective-correct interpolated lighting produce smoother surfaces. V selects it directly in Picture and toggles it in the isolated viewer.
+- **ULA+ ECM ramps:** four grayscale values, or eight intensity levels in red and green, provide graded shading. Gray, green and red are readily selectable; other Spectrum tints are available too. Blue has four physical intensity levels under ULA+'s colour precision.
+- **True 512×192 highres:** geometry, hidden lines and dithered flat/Gouraud shading are independently rasterized at 512 pixels, rather than stretching a 256-pixel picture. Version 0.12 adds native 64-column text for controls and live values.
+- **Antialiased lines and retained styles:** wireframe, depth-tested hidden lines, Bayer, Pattern and shaded-edge views remain available. ECM uses intermediate coverage intensities; one-bit/highres paths use ordered dithering.
+- **Normal-display fallback:** without compatible ULA+, Gouraud remains available through Bayer dithering in the selected ink/paper colours. Enhanced-video support is optional for that path.
+
+Four-gray and eight-shade describe the palette values available across the image. ECM still selects only two palette endpoints per 8×1 cell, with fitting and dithering; it is not unrestricted four- or eight-colour output at every pixel. Highres also uses dithering rather than adding unrestricted colour depth.
+
+The performance work went beyond moving arithmetic to ARM. Uniform and two-tone cells gained exact fast encodings instead of exhaustive palette searches; mixed cells retain the full fit. Static controls are cached, numeric text is staged off-screen, and highres avoids unnecessary whole-screen text work. Matched v0.8/v0.9 smooth-view estimates fell from roughly 123 to 60 ms in gray, 304 to 72 ms in colour and 197 to 106 ms in highres. These are separate matched regression cases, not interchangeable with every current Gouraud timing. See the [VU-3D release and validation notes](VU-3D-PicoCartAccel.md) and `build/vu3d-performance.json` for their respective evidence.
+
+## Terrain Flight: a terrain-generation demo and an optimization experiment
+
+Terrain Flight is a demo of procedural terrain generation and rendering, with a simple flight model for exploring the landscape. It is not a finished flight simulator. Hills, ridges, lighting, distance colouring, dithering and ECM fitting are generated by the loadable ARM application. The Timex client supplies keyboard or native joystick input and displays the result. Fast and Detail change mesh density while retaining the display resolution. Pattern is a separate optional module that demonstrates the same firmware running an unrelated application.
+
+The first ray-marched implementation was far from real time. An early hardware photograph recorded **1,703 ms of rendering**: approximately 1,168 ms of base ray work, 474 ms of ridge/sky edge refinement and 60 ms of colour fitting. That is only about 0.59 renders/s before copying. With the then-estimated 85 ms display-copy cost, it implies roughly **0.56 displayed frames/s** for that scene. The render figure came from a hardware photo; the copy estimate and combined fps were not a separate end-to-end measurement.
+
+Development then attacked several different costs. Terrain-cell coefficients and bounds were reused during ray traversal; exact colour-fit caching avoided repeated searches; lower sampling presets reduced rendering work, although the full 12 KiB transfer remained. Conservative ridge intersections and full-resolution silhouette refinement aimed to retain thin crests. A triangle mesh then replaced per-pixel ray marching, with distance-dependent geometry and perspective-correct interpolation. A seven-pose desktop comparison found the mesh about six times faster, which demonstrated the algorithmic gain without establishing RP2350 fps.
+
+Further changes added analytic normals, skipped geometry behind the near plane, deduplicated colour candidates and used material-local palette fitting in Fast mode. Compiled PUSH drawing reduced the Z80 copy cost, while pipelining overlapped the next render with the current draw. Moving the complete terrain engine into ABI-2 modules then made further algorithm changes possible without embedding another renderer in the firmware.
+
+One recorded fast-mesh instruction-model example has a **112.247 ms steady-state frame period**, about **8.9 fps**, following a 131.715 ms initial fill. That is a particular modeled scene, not an average or a latest physical measurement. The Fast experiment targets **20 fps**, which requires a total period of 50 ms; it is not a verified hardware result. The 26–35 fps PUSH figures earlier in this article describe transfer capacity, not achieved terrain rendering throughput. See [execution-cycle evidence](execution-cycles.txt) and the [optimization notes](terrain-mesh-fast-v0.10.txt).
+
+There is still visible instability at some ridge tops as the viewpoint moves. It remains an image-quality issue to resolve, rather than something acceleration has automatically fixed. Conservative intersection and more detailed edge/silhouette refinement have been explored, but the corrective algorithms tried so far have not delivered the necessary combination of stability and performance. Denser geometry and additional sampling spend the same frame budget needed for responsive flight. The remaining work is to stabilize those silhouettes without giving back the gains, then measure the complete pipeline on hardware. Screen tearing during publication is a separate remaining issue.
 
 The interesting result is the combination: the ARM processor makes the picture affordable to calculate, while the generated drawing program makes it cheaper for the Z80 to put that picture on screen. Neither change alone removes every bottleneck. Together they let familiar Timex software do more while remaining recognizably Timex software.
 
 ## Downloads, source and credits
+
+David Anderson's upstream hardware and firmware repositories are [2068 PicoCart](https://github.com/timex-sinclair-projects/2068PicoCart) and [TS-2068 Megabank](https://github.com/timex-sinclair-projects/TS-2068-Megabank). These accelerator experiments build on that work; the upstream repositories provide the original board designs, firmware and documentation.
 
 The accompanying project page provides the general-purpose runtime v2.1 UF2, matching demo pairs, the Terrain upload tape, source/build instructions, checksums and validation records. These are experimental builds for hardware evaluation. Actual board installation, sustained bus/USB behaviour and frame timing still need physical confirmation.
 

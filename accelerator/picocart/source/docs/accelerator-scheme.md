@@ -48,6 +48,10 @@ The same module source and MBN2 payload can be reused when processor architectur
 
 ## Contribution and release scope
 
+The expanded article compares [PUSH throughput, pipelining, Megabank streaming and future PicoVideo memory/DMA paths](picocart-acceleration-article.md#pipelining-what-full-frame-rate-is-achievable). Full-screen ECM means 12,288 bytes including attributes. At 3.528 MHz the tested PUSH workloads take about 28–38 ms of Z80 drawing, versus about 73 ms for Megabank INIR. PicoCart overlaps next-frame rendering with drawing; the current Megabank client serializes them. These are modeled transfer costs, not measured sustained board frame rates.
+
+A future PicoVideo should consider a selected Z80-readable memory/code window as well as port I/O: it could expose generated PUSH code directly. Passive address-bus snooping alone cannot serve reads. Bus-master DMA is a separate option requiring arbitration and driven address/data/control signals; four effective cycles per byte would imply about 13.9 ms per full ECM frame before extra overhead, but no such engine is implemented here. Direct rendering to HDMI-local buffers is another path and would not automatically update HOME RAM. All options must budget HDMI scanout deadlines, shared bandwidth, RAM and exclusive bus selection before promising accelerator capacity.
+
 A reviewable contribution should separate the shared runtime/format/tools from each board adapter and from the example applications. PicoCart's changes include companion-file storage, the mapped mailbox, write-policy handshake and output compiler. Megabank's changes include register dispatch and runtime integration. A PicoVideo implementation would be another adapter, not a dependency of either existing contribution.
 
 Suggested PR description:
