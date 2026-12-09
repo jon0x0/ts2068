@@ -1,0 +1,9 @@
+full ldir 258167 T-states 73.18 ms 12288 screen writes
+full unrolled 200518 T-states 56.84 ms 12288 screen writes
+full spans 315968 T-states 89.56 ms 12288 screen writes
+full compiled 99875 T-states 28.31 ms 12288 screen writes
+unchanged compiled 141 T-states 0.04 ms 0 screen writes
+delta compiled 234 T-states 0.07 ms 6 screen writes
+random compiled 132985 T-states 37.69 ms 12288 screen writes
+solid compiled 71575 T-states 20.29 ms 12288 screen writes
+Actual Z80 compiled PUSH, changed spans, complete planes, delta output, SP/F4 restoration and timing: PASS

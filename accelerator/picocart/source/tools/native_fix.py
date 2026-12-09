@@ -1,0 +1,3 @@
+from pathlib import Path
+p=Path('firmware/coprocessor.c');s=p.read_text().replace('    native=0;\n','').replace('native=1;return 1;','return 2;').replace('if(!validate()){error=1;publish(ERROR);return;}','int kind=validate();\n        if(!kind){error=1;publish(ERROR);return;}\n        native=kind==2;');s=s.replace('static const mb_services services={terrain_step,terrain_render};','#ifndef CP_DESKTOP\nstatic const mb_services services={terrain_step,terrain_render};\n#endif');p.write_text(s)
+p=Path('host/flight.asm');s=p.read_text().replace('ld b,9\nupload:', 'ld de,(module_size)\nupload:').replace('    djnz upload','    dec de\n    ld a,d\n    or e\n    jr nz,upload',1).replace('module: db','module_size: dw 9\nmodule: db');p.write_text(s)

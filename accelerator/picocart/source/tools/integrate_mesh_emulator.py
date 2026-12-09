@@ -1,0 +1,16 @@
+from pathlib import Path
+p=Path('emulator/index.html');s=p.read_text(encoding='utf-8');s=s.replace('<select id="quality"><option value="1">128 × 96 terrain samples</option><option value="2">64 × 48 terrain samples</option></select>','<select id="quality"><option value="3">Triangle mesh — original resolution</option><option value="1">Ray marcher — 128 × 96 samples</option><option value="2">Ray marcher — 64 × 48 samples</option></select>')
+s=s.replace("const render=header('render-ms'),transfer=header('transfer-ms'),frame=header('frame-ms');","const render=header('render-ms'),transfer=header('transfer-ms'),frame=header('frame-ms');\n  const calibrated=response.headers.get('X-Timing-calibrated')!=='0',paced=hardware&&calibrated;")
+s=s.replace("if(hardware&&(!Number.isFinite(frame)||frame<=0))","if(paced&&(!Number.isFinite(frame)||frame<=0))")
+s=s.replace('pending={bytes,epoch,hardware,render,transfer,frame,start,due:hardware?start+frame:performance.now()};','pending={bytes,epoch,hardware:paced,calibrated,render,transfer,frame,start,due:paced?start+frame:performance.now()};')
+s=s.replace('`Desktop render ${(us/1000).toFixed(1)} ms · ${(1000/average).toFixed(1)} fps`','`${p.calibrated?"Desktop":"Mesh desktop (hardware timing uncalibrated)"} render ${(us/1000).toFixed(1)} ms · ${(1000/average).toFixed(1)} fps`')
+s=s.replace("document.querySelector('#timing').onchange=()=>", "document.querySelector('#quality').onchange=document.querySelector('#timing').onchange=()=>")
+s=s.replace('<p>Hardware mode includes','<p>The mesh renderer uses depth-tested triangles with interpolated lighting. Mesh hardware timing is not yet calibrated, so its preview runs at desktop speed and is labeled accordingly. The ray marcher remains selectable for comparison.</p>\n<p>Hardware mode includes')
+p.write_text(s,encoding='utf-8')
+p=Path('emulator/serve.py');s=p.read_text().replace('estimate=timing.estimate(work)',"estimate=timing.estimate(work) if quality!=3 else {'render_ms':0,'transfer_ms':85,'frame_ms':0}");s=s.replace('            for key,value in estimate.items():',"            self.send_header('X-Timing-calibrated','0' if quality==3 else '1')\n            for key,value in estimate.items():",1);p.write_text(s)
+p=Path('tests/test_accelerator_packages.py');s=p.read_text();s+='''\nmesh=Path('build/Terrain Flight Mesh.apc').read_bytes();validate(mesh,'picocart')
+assert struct.unpack_from('<I',mesh,8)[0]==35
+assert struct.unpack_from('<I',mesh,20)[0]==dck_hash(Path('build/Terrain Flight Mesh.dck').read_bytes())
+print('Mesh service requirement and paired cartridge fingerprint: PASS')
+''';p.write_text(s)
+p=Path('tests/test_cart_full_rom.mjs');s=p.read_text().replace("fs.readFileSync('build/Terrain Flight Demo.dck')","fs.readFileSync(process.argv[2]||'build/Terrain Flight Demo.dck')");p.write_text(s)

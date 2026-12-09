@@ -186,3 +186,26 @@ and hardware/software validation distinctions. Hub categories and catalog
 are maintained by scripts/build_site.py and ts2068-cartridges/README.md.
 
 R-Type hardware download: downloads/RType_TS2068_TSPico_r145.zip is the preserved r145 disk archive, containing all20 TAP files in rtype/ and rtype/rt.tap as entry point. Keep it distinct from cartridge r160; do not relabel old disk bytes as r160. Its CRC, manifest and all TAP block checksums are verified in downloads/TSPico_r145_validation.json.
+
+## PicoCart accelerator
+
+Published under `accelerator/picocart/`. Development remains in the megabank
+workspace. `tools/prepare_picocart_pages.py` creates the coherent publication
+snapshot, native pairs, embedded-module TAP, firmware/source archives,
+article HTML and hash manifest. `tools/check_picocart_pages.py` checks links,
+anchors, package equality and all manifest/archive hashes. The article source
+is `docs/picocart-acceleration-article.md`; build guide source is
+`docs/picocart-source-build.md`. Do not evolve publication copies independently.
+
+Runtime v2.1 is general purpose and unchanged from VU-3D v0.12. The two primary
+examples are ABI-2 Terrain Flight and VU-3D; Pattern/Detail are optional modules.
+The Terrain TAP embeds its module, whereas VU-3D uses a custom DCK/APC pair.
+PicoCart and Megabank adapters are implemented; APV/PicoVideo is reserved.
+Keep emulator cycle estimates distinct from physical hardware measurements.
+Preserve original VU-3D and upstream firmware rights/notices.
+
+The source snapshot builds the PicoCart firmware independently using the
+documented external SDK/compiler; it does not bundle the external emulator
+test environment. Record exact artifact hashes in manifest.json. The hub card
+is owned by scripts/build_site.py; regenerate it after updates. Pages serves
+main at /accelerator/picocart/ without another workflow or emulator snapshot.

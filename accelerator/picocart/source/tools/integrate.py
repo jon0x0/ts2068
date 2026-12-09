@@ -1,0 +1,3 @@
+from pathlib import Path
+p=Path('firmware/main.c');s=p.read_text();s=s.replace('#include <stdio.h>', '#include "coprocessor.h"\n#include <stdio.h>');s=s.replace('default: return 0xff;', 'default: return cp_read(r);',1);s=s.replace('    if (r < 8) {\n        own[r] = v;', '    if (r >= 0x20) { cp_write(r, v); return; }\n    if (r < 8) {\n        own[r] = v;',1);s=s.replace('int ch = getchar_timeout_us(100 * 1000);','cp_poll();\n        int ch = getchar_timeout_us(100);');p.write_text(s)
+p=Path('firmware/CMakeLists.txt');s=p.read_text().replace('/../bringup/', '/../upstream/firmware/bringup/').replace('add_executable(megabank main.c)','add_executable(megabank main.c coprocessor.c terrain.c)').replace('pico_stdlib','m\n\tpico_stdlib');p.write_text(s)

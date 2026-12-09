@@ -1,0 +1,62 @@
+{
+  "z80_hz": 3528000,
+  "hardware_measured": false,
+  "cases": [
+    {
+      "frame": "full",
+      "method": "ldir",
+      "z80_tstates": 258167,
+      "ms": 73.1765873015873,
+      "transfer_only_fps": 13.665573059298826
+    },
+    {
+      "frame": "full",
+      "method": "unrolled",
+      "z80_tstates": 200518,
+      "ms": 56.83616780045352,
+      "transfer_only_fps": 17.594430425198734
+    },
+    {
+      "frame": "full",
+      "method": "spans",
+      "z80_tstates": 315968,
+      "ms": 89.56009070294785,
+      "transfer_only_fps": 11.165687664573628
+    },
+    {
+      "frame": "full",
+      "method": "compiled",
+      "z80_tstates": 99875,
+      "ms": 28.309240362811792,
+      "transfer_only_fps": 35.32415519399249
+    },
+    {
+      "frame": "unchanged",
+      "method": "compiled",
+      "z80_tstates": 141,
+      "ms": 0.039965986394557826,
+      "transfer_only_fps": 25021.27659574468
+    },
+    {
+      "frame": "delta",
+      "method": "compiled",
+      "z80_tstates": 234,
+      "ms": 0.0663265306122449,
+      "transfer_only_fps": 15076.923076923076
+    },
+    {
+      "frame": "random",
+      "method": "compiled",
+      "z80_tstates": 132985,
+      "ms": 37.694160997732425,
+      "transfer_only_fps": 26.529307816671054
+    },
+    {
+      "frame": "solid",
+      "method": "compiled",
+      "z80_tstates": 71575,
+      "ms": 20.28769841269841,
+      "transfer_only_fps": 49.29095354523228
+    }
+  ]
+}

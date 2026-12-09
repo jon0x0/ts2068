@@ -1,0 +1,5 @@
+from pathlib import Path
+p=Path('firmware/terrain.c');s=p.read_text();i=s.index('static float px,');s=s[:i]+'''static unsigned terrain_period_ms;
+void terrain_frame_period(unsigned ms){terrain_period_ms=ms;}
+''' +s[i:];s=s.replace('base_us/1000,edge_us/1000,','base_us/1000,quality>=3?terrain_period_ms:edge_us/1000,');s=s.replace(' static const uint8_t labels[4][7]={',' static const uint8_t period_label[7]={30,17,17,30,16,16,16};\n static const uint8_t labels[4][7]={');s=s.replace('column==0?labels[field][row]:','column==0?(field==2&&quality>=3?period_label[row]:labels[field][row]):');p.write_text(s)
+p=Path('firmware/picocart/coprocessor_cart.c');s=p.read_text().replace('#define M 0xb100','extern void terrain_frame_period(unsigned ms); /* core-0 diagnostic HUD */\n#define M 0xb100',1);s=s.replace('if(previous_run_us){unsigned ms=(now-previous_run_us)/1000;dt=ms<10?10:ms>240?240:ms;}','if(previous_run_us){unsigned ms=(now-previous_run_us)/1000;terrain_frame_period(ms);dt=ms<10?10:ms>240?240:ms;}else terrain_frame_period(0);');p.write_text(s)

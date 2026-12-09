@@ -1,0 +1,9 @@
+{
+  "backend": "native C + real Z80",
+  "direct_v_selection": true,
+  "gouraud_caption": true,
+  "live_rotation": true,
+  "t_restores_flat": true,
+  "original_colour_preserved": false,
+  "model_preserved": true
+}

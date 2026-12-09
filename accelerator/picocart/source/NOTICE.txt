@@ -1,0 +1,6 @@
+Based on Megabank controller firmware, MIT license, upstream commit c6b68f2a30e23231a88c3eff6c3b55b499fffb93.
+PicoCart firmware in firmware/picocart is adapted from e25c4146df871aa9be79bdbd3b580916ed001b53 of timex-sinclair-projects/2068PicoCart, copyright 2026 David Anderson, MIT; see firmware/picocart/LICENSE.
+The upstream and picocart-reference checkouts are unchanged reference sources.
+Pico SDK, TinyUSB and FatFs retain their own licenses; see their source files.
+Z80 execution tests use the adjacent TSRun emulator source without modifying it.
+VU-3D-PicoCartAccel retains original VU-3D program bytes from the finished Jon Becker cartridge conversion. Original VU-3D is Psion / Timex software and retains its original rights; the repository MIT license does not relicense that program. WU-3D and TSRun are by Josef Jelinek. v0.3 adapts WU-3D's public-domain Bayer and pattern tables; see references/wu3d/LICENSE.txt and references/wu3d/README.md. The native renderer and bridge are project source.

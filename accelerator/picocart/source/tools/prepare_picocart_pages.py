@@ -1,0 +1,186 @@
+"""Assemble a GitHub Pages subtree and checked firmware/example/source downloads."""
+from pathlib import Path
+import hashlib, html, json, re, shutil, struct, subprocess, sys, zipfile
+
+ROOT=Path(__file__).resolve().parents[1]
+BUILD=ROOT/'build'
+OUT=BUILD/'picocart-pages'
+SITE=OUT/'accelerator/picocart'
+sys.path.insert(0,str(ROOT/'tools'))
+from algorithm import validate, dck_hash
+from module_v2 import validate as validate_module
+
+def put(path,data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(data.encode() if isinstance(data,str) else data)
+
+def archive(path,files):
+    files=dict(files)
+    files['SHA256SUMS.txt']=''.join(hashlib.sha256(v).hexdigest()+'  '+k+'\n' for k,v in sorted(files.items())).encode()
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+        for name,data in sorted(files.items()):
+            entry=zipfile.ZipInfo(name,(2026,12,9,0,0,0));entry.compress_type=zipfile.ZIP_DEFLATED
+            entry.external_attr=(0o755 if name.endswith('.sh') else 0o644)<<16
+            z.writestr(entry,data)
+    with zipfile.ZipFile(path) as z:
+        assert z.testzip() is None
+        for name,data in files.items():assert z.read(name)==data
+
+def inline(s):
+    tokens=[]
+    def token(v):tokens.append(v);return f'\x00{len(tokens)-1}\x00'
+    s=re.sub(r'`([^`]+)`',lambda m:token('<code>'+html.escape(m[1])+'</code>'),s)
+    s=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',lambda m:token('<a href="'+html.escape(m[2],quote=True)+'">'+html.escape(m[1])+'</a>'),s)
+    s=html.escape(s)
+    s=re.sub(r'\*\*([^*]+)\*\*',r'<strong>\1</strong>',s)
+    return re.sub('\x00(\d+)\x00',lambda m:tokens[int(m[1])],s)
+
+def markdown(text):
+    lines=text.splitlines();out=[];i=0
+    while i<len(lines):
+        line=lines[i]
+        if not line.strip():i+=1;continue
+        if line.startswith('```'):
+            i+=1;code=[]
+            while i<len(lines) and not lines[i].startswith('```'):code.append(lines[i]);i+=1
+            out.append('<pre><code>'+html.escape('\n'.join(code))+'</code></pre>');i+=1
+        elif line.startswith('#'):
+            m=re.match(r'^(#{1,6}) (.*)',line);level=len(m[1]);label=m[2]
+            ident=re.sub('[^a-z0-9]+','-',label.lower()).strip('-')
+            out.append(f'<h{level} id="{ident}">{inline(label)}</h{level}>');i+=1
+        elif line.startswith('|'):
+            rows=[]
+            while i<len(lines) and lines[i].startswith('|'):
+                row=[x.strip() for x in lines[i].strip('|').split('|')]
+                if not all(re.fullmatch(r':?-+:?',x) for x in row):rows.append(row)
+                i+=1
+            body='<thead><tr>'+''.join('<th scope="col">'+inline(c)+'</th>' for c in rows[0])+'</tr></thead><tbody>'
+            body+=''.join('<tr>'+''.join('<td>'+inline(c)+'</td>' for c in row)+'</tr>' for row in rows[1:])
+            out.append('<div class="table-scroll"><table>'+body+'</tbody></table></div>')
+        else:
+            para=[line];i+=1
+            while i<len(lines) and lines[i].strip() and not lines[i].startswith(('#','|','```')):para.append(lines[i]);i+=1
+            out.append('<p>'+inline(' '.join(para))+'</p>')
+    return '\n'.join(out)
+
+STYLE='''*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;background:#10151c;color:#edf2f8;font:17px/1.75 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:36px 24px 70px}a{color:#8de0ed;text-underline-offset:4px}a:hover{color:white}nav,.links{display:flex;flex-wrap:wrap;gap:12px 24px}nav{font-size:14px;margin-bottom:28px}h1{font-size:clamp(34px,6vw,57px);line-height:1.12;letter-spacing:-.035em}h2{font-size:28px;line-height:1.25;margin-top:48px}h3{font-size:22px;line-height:1.3}p,li{color:#c5d0df}article{max-width:850px}article h1{font-size:clamp(30px,5vw,46px)}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase}.notice{padding:16px 20px;border-left:4px solid #eab86e;background:#28251f}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}.card{padding:22px;background:#1a222d;border:1px solid #334354;border-radius:10px}.card h3{margin-top:0}.card p{font-size:15px}.download{font-weight:700}figure{margin:28px 0}img{max-width:100%;height:auto;border:1px solid #334354}figcaption{font-size:14px;color:#aab9cd}code{font: .9em ui-monospace,monospace;overflow-wrap:anywhere}pre{padding:18px;background:#080d13;overflow:auto}pre code{overflow-wrap:normal}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:12px;border-bottom:1px solid #334354;text-align:left;vertical-align:top}th{color:#8de0ed}footer{margin-top:50px;border-top:1px solid #334354;padding-top:20px;font-size:14px}section,article{scroll-margin-top:20px}@media(max-width:500px){main{padding:24px 16px}body{font-size:16px}td,th{padding:9px}}'''
+
+def page(title,body):
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Loadable ARM modules, generated PUSH transfers and graphics acceleration for the Timex Sinclair 2068."><title>'+html.escape(title)+' · TS2068</title><style>'+STYLE+'</style></head><body><main><nav><a href="../../">TS2068 projects</a><a href="./">PicoCart accelerator</a><a href="./#downloads">Downloads</a><a href="./#article">Article</a><a href="build.html">Build guide</a></nav>'+body+'<footer>Experimental accelerator runtime v2.1 · 9 December 2026 · <a href="https://github.com/jon0x0/ts2068/tree/main/accelerator/picocart">Source on GitHub</a><p>Projects retain their own attribution and licensing. Emulator timings are not physical board measurements.</p></footer></main></body></html>\n'
+
+def prepare():
+    SITE.mkdir(parents=True,exist_ok=True)
+    put(SITE/'.gitattributes','* -text\n') # Preserve checksummed bytes on Windows checkouts.
+    sources={}
+    for folder in ['firmware','host','modules','tools','tests']:
+        for p in sorted((ROOT/folder).rglob('*')):
+            if p.is_file() and '__pycache__' not in p.parts:
+                sources[p.relative_to(ROOT).as_posix()]=p.read_bytes()
+    for name in ['LICENSE','NOTICE.txt','docs/picocart-source-build.md','docs/picocart-acceleration-article.md','docs/accelerator-v2.md','docs/accelerator-format.md','docs/accelerator-scheme.md','docs/accelerator-examples.md','docs/VU-3D-PicoCartAccel.md','references/wu3d/LICENSE.txt','references/wu3d/README.md','picocart-reference/firmware/boards/picocart.h','picocart-reference/firmware/LICENSE','upstream/firmware/bringup/pico_sdk_import.cmake','upstream/firmware/bringup/boards/megabank.h']:
+        sources[name]=(ROOT/name).read_bytes()
+    sources['README.md']=(ROOT/'docs/picocart-source-build.md').read_bytes()
+    sources['build/COPROC.DCK']=(BUILD/'COPROC.DCK').read_bytes()
+    sources['licenses/pico-sdk.txt']=(ROOT/'pico-sdk/LICENSE.TXT').read_bytes()
+    sources['licenses/tinyusb.txt']=(ROOT/'pico-sdk/lib/tinyusb/LICENSE').read_bytes()
+    sources['licenses/fatfs.txt']=(ROOT/'pico-sdk/lib/tinyusb/lib/fatfs/source/ff.c').read_bytes().split(b'#include',1)[0]
+    # Preserve relative documentation links in the browsable source snapshot.
+    for p in sorted((ROOT/'docs').glob('*.md')):sources[p.relative_to(ROOT).as_posix()]=p.read_bytes()
+    archive(SITE/'downloads/picocart-accelerator-source-v2.1.zip',sources)
+    for name,data in sources.items():put(SITE/'source'/name,data)
+    runtime=(BUILD/'picocart-runtime-v2.1.uf2').read_bytes()
+    put(SITE/'downloads/picocart-runtime-v2.1.uf2',runtime)
+    archive(SITE/'downloads/picocart-runtime-v2.1.zip',{
+        'picocart-runtime-v2.1.uf2':runtime,'INSTALL.txt':INSTALL.encode(),
+        'LICENSE':sources['LICENSE'],'NOTICE.txt':sources['NOTICE.txt'],
+        'PicoCart-LICENSE.txt':sources['firmware/picocart/LICENSE'],
+        **{k:v for k,v in sources.items() if k.startswith('licenses/')},
+    })
+    terrain={'README.txt':TERRAIN.encode(),'NOTICE.txt':sources['NOTICE.txt'],'LICENSE':sources['LICENSE']}
+    for prefix in ['Terrain Flight Demo','Terrain Flight Detail','Pattern Demo']:
+        dck=(BUILD/(prefix+'.dck')).read_bytes();apc=(BUILD/(prefix+'.apc')).read_bytes()
+        validate(apc,'picocart');validate_module(apc[32:]);assert int.from_bytes(apc[20:24],'little')==dck_hash(dck)
+        folder='' if prefix=='Terrain Flight Demo' else 'optional/'
+        for ext,data in [('dck',dck),('apc',apc)]:
+            terrain[folder+prefix+'.'+ext]=data;put(SITE/'examples/terrain'/folder/(prefix+'.'+ext),data)
+    tap=(BUILD/'terrain-flight-v2-picocart.tap').read_bytes();terrain['tspico/terrain-flight-picocart.tap']=tap
+    # Validate every TAP checksum and the embedded, unbound native package.
+    pos=0;blocks=[]
+    while pos<len(tap):
+        n=struct.unpack_from('<H',tap,pos)[0];pos+=2;block=tap[pos:pos+n];pos+=n
+        assert len(block)==n and n>=2
+        checksum=0
+        for byte in block:checksum^=byte
+        assert checksum==0;blocks.append(block)
+    assert pos==len(tap) and len(blocks)==8
+    embedded=blocks[5][1:-1];validate(embedded,'picocart');validate_module(embedded[32:])
+    assert embedded[32:]==(BUILD/'terrain-v2.apc').read_bytes()[32:]
+    put(SITE/'examples/terrain/terrain-flight-picocart.tap',tap)
+    archive(SITE/'downloads/terrain-flight-picocart-abi2.zip',terrain)
+    for ext in ['dck','apc']:put(SITE/f'examples/vu3d/VU-3D-PicoCartAccel.{ext}',(BUILD/f'VU-3D-PicoCartAccel.{ext}').read_bytes())
+    put(SITE/'downloads/VU-3D-PicoCartAccel-v0.12.zip',(BUILD/'VU-3D-PicoCartAccel-v0.12.zip').read_bytes())
+    for src,dst in [('abi2-flight.png','terrain-flight.png'),('VU-3D-PicoCartAccel-hires.png','vu3d-hires.png'),('VU-3D-PicoCartAccel-features.png','vu3d-features.png')]:put(SITE/'images'/dst,(BUILD/src).read_bytes())
+    evidence={}
+    for name in ['picocart-source-rebuild.json','vu3d-gray-report.json','vu3d-all-tints.json','vu3d-rotation-performance.json','vu3d-view-profile.json','vu3d-benchmark-optimized.json','vu3d-fallback-absent.json','vu3d-gouraud-ecm.json','vu3d-gouraud-normal.json']:
+        evidence[name]=(BUILD/name).read_bytes()
+    node=shutil.which('node')
+    modern=Path('C:/Users/Jon/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node.exe')
+    if modern.exists():node=str(modern)
+    result=subprocess.run([node,'tests/test_compiled_transfer.js'],cwd=ROOT,text=True,capture_output=True,check=True)
+    evidence['push-transfer-z80.txt']=result.stdout.encode()
+    measured=[]
+    for line in result.stdout.splitlines():
+        match=re.match(r'(\w+) (\w+) (\d+) T-states',line)
+        if match:
+            kind,method,cycles=match.groups();cycles=int(cycles)
+            measured.append(dict(frame=kind,method=method,z80_tstates=cycles,ms=cycles/3528,transfer_only_fps=3528000/cycles))
+    evidence['push-transfer-z80.json']=json.dumps(dict(z80_hz=3528000,hardware_measured=False,cases=measured),indent=2).encode()
+    for name,data in evidence.items():put(SITE/'evidence'/name,data)
+    article=(ROOT/'docs/picocart-acceleration-article.md').read_text(encoding='utf-8')
+    put(SITE/'article.md',article)
+    put(SITE/'build.html',page('Source and build guide',markdown((ROOT/'docs/picocart-source-build.md').read_text(encoding='utf-8'))))
+    put(SITE/'index.html',page('Loadable PicoCart acceleration',INTRO+'<section id="downloads">'+DOWNLOADS+'</section><section id="examples">'+EXAMPLES+'</section><article id="article">'+markdown(article)+'</article><section id="evidence"><h2>Evidence and implementation</h2><p><a href="evidence/push-transfer-z80.json">Full-frame transfer cycles</a> · <a href="evidence/push-transfer-z80.txt">Z80 test log</a> · <a href="evidence/vu3d-rotation-performance.json">VU-3D frame estimates</a> · <a href="source/firmware/picocart/compiled_frame.inc">PUSH compiler source</a> · <a href="build.html">Build instructions and source map</a></p></section>'))
+    put(SITE/'README.md',INSTALL+'\n\n'+(ROOT/'docs/picocart-source-build.md').read_text(encoding='utf-8'))
+    manifest={p.relative_to(SITE).as_posix():dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(SITE.rglob('*')) if p.is_file() and p.name not in ['manifest.json','SHA256SUMS.txt']}
+    put(SITE/'manifest.json',json.dumps(manifest,indent=2)+'\n')
+    put(SITE/'SHA256SUMS.txt',''.join(v['sha256']+'  '+k+'\n' for k,v in manifest.items()))
+    print(SITE,';',len(manifest),'files; native pairs, TAP upload, archives and Z80 transfer checks passed')
+
+INSTALL='''PicoCart accelerator runtime v2.1 — experimental hardware evaluation
+
+Install downloads/picocart-runtime-v2.1.uf2 through the PicoCart BOOTSEL drive.
+This updates the firmware region; it is not a replacement FAT disk image.
+Then copy both matching DCK/APC files to the PICOCART drive root, safely eject,
+and select the DCK from MENU. Install firmware only once for these ABI-2 demos.
+VU-3D v0.12 requires both new files; an existing runtime v2.1 needs no reflash.
+
+The Terrain TAP embeds its native module and uploads it to an already running
+compatible accelerator before starting the client. A separate APC beside a TAP
+is not read. Repack the TAP when changing its embedded module.
+
+Physical hardware validation remains pending. Emulator cycle estimates exclude
+physical bus contention and are not sustained board frame-rate measurements.
+See article.md, build.html, source/ and evidence/. Preserve all license notices.
+'''
+TERRAIN='''Terrain Flight — generic native ABI-2 PicoCart example
+
+Use the separately provided general-purpose PicoCart runtime v2.1.
+Copy Terrain Flight Demo.dck AND Terrain Flight Demo.apc to PICOCART and select
+the DCK. Optional Detail and Pattern are matching pairs for the same firmware.
+
+Either native TS2068 joystick: left/right bank, forward descends, back climbs,
+fire adds throttle. Keyboard: O/P, Q/A, Space. H returns to BASIC standby.
+Fast and Detail retain full display resolution; Detail has denser geometry.
+
+tspico/terrain-flight-picocart.tap embeds the module and uploads it through the
+PicoCart mailbox, then starts the client. Select a compatible accelerator cart
+first; the H-to-BASIC standby path permits the uploader to reconnect.
+The TAP does not open a separate APC by filename. Repack it for module changes.
+
+Experimental: software-verified, physical board timing unmeasured.
+'''
+INTRO='''<p class="eyebrow">Timex Sinclair 2068 · ARM coprocessor experiments</p><h1>Loadable PicoCart acceleration</h1><p>Keep the Timex in charge. Let a loadable ARM module calculate the picture, then let generated Z80 PUSH instructions draw it faster.</p><p class="notice"><strong>Experimental hardware-evaluation release.</strong> Runtime v2.1 and VU-3D v0.12 are software-verified. Physical board timing and sustained operation remain unmeasured.</p><nav aria-label="On this page"><a href="#downloads">Get the firmware and demos</a><a href="#article">Read the article</a><a href="#evidence">Timing evidence</a></nav>'''
+DOWNLOADS='''<h2>Firmware, examples and source</h2><div class="cards"><div class="card"><h3>General-purpose firmware</h3><p>One runtime for both main demonstrations and the optional Pattern module. Install once through BOOTSEL.</p><p><a class="download" href="downloads/picocart-runtime-v2.1.zip">Runtime v2.1 + notices</a> · <a href="downloads/picocart-runtime-v2.1.uf2">UF2 only</a></p></div><div class="card"><h3>Terrain Flight</h3><p>Flight physics, terrain and rendering in a loadable ARM module. Includes Fast, optional Detail and Pattern pairs, plus the embedded-module upload TAP.</p><p><a class="download" href="downloads/terrain-flight-picocart-abi2.zip">Download Terrain examples</a></p></div><div class="card"><h3>VU-3D-PicoCartAccel</h3><p>The original modelling experience with live Gouraud rotation, enhanced palettes and 512-pixel graphics with 64-column text.</p><p><a class="download" href="downloads/VU-3D-PicoCartAccel-v0.12.zip">Download VU-3D v0.12</a></p></div><div class="card"><h3>Source and reproducibility</h3><p>Firmware, ARM modules, Z80 clients, uploaders, format tools, test sources and licenses. SDK/compiler are separate dependencies.</p><p><a class="download" href="downloads/picocart-accelerator-source-v2.1.zip">Download source</a> · <a href="build.html">Build guide</a> · <a href="manifest.json">Checksums</a></p></div></div><h3>Installation</h3><ol><li>Install the runtime UF2 on PicoCart through its BOOTSEL drive. Keep your previous firmware for rollback.</li><li>Copy a matching DCK and APC pair into the PICOCART drive root, then safely eject it.</li><li>Select the DCK from the PicoCart menu. The same-basename APC supplies its ARM application.</li></ol><p>Direct example files: <a href="examples/terrain/Terrain%20Flight%20Demo.dck">Terrain DCK</a> + <a href="examples/terrain/Terrain%20Flight%20Demo.apc">APC</a> · <a href="examples/terrain/terrain-flight-picocart.tap">Terrain upload-and-run TAP</a> · <a href="examples/vu3d/VU-3D-PicoCartAccel.dck">VU-3D DCK</a> + <a href="examples/vu3d/VU-3D-PicoCartAccel.apc">APC</a>.</p>'''
+EXAMPLES='''<h2>Two applications, one runtime</h2><figure><img src="images/terrain-flight.png" width="1024" alt="Terrain Flight output captured during software validation"><figcaption>Terrain Flight: the native module owns flight physics, terrain generation and rendering.</figcaption></figure><figure><img src="images/vu3d-hires.png" width="1024" alt="VU-3D wineglass rendered with dithered Gouraud shading, 512-pixel graphics and native 64-column controls"><figcaption>VU-3D highres: 512×192 graphics and native 64-column text. Use G from Picture, then H; V toggles Gouraud. Rotate with 5–8, Shift for fine motion, M/R magnify/reduce, N/F near/far and Q back. The enhanced viewer requires compatible detected video hardware; normal-display Gouraud remains available without ULA+.</figcaption></figure><p>These are captured outputs and hardware downloads, not an embedded browser implementation of the accelerator.</p>'''
+
+if __name__=='__main__':prepare()

@@ -47,6 +47,12 @@ These trial packages do not implement the proposed automatic mode menu.
 
 [Release and downloads](ts2068-cartridges/conversions/VU3D/) · [Run in TSRun](ts2068-cartridges/conversions/VU3D/play/) · [Josef Jelinek’s WU-3D](https://josef-jelinek.github.io/WU-3D/). Includes the wineglass example and the Shade keyboard fix.
 
+## Accelerators
+
+| Project | Description | Links |
+| --- | --- | --- |
+| PicoCart accelerator | Loadable ARM modules, generated Z80 PUSH transfers, runtime v2.1 and matching Terrain Flight / VU-3D v0.12 examples. Software-verified experimental hardware builds; physical timing unmeasured. | [Article and downloads](accelerator/picocart/) · [Source/build guide](accelerator/picocart/build.html) |
+
 ## Development tools
 
 **[CP/M 2.2 for TS2068](CPM_2.2_2068/)** ·

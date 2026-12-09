@@ -1,0 +1,36 @@
+{
+  "status": "cycle-model estimates; physical hardware unmeasured",
+  "six_identical_viewports": true,
+  "smooth_views": [
+    {
+      "mode": "gray4",
+      "estimated_frame_before_ms": 122.90215510204082,
+      "estimated_frame_after_ms": 61.821620725623575,
+      "estimated_speedup": 1.9880125053256787,
+      "arm_before_ms": 66.34773333333334,
+      "arm_after_ms": 27.369806666666666,
+      "z80_before_ms": 56.554421768707485,
+      "z80_cached_after_ms": 34.45181405895691
+    },
+    {
+      "mode": "color8",
+      "estimated_frame_before_ms": 303.64170507936507,
+      "estimated_frame_after_ms": 74.28483569160997,
+      "estimated_speedup": 4.087532835637134,
+      "arm_before_ms": 247.14567333333332,
+      "arm_after_ms": 39.75394,
+      "z80_before_ms": 56.49603174603175,
+      "z80_cached_after_ms": 34.53089569160998
+    },
+    {
+      "mode": "hires",
+      "estimated_frame_before_ms": 196.81933469387755,
+      "estimated_frame_after_ms": 89.83476680272108,
+      "estimated_speedup": 2.1909038304301127,
+      "arm_before_ms": 61.7326,
+      "arm_after_ms": 54.546926666666664,
+      "z80_before_ms": 135.08673469387756,
+      "z80_cached_after_ms": 35.28784013605442
+    }
+  ]
+}

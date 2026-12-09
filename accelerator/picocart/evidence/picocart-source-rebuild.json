@@ -1,0 +1,10 @@
+{
+  "runtime": "2.1",
+  "hardware_measured": false,
+  "independent_source_build": true,
+  "byte_identical_uf2": true,
+  "sha256": "9273c7a0de10e7173df87206ce0adffdb7bee440a052007c47673025dd5fd0f3",
+  "sdk_commit": "a1438dff1d38bd9c65dbd693f0e5db4b9ae91779",
+  "compiler": "arm-none-eabi-gcc 9.2.1",
+  "source_date_epoch": 1796688000
+}

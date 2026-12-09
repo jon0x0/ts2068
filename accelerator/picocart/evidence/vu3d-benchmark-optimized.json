@@ -1,0 +1,50 @@
+[
+  {
+    "name": "gray4-flat",
+    "native_cycles": 3388584,
+    "render_compile_cycles": 3773084,
+    "native_ms": 22.59056,
+    "render_compile_ms": 25.153893333333333,
+    "changed_bits": 0
+  },
+  {
+    "name": "gray4-smooth",
+    "native_cycles": 3718126,
+    "render_compile_cycles": 4105471,
+    "native_ms": 24.787506666666665,
+    "render_compile_ms": 27.369806666666666,
+    "changed_bits": 0
+  },
+  {
+    "name": "color8-flat",
+    "native_cycles": 5361179,
+    "render_compile_cycles": 5722543,
+    "native_ms": 35.741193333333335,
+    "render_compile_ms": 38.150286666666666,
+    "changed_bits": 0
+  },
+  {
+    "name": "color8-smooth",
+    "native_cycles": 5602182,
+    "render_compile_cycles": 5963091,
+    "native_ms": 37.34788,
+    "render_compile_ms": 39.75394,
+    "changed_bits": 0
+  },
+  {
+    "name": "hires-flat",
+    "native_cycles": 7252255,
+    "render_compile_cycles": 7583601,
+    "native_ms": 48.348366666666664,
+    "render_compile_ms": 50.55734,
+    "changed_bits": 0
+  },
+  {
+    "name": "hires-smooth",
+    "native_cycles": 7855914,
+    "render_compile_cycles": 8182039,
+    "native_ms": 52.37276,
+    "render_compile_ms": 54.546926666666664,
+    "changed_bits": 0
+  }
+]

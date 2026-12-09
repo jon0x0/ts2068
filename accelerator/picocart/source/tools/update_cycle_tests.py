@@ -1,0 +1,8 @@
+from pathlib import Path
+p=Path('tests/test_frame_loop.js');s=p.read_text().replace("timing={value:'hardware'}","timing={value:'cycles'}").replace("timing.value='hardware'","timing.value='cycles'")
+s=s.replace("headers:{get:name=>name==='X-Timing-calibrated'?(payload.quality>=3?'0':'1'):","headers:{get:name=>name==='X-Timing-kind'?'cycles':")
+s=s.replace("{'X-Timing-render-ms':'1702'","{'X-Timing-present-ms':'0','X-Timing-render-ms':'1702'")
+s=s.replace("assert.equal(draws,4,'Uncalibrated mesh preview must not use ray timing');assert(stats.textContent.includes('uncalibrated'));","assert.equal(draws,3,'Cycle mesh frame must wait for its actual modeled deadline');now+=1787;animation(now);assert.equal(draws,4);assert(stats.textContent.includes('Cycle model'));" )
+p.write_text(s)
+p=Path('tests/test_emulator.py');s=p.read_text();s=s.replace('dt=200,quality=quality)','dt=200,quality=quality,timing="desktop")').replace('assert render>0 and transfer==85','assert render>0 and transfer==0').replace('dt=16,quality=3)','dt=16,quality=3,timing="desktop")').replace('dt=33,quality=4)','dt=33,quality=4,timing="desktop")').replace("response.headers['X-Timing-calibrated']=='0'","response.headers['X-Timing-kind']=='desktop'");p.write_text(s)
+p=Path('emulator/serve.py');s=p.read_text().replace('"""Local renderer with a measured-work timing model; not CPU cycle emulation."""','"""ARM firmware + Z80 execution-cycle model, with separate desktop preview."""');s=s.replace('quality=int(req.get(\'quality\',1))','quality=int(req.get(\'quality\',1))\n            if quality not in (1,2,3,4):raise ValueError("Invalid renderer quality")');p.write_text(s)

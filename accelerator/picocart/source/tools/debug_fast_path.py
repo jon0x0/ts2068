@@ -1,0 +1,3 @@
+from pathlib import Path
+p=Path('tests/test_compiled_transfer.js');s=p.read_text().replace(' assert.equal(cpu.pc,0x7b00);',' if(cpu.pc!==0x7b00)console.log({pc:cpu.pc.toString(16),sp:cpu.sp.toString(16),hsr,storedsp:ram[sym.compiled_sp]|ram[sym.compiled_sp+1]<<8,clock});\n assert.equal(cpu.pc,0x7b00);');p.write_text(s)
+p=Path('tests/test_picocart.c');s=p.read_text().replace('pc_poll();assert(image[0xb104]==request);return image[0xb102];','pc_poll();assert(image[0xb104]==request);if(c==2&&image[0xb102])fprintf(stderr,"activate status %u error %u staged %d\\n",image[0xb102],image[0xb103],cp_staged_valid());return image[0xb102];');p.write_text(s)

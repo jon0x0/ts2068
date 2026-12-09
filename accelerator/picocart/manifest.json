@@ -1,0 +1,1206 @@
+{
+  ".gitattributes": {
+    "bytes": 8,
+    "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+  },
+  "article.md": {
+    "bytes": 14236,
+    "sha256": "514ad90ff0383e0344fd56e021d8ce94fdea1b49abdc95fa363696b93c0b81b0"
+  },
+  "build.html": {
+    "bytes": 8749,
+    "sha256": "3a6cd66996e4246c156315d65bc648395dc0a6607267a09e5e5037b607e4cd68"
+  },
+  "downloads/picocart-accelerator-source-v2.1.zip": {
+    "bytes": 427182,
+    "sha256": "95e67fc513d053bdf711cc38069966a99c0753797f0871c95fe64f124c55944f"
+  },
+  "downloads/picocart-runtime-v2.1.uf2": {
+    "bytes": 331776,
+    "sha256": "9273c7a0de10e7173df87206ce0adffdb7bee440a052007c47673025dd5fd0f3"
+  },
+  "downloads/picocart-runtime-v2.1.zip": {
+    "bytes": 81336,
+    "sha256": "343f718da3c684bfdd21d7af3940be1920e8eecebdc85317b07a774e3674d95b"
+  },
+  "downloads/terrain-flight-picocart-abi2.zip": {
+    "bytes": 32865,
+    "sha256": "471d5e5815ba21372ba4e42021b968b30bf7b786baa176d4910fb0f1ca579369"
+  },
+  "downloads/VU-3D-PicoCartAccel-v0.12.zip": {
+    "bytes": 339834,
+    "sha256": "07bbd4b63ce811fcaec48ace9373ff5955fea26dd5cc142b0e3be7337a354f01"
+  },
+  "evidence/picocart-source-rebuild.json": {
+    "bytes": 343,
+    "sha256": "e9837d3b8710da369f7e6d208ffd132735cae7c82ad31714bedcff6d2ca6d497"
+  },
+  "evidence/push-transfer-z80.json": {
+    "bytes": 1426,
+    "sha256": "0233467e2a89931e9975dfb18725acf149f16ff5e6a0dd809a980f6702194512"
+  },
+  "evidence/push-transfer-z80.txt": {
+    "bytes": 563,
+    "sha256": "4d319e25f54e5d98922b11b4aacb6d9cead4e18b59f7aab9b3ba10f9d9e132d6"
+  },
+  "evidence/vu3d-all-tints.json": {
+    "bytes": 578,
+    "sha256": "bd222a254b3d76a3d2692986b0790f2c9b7ce0e9e60d73a66b8daa9f93325405"
+  },
+  "evidence/vu3d-benchmark-optimized.json": {
+    "bytes": 1202,
+    "sha256": "dac8f337e7a2d589f673d5fea55769bdedf75e5af41310de832f94f31204ef10"
+  },
+  "evidence/vu3d-fallback-absent.json": {
+    "bytes": 194,
+    "sha256": "a6d944a94749b726133f0959092bbab40964f05f9f532a827f531f30e3188f32"
+  },
+  "evidence/vu3d-gouraud-ecm.json": {
+    "bytes": 214,
+    "sha256": "f6731fdb76dde622773701030b36912580dab3c51100354d5f45f286cdc8cd2c"
+  },
+  "evidence/vu3d-gouraud-normal.json": {
+    "bytes": 212,
+    "sha256": "203994cd715c12db43376d6a8e0e6a999532e51965375987ca416d4fd8abc3c4"
+  },
+  "evidence/vu3d-gray-report.json": {
+    "bytes": 579,
+    "sha256": "1569581af2c879aeef2bf78a8de58f84dec01db4d045e3912c6f25731c4a3980"
+  },
+  "evidence/vu3d-rotation-performance.json": {
+    "bytes": 1239,
+    "sha256": "d39bb5530a7d2b04846e7f74d634dc4d8a021bd7f7e9e0d594f3fcfba1e77736"
+  },
+  "evidence/vu3d-view-profile.json": {
+    "bytes": 8497,
+    "sha256": "4577dc0bdf939fb81bf1758b1b52960862c4b6426f46865f8f2ece83e564c98c"
+  },
+  "examples/terrain/optional/Pattern Demo.apc": {
+    "bytes": 244,
+    "sha256": "f19641cdc463531e27422555dd7c323ca3d671b47fa234e5cb54df7d8a0d68a4"
+  },
+  "examples/terrain/optional/Pattern Demo.dck": {
+    "bytes": 16393,
+    "sha256": "a31071ba7e05989ba1b5a9523bded6cd651b9eb2383a3683f84ac9ff8ac65c7e"
+  },
+  "examples/terrain/optional/Terrain Flight Detail.apc": {
+    "bytes": 10744,
+    "sha256": "a2b9a05d9b125a248eb381e5a7bb624765aa703a3aff76a648f6b91b97903beb"
+  },
+  "examples/terrain/optional/Terrain Flight Detail.dck": {
+    "bytes": 16393,
+    "sha256": "a31071ba7e05989ba1b5a9523bded6cd651b9eb2383a3683f84ac9ff8ac65c7e"
+  },
+  "examples/terrain/Terrain Flight Demo.apc": {
+    "bytes": 10744,
+    "sha256": "eceee14e2bd9684631e3897ac9dbf619e5085be7f2a3ea4a0cd03824df1df7b1"
+  },
+  "examples/terrain/Terrain Flight Demo.dck": {
+    "bytes": 16393,
+    "sha256": "a31071ba7e05989ba1b5a9523bded6cd651b9eb2383a3683f84ac9ff8ac65c7e"
+  },
+  "examples/terrain/terrain-flight-picocart.tap": {
+    "bytes": 12620,
+    "sha256": "b75938a778fbab9973d7798f7c10615b455dc41ac4ab04e8b08e6e2e6545502e"
+  },
+  "examples/vu3d/VU-3D-PicoCartAccel.apc": {
+    "bytes": 7824,
+    "sha256": "9c767adbb44f07c8d7e41472dc1ecb010d9d6a0ce9152e223650f22d6813b9d2"
+  },
+  "examples/vu3d/VU-3D-PicoCartAccel.dck": {
+    "bytes": 49161,
+    "sha256": "79ebe311c65d362e9d28e8fd76d65743306c1ce6642d18a08f9d519fdb830336"
+  },
+  "images/terrain-flight.png": {
+    "bytes": 7977,
+    "sha256": "a014eb8f2ff0141a91a88f004d69af4465e5888de3296a31ccf9aa72dcd4675e"
+  },
+  "images/vu3d-features.png": {
+    "bytes": 17233,
+    "sha256": "b75e22fded6df80726fb5ff174369c2666a198c1bbcae1272450b7348529adb2"
+  },
+  "images/vu3d-hires.png": {
+    "bytes": 7423,
+    "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
+  },
+  "index.html": {
+    "bytes": 22256,
+    "sha256": "08ddcce1f7479cabcfb93ffa186e61d23d240c8032cce7b8642bfb5412f6b454"
+  },
+  "README.md": {
+    "bytes": 6207,
+    "sha256": "46914dcf53b4273bc6f6d55340dd5000243fdc7892db1c63315791748d674e99"
+  },
+  "source/build/COPROC.DCK": {
+    "bytes": 16393,
+    "sha256": "a31071ba7e05989ba1b5a9523bded6cd651b9eb2383a3683f84ac9ff8ac65c7e"
+  },
+  "source/docs/accelerator-examples.md": {
+    "bytes": 4383,
+    "sha256": "3bd683b88274f356490a1acf2d40789543989b9463a2fc0627e66d6e97308568"
+  },
+  "source/docs/accelerator-format.md": {
+    "bytes": 5981,
+    "sha256": "a36f2a01e886ba162c6776ceaf42f4f2ab7243a3d180f30cbc9985d335118891"
+  },
+  "source/docs/accelerator-post.md": {
+    "bytes": 3099,
+    "sha256": "ec62282c9ff2529397e45aad2cc1ad59b7992b8f386041df11f254205247e2e4"
+  },
+  "source/docs/accelerator-scheme.md": {
+    "bytes": 8219,
+    "sha256": "c776881136f3c6979e760b63042aa832fa90d28ebf945ef11ef7a191e60fb44e"
+  },
+  "source/docs/accelerator-v2.md": {
+    "bytes": 5783,
+    "sha256": "326714c3b2a14ac441f117c1f2fbe75bceb0a5d12208ae1ffd139ba9dd491b8f"
+  },
+  "source/docs/accelerators.md": {
+    "bytes": 8970,
+    "sha256": "83dbb40b93cff9bd3b539a594dddbd13a19fc5097ce02e466f1da0301dc658e1"
+  },
+  "source/docs/backends.md": {
+    "bytes": 5109,
+    "sha256": "2ec6f4f741e07bce2c4750a95d6c0270300fbc3ce93415cf83dffc495d1405b9"
+  },
+  "source/docs/emulator-timing.md": {
+    "bytes": 3346,
+    "sha256": "19e4aca6509e6b9e6a5d978291ac1c3a9f77ce98ac7492d691e6ab9fdc7bdb52"
+  },
+  "source/docs/picocart-acceleration-article.md": {
+    "bytes": 14236,
+    "sha256": "514ad90ff0383e0344fd56e021d8ce94fdea1b49abdc95fa363696b93c0b81b0"
+  },
+  "source/docs/picocart-source-build.md": {
+    "bytes": 5280,
+    "sha256": "e68330f8bda0d3cadf5f5bfda2734801e24ecf2f30eea605d38ec00bdcb32f8e"
+  },
+  "source/docs/protocol.md": {
+    "bytes": 5975,
+    "sha256": "6e2f605f541fefadd9f04a4ee810cb4dbb075263d9ccc2d2aef411a4443d8d65"
+  },
+  "source/docs/VU-3D-PicoCartAccel.md": {
+    "bytes": 29480,
+    "sha256": "01dfed107f8fc9c4c994550d431f83d0445e94a55c2ac1bb5af5986ccb521af9"
+  },
+  "source/firmware/accelerator_format.h": {
+    "bytes": 1443,
+    "sha256": "eec6fa2140e4dab757f3bfab12b9eebadb9bd3e870f0db3816bdb8d9c1956967"
+  },
+  "source/firmware/accelerator_v2.h": {
+    "bytes": 1111,
+    "sha256": "fb8d531966878a8955955857537e62b10f1e501cb10f5716afc7cdec6d783cc1"
+  },
+  "source/firmware/CMakeLists.txt": {
+    "bytes": 997,
+    "sha256": "fcea31c9d1ddb98ed0aaecbc135aa690c7f0d4ce5b50bc1eb16d0dcd10abf2a8"
+  },
+  "source/firmware/coprocessor.c": {
+    "bytes": 4521,
+    "sha256": "801afb20bfbf1d9752cbb16be18056df28c2aeb4f3e4bfb07a0516aa1e1e1d76"
+  },
+  "source/firmware/coprocessor.h": {
+    "bytes": 900,
+    "sha256": "13b20e41533d89209c3d2fa7dd9904f04ea353b0a4d2798a89db05871b9ec7e0"
+  },
+  "source/firmware/main.c": {
+    "bytes": 45027,
+    "sha256": "e60701b23c0b1a3948e74dec6c1a6e81d113c9796363870e0db204d573c7e794"
+  },
+  "source/firmware/megabank.pio": {
+    "bytes": 6789,
+    "sha256": "6ad7dc81f02291c1b4c7b2b3b8e6ee155af94dad39fb3a13da4267a690f0f36e"
+  },
+  "source/firmware/module_abi.h": {
+    "bytes": 766,
+    "sha256": "80ef42bec6eaca086aa924ac9cca0f8151c429e9cb532bd531e373db1465a56c"
+  },
+  "source/firmware/module_v2_format.h": {
+    "bytes": 933,
+    "sha256": "d8c87269261fc6e15d1daa30d136ef356a0f145981a7e263f2666afb8c1c2bfc"
+  },
+  "source/firmware/picocart/algorithm_store.c": {
+    "bytes": 1257,
+    "sha256": "2dc97c9de62882ad35ab7835892f7c2de20efe86f770535237d41e3aa2c91e7c"
+  },
+  "source/firmware/picocart/bin2h.py": {
+    "bytes": 486,
+    "sha256": "c21764a2e3cb7f8329c8be99f3c678ab03b4f20c0224fcc1c6cecb68277d1824"
+  },
+  "source/firmware/picocart/CMakeLists.txt": {
+    "bytes": 4656,
+    "sha256": "13c79d59cdc205e305828e82fdf7932307791f9d9093f09da4a576edc31436d1"
+  },
+  "source/firmware/picocart/compiled_frame.inc": {
+    "bytes": 2426,
+    "sha256": "5bc0edb48faeb8b16d233e656e189b3249875f9d2ff4c6c6013d3cf76bfd1017"
+  },
+  "source/firmware/picocart/config.c": {
+    "bytes": 4629,
+    "sha256": "bc8c1468c8e758ab5fe2ecfcfbd0a61db26c683c0324e5433f581921dafbaa4a"
+  },
+  "source/firmware/picocart/config.h": {
+    "bytes": 604,
+    "sha256": "97ab5a62b644a38518821ed5015b309f3e36169fcda70c486a7909f6752576ca"
+  },
+  "source/firmware/picocart/coprocessor_cart.c": {
+    "bytes": 7223,
+    "sha256": "bde5bee52d789bcde7db003486c00b6e45fc3481d985c508349200723a5c2887"
+  },
+  "source/firmware/picocart/coprocessor_cart.h": {
+    "bytes": 492,
+    "sha256": "7691d8d6e3ea6c980df54f8b578e47fa9b49d6e522005d194535b789b3ec1dcf"
+  },
+  "source/firmware/picocart/flashdisk.c": {
+    "bytes": 10135,
+    "sha256": "6a2390d6650c0fd17f6385a91a80128b1a6c09a9afe3a990291def8fac3bef83"
+  },
+  "source/firmware/picocart/flashdisk.h": {
+    "bytes": 1152,
+    "sha256": "4b605ef56a9ac4f3bb105210ac6b8fe23b7578d94d7eff0b83fe862e241c9de0"
+  },
+  "source/firmware/picocart/icon/appledouble_root.bin": {
+    "bytes": 4096,
+    "sha256": "f4fc23c03c57b23e5fca6f9e91a56a3a098d05b22039c519120de2d3e7033165"
+  },
+  "source/firmware/picocart/icon/make_icns.py": {
+    "bytes": 1118,
+    "sha256": "60fcbb26d640dafae7cb97a3a2efe01e2a16d1140506e95de86f37293726e6a7"
+  },
+  "source/firmware/picocart/icon/picocart.svg": {
+    "bytes": 2856,
+    "sha256": "fcb056f429f2d4b2616b799c87c2d1cacd5e684bb3543d571eabbd61362cc5c4"
+  },
+  "source/firmware/picocart/icon/picocart_1024.png": {
+    "bytes": 56274,
+    "sha256": "e74bfc265cb33a58cfec987775a0fc99683939bc0d00c115cbe2abab05d8df3d"
+  },
+  "source/firmware/picocart/icon/VolumeIcon.icns": {
+    "bytes": 27164,
+    "sha256": "851ea76ac24dfb3eddc990ef33d666bf9b23791bf615ae8d40367837a34adcd4"
+  },
+  "source/firmware/picocart/icon.c": {
+    "bytes": 4152,
+    "sha256": "52ca374faed6585f98a352e4c8fbc3c3500144a6216970900814678461ff233d"
+  },
+  "source/firmware/picocart/icon.h": {
+    "bytes": 152,
+    "sha256": "afee455a4554fb00b72ddcc018f282f9eb5d28d756a2b66c9589451ad5ced69c"
+  },
+  "source/firmware/picocart/LICENSE": {
+    "bytes": 1094,
+    "sha256": "4baf58744c066e5b38d4d6f0ed365945329b45ee8b2d31c34b012318a5b56c25"
+  },
+  "source/firmware/picocart/loader.c": {
+    "bytes": 7424,
+    "sha256": "e6c2fb6cc51767d9daf4fa85a8ed665b89c0cd48ff193ba975c6ad1b4c5d6b04"
+  },
+  "source/firmware/picocart/loader.h": {
+    "bytes": 982,
+    "sha256": "0c87a20e4668659a8759a4969be645d6c68965dd47d9d3f14b319a5b3146acca"
+  },
+  "source/firmware/picocart/main.c": {
+    "bytes": 13548,
+    "sha256": "d0640383fab397169a8ad2975967c00d583dc3e86bbe5ae847f9d2b82c4ca810"
+  },
+  "source/firmware/picocart/menu/menu.asm": {
+    "bytes": 10809,
+    "sha256": "abfc66626b369ef84a75c087f9f59b48daec84f1e64541d3da430d4ff8314792"
+  },
+  "source/firmware/picocart/menu/menu.bin": {
+    "bytes": 637,
+    "sha256": "e107a34ec5d94447d4833120dc39bb998a58ee3038c43c401cd01ff3cfdc5f28"
+  },
+  "source/firmware/picocart/mkimage.py": {
+    "bytes": 2464,
+    "sha256": "5f58460ef4355abe90a10ae491fa17be77b571400ba8dd126c5e2ef360912586"
+  },
+  "source/firmware/picocart/pico_sdk_import.cmake": {
+    "bytes": 6143,
+    "sha256": "e6194a1eaee7ecbf801e5b961c6565390224e03e23f1717f7fc17445d4967370"
+  },
+  "source/firmware/picocart/tusb_config.h": {
+    "bytes": 726,
+    "sha256": "521bcd28c580ec1fdb9e35ec06b8b2ec27123628520af7b71302e0eb82f11213"
+  },
+  "source/firmware/picocart/usb_descriptors.c": {
+    "bytes": 2979,
+    "sha256": "bfbe5393124a8c34d83b6eff923984b836e9878867b45138ebe831c834100369"
+  },
+  "source/firmware/terrain.c": {
+    "bytes": 20922,
+    "sha256": "127bd9b582123b234d18198b698ca0566980b42df5f864b82d48f4c8bb7d641c"
+  },
+  "source/firmware/terrain_mesh.inc": {
+    "bytes": 5607,
+    "sha256": "fdc7cf1c320602781b76e45f84be1c52220ac01cf9b4ed066ea8fabf394ffbdf"
+  },
+  "source/host/flight.asm": {
+    "bytes": 6524,
+    "sha256": "ec6a4d2edfac62be45482d760ca610bf78827ebd320dea64e206b6307d77f036"
+  },
+  "source/host/picocart_cart.asm": {
+    "bytes": 320,
+    "sha256": "678002acc58a11276ae49933889ce3f87d544fe0c899d41e855d106cd2089cfe"
+  },
+  "source/host/picocart_client.asm": {
+    "bytes": 9957,
+    "sha256": "96561b2bd080ccbc5245e3667cce773d0f031ab6fd1a436b390b2712990da9db"
+  },
+  "source/host/upload.asm": {
+    "bytes": 2990,
+    "sha256": "4bc54d794d751f933c0ac7bc8a5a6f91827f30b8d5de458e1bffdcba74651e78"
+  },
+  "source/host/vu3d_accel.asm": {
+    "bytes": 12669,
+    "sha256": "898abb095894a511b134527ce3a50a76137523fb99981856adf0b3f361929ae6"
+  },
+  "source/host/vu3d_controls.asm": {
+    "bytes": 1800,
+    "sha256": "e7e34a48b69deeec471b57040d4a3bfc33d9bbe38d275a531e4638d919cda0d5"
+  },
+  "source/host/vu3d_gray.asm": {
+    "bytes": 14897,
+    "sha256": "77db92310d578e4015091f057a3ae3e93212e5f8572907425cb9f30887b7c10b"
+  },
+  "source/LICENSE": {
+    "bytes": 1103,
+    "sha256": "38d450a2542eca8cef22152091de377a97837ba33a3d8c925d40a80a3327655d"
+  },
+  "source/licenses/fatfs.txt": {
+    "bytes": 965,
+    "sha256": "991198c6304f1d0426de56889b4d79b00fee9d3595a117cccd190a972918b08e"
+  },
+  "source/licenses/pico-sdk.txt": {
+    "bytes": 1509,
+    "sha256": "0f0e7146b180a0cf7d3f736a0c46d4ff9c70b17d96f05cc9aa670179fccb4ce0"
+  },
+  "source/licenses/tinyusb.txt": {
+    "bytes": 1110,
+    "sha256": "fb8368d162b37541316d42def63b4b2371f71b7e68a722cfcb31cc6e85746b4d"
+  },
+  "source/modules/flight.c": {
+    "bytes": 282,
+    "sha256": "c0c574d6040e84c5233fe80e55f0ccdf48496fed763bdb5d3229bede1f727f7e"
+  },
+  "source/modules/flight_low.c": {
+    "bytes": 210,
+    "sha256": "f5aabd29479d4e10f8166126da818c04aa641611efd34d341c300faf823773a0"
+  },
+  "source/modules/flight_mesh.c": {
+    "bytes": 215,
+    "sha256": "07724c826e87f284f2f71c549d9179ec472f564791013520e775a6e8139c7194"
+  },
+  "source/modules/flight_mesh_fast.c": {
+    "bytes": 142,
+    "sha256": "62b3b3d846d6bfa785efce691094a4f2324abfd254ddb9aa6f44a847f58ff4c3"
+  },
+  "source/modules/module_v2_support.c": {
+    "bytes": 838,
+    "sha256": "0400808d1de96aa66cd95ee1ea60dbad351f9489abab83e14f5610fdcd3050a1"
+  },
+  "source/modules/pattern.c": {
+    "bytes": 504,
+    "sha256": "db899318ecf71d23f10849ce40918d996835189f7773cc975aa618abf2ac4da3"
+  },
+  "source/modules/pattern_v2.c": {
+    "bytes": 607,
+    "sha256": "69e5c757d4ee6b7ab723567c45bcb0166341a8a7ffbb76f1769efeb69fb4c475"
+  },
+  "source/modules/terrain_flight/entry.c": {
+    "bytes": 605,
+    "sha256": "4ec3f76ae36f7c94c12713a99f9bb93fb79f69f4efc92800aee08f8322ae917d"
+  },
+  "source/modules/terrain_flight/terrain.c": {
+    "bytes": 21355,
+    "sha256": "06a37ee3b1e4e0d649bd1b930883b0032e629ede7e81db940a9d8b265dff67cd"
+  },
+  "source/modules/terrain_flight/terrain_mesh.inc": {
+    "bytes": 5607,
+    "sha256": "fdc7cf1c320602781b76e45f84be1c52220ac01cf9b4ed066ea8fabf394ffbdf"
+  },
+  "source/modules/vu3d_accel.c": {
+    "bytes": 13923,
+    "sha256": "7bd7984fe9a1ddc4a443df3e66a1e0f44c69623bc88608992c3ed7f889e19448"
+  },
+  "source/NOTICE.txt": {
+    "bytes": 1008,
+    "sha256": "8e32dac1b0a4a374f3a84fd66a59941000bb6198d291c96a85deb6d229e048c0"
+  },
+  "source/picocart-reference/firmware/boards/picocart.h": {
+    "bytes": 1536,
+    "sha256": "ad4757c5236a477d4467430a869381039862760dcb6c4f61e4b65c5c715c8c1f"
+  },
+  "source/picocart-reference/firmware/LICENSE": {
+    "bytes": 1094,
+    "sha256": "4baf58744c066e5b38d4d6f0ed365945329b45ee8b2d31c34b012318a5b56c25"
+  },
+  "source/README.md": {
+    "bytes": 5280,
+    "sha256": "e68330f8bda0d3cadf5f5bfda2734801e24ecf2f30eea605d38ec00bdcb32f8e"
+  },
+  "source/references/wu3d/LICENSE.txt": {
+    "bytes": 1527,
+    "sha256": "1a432bc6272f2f601d4359fa69eb773bc68507d1dcc18c07b609d0e59ce6e84a"
+  },
+  "source/references/wu3d/README.md": {
+    "bytes": 1480,
+    "sha256": "5e77397fa8459fa09b815e66ae966b5c56f444dd1de00ee02976eda1dfdeddaa"
+  },
+  "source/tests/benchmark_emulator.py": {
+    "bytes": 824,
+    "sha256": "c37e11a9d13b992fbe54f872af7612638a52a3d575d0da213350a3b16de44fe2"
+  },
+  "source/tests/benchmark_vu3d_original.mjs": {
+    "bytes": 1767,
+    "sha256": "7e2f51f1c86cd76fc8fb45918d7a0300fcd3b775aa795df2b2d027d903e1a491"
+  },
+  "source/tests/benchmark_vu3d_views.mjs": {
+    "bytes": 3414,
+    "sha256": "ba392468ecfddc7da899583246882fcf2c9d925dd22d7045fc9ff1a64bfb92db"
+  },
+  "source/tests/close_ridge_capture.c": {
+    "bytes": 639,
+    "sha256": "5370f4657b52f1576023324cccb8accb4411466dee0ba90db4388a00e6821d15"
+  },
+  "source/tests/compare_aa.py": {
+    "bytes": 1026,
+    "sha256": "deed7cc538330cd5249577131ccd3e6d7e98c8e43a7fe1f2939fc6e05372364d"
+  },
+  "source/tests/compare_fit.c": {
+    "bytes": 503,
+    "sha256": "c3a0bc3a90fb86e06290b30c67c7b8fc7ed16fd40abd18aa54a58a1ed3f07a9e"
+  },
+  "source/tests/debug_full_rom.mjs": {
+    "bytes": 2533,
+    "sha256": "c4647157ff1ecbdd74b82b573dec4f0ee26fb18f540422bd989733637ec0f19b"
+  },
+  "source/tests/fake_fatfs/ff.h": {
+    "bytes": 991,
+    "sha256": "68c3dad4cda9380df30482d85d0409380c269488cabb0c1c66f2a722c5ce983f"
+  },
+  "source/tests/fixtures/vu3d_bridge_v01.asm": {
+    "bytes": 5802,
+    "sha256": "d96f27c785ee46df460f57ea216d1dfe40fc932eedcd9a5f18ef9e09bbc8c7e5"
+  },
+  "source/tests/ridge_capture.c": {
+    "bytes": 1442,
+    "sha256": "8a5c4e434f4f549de3b900c519f21b43616b502857902ef20e0813255860b4cf"
+  },
+  "source/tests/summarize_optimization.py": {
+    "bytes": 601,
+    "sha256": "fd119c6bf229ccb2bfaf260d9b8a5b7afb94b45a236c0f554fba3f2c68196d26"
+  },
+  "source/tests/test_accelerator_packages.py": {
+    "bytes": 2088,
+    "sha256": "50569adefc51b118a1cdef324c93c13a3c007e0bb45c68297538c4db4a4d5000"
+  },
+  "source/tests/test_cart_full_rom.mjs": {
+    "bytes": 3882,
+    "sha256": "1e2c6b89908f5f6b9a1693344a06a7572dc7a0451380ec24d6974468ef5ba75a"
+  },
+  "source/tests/test_compiled_frame.c": {
+    "bytes": 1600,
+    "sha256": "ee150239960d7c6950f419a271bcaf04d682702860a827faf6caa9bf6de0e203"
+  },
+  "source/tests/test_compiled_transfer.js": {
+    "bytes": 2933,
+    "sha256": "2168055747c39e294df1d83d0bd36d73478c26e1ab6ed6473b56053b9e0515d8"
+  },
+  "source/tests/test_cycle_http.py": {
+    "bytes": 911,
+    "sha256": "b78e8c7399e62d62a5f47d0c6752670257ef253ddb1c94a6ae4d8a26e9fac045"
+  },
+  "source/tests/test_device_images.py": {
+    "bytes": 822,
+    "sha256": "f7447a9ddf6db79bfb09b565759ffd7711408c5fa80924bec621d72f5ae0a943"
+  },
+  "source/tests/test_emulator.py": {
+    "bytes": 1793,
+    "sha256": "89fc4de8180ce452201fc9020ad229c35a1c7a0da0a48567e179b816bf32b7e7"
+  },
+  "source/tests/test_execution_cycles.py": {
+    "bytes": 1114,
+    "sha256": "9ef961cf966ca0cfe0ab2079e30904507f3ea08584431048fa61fd012154389d"
+  },
+  "source/tests/test_flight.c": {
+    "bytes": 777,
+    "sha256": "906b119177bafbd38376f70adf94b07a1a92bc67bcae350532ee8c57158f3a12"
+  },
+  "source/tests/test_frame_loop.js": {
+    "bytes": 3731,
+    "sha256": "af6d43e93a40dad5a6ecdd3f8af5c068dfd42a953e88055eff144e9d2ebb9c98"
+  },
+  "source/tests/test_loadable_runtime.py": {
+    "bytes": 950,
+    "sha256": "fd87d2357f2ca447ff54240cb2b17e8ff6a60e435027cbbd1fb11b65d959da2a"
+  },
+  "source/tests/test_mailbox_packets.c": {
+    "bytes": 2494,
+    "sha256": "d8d4d6eb65c1d6d955b1a44567787603cb5c117336260986f2a49a6ee73c8370"
+  },
+  "source/tests/test_mesh.c": {
+    "bytes": 2586,
+    "sha256": "9b0aaa9088bafa7aa75e09eeef3123a0d9f0803018bdff9cf0af4b85559d8d5e"
+  },
+  "source/tests/test_module_v2.c": {
+    "bytes": 1311,
+    "sha256": "fdf0dd2892b3ba1b37bab9375031c449c3c0c9d7388a560d4484951e2f0cdd24"
+  },
+  "source/tests/test_module_v2.py": {
+    "bytes": 1167,
+    "sha256": "e8df4fb3decf82c6f463bcd7af77ac1dc60612e664025a41cb8097dd11e632c9"
+  },
+  "source/tests/test_packages.py": {
+    "bytes": 1285,
+    "sha256": "9d961040b888eb16d032069dca498fd27c5efb824e8028f91844d06bdd280758"
+  },
+  "source/tests/test_period_hud.c": {
+    "bytes": 579,
+    "sha256": "ce27f66fc6fd90f4feae645e209a57ef218247d98af102e54e9735234e86d7a5"
+  },
+  "source/tests/test_picocart.c": {
+    "bytes": 6565,
+    "sha256": "2f00a0baf3c14ebd68a9d27acdf90e8977d1a0073652e41623432a3ed908ba97"
+  },
+  "source/tests/test_profile_hud.py": {
+    "bytes": 1023,
+    "sha256": "1b5a5fd2e5f048968f9fed6a691e127fcb5660a1e92a4b7d1fd197f082576b20"
+  },
+  "source/tests/test_release.py": {
+    "bytes": 1150,
+    "sha256": "7803dfdf7bfda72bd3d16af52f6f032f11b374c6343f1b7d9e3367735cd66721"
+  },
+  "source/tests/test_runtime.c": {
+    "bytes": 3770,
+    "sha256": "847b969b701ca4c210966c3fcc1937e6910bda28f098d2c79bf9ba90b0963893"
+  },
+  "source/tests/test_timing_model.py": {
+    "bytes": 593,
+    "sha256": "a6d260b92e6f143691aac0ca78c975a3c3ba6038fe1e9f2b1578a3b184c0b0e7"
+  },
+  "source/tests/test_trace.c": {
+    "bytes": 1838,
+    "sha256": "c61e6940adfecfba8ce3087be0b7684b64d073870974f38f7d3e692233c18e5e"
+  },
+  "source/tests/test_vu3d_accel.mjs": {
+    "bytes": 30767,
+    "sha256": "9bfe65ef0ba14b576dafbb2a41c11182aeba0e7b8b74d3f9cfd9a63a299e61ac"
+  },
+  "source/tests/test_vu3d_bank_restore.mjs": {
+    "bytes": 2107,
+    "sha256": "6ff6c4abda4ea7959c00a243687dd0bae59cefe9989a6cc643eaedcf05c36cfc"
+  },
+  "source/tests/test_vu3d_renderer.c": {
+    "bytes": 7094,
+    "sha256": "90aa37a473243016b64b9973f937277cf00fddbab1c77537648b879b5dafbf6d"
+  },
+  "source/tests/test_z80_loaders.js": {
+    "bytes": 5164,
+    "sha256": "090607432d6fdac0a887a815af6c2372e279596ed9e3c699f62547158ea0a983"
+  },
+  "source/tests/vu3d_desktop_worker.c": {
+    "bytes": 1273,
+    "sha256": "95b86f94bd9b1e2dca2d38fdc56daf969b1c1d09d8d0b4a9acb5517d15330bf4"
+  },
+  "source/tools/add_compiled_client.py": {
+    "bytes": 2880,
+    "sha256": "d591747f40704e4cad52c35ab7a2ff12095f21e4d1c350addd243bfee76bd3e0"
+  },
+  "source/tools/add_cycle_serve.py": {
+    "bytes": 3860,
+    "sha256": "5165843714de27f85bd94612b602727b185016a25edf12e4ffbd6bf34699465c"
+  },
+  "source/tools/add_emulator_timing_work.py": {
+    "bytes": 2742,
+    "sha256": "94febc8d90e73bf4baeaf324966f4bdc15c6ebf1b8729a8c6dd1ef980d76f089"
+  },
+  "source/tools/add_mesh.py": {
+    "bytes": 2157,
+    "sha256": "36877ea0c0e2ecf3bd550dc27113fc8d6a54531e17969d9b6cbfcdc925508b5c"
+  },
+  "source/tools/add_period_hud.py": {
+    "bytes": 1057,
+    "sha256": "f26bf7c29fc143780ad779ce05654d1268a17e4a005da5b45d7974d43786209f"
+  },
+  "source/tools/add_pipeline_backend.py": {
+    "bytes": 2617,
+    "sha256": "dc46c4da46c739387253bd5627d78888f25565e42f097ccb4e0838a46f93337d"
+  },
+  "source/tools/add_span_transfer.py": {
+    "bytes": 2949,
+    "sha256": "5a14943af51e96284e9a94d5dfab8e6fffca1bd1dc54056780ab8f9638590a7e"
+  },
+  "source/tools/add_terrain_profile.py": {
+    "bytes": 2441,
+    "sha256": "a1b050ee1958c54ca574b7bcc31b3befe0c571fba4cde83420f220eededfdb1c"
+  },
+  "source/tools/adjust_fit_benchmark.py": {
+    "bytes": 170,
+    "sha256": "41b5dc7b3ebc013f0273fffd7fe9ec47c5e415487cd8929852510744b5d5c23e"
+  },
+  "source/tools/algorithm.py": {
+    "bytes": 7446,
+    "sha256": "132ddebf5ed873e18296fa6d642a3a7ea3a3fc37659e17a26c17cff35daf2cb1"
+  },
+  "source/tools/benchmark_fast_setup.py": {
+    "bytes": 722,
+    "sha256": "e14e5af37e40fd8771b2a492e3cb4e0c6c3759419de00405484fb4ffe53869d1"
+  },
+  "source/tools/bind_companions.py": {
+    "bytes": 4509,
+    "sha256": "75d2255588c03cc782d61bca932f742f86189e5a7edb765e95e8941cc0407ac6"
+  },
+  "source/tools/build.sh": {
+    "bytes": 80,
+    "sha256": "c70cb6ec2fd2e39c66d960a5e4be2b2abdfce8ec5f00ca6e89798688d7767816"
+  },
+  "source/tools/build_accelerators.sh": {
+    "bytes": 80,
+    "sha256": "c70cb6ec2fd2e39c66d960a5e4be2b2abdfce8ec5f00ca6e89798688d7767816"
+  },
+  "source/tools/build_algorithm.sh": {
+    "bytes": 1021,
+    "sha256": "e223b8a50202f120b0de390e2086d9646cf162f14af8f3748510e2e9bfe49bb9"
+  },
+  "source/tools/build_cycle_runner.sh": {
+    "bytes": 651,
+    "sha256": "fcf0990e10a72ac48a2c22d36a943d13e85fd0c4d142c7b3b7b31a00a55befb7"
+  },
+  "source/tools/build_emulator.sh": {
+    "bytes": 208,
+    "sha256": "d2fe06107af6d33717a53559116820412c3b456d3ede2f027577f3ee8b7b45aa"
+  },
+  "source/tools/build_flight_v2.sh": {
+    "bytes": 879,
+    "sha256": "ca7183cd023db81ac56c68291c04615367e723e3c162ed45f4096819ef11caec"
+  },
+  "source/tools/build_loaders.sh": {
+    "bytes": 811,
+    "sha256": "7a915c798365ca24372a399769ba44b1cc0c07ea55417eec159f913cb87966c3"
+  },
+  "source/tools/build_module_v2.sh": {
+    "bytes": 720,
+    "sha256": "adfd9c413c559fa5890ba22be82755b37ae17b752ff629c1b536dd7e1405bfbb"
+  },
+  "source/tools/build_picocart_runtime.sh": {
+    "bytes": 782,
+    "sha256": "f40bce987e7c95a7eaa3d01e3eecd35cbe92c6f221bf7dec160bb83ef6214eb9"
+  },
+  "source/tools/build_v2.sh": {
+    "bytes": 1712,
+    "sha256": "c06404b8c9381b3a2f37df9c79cd51586db9120da6c930b7be476b4a2b854e12"
+  },
+  "source/tools/build_vu3d_accel.py": {
+    "bytes": 4208,
+    "sha256": "bd6256166ed0e7a25b910de34716ad26d028efc02c4cd395f1ee32af37f9b840"
+  },
+  "source/tools/build_vu3d_accel.sh": {
+    "bytes": 2734,
+    "sha256": "0d217f4d48fe9a0253514a1685659fcb051c8aed56790bc71b94475ce508d532"
+  },
+  "source/tools/calibrate_timing.py": {
+    "bytes": 747,
+    "sha256": "c038a8f92b4c088153558a7d75d6a999dc60883f42a07bebc59f7923591e442a"
+  },
+  "source/tools/cart_entry.py": {
+    "bytes": 767,
+    "sha256": "02334a9a4eb0f3a0ab67e2250a5a811e621fe8cc16bcc337dbee50cee44ac8ae"
+  },
+  "source/tools/check_mesh_poses.py": {
+    "bytes": 275,
+    "sha256": "739dc3c33c984d45976155d526fd5a9caa708a7453210a831c13e6c96c0c9479"
+  },
+  "source/tools/check_picocart_pages.py": {
+    "bytes": 3335,
+    "sha256": "024d8a291f76c61e32b9c8c20f7b45a210e6083312f1db18750c9ae17b9a650c"
+  },
+  "source/tools/check_profile_display.py": {
+    "bytes": 601,
+    "sha256": "88ce968cda3eecba7e8c19128841b99b158cfe8c9eb2a3d5687572013df119b2"
+  },
+  "source/tools/cleanup.py": {
+    "bytes": 159,
+    "sha256": "4284a9f67b6fef59c57ba36a933e481839daabac12caed01f508fc8b801bd579"
+  },
+  "source/tools/conservative_trace.py": {
+    "bytes": 1638,
+    "sha256": "230a7f0675f78a35f09055ef4f9b45f3c78e26b9f10703033eff9db09691fe72"
+  },
+  "source/tools/controls_consistency.py": {
+    "bytes": 1146,
+    "sha256": "13d39c7bfc1559fa7e3a512295ad8c0e7ce90d4c89c97e8de5a69d7331c1a0da"
+  },
+  "source/tools/crest_dither.py": {
+    "bytes": 515,
+    "sha256": "8ffb41c979218fdb5c9537797c4551cd72674302d0a0f899a436fe9ef1d73900"
+  },
+  "source/tools/debug_fast_path.py": {
+    "bytes": 653,
+    "sha256": "60c5b1746d7264b4e8299b557a9b82b0671a098e69667ee5863a6de3e83888e2"
+  },
+  "source/tools/diagnose_arm_fault.py": {
+    "bytes": 294,
+    "sha256": "dbd0f33a37140cf89edc036e8b8d1a19d65571d179cfbe2734c1110f24207473"
+  },
+  "source/tools/document_execution_cycles.py": {
+    "bytes": 1843,
+    "sha256": "0deb6b9dbd17036a2cf398329f4c6ed3a5adf42bd8005d650602277ca42b2460"
+  },
+  "source/tools/document_modularity_status.py": {
+    "bytes": 2680,
+    "sha256": "c388b6351190728b5f2b13793bff2f2f6d07cea3220ed69542b26d513e8996ff"
+  },
+  "source/tools/document_timing.py": {
+    "bytes": 740,
+    "sha256": "adce421be4a589ab02928cdb8c676920b1c3d741776b23a2a5211667e17f3bbc"
+  },
+  "source/tools/edge_aa.py": {
+    "bytes": 3947,
+    "sha256": "39c405aa6c8e61eafbfae6d169ba5dd6c5fd2cee90f14fdeb266aa2ffd009cfb"
+  },
+  "source/tools/emulator_pacing.py": {
+    "bytes": 3235,
+    "sha256": "5c940c687cb58b6e25ec37242673bbf5444c9df26cfe17188fd5af7248fb0c4a"
+  },
+  "source/tools/emulator_release.py": {
+    "bytes": 689,
+    "sha256": "9dff31aab4e1b90e7109f0d61846f7e614139e3a4a8f0c308a6c7c72bbc99c03"
+  },
+  "source/tools/final_loader_fixes.py": {
+    "bytes": 4746,
+    "sha256": "67ff8c1aab9054b54a61d9df616be14a5e3cf882f7e223b2e384db1e0f10da3b"
+  },
+  "source/tools/finalize_mesh_package.py": {
+    "bytes": 196,
+    "sha256": "97438760f71c3769ead08a9e79a025a88e5704617da01dd5d04cb907608feb9b"
+  },
+  "source/tools/fit_cache.py": {
+    "bytes": 1295,
+    "sha256": "70ee29df538f5aa0441f8a7dc81b237b9981c95f716696968eae4d9b48d1167f"
+  },
+  "source/tools/fix_compiled_return.py": {
+    "bytes": 502,
+    "sha256": "d8e1c886b3dbb4e4613f432090683f5d237817f18db71fe3df39d9c7ff74a18b"
+  },
+  "source/tools/fix_emulator_atomics.py": {
+    "bytes": 2101,
+    "sha256": "f7a6550877a66f3350383a1374eb98d2d2416c8c5be618515beab15fa22572a1"
+  },
+  "source/tools/fix_emulator_fixedpoint.py": {
+    "bytes": 2482,
+    "sha256": "1fc6991e6a311359c477fb9a2779efbf4d2f3e187548b4c09f4b27be19d84218"
+  },
+  "source/tools/fix_emulator_fp_alias.py": {
+    "bytes": 1600,
+    "sha256": "0ecbb0860675504dfc3a887c4c156076a02139823c007a8b2f52d97a6756782a"
+  },
+  "source/tools/fix_emulator_rounds.py": {
+    "bytes": 2892,
+    "sha256": "fb290205a83e1f25a6d54352b66c16cbe9950d1e2dadd3d8b84ee8a5f322cbef"
+  },
+  "source/tools/fix_emulator_table_pc.py": {
+    "bytes": 1061,
+    "sha256": "bacce2c2d64d9a5e32a65609963d537820d1d8a4762c34aaa96242c38ca3d85d"
+  },
+  "source/tools/fix_emulator_v8_dest.py": {
+    "bytes": 2107,
+    "sha256": "85a61aa1f7e98e88ab776f6aa1684ac1b8c946138edee35f2b4d593b3c09e04f"
+  },
+  "source/tools/fix_emulator_vrintm.py": {
+    "bytes": 1602,
+    "sha256": "c1524ff0eb62050d09a2d43de4fc95535690014794d4a53ca2a5c523e47feb7f"
+  },
+  "source/tools/fix_negotiation_state.py": {
+    "bytes": 984,
+    "sha256": "2c7518044ab3ae492ef3838e8b7224527c9f464b1d37fcce1f9af533f64e5965"
+  },
+  "source/tools/fix_pipeline_tests.py": {
+    "bytes": 960,
+    "sha256": "6b528a77b689f3c9655d8b9662db424c1b5412ea861e2b0e8fb9b953ba476bb0"
+  },
+  "source/tools/fix_ridges.py": {
+    "bytes": 3679,
+    "sha256": "7615adf231f6dfabd96194f8e6e76e02b33ba2ab0e2c9db225dd9946241a61e3"
+  },
+  "source/tools/fix_vrinta_helper.py": {
+    "bytes": 379,
+    "sha256": "938a3310d58914d7c88b369b12bcfa845bc31ad7a91f93bf4c42f18803208eef"
+  },
+  "source/tools/fix_wait.py": {
+    "bytes": 279,
+    "sha256": "989b053d1c12404536f58d398ed5f41ad2de1d1f8d2f6d8e61fd0e62e52cc080"
+  },
+  "source/tools/flight_telemetry.py": {
+    "bytes": 433,
+    "sha256": "b11b1435eb864e09ddf98ee1016586162100dd0a5c9fa5d9cd05b824be7342b6"
+  },
+  "source/tools/frame_output.py": {
+    "bytes": 704,
+    "sha256": "f5d3d4a34a6efc571ef62635c2d04239bc0d0998182c6a047af0bfc5d489bd13"
+  },
+  "source/tools/generate_picocart_client.py": {
+    "bytes": 6358,
+    "sha256": "774e7fac87a034b543e641e6b081e47c961ae442836a1e1d1dab13234670338b"
+  },
+  "source/tools/host_layout.py": {
+    "bytes": 620,
+    "sha256": "189bf57df7c601ee403899c3fcf9576556db2ce766e374aba1e6e40b47119d6f"
+  },
+  "source/tools/inspect_vu3d.mjs": {
+    "bytes": 2006,
+    "sha256": "ff4b36ce5a681526c2df8294b951f5f1e9bfe0342869f517e4c00c61abde389e"
+  },
+  "source/tools/install_generic_runtime.py": {
+    "bytes": 2090,
+    "sha256": "3d2dedf7a861388a400e3eb760d9f4f6d6a831e8d5675688199020bd0b8dfbb3"
+  },
+  "source/tools/integrate.py": {
+    "bytes": 759,
+    "sha256": "42b49935fc1413a44ff90c7c248b2cb281f2b114deabb8a0168ac319b01e0748"
+  },
+  "source/tools/integrate_execution_cycles.py": {
+    "bytes": 5328,
+    "sha256": "01c32a949091b4729d142ce0ea5502daafe017f87ffa7fa195c99b229886b882"
+  },
+  "source/tools/integrate_mesh_emulator.py": {
+    "bytes": 2829,
+    "sha256": "16c30afb7169e563f04356ae6952ef5378884b8542b64b4021f0f069ae61beb7"
+  },
+  "source/tools/loader_setup.py": {
+    "bytes": 837,
+    "sha256": "f20b191cd5efa4a6a4a1a85b8c80d2ebb0af287208a11519dceaf5e7319a2733"
+  },
+  "source/tools/loader_test_updates.py": {
+    "bytes": 1663,
+    "sha256": "ed9ce6b536d1384e82bba13907888af9a90ef9013f6d7a01a5dc2f350bff2b96"
+  },
+  "source/tools/local_trace_bounds.py": {
+    "bytes": 2478,
+    "sha256": "dabe718e97b6192aa049d3405264301719b93ef60b408430d16c6d779968c8fe"
+  },
+  "source/tools/make_cart.py": {
+    "bytes": 510,
+    "sha256": "19084d2d486e92de4a2105d3d124bbaf3c585ac4385b7700f516427fe3768722"
+  },
+  "source/tools/mesh_fast_preview.py": {
+    "bytes": 814,
+    "sha256": "9d2bfea00874c254b1e762347af2571de7c16a108838b69a878974b4c8a1e9f5"
+  },
+  "source/tools/mesh_preview.py": {
+    "bytes": 793,
+    "sha256": "68e6d7c5e242a6c6a31ea95693eb7a178cc5c9a1091e5eaca7d740e1aa797cd3"
+  },
+  "source/tools/mesh_protocol_test.py": {
+    "bytes": 1284,
+    "sha256": "dc81acad5a825eb973974b4501a5c0097b1d319fdb71fe3ecdb87c84d95de6b9"
+  },
+  "source/tools/mesh_target20.py": {
+    "bytes": 1794,
+    "sha256": "97cf3ff195da13c51c11a2fc2ec4b657f8f2e38ac16aa6d3b3fe6f3499e133d5"
+  },
+  "source/tools/mesh_validation.py": {
+    "bytes": 1374,
+    "sha256": "61e1d5f8079139fca2757dd5a2fefef5045845b190e721413dcecb0359298782"
+  },
+  "source/tools/mesh_work.py": {
+    "bytes": 885,
+    "sha256": "0336d9a5618e46d3227374093f6276efd7e53b1c20e2bd6ee6578a2b03a01a8b"
+  },
+  "source/tools/module_requirements.py": {
+    "bytes": 527,
+    "sha256": "9dab5358dfc9a4d4453d4cff7802ae78a761769953902af36836b285df67984c"
+  },
+  "source/tools/module_v2.py": {
+    "bytes": 2807,
+    "sha256": "e0bda7f77da18c239a618cc3b946ea4af6f1d33e6625c146186760a2af28d00f"
+  },
+  "source/tools/modules/module.ld": {
+    "bytes": 91,
+    "sha256": "f9ccadb6f4cfdb0770b9104bced06f8fbc7342ed99b01c55d8101a3f969733c9"
+  },
+  "source/tools/modules/module_v2.ld": {
+    "bytes": 312,
+    "sha256": "2731867aad5388ea35d4e0b139811e023f6f064250a16f61da4d87954c09e339"
+  },
+  "source/tools/native_fix.py": {
+    "bytes": 749,
+    "sha256": "1ab6832a9eb58684aa25bbb78ff629c7754667fb136952b79dcc5c0e90cc3434"
+  },
+  "source/tools/native_joystick.py": {
+    "bytes": 2668,
+    "sha256": "3d2e46a9183e821dba5ae0cb8881a9ea3228930af016ca2372a284f24a12e0fa"
+  },
+  "source/tools/native_support.py": {
+    "bytes": 1864,
+    "sha256": "72372d4275cf503733101f45c37d9699e7e4b18c9134fab17063679d0726ceab"
+  },
+  "source/tools/noaa_buffers.py": {
+    "bytes": 572,
+    "sha256": "bdca58c6445294ec30dd632a6f4afa03aa3d93faf2cd12ad58e3bdebcbd3954a"
+  },
+  "source/tools/normalize.py": {
+    "bytes": 310,
+    "sha256": "51b48867412b1e283006d3cc4c6d5253badb3fe2bf44fcaef2cafd4249f7baf8"
+  },
+  "source/tools/optimize_cells.py": {
+    "bytes": 1021,
+    "sha256": "29771d4196ed11a08e55ba6039012dedbb7085f934ec8203f00a6448a1cf9867"
+  },
+  "source/tools/optimize_fit.py": {
+    "bytes": 1730,
+    "sha256": "0ad4ecab6a735d51393ca0a1178bc83ca1865a735090a7764e1395ab29ab1384"
+  },
+  "source/tools/optimize_mesh_v010.py": {
+    "bytes": 2342,
+    "sha256": "593b9e75a86d49d59b5a64714d55a19f1f5ec4d1218adf3a90f91cf57a08a1f2"
+  },
+  "source/tools/optimize_module_v2.py": {
+    "bytes": 651,
+    "sha256": "0f80d1d3f315a91d89ad5b658ce2461cde0beecf24a4e397b457c5c68670339c"
+  },
+  "source/tools/package.py": {
+    "bytes": 2171,
+    "sha256": "6c10520b78371877d7c0f1156802769b1efdffc2556743e0c72ffa57e946987b"
+  },
+  "source/tools/package_cart_hotfix.py": {
+    "bytes": 2365,
+    "sha256": "e89821dd8b284b2569f80b195017cf863bbdfd2155e14af5d4dd16b0817a6c1d"
+  },
+  "source/tools/package_diagnostic.py": {
+    "bytes": 2213,
+    "sha256": "c591cdf3b997f9b7cf81599493acc620df6f3527ac1b19551b5ff97388909f24"
+  },
+  "source/tools/package_mesh.py": {
+    "bytes": 3784,
+    "sha256": "f250ff954503b9c99ee24c840e477ecaf32849fb39b5df7ca4518f347e879c56"
+  },
+  "source/tools/package_mesh_fast.py": {
+    "bytes": 4880,
+    "sha256": "68fd477c757ff4b6d05b607f7fb9f9dee9d4760eaeb5a35ef0746a9b81d09ae2"
+  },
+  "source/tools/package_performance.py": {
+    "bytes": 2296,
+    "sha256": "43875b1b0dbbc7579bb9e8defab8e73fc48ff057f3b17c3efbe157b5f0dc09c2"
+  },
+  "source/tools/package_v2.py": {
+    "bytes": 3816,
+    "sha256": "75d77042ed9adfeebe1654f673eb89f6042acb5a291996be449b5b4110d4518e"
+  },
+  "source/tools/package_vu3d_accel.py": {
+    "bytes": 12480,
+    "sha256": "e7eac7d13f5e89d6f873b3256a82e0cf4b719df28ea8c82c97f17cb0b064c095"
+  },
+  "source/tools/paired_file_test.py": {
+    "bytes": 2092,
+    "sha256": "935d8d209a70c79954f7684aaccdfc6be238ac12162165ad4c1f98d972803cf9"
+  },
+  "source/tools/palette64.py": {
+    "bytes": 2239,
+    "sha256": "372e170b30c5ca47aca21abd34cc50cb50b4b3afdc4b04b138baee99acfc1a33"
+  },
+  "source/tools/palette_verify.py": {
+    "bytes": 1858,
+    "sha256": "c25d64a08f96604ed648c727c67216271f6462e0394f1a3c370ccadd27547ce1"
+  },
+  "source/tools/picocart_integrate.py": {
+    "bytes": 1723,
+    "sha256": "8fb80e1817712a3badd4d4ba8991e7040eca029bae7fbd611a5914ea87c4a8ec"
+  },
+  "source/tools/prepare_fast_preview.py": {
+    "bytes": 298,
+    "sha256": "11727b190626b8eb72fc14d3e061063c25791ea9f5d3c5773bd41d25e0cba412"
+  },
+  "source/tools/prepare_module_v2.py": {
+    "bytes": 528,
+    "sha256": "28a5c79d1ba7c28b2880e0f1a639d15eda146cffbcc953fee4218f8fbb7e237a"
+  },
+  "source/tools/prepare_picocart_pages.py": {
+    "bytes": 18096,
+    "sha256": "cf8134e2740aaaa6c86b08c7fb5441ffdde460aef41687739b09bb3b437ded4c"
+  },
+  "source/tools/preview.py": {
+    "bytes": 459,
+    "sha256": "7c24afacfac7e282440c8bc57475c87e228943b1026c89d2d17d9fcb8d0b5a82"
+  },
+  "source/tools/quadratic_trace.py": {
+    "bytes": 1980,
+    "sha256": "e1f35c9e24f3ce473fec61d0095045c053ae3e40ba13c8c9abb21a63e435e230"
+  },
+  "source/tools/ray_bounds.py": {
+    "bytes": 536,
+    "sha256": "261322cc1d025eb07000ce173f7633867a41b909647e43dad0638ec98e61656e"
+  },
+  "source/tools/release.py": {
+    "bytes": 863,
+    "sha256": "5567b449df5de4e1b31680b27d40ac8b6cc83f9040588dbbca8debf3f6cf150a"
+  },
+  "source/tools/release_08_docs.py": {
+    "bytes": 1358,
+    "sha256": "225a3c038d29e1e68aa608f8c0dfd2ed8bb7f90e74383d0972901a5c472ce018"
+  },
+  "source/tools/release_aa.py": {
+    "bytes": 1641,
+    "sha256": "064b9661114354969c2fb197ef889a59a4246cdc70dc1d19bcbcfaa64c14e7a8"
+  },
+  "source/tools/release_accelerators.py": {
+    "bytes": 3088,
+    "sha256": "cbfe5519a3627dadb9890f4c2eafdc14d56d669c3001a9196775d3162c2c5226"
+  },
+  "source/tools/release_crest.py": {
+    "bytes": 2394,
+    "sha256": "e648994fdb5ca79c2da64350db454b5cfeca6d054b2a739632fa8fbf2f1c3d21"
+  },
+  "source/tools/release_fast.py": {
+    "bytes": 3464,
+    "sha256": "c1d6d5f0532035af80301e2956028b261f89430782c791cde5fa9300b8cdcaba"
+  },
+  "source/tools/release_palette.py": {
+    "bytes": 1998,
+    "sha256": "4abe267f0f818b401317e03f6922f23d795280cd9b15664bcf721a16d236c72f"
+  },
+  "source/tools/release_ridges.py": {
+    "bytes": 2098,
+    "sha256": "a4c4a084f5cc067c7fdc73e489dc7fc535e6f81ae5f9f977a3de90e1d4897939"
+  },
+  "source/tools/revert_cell_experiment.py": {
+    "bytes": 182,
+    "sha256": "510e1a9932daaf87e6762ed5a785ca1f0c9e3b8a9cbd20449bfd0d10ad8d62b9"
+  },
+  "source/tools/ridge_compare.py": {
+    "bytes": 579,
+    "sha256": "03bf40208d971acb37d0bfd8c73430422c915464188c2ac1845c2eeba5d61f54"
+  },
+  "source/tools/ridge_diagnostic.py": {
+    "bytes": 410,
+    "sha256": "6fd962fe00a3aa467363cf7579396f19d61b049dbca3659bafdf568965f3a9a3"
+  },
+  "source/tools/ridge_optimize.py": {
+    "bytes": 767,
+    "sha256": "6c971a2adfd3e991f5c97a5b01a11f857dee97a15e90fd7523815b22060f82d8"
+  },
+  "source/tools/runtime_protocol.py": {
+    "bytes": 364,
+    "sha256": "4b8dabed0ff8b464b1b6a16b9482eb003835d131b87b2f819f51a65d41d5224e"
+  },
+  "source/tools/sky_finish.py": {
+    "bytes": 659,
+    "sha256": "2453b29aa89b8b38c39fa9c4fc67c343387324245d2b1813a64b7329ef832fc2"
+  },
+  "source/tools/sky_palette.py": {
+    "bytes": 810,
+    "sha256": "6f042cb0d15a213d7f27771bc006f172406b4d07148af382d988cbeeb175f076"
+  },
+  "source/tools/standalone_cart_video.py": {
+    "bytes": 1955,
+    "sha256": "fc1103ba13eaf958d14a3b7cb8e80c6f3ce749e8ffa0f885e18ca12f8c65350d"
+  },
+  "source/tools/standby_mode.py": {
+    "bytes": 2990,
+    "sha256": "b58193dd6e1c4936f66a6de466bbe61b00206507695c6b4a69bdc6bd46d5cf1d"
+  },
+  "source/tools/store_revision_tracking.py": {
+    "bytes": 1643,
+    "sha256": "0cb840a5a67ba0bb473d3bc6bba8d020ac424f69f28c69e521dd62a8961a8e2a"
+  },
+  "source/tools/subpixel_trace.py": {
+    "bytes": 264,
+    "sha256": "95fed7311bbae3e7b21a730f531da0b9a018ead7599d79a66395778b3d6a78fa"
+  },
+  "source/tools/tapio.py": {
+    "bytes": 752,
+    "sha256": "ab6b1e5847bd778749bc7800b6de7559564d1feaa229fb3bba89192492c39a5d"
+  },
+  "source/tools/target_envelopes.py": {
+    "bytes": 3794,
+    "sha256": "bd651ba90e8537c1177bee60c2228f02e505404efd1658bb9d04f8e494a8ef87"
+  },
+  "source/tools/target_runtime.py": {
+    "bytes": 4258,
+    "sha256": "56d38b3c37f5a197960747dde0763c016e62c5ac102b144a76fb30b1e01d3a33"
+  },
+  "source/tools/terrain_improve.py": {
+    "bytes": 2150,
+    "sha256": "14be9ad287dd5d3fa307654f02fe2f80666c772c55ce83982e1e5e3ba18f3764"
+  },
+  "source/tools/test_fix.py": {
+    "bytes": 287,
+    "sha256": "49e9c62edbd99c9fadfef8c3f9f2b2bc788e7219497be54cd97a8f1c38f55561"
+  },
+  "source/tools/test_native.py": {
+    "bytes": 767,
+    "sha256": "cb51a06695df8d86311a831aabd3b6b400c74b0b30431eee9448ec7968308193"
+  },
+  "source/tools/test_pipeline.py": {
+    "bytes": 3470,
+    "sha256": "c08bb869df3cb09cd4555a0897239ebddbd9866f28c6de25dfc0fc867e0c460f"
+  },
+  "source/tools/trace_arm_fault.py": {
+    "bytes": 546,
+    "sha256": "a2c10e74b4b3217789a22ed86c49eefe69807438ca58a352fd38ebd26c17d588"
+  },
+  "source/tools/trace_cache.py": {
+    "bytes": 981,
+    "sha256": "f5442f2bd34914957b32b02562c201d9284c86bc80976d80faf06ee24972c421"
+  },
+  "source/tools/trace_compiler_stack.py": {
+    "bytes": 602,
+    "sha256": "635ea5a51a78b9ef6c7ca442303dc5120c37661934c706d425f504e00024b82a"
+  },
+  "source/tools/trace_compiler_tail.py": {
+    "bytes": 887,
+    "sha256": "03123a0d3576d504aec45501885ddf9f4fc82f15141dc34b81cf92c52610b386"
+  },
+  "source/tools/trace_cycle_compiler.py": {
+    "bytes": 706,
+    "sha256": "344d8b3be4c7c7c621144716cc1b9248cab76e778b5df95943be0357bebf512d"
+  },
+  "source/tools/trace_memcpy_entry.py": {
+    "bytes": 290,
+    "sha256": "299550dc96450cce7613b633a2e3f79dc3f77608e07464100a74cc68482fde98"
+  },
+  "source/tools/trace_reference_tests.py": {
+    "bytes": 1031,
+    "sha256": "cc25826745540677a764cf5aa46902fbb6fa2d0230b1dd51bf971a83eec794c5"
+  },
+  "source/tools/trace_segments.py": {
+    "bytes": 3015,
+    "sha256": "ecc84cf789e139121bfe794c731478c50ee3cd3cfcc0cb54bf568da297fc85d2"
+  },
+  "source/tools/uf2.py": {
+    "bytes": 850,
+    "sha256": "daedc1b528146063059bf7831e4986ee70b06ca8df04fa93abe47e334b016216"
+  },
+  "source/tools/update_cycle_tests.py": {
+    "bytes": 1652,
+    "sha256": "6521a94bf5e86a5902a19325723c235bc02d146ffb6801f837f9b337a65a5f74"
+  },
+  "source/tools/update_emulator_checks.py": {
+    "bytes": 1100,
+    "sha256": "964b7c8e91593bab0d0c0d08520606a55ef9988aad06e7ec50ef058f23f9775b"
+  },
+  "source/tools/update_flight.py": {
+    "bytes": 2887,
+    "sha256": "5b0d5b55d5fad6b47fe8c7e21fae71a52b0433f7f367b895749d66396a743bce"
+  },
+  "source/tools/update_release.py": {
+    "bytes": 2379,
+    "sha256": "e5cced40151d0cd006af09b0815c2e18f9d5d623a4663ec17307c94351884848"
+  },
+  "source/tools/update_timed_emulator.py": {
+    "bytes": 5252,
+    "sha256": "f0958615e43911add6ad08a50fb545e57dd5b7db9bdc81f1646a0c2e9824ef77"
+  },
+  "source/tools/view_cycle_frame.py": {
+    "bytes": 463,
+    "sha256": "07661ce828ea83e1b1c0e2513c2a50ce454d5990408365ec3eff01e7d6815851"
+  },
+  "source/upstream/firmware/bringup/boards/megabank.h": {
+    "bytes": 836,
+    "sha256": "aabd593001b27500e277dddcfa98fee946c074667d5f68a6bad9713a114b1a89"
+  },
+  "source/upstream/firmware/bringup/pico_sdk_import.cmake": {
+    "bytes": 6143,
+    "sha256": "e6194a1eaee7ecbf801e5b961c6565390224e03e23f1717f7fc17445d4967370"
+  }
+}

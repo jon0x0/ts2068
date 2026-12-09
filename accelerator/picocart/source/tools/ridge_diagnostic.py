@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path('firmware/terrain.c');s=p.read_text().replace('void terrain_render(uint8_t *frame,unsigned quality){', '#ifdef CP_DIAGNOSTIC\nuint8_t terrain_debug_rgb[256*192];\n#endif\nvoid terrain_render(uint8_t *frame,unsigned quality){').replace(' /* Fit every 8x1 cell', '#ifdef CP_DIAGNOSTIC\n memcpy(terrain_debug_rgb,rgb,sizeof rgb);\n#endif\n /* Fit every 8x1 cell');p.write_text(s)

@@ -27,6 +27,9 @@ groups = {
         ('AI skill', 'Reusable skills, tools, examples and technical references for TS2068 development.', [('Project', GITHUB+'AISkill_TS2068')]),
         ('TSRun', 'Josef Jelinek’s TS2068 browser emulator.', [('Emulator', 'https://josef-jelinek.github.io/TSRun/'), ('Project', 'https://github.com/josef-jelinek/TSRun')]),
     ],
+    'Accelerators': [
+        ('PicoCart accelerator', 'Loadable ARM modules and generated Z80 PUSH transfers. General-purpose runtime v2.1, Terrain Flight, VU-3D v0.12, source and an explanatory article. Experimental; physical hardware timing is unmeasured.', [('Article and downloads', 'accelerator/picocart/'), ('Firmware', 'accelerator/picocart/#downloads'), ('Source and build guide', 'accelerator/picocart/build.html')]),
+    ],
     'Demos': [
         ('SCLD Display Lab', 'Twelve families of native mode-mixing and attribute-timing demos. Switch cartridges instantly in a minimal TSRun player, with CRT disabled, explanations and downloads.', [('Run the demos', 'demos/SCLD/'), ('Cartridge collection', 'demos/SCLD/downloads/SCLD-cartridges.zip'), ('Source & notes', GITHUB+'ts2068/tree/main/demos/SCLD')]),
         ('512K video · TS2068 + TSPico', 'Star Wars trench-run video preloaded into TSPico’s 512 KiB SRAM, then looped from RAM. Extended color at 12/15 fps targets; original and Colour Detail 2 versions.', [('Preview & instructions', 'demos/512kvideo/'), ('Download · Colour Detail 2', 'demos/512kvideo/downloads/tspico-starwars-colour2-512k.zip'), ('Source & converter', GITHUB+'ts2068/tree/main/demos/512kvideo/source')]),

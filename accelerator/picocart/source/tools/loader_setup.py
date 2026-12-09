@@ -1,0 +1,4 @@
+from pathlib import Path
+p=Path('firmware/coprocessor.c');s=p.read_text().replace('static int validate(void){','int cp_staged_valid(void){').replace('int kind=validate();','int kind=cp_staged_valid();');p.write_text(s)
+p=Path('firmware/coprocessor.h');s=p.read_text().replace('void cp_poll(void);','void cp_poll(void);\n/* Core-0-only validation of the staged image; does not replace the active module. */\nint cp_staged_valid(void);');p.write_text(s)
+p=Path('host/flight.asm');s=p.read_text().replace('    ld a,1\n    call command', '    ld a,(skip_upload)\n    or a\n    jr nz,module_loaded\n    ld a,1\n    call command',1).replace('    ; First render publishes palette and frame.','module_loaded:\n    ; First render publishes palette and frame.').replace('module_size: dw 9','skip_upload: db 0\nmodule_size: dw 9');p.write_text(s)

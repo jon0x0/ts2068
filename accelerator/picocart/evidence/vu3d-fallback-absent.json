@@ -1,0 +1,9 @@
+{
+  "backend": "native C + real Z80",
+  "reason": "absent",
+  "gouraud": true,
+  "normal_256_display": true,
+  "unsupported_video_writes": 0,
+  "model_preserved": true,
+  "live_rotation": true
+}
