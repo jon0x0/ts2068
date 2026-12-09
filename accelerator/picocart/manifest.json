@@ -12,8 +12,8 @@
     "sha256": "00c116f5e9003971531c28953dcd2be2fdf58b051ae7eacdf382f467283d0913"
   },
   "downloads/picocart-accelerator-source-v2.1.zip": {
-    "bytes": 450432,
-    "sha256": "6ccd39b7143aa1bd1585ea81c030ad5d7221adaff201e58592d4d15ef3f2659e"
+    "bytes": 451452,
+    "sha256": "d3ae6a8ca7b6471d47918101f3d74c7f2d8e984bdad0fac49c35ed39e0a0d733"
   },
   "downloads/picocart-runtime-v2.1.uf2": {
     "bytes": 331776,
@@ -32,8 +32,8 @@
     "sha256": "07bbd4b63ce811fcaec48ace9373ff5955fea26dd5cc142b0e3be7337a354f01"
   },
   "downloads/writing-accelerator-modules.md": {
-    "bytes": 12229,
-    "sha256": "b3716cb73aa00a2e1394da2d4c0c4ccbce8a8684fdd863d9e9c7021453576f84"
+    "bytes": 15048,
+    "sha256": "6ead6a39196bf75540bf3aacb767d4582b0af73aa656329802206ae7fa860323"
   },
   "evidence/picocart-source-rebuild.json": {
     "bytes": 343,
@@ -132,8 +132,8 @@
     "sha256": "fed117b02148159883bce79d8b95be3272202d6fb5a4a13639c440f8f0d356f8"
   },
   "programming.html": {
-    "bytes": 17341,
-    "sha256": "c20cb930f12d0cf956208b5c429e848071fcddafe0cd995bd5d04ae2cb3503b9"
+    "bytes": 20286,
+    "sha256": "4a3b94608cb2652b7db3d1529c838df9e17384d2637e55a109458835768c9e41"
   },
   "README.md": {
     "bytes": 6207,
@@ -212,8 +212,8 @@
     "sha256": "01dfed107f8fc9c4c994550d431f83d0445e94a55c2ac1bb5af5986ccb521af9"
   },
   "source/docs/writing-accelerator-modules.md": {
-    "bytes": 12229,
-    "sha256": "b3716cb73aa00a2e1394da2d4c0c4ccbce8a8684fdd863d9e9c7021453576f84"
+    "bytes": 15048,
+    "sha256": "6ead6a39196bf75540bf3aacb767d4582b0af73aa656329802206ae7fa860323"
   },
   "source/firmware/accelerator_format.h": {
     "bytes": 1443,
@@ -1048,8 +1048,8 @@
     "sha256": "28a5c79d1ba7c28b2880e0f1a639d15eda146cffbcc953fee4218f8fbb7e237a"
   },
   "source/tools/prepare_picocart_pages.py": {
-    "bytes": 20638,
-    "sha256": "5bc980dded6cbf3a79ec238e2007a0af2471fe95d88682e680db8d85526a2d63"
+    "bytes": 20987,
+    "sha256": "89784c5a2053edba7f77cba5877f0ea4b8174c94b8c8ef435119a059cc2f7a17"
   },
   "source/tools/preview.py": {
     "bytes": 459,

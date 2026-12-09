@@ -2,6 +2,24 @@
 
 This guide targets the published PicoCart runtime v2.1, native ABI 2 and transport ABI 1. Download the source archive and firmware from the [accelerator demos page](https://jon0x0.github.io/ts2068/accelerator/picocart/). Read the [source/build guide](picocart-source-build.md) for toolchain setup. The authoritative interfaces are `firmware/accelerator_v2.h` and `firmware/picocart/coprocessor_cart.c`; the format validator is `firmware/module_v2_format.h`.
 
+## How the accelerator interface works
+
+Think of the accelerator as a worker called by your Z80 application. The application sends a request, the ARM module calculates a result, and the application collects it. The normal PicoCart menu and cartridge-loading functions remain available in the firmware.
+
+1. **Load the two parts.** Select the Z80 DCK from the PicoCart menu. Its matching APC supplies the ARM module. The firmware checks and loads that module; it is separate from the firmware UF2.
+2. **Supply input.** The Z80 writes controls or an application-defined packet into a small DOCK memory mailbox. For example, a modeller can upload geometry once and then send only camera changes.
+3. **Request work.** The Z80 writes a command and a new request number. The firmware calls the ARM module's RUN entry. The Z80 can wait or do work that does not touch buffers owned by the accelerator.
+4. **Acknowledge completion.** The firmware publishes status and the matching request number after the work completes. The host checks both before consuming the result. The request number prevents an old result being mistaken for a new one.
+5. **Collect or display the result.** In raw mode the Z80 reads returned bytes from the transfer window. In compiled image mode the firmware turns the result into optimized Z80 PUSH instructions in cartridge memory; the Z80 executes them directly to draw into HOME display RAM.
+
+There are two programming interfaces. **The Z80-to-firmware interface** is the mailbox and its commands. **The firmware-to-module interface** is the native C entry function and service table. A module normally needs only the second interface when using the supplied graphics client. A new Z80 application needs both, plus an agreed meaning for its input and output bytes.
+
+The transfer window is a selected region of cartridge memory, not memory that the ARM can use to write directly into the TS2068. PicoCart serves the data or instructions when the Z80 reads them. The Z80 still performs the HOME display writes. Module RAM and persistent state are private to the ARM runtime and are not automatically mapped into cartridge space.
+
+For animation, a prepare command lets the ARM render the next frame while the Z80 draws the current stable stream. The host requests publication only after drawing finishes. This buffer-ownership rule is what makes pipelining safe. Each native call must also return control to the firmware: cooperative execution does not permit a module to take over the board indefinitely.
+
+The sections below turn this request/result model into a working module and then document the exact fields and commands for custom clients.
+
 ## Choose the host client
 
 For a graphics module, start with the reusable Terrain/Pattern client. It handles keys, joystick, requests, palette updates, display copying and exit. Your module only needs to produce the expected ECM image and palette.

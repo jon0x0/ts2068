@@ -58,6 +58,11 @@ def markdown(text):
             body='<thead><tr>'+''.join('<th scope="col">'+inline(c)+'</th>' for c in rows[0])+'</tr></thead><tbody>'
             body+=''.join('<tr>'+''.join('<td>'+inline(c)+'</td>' for c in row)+'</tr>' for row in rows[1:])
             out.append('<div class="table-scroll"><table>'+body+'</tbody></table></div>')
+        elif re.match(r'^\d+\. ',line):
+            items=[]
+            while i<len(lines) and re.match(r'^\d+\. ',lines[i]):
+                items.append('<li>'+inline(re.sub(r'^\d+\. ','',lines[i]))+'</li>');i+=1
+            out.append('<ol>'+''.join(items)+'</ol>')
         elif line.startswith('- '):
             items=[]
             while i<len(lines) and lines[i].startswith('- '):
@@ -148,7 +153,7 @@ def prepare():
     put(SITE/'build.html',page('Source and build guide',markdown((ROOT/'docs/picocart-source-build.md').read_text(encoding='utf-8'))))
     guide=markdown((ROOT/'docs/writing-accelerator-modules.md').read_text(encoding='utf-8'))
     guide=guide.replace('href="picocart-source-build.md"','href="build.html"')
-    guide_intro='<p class="eyebrow">Developer guide · runtime v2.1</p><p>Start with the minimal module below, then use the interface reference as you build your own application.</p><nav aria-label="Guide sections"><a href="#native-entry-and-lifetime">First module</a><a href="#build-and-install">Build and install</a><a href="#custom-z80-mailbox-client">Z80 interface</a><a href="downloads/writing-accelerator-modules.md">Download Markdown</a></nav>'
+    guide_intro='<p class="eyebrow">Developer guide · runtime v2.1</p><p>Start with the minimal module below, then use the interface reference as you build your own application.</p><nav aria-label="Guide sections"><a href="#how-the-accelerator-interface-works">How the interface works</a><a href="#native-entry-and-lifetime">First module</a><a href="#build-and-install">Build and install</a><a href="#custom-z80-mailbox-client">Z80 interface</a><a href="downloads/writing-accelerator-modules.md">Download Markdown</a></nav>'
     put(SITE/'programming.html',page('Writing accelerator modules',guide_intro+'<article>'+guide+'</article>'))
 
     article_html=markdown(article)
