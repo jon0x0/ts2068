@@ -88,6 +88,20 @@ PicoCart does not DMA the picture into the display. It prepares the work, but th
 
 ## How much faster is it?
 
+There are two different gains to distinguish: **accelerating the complete application operation** and **accelerating the transfer of an already calculated image into display memory**. Their speedup ratios describe different work and should not be multiplied together.
+
+### The accelerator as a whole: VU-3D
+
+The original VU-3D wineglass shaded-picture operation takes about **34 seconds**. A recorded accelerated normal-display shaded operation takes about **35 milliseconds**, including the ARM processing and Z80 presentation work covered by that test. That is roughly a **thousandfold reduction in time for the operation**. Repeating updates at that cost would correspond to approximately **29 frames/s**, turning a long wait for one shaded picture into interactive shaded rotation. The single-operation timing is not a sustained frame-rate measurement, and the new rasterizer does not produce identical pixels to the original.
+
+The richer Gouraud modes have their own complete-frame estimates: about **16 fps for four-gray ECM**, **13.5 fps for eight-shade colour ECM**, and **11 fps for 512-pixel highres**, for the tested views. Those figures show what the accelerated application can do with enhanced shading and display modes; they are not the reciprocal of the PUSH transfer time. The original monochrome 34-second operation is useful context, but it is not an identical-output benchmark for these additional modes. All accelerated figures here are execution-model estimates pending physical validation.
+
+The overall gain comes from moving costly geometry and rendering work to ARM, caching model data, optimizing the renderer and presenting its output efficiently. The PUSH method below addresses only that last part.
+
+### PUSH alone: transferring a finished image
+
+Here the picture has already been calculated. We compare the Z80 work needed to move it from PicoCart's cartridge-mapped memory into HOME display memory: ordinary LDIR, unrolled LDI, or direct execution of a generated PUSH stream. ARM rendering is outside this comparison.
+
 These figures come from executing the transfer instructions in the Z80 emulator at a nominal 3.528 MHz. They describe a complete 12,288-byte ECM frame and exclude ARM rendering, instruction generation, application logic and physical bus/contention effects.
 
 | Full-frame method | Transfer time | Transfer-only capacity |
