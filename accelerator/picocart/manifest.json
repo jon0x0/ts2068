@@ -8,12 +8,12 @@
     "sha256": "d559a47608dde8922c139e4c5de9a1027f30bf970faf81e560811df5100b07ea"
   },
   "build.html": {
-    "bytes": 8749,
-    "sha256": "3a6cd66996e4246c156315d65bc648395dc0a6607267a09e5e5037b607e4cd68"
+    "bytes": 8797,
+    "sha256": "00c116f5e9003971531c28953dcd2be2fdf58b051ae7eacdf382f467283d0913"
   },
   "downloads/picocart-accelerator-source-v2.1.zip": {
-    "bytes": 450163,
-    "sha256": "86ffc071fc742a714e814544b9a064735ab6183656ac5c7d3539e6f88d9d469c"
+    "bytes": 450432,
+    "sha256": "6ccd39b7143aa1bd1585ea81c030ad5d7221adaff201e58592d4d15ef3f2659e"
   },
   "downloads/picocart-runtime-v2.1.uf2": {
     "bytes": 331776,
@@ -128,8 +128,12 @@
     "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
   },
   "index.html": {
-    "bytes": 44877,
-    "sha256": "4026816b5debdf58397d77c8052d2b35d821da8defb3a1e848130b48dff03d85"
+    "bytes": 44937,
+    "sha256": "fed117b02148159883bce79d8b95be3272202d6fb5a4a13639c440f8f0d356f8"
+  },
+  "programming.html": {
+    "bytes": 17341,
+    "sha256": "c20cb930f12d0cf956208b5c429e848071fcddafe0cd995bd5d04ae2cb3503b9"
   },
   "README.md": {
     "bytes": 6207,
@@ -740,8 +744,8 @@
     "sha256": "739dc3c33c984d45976155d526fd5a9caa708a7453210a831c13e6c96c0c9479"
   },
   "source/tools/check_picocart_pages.py": {
-    "bytes": 3335,
-    "sha256": "024d8a291f76c61e32b9c8c20f7b45a210e6083312f1db18750c9ae17b9a650c"
+    "bytes": 3420,
+    "sha256": "249577e51a520ecd70151ff040b9f6a6a5e8354b11066df1a087763334fde3fb"
   },
   "source/tools/check_profile_display.py": {
     "bytes": 601,
@@ -1044,8 +1048,8 @@
     "sha256": "28a5c79d1ba7c28b2880e0f1a639d15eda146cffbcc953fee4218f8fbb7e237a"
   },
   "source/tools/prepare_picocart_pages.py": {
-    "bytes": 19692,
-    "sha256": "158ef1a30210b010abc75d53636ab1b1719dad499ce7f6a5dc0a6582a13f080e"
+    "bytes": 20638,
+    "sha256": "5bc980dded6cbf3a79ec238e2007a0af2471fe95d88682e680db8d85526a2d63"
   },
   "source/tools/preview.py": {
     "bytes": 459,

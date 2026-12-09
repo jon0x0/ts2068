@@ -20,7 +20,7 @@ class Links(HTMLParser):
             assert attrs.get('alt'),'Image missing descriptive alt text'
             self.links.append(attrs['src'])
 
-for file in [SITE/'index.html',SITE/'build.html']:
+for file in [SITE/'index.html',SITE/'build.html',SITE/'programming.html']:
     parser=Links();parser.feed(file.read_text(encoding='utf-8'))
     assert len(parser.ids)==len(set(parser.ids)),f'Duplicate IDs in {file}'
     assert parser.h1>=1 and parser.tables>=1
