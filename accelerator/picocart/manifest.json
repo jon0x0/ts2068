@@ -4,16 +4,16 @@
     "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   },
   "article.md": {
-    "bytes": 31859,
-    "sha256": "bd35e9e256f7b773ef85a8cc18df2eefc82baf6fba92f05f4bb31ea65db2d285"
+    "bytes": 32764,
+    "sha256": "4717eb02474b37e0ad8f03fd7e06c70669fed1bb169b09e73d739138399883fe"
   },
   "build.html": {
     "bytes": 8749,
     "sha256": "3a6cd66996e4246c156315d65bc648395dc0a6607267a09e5e5037b607e4cd68"
   },
   "downloads/picocart-accelerator-source-v2.1.zip": {
-    "bytes": 443549,
-    "sha256": "f601a29a4ba4058b30ffa9c8b2aba09550acfa24d7400b3d3eba626c1f4427ae"
+    "bytes": 443834,
+    "sha256": "e96167f7cd354e5fe2d3a5df0708c163cd9a1b5277f033f25194c137c931dd3f"
   },
   "downloads/picocart-runtime-v2.1.uf2": {
     "bytes": 331776,
@@ -124,8 +124,8 @@
     "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
   },
   "index.html": {
-    "bytes": 41952,
-    "sha256": "300f9183a72cd8c08754faa971f622c6810034c0cf2764f1b7d23b4977fb60c2"
+    "bytes": 42876,
+    "sha256": "51df223ddfbc512cbb397dfd06ebcc976b36bb4a814beee463895270b03df1e1"
   },
   "README.md": {
     "bytes": 6207,
@@ -180,8 +180,8 @@
     "sha256": "b000c6ef2889b3f0dfabf98d45aff7f86eb3b5ae805c78ac79169dbfef4518d2"
   },
   "source/docs/picocart-acceleration-article.md": {
-    "bytes": 32050,
-    "sha256": "5a0a0bd56a97aa04d4d25360a54debc1f5cf77351050ca7b46755f7e10ade737"
+    "bytes": 32957,
+    "sha256": "fe23bf883e66cdc4c15a84720a84ab4a45707096c4368430066bc1fa06cc8ffd"
   },
   "source/docs/picocart-source-build.md": {
     "bytes": 5280,
