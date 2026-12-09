@@ -42,6 +42,33 @@ PicoCart's adapter connects this execution ABI to companion-file loading and a s
 
 Developers can start with the reusable graphics client and supply only a new native module, or write a custom Z80 bridge and application packet protocol. The [module programming guide](writing-accelerator-modules.md) provides a complete minimal C example, toolchain commands, INIT/RUN fields, services, image encoding, mailbox addresses, command sequencing, PUSH setup, cooperative-execution rules and validation steps. The [source/build guide](picocart-source-build.md) describes the prerequisites. Both are included in the downloadable source; the programming guide is also available as a standalone Markdown download on this page.
 
+## Want to add acceleration to your program?
+
+Point your AI tool at the [TS2068 accelerator-development skill](https://github.com/jon0x0/AISkill_TS2068/tree/main/skills/ts2068-accelerator-development) in the [TS2068 AI Skill Library](https://github.com/jon0x0/AISkill_TS2068). Ask it to read `SKILL.md` and the bundled programming-interface reference, or install/copy that complete skill directory if your tool supports skills. The skill covers the module ABI, Z80 mailbox, memory ownership, output formats and build workflow. The [human-readable programming guide](writing-accelerator-modules.md) is available alongside it.
+
+Start with a prompt like this, replacing the bracketed fields:
+
+```text
+Read the ts2068-accelerator-development skill at
+https://github.com/jon0x0/AISkill_TS2068/tree/main/skills/ts2068-accelerator-development
+and its references/programming-interface.md.
+
+Help add PicoCart runtime v2.1 acceleration to my TS2068 program at
+[project path]. Inspect its bottlenecks and memory map first. Offload
+[bounded operation, such as transforming and rendering a 3D model]
+into a loadable ABI-2 APC module while retaining the existing Z80 interface.
+Define the input/output packets and cache reusable data on the ARM side.
+Reuse the published runtime, bridge and module tools where appropriate.
+Keep code, stack and HOME display memory safe through every DOCK mapping,
+and retain a working fallback. Use PUSH output and pipelining if they fit
+this application's output and buffer ownership.
+Validate the module and Z80 integration; distinguish execution-model
+estimates from physical measurements. Deliver source, build instructions
+and matching DCK/APC files without embedding my renderer in a new UF2.
+```
+
+For a first experiment, adapt Pattern with the reusable graphics client. For an existing application, use VU-3D as the example of a custom bridge and cached input. The right unit of acceleration is a clearly defined operation with a bounded input/result contract; it need not be a complete game or renderer.
+
 ## What the filenames mean
 
 | Extension | Purpose |
