@@ -4,16 +4,16 @@
     "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   },
   "article.md": {
-    "bytes": 32764,
-    "sha256": "4717eb02474b37e0ad8f03fd7e06c70669fed1bb169b09e73d739138399883fe"
+    "bytes": 34529,
+    "sha256": "d559a47608dde8922c139e4c5de9a1027f30bf970faf81e560811df5100b07ea"
   },
   "build.html": {
     "bytes": 8749,
     "sha256": "3a6cd66996e4246c156315d65bc648395dc0a6607267a09e5e5037b607e4cd68"
   },
   "downloads/picocart-accelerator-source-v2.1.zip": {
-    "bytes": 443834,
-    "sha256": "e96167f7cd354e5fe2d3a5df0708c163cd9a1b5277f033f25194c137c931dd3f"
+    "bytes": 450163,
+    "sha256": "86ffc071fc742a714e814544b9a064735ab6183656ac5c7d3539e6f88d9d469c"
   },
   "downloads/picocart-runtime-v2.1.uf2": {
     "bytes": 331776,
@@ -30,6 +30,10 @@
   "downloads/VU-3D-PicoCartAccel-v0.12.zip": {
     "bytes": 339834,
     "sha256": "07bbd4b63ce811fcaec48ace9373ff5955fea26dd5cc142b0e3be7337a354f01"
+  },
+  "downloads/writing-accelerator-modules.md": {
+    "bytes": 12229,
+    "sha256": "b3716cb73aa00a2e1394da2d4c0c4ccbce8a8684fdd863d9e9c7021453576f84"
   },
   "evidence/picocart-source-rebuild.json": {
     "bytes": 343,
@@ -124,8 +128,8 @@
     "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
   },
   "index.html": {
-    "bytes": 42876,
-    "sha256": "51df223ddfbc512cbb397dfd06ebcc976b36bb4a814beee463895270b03df1e1"
+    "bytes": 44877,
+    "sha256": "4026816b5debdf58397d77c8052d2b35d821da8defb3a1e848130b48dff03d85"
   },
   "README.md": {
     "bytes": 6207,
@@ -180,8 +184,8 @@
     "sha256": "b000c6ef2889b3f0dfabf98d45aff7f86eb3b5ae805c78ac79169dbfef4518d2"
   },
   "source/docs/picocart-acceleration-article.md": {
-    "bytes": 32957,
-    "sha256": "fe23bf883e66cdc4c15a84720a84ab4a45707096c4368430066bc1fa06cc8ffd"
+    "bytes": 34730,
+    "sha256": "85c28817455d8194339a2422d451489fbf128198fe89d18aa15311ef0c88eda8"
   },
   "source/docs/picocart-source-build.md": {
     "bytes": 5280,
@@ -202,6 +206,10 @@
   "source/docs/VU-3D-PicoCartAccel.md": {
     "bytes": 29480,
     "sha256": "01dfed107f8fc9c4c994550d431f83d0445e94a55c2ac1bb5af5986ccb521af9"
+  },
+  "source/docs/writing-accelerator-modules.md": {
+    "bytes": 12229,
+    "sha256": "b3716cb73aa00a2e1394da2d4c0c4ccbce8a8684fdd863d9e9c7021453576f84"
   },
   "source/firmware/accelerator_format.h": {
     "bytes": 1443,
@@ -1036,8 +1044,8 @@
     "sha256": "28a5c79d1ba7c28b2880e0f1a639d15eda146cffbcc953fee4218f8fbb7e237a"
   },
   "source/tools/prepare_picocart_pages.py": {
-    "bytes": 19487,
-    "sha256": "654321665d14caa24b11d133ca49ea5f50d64f439d4a5d673b303330448543b0"
+    "bytes": 19692,
+    "sha256": "158ef1a30210b010abc75d53636ab1b1719dad499ce7f6a5dc0a6582a13f080e"
   },
   "source/tools/preview.py": {
     "bytes": 459,

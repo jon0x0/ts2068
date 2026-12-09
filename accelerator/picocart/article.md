@@ -22,6 +22,14 @@ The current native interface, ABI 2, supplies initialization and run calls, memo
 
 These modules are trusted ARM programs, rather than sandboxed scripts. They must finish a request and return control to the firmware so peripheral housekeeping can continue. Current limits are a 16 KiB packaged module and 208 KiB of module RAM, with separate output buffers. The execution ABI, file-container version and transport version are separate contracts; their version numbers need not match.
 
+## Implementation and programming interface
+
+The shared runtime in `firmware/coprocessor.c` validates the target envelope and MBN2 native image, relocates it into an internal SRAM allocation, initializes data/BSS and invokes its `entry(services, call)` function. INIT establishes application state; subsequent RUN requests receive input, time information and writable result/palette buffers. The service table provides memory operations, a clock and single-precision math. Application state survives calls, but modules must cooperate by returning control after each bounded operation.
+
+PicoCart's adapter connects this execution ABI to companion-file loading and a sequenced DOCK mailbox. A Z80 client stages input, commits a command and request number, then waits for the matching acknowledgement. Runtime v2.1 accepts up to 64 input bytes, with byte zero reserved for keys. Raw results occupy the 12 KiB transfer window. For images, the adapter can instead compile the module's output into cartridge-mapped Z80 PUSH code. Separate prepare and publish commands keep the current stream stable while the next frame is calculated.
+
+Developers can start with the reusable graphics client and supply only a new native module, or write a custom Z80 bridge and application packet protocol. The [module programming guide](writing-accelerator-modules.md) provides a complete minimal C example, toolchain commands, INIT/RUN fields, services, image encoding, mailbox addresses, command sequencing, PUSH setup, cooperative-execution rules and validation steps. The [source/build guide](picocart-source-build.md) describes the prerequisites. Both are included in the downloadable source; the programming guide is also available as a standalone Markdown download on this page.
+
 ## What the filenames mean
 
 | Extension | Purpose |
