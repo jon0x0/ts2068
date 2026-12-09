@@ -12,8 +12,8 @@
     "sha256": "3a6cd66996e4246c156315d65bc648395dc0a6607267a09e5e5037b607e4cd68"
   },
   "downloads/picocart-accelerator-source-v2.1.zip": {
-    "bytes": 443216,
-    "sha256": "c197ef08c296f0073c46608be65b7d103a489faeed0c72ac77f22525835158ac"
+    "bytes": 443321,
+    "sha256": "129d5ec40444d3ab51138e9967b555caa70251b3d159b55a02653c5c80658dd0"
   },
   "downloads/picocart-runtime-v2.1.uf2": {
     "bytes": 331776,
@@ -124,8 +124,8 @@
     "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
   },
   "index.html": {
-    "bytes": 40989,
-    "sha256": "32b4166d0b50b4d49ca625ae730568c9eb2164372982303277220cd5e9af59ff"
+    "bytes": 41331,
+    "sha256": "74efb5a71c4271b9e100de2bb38d7e4005c6db8a7650614f2afc0deb1c840771"
   },
   "README.md": {
     "bytes": 6207,
@@ -1036,8 +1036,8 @@
     "sha256": "28a5c79d1ba7c28b2880e0f1a639d15eda146cffbcc953fee4218f8fbb7e237a"
   },
   "source/tools/prepare_picocart_pages.py": {
-    "bytes": 18733,
-    "sha256": "67adeea3b0b20bd9f9601d9452fead272edcea7b6cb6530ea2bc4722bd37866f"
+    "bytes": 19270,
+    "sha256": "f60a55dd64d693fb4aaf34d472da29f8c47a0437cd2a5d54ba4fd0651f34d665"
   },
   "source/tools/preview.py": {
     "bytes": 459,
