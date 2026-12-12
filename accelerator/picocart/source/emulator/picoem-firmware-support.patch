@@ -1,0 +1,222 @@
+diff --git a/crates/rp2350-emu/src/core/execute_fpu.rs b/crates/rp2350-emu/src/core/execute_fpu.rs
+index ac33e1a..7b61710 100644
+--- a/crates/rp2350-emu/src/core/execute_fpu.rs
++++ b/crates/rp2350-emu/src/core/execute_fpu.rs
+@@ -1,6 +1,6 @@
+ // FPv5 single-precision FPU — Cortex-M33 coprocessor 10.
+ //
+-// CP10 = single-precision, CP11 = double-precision (not present on RP2350).
++// CP10 = F32 arithmetic; CP11 supports D-pair loads/stores, not F64 arithmetic.
+ //
+ // Encoding classes (Thumb-2, hw0:hw1):
+ //   Data processing:  hw0[15:8]=0xEE, hw1[11:8]=0xA, hw1[4]=0
+@@ -564,8 +564,9 @@ impl CortexM33 {
+     /// coproc is 10 or 11.
+     pub(crate) fn fpu_execute<B: CoreBus>(&mut self, hw0: u16, hw1: u16, bus: &mut B) -> u32 {
+         let coproc = ((hw1 >> 8) & 0xF) as u8;
+-        if coproc == 11 {
+-            // Double-precision not present on RP2350
++        if coproc == 11 && (hw0 & 0xfe00) != 0xec00 {
++            // F64 arithmetic is absent. D-register load/store aliases are
++            // nevertheless legal: D0..D15 alias pairs of S0..S31.
+             return self.thumb32_undefined(hw0, hw1, bus);
+         }
+ 
+@@ -625,9 +626,17 @@ impl CortexM33 {
+     //   hw0[7]=1  → VMAXNM/VMINNM (hw1[6]=op: 0=max, 1=min; hw0[6:5]=00)
+ 
+     fn fpu_v8m_dp(&mut self, hw0: u16, hw1: u16) -> u32 {
+-        // The 0xFE family encodes D at hw0[4].
++        // VRINTM.F32: compiler-emitted floorf(), fixed rounding toward -inf.
++        if (hw0 & 0xffbc) == 0xfeb8 && (hw1 & 0x0fd0) == 0x0a40 {
++            let sd=vfp_sd(hw0,hw1);let sm=vfp_sm(hw1);
++            let mode=match hw0&3 {0=>4,1=>0,2=>1,_=>2};
++            let (value,flags)=fpu_vrint(self.regs.s[sm],mode,self.regs.fpscr,false);
++            self.regs.s[sd]=value;self.regs.fpscr|=flags;return 1;
++        }
++
++        // D is hw0[6]; VSEL condition is hw0[5:4].
+         let vd = ((hw1 >> 12) & 0xF) as usize;
+-        let d = ((hw0 >> 4) & 1) as usize;
++        let d = ((hw0 >> 6) & 1) as usize;
+         let sd = (vd << 1) | d;
+         let vn = (hw0 & 0xF) as usize;
+         let n = ((hw1 >> 7) & 1) as usize;
+@@ -636,7 +645,7 @@ impl CortexM33 {
+ 
+         if hw0 & 0x80 == 0 {
+             // VSEL<cc>.F32 — hw0[6:5] = cc: 00=EQ, 01=VS, 10=GE, 11=GT
+-            let cc = (hw0 >> 5) & 0x3;
++            let cc = (hw0 >> 4) & 0x3;
+             let take_sn = self.vsel_condition_holds(cc);
+             self.regs.s[sd] = if take_sn {
+                 self.regs.s[sn]
+@@ -644,7 +653,7 @@ impl CortexM33 {
+                 self.regs.s[sm]
+             };
+             1
+-        } else if (hw0 >> 5) & 0x3 == 0 {
++        } else if (hw0 >> 4) & 0x3 == 0 {
+             // VMAXNM / VMINNM
+             //
+             // Per DDI0553 §D1.2.88: these set IOC when either input is a
+@@ -953,25 +962,28 @@ impl CortexM33 {
+                 self.regs.s[sd] = bits as f32;
+                 1
+             }
+-            (0b1010, 0) => {
+-                // VCVT.F32.FX.U16 — fixed-point, stub
+-                self.pending_fault = Some(super::Fault::UsageFault);
+-                0
+-            }
+-            (0b1010, 1) => {
+-                // VCVT.F32.FX.S16 — fixed-point, stub
+-                self.pending_fault = Some(super::Fault::UsageFault);
+-                0
+-            }
+-            (0b1011, 0) => {
+-                // VCVT.F32.FX.U32 — fixed-point, stub
+-                self.pending_fault = Some(super::Fault::UsageFault);
+-                0
+-            }
+-            (0b1011, 1) => {
+-                // VCVT.F32.FX.S32 — fixed-point, stub
+-                self.pending_fault = Some(super::Fault::UsageFault);
+-                0
++            (0b1010 | 0b1011, _) => {
++                // VCVT.F32.{S,U}{16,32} Sd,Sd,#fbits. Immediate bits
++                // replace Sm; the source is the destination register.
++                let width=if hw1&0x80!=0 {32u32}else{16};
++                let immediate=(((hw1&15) as u32)<<1)|((hw1>>5)&1) as u32;
++                if immediate>=width {self.pending_fault=Some(super::Fault::UsageFault);return 0;}
++                let raw=self.regs.s[sd].to_bits();
++                let signed=hw0&1==0;
++                let integer=if signed {if width==16 {raw as i16 as f64}else{raw as i32 as f64}}
++                            else if width==16 {raw as u16 as f64}else{raw as f64};
++                let exact=integer*2f64.powi(-((width-immediate) as i32));
++                let mut rounded=exact as f32;
++                let approximate=rounded as f64;
++                match fpscr_rmode(self.regs.fpscr){
++                    1 if approximate<exact=>rounded=rounded.next_up(),
++                    2 if approximate>exact=>rounded=rounded.next_down(),
++                    3 if exact>=0.0&&approximate>exact=>rounded=rounded.next_down(),
++                    3 if exact<0.0&&approximate<exact=>rounded=rounded.next_up(),
++                    _=>{}
++                }
++                if rounded as f64!=exact {self.regs.fpscr|=FPSCR_IXC;}
++                self.regs.s[sd]=rounded;1
+             }
+             (0b1100, 0) => {
+                 // VCVTR.U32.F32 Sd, Sm — float → unsigned int (round per FPSCR)
+@@ -999,25 +1011,20 @@ impl CortexM33 {
+                 self.regs.s[sd] = f32::from_bits(result as u32);
+                 1
+             }
+-            (0b1110, 0) => {
+-                // VCVT.FX.U16.F32 — fixed-point, stub
+-                self.pending_fault = Some(super::Fault::UsageFault);
+-                0
+-            }
+-            (0b1110, 1) => {
+-                // VCVT.FX.S16.F32 — fixed-point, stub
+-                self.pending_fault = Some(super::Fault::UsageFault);
+-                0
+-            }
+-            (0b1111, 0) => {
+-                // VCVT.FX.U32.F32 — fixed-point, stub
+-                self.pending_fault = Some(super::Fault::UsageFault);
+-                0
+-            }
+-            (0b1111, 1) => {
+-                // VCVT.FX.S32.F32 — fixed-point, stub
+-                self.pending_fault = Some(super::Fault::UsageFault);
+-                0
++            (0b1110 | 0b1111, _) => {
++                // VCVT.{S,U}32.F32 Sd,Sd,#fbits (round toward zero).
++                // The 16-bit destination variant remains unsupported.
++                let immediate=(((hw1&15) as u32)<<1)|((hw1>>5)&1) as u32;
++                if hw1&0x80==0 || immediate>=32 {self.pending_fault=Some(super::Fault::UsageFault);return 0;}
++                let mut flags=0;let value=ftz_input_value(self.regs.fpscr,&mut flags,self.regs.s[sd]);
++                let scaled=(value as f64)*2f64.powi((32-immediate) as i32);
++                let rounded=scaled.trunc();let signed=hw0&1==0;
++                let (lo,hi)=if signed {(-2147483648.0,2147483647.0)}else{(0.0,4294967295.0)};
++                let result=if rounded.is_nan(){flags|=FPSCR_IOC;0}
++                  else if rounded<lo {flags|=FPSCR_IOC;if signed {i32::MIN as u32}else{0}}
++                  else if rounded>hi {flags|=FPSCR_IOC;if signed {i32::MAX as u32}else{u32::MAX}}
++                  else {if rounded!=scaled{flags|=FPSCR_IXC;}if signed {rounded as i32 as u32}else{rounded as u32}};
++                self.regs.fpscr|=flags;self.regs.s[sd]=f32::from_bits(result);1
+             }
+             _ => {
+                 self.pending_fault = Some(super::Fault::UsageFault);
+@@ -1132,8 +1139,14 @@ impl CortexM33 {
+         let w = (hw0 >> 5) & 1;
+         let l = (hw0 >> 4) & 1;
+         let rn = (hw0 & 0xF) as usize;
+-        let sd = vfp_sd(hw0, hw1);
++        let double_alias = ((hw1 >> 8) & 0xf) == 11;
++        let sd = if double_alias {
++            ((((hw0 >> 6) & 1) as usize * 16) + ((hw1 >> 12) & 15) as usize) * 2
++        } else { vfp_sd(hw0, hw1) };
+         let imm8 = (hw1 & 0xFF) as u32;
++        if double_alias && (sd >= 32 || (!(p == 1 && w == 0) && (imm8 & 1 != 0 || sd + imm8 as usize > 32))) {
++            return self.thumb32_undefined(hw0, hw1, bus);
++        }
+ 
+         if p == 1 && w == 0 {
+             // VLDR / VSTR (single register, immediate offset)
+@@ -1149,6 +1162,16 @@ impl CortexM33 {
+                 base.wrapping_sub(offset)
+             };
+ 
++            if double_alias {
++                if l != 0 {
++                    self.regs.s[sd] = f32::from_bits(self.bus_read32(addr,bus));
++                    self.regs.s[sd+1] = f32::from_bits(self.bus_read32(addr.wrapping_add(4),bus));
++                    return 3;
++                }
++                self.bus_write32(addr,self.regs.s[sd].to_bits(),bus);
++                self.bus_write32(addr.wrapping_add(4),self.regs.s[sd+1].to_bits(),bus);
++                return 2;
++            }
+             if l != 0 {
+                 // VLDR.32
+                 self.regs.s[sd] = f32::from_bits(self.bus_read32(addr, bus));
+@@ -1295,6 +1318,7 @@ fn fpu_vrint(val: f32, rmode: u32, fpscr_in: u32, exact: bool) -> (f32, u32) {
+         return (val, flags);
+     }
+     let rounded = match rmode {
++        0b100 => val.round(),
+         0b00 => val.round_ties_even(),
+         0b01 => val.ceil(),
+         0b10 => val.floor(),
+diff --git a/crates/rp2350-emu/src/core/execute_thumb32.rs b/crates/rp2350-emu/src/core/execute_thumb32.rs
+index b7d691a..87549f2 100644
+--- a/crates/rp2350-emu/src/core/execute_thumb32.rs
++++ b/crates/rp2350-emu/src/core/execute_thumb32.rs
+@@ -757,12 +757,25 @@ impl CortexM33 {
+             return 1;
+         }
+ 
++        // ARMv8-M load-acquire / store-release, non-exclusive forms.
++        // Unlike LDRD, the second register field is the fixed 0xF tag.
++        let acquire=(hw0&0xfff0)==0xe8d0;let release=(hw0&0xfff0)==0xe8c0;
++        let kind=hw1&0x0fff;
++        if (acquire||release)&&matches!(kind,0x0f8f|0x0f9f|0x0faf){
++            let rn=(hw0&15) as usize;let rt=((hw1>>12)&15) as usize;let address=self.regs.r[rn];
++            if rt==15||rn==15{return self.thumb32_undefined(hw0,hw1,bus);}
++            if acquire{
++                self.regs.r[rt]=match kind{0x0f8f=>self.bus_read8(address,bus) as u32,0x0f9f=>self.bus_read16(address,bus) as u32,_=>self.bus_read32(address,bus)};return 2;
++            }
++            match kind{0x0f8f=>self.bus_write8(address,self.regs.r[rt] as u8,bus),0x0f9f=>self.bus_write16(address,self.regs.r[rt] as u16,bus),_=>self.bus_write32(address,self.regs.r[rt],bus)};return 1;
++        }
++
+         // TBB/TBH: hw0 = 1110_1000_1101_Rn (hw0[7:4]=1101), hw1[15:12]=1111, hw1[7:5]=000
+         if hw0 & 0xFFF0 == 0xE8D0 && (hw1 >> 12) & 0xF == 0xF && (hw1 >> 5) & 0x7 == 0 {
+             let rn = (hw0 & 0xF) as usize;
+             let rm = (hw1 & 0xF) as usize;
+             let h = (hw1 >> 4) & 1 != 0;
+-            let base = self.regs.r[rn];
++            let base = if rn==15 {self.read_pc()} else {self.regs.r[rn]};
+             if h {
+                 let halfword = self.bus_read16(base.wrapping_add(self.regs.r[rm] << 1), bus);
+                 self.regs

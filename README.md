@@ -51,7 +51,7 @@ These trial packages do not implement the proposed automatic mode menu.
 
 | Project | Description | Links |
 | --- | --- | --- |
-| PicoCart accelerator | Loadable ARM modules, generated Z80 PUSH transfers, runtime v2.1 and matching Terrain Flight / VU-3D v0.12 examples. Software-verified experimental hardware builds; physical timing unmeasured. | [Article and downloads](accelerator/picocart/) · [Source/build guide](accelerator/picocart/build.html) |
+| PicoCart accelerator | Loadable ARM modules, generated Z80 PUSH transfers, runtime v2.1 and matching Terrain Flight / VU-3D v0.12 / Fireplace Sim v0.9 examples, plus a combined ARM/TS2068 browser simulator. Software-verified experimental hardware builds; physical timing unmeasured. | [Article and downloads](accelerator/picocart/) · [Source/build guide](accelerator/picocart/build.html) · [Simulator](accelerator/picocart/simulator.html) |
 
 ## Development tools
 

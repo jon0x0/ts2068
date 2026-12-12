@@ -197,15 +197,16 @@ anchors, package equality and all manifest/archive hashes. The article source
 is `docs/picocart-acceleration-article.md`; build guide source is
 `docs/picocart-source-build.md`. Do not evolve publication copies independently.
 
-Runtime v2.1 is general purpose and unchanged from VU-3D v0.12. The two primary
-examples are ABI-2 Terrain Flight and VU-3D; Pattern/Detail are optional modules.
+Runtime v2.1 is general purpose and unchanged from VU-3D v0.12. The three primary
+examples are ABI-2 Terrain Flight, VU-3D and Fireplace Sim; Pattern/Detail are optional modules.
 The Terrain TAP embeds its module, whereas VU-3D uses a custom DCK/APC pair.
 PicoCart and Megabank adapters are implemented; APV/PicoVideo is reserved.
 Keep emulator cycle estimates distinct from physical hardware measurements.
 Preserve original VU-3D and upstream firmware rights/notices.
 
 The source snapshot builds the PicoCart firmware independently using the
-documented external SDK/compiler; it does not bundle the external emulator
-test environment. Record exact artifact hashes in manifest.json. The hub card
+documented external SDK/compiler; the simulator archive now includes the ARM/Z80 harness and tested ELF/BIN/APC fixtures. External picoem and TSRun are fetched at pinned revisions by tools/setup_simulator.py; they are not vendored. Keep the local simulator separate from the desktop C preview and GitHub Pages static hosting. Record exact artifact hashes in manifest.json. The hub card
 is owned by scripts/build_site.py; regenerate it after updates. Pages serves
 main at /accelerator/picocart/ without another workflow or emulator snapshot.
+
+Fireplace Sim v0.9 and simulator v0.1 were published 12 December 2026. Regenerate the source snapshot, download archives and hashes together. The article example prompt and AISkill_TS2068 accelerator skill document the same simulator workflow.

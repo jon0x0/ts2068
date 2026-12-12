@@ -9,7 +9,7 @@ const m=api.createMachine(keys,joy);
 assert.equal(api.setHomeRom(m,new Uint8Array(fs.readFileSync(path.join(base,'roms/ts2068-0.rom')))),null);
 assert.equal(api.setExRom(m,new Uint8Array(fs.readFileSync(path.join(base,'roms/ts2068-1.rom')))),null);
 assert.equal(api.insertDock(m,new Uint8Array(fs.readFileSync(process.argv[2]||'build/Terrain Flight Demo.dck'))),null);api.resetMachine(m);
-const symbols={};for(const match of fs.readFileSync('build/picocart-client.sym','utf8').matchAll(/(\w+)\s+EQU\s+0?([0-9A-F]+)H/g))symbols[match[1]]=parseInt(match[2],16);
+const symbols={};for(const match of fs.readFileSync(process.argv.includes('--fire')?'build/fire-client.sym':'build/picocart-client.sym','utf8').matchAll(/(\w+)\s+EQU\s+0?([0-9A-F]+)H/g))symbols[match[1]]=parseInt(match[2],16);
 const compiled=process.argv.includes('--compiled');
 if(compiled){for(let i=0;i<2;i++)m.dock[i]=new Uint8Array(8192);}
 const program=compiled?fs.readFileSync('build/compiled-full.bin'):null;

@@ -62,8 +62,8 @@ def native_from_elf(path):
  if not text:raise ValueError('No executable text')
  return validate(b'MBNA\x01\x01'+struct.pack('<HI',len(text),fnv(text))+bytes(4)+text)
 
-def runner(target):
- stem='flight' if target=='megabank' else 'picocart-client'
+def runner(target,client_stem=None):
+ stem=client_stem or ('flight' if target=='megabank' else 'picocart-client')
  code=bytearray((BUILD/(stem+'.bin')).read_bytes());syms=symbols(BUILD/(stem+'.sym'))
  if target=='megabank':code[syms['skip_upload']-49152]=1
  return bytes(code),syms
@@ -75,7 +75,7 @@ def runner_tap(target):
  (50,b'\xf9 \xc0 '+num(s['cleanup'])),(60,b'\xfb:\xf5 "RESULT ";r')])
  return tape('CP RUNNER',bas,0,10)+tape('cp-client',code)
 
-def upload_tap(module,target,run=False):
+def upload_tap(module,target,run=False,client_stem=None,background=None):
  validate(module,target)
  stem='upload-'+target;code=bytearray((BUILD/(stem+'.bin')).read_bytes());s=symbols(BUILD/(stem+'.sym'))
  offset=s['module_length']-49152;code[offset:offset+2]=struct.pack('<H',len(module))
@@ -83,11 +83,14 @@ def upload_tap(module,target,run=False):
  (40,b'\xf1 r=\xc0 '+num(49152)),(50,b'\xf5 "UPLOAD RESULT ";r')]
  extra=b''
  if run:
-  client,syms=runner(target)
+  client,syms=runner(target,client_stem)
   lines += [(60,b'\xfa r\xc9'+num(0)+b'\xcb\xe2'),(65,b'\xfd '+num(49151)),(70,b'\xef ""\xaf'),
    (80,b'\xf9 \xc0 '+num(syms['prepare'])),(90,b'\xf1 r=\xc0 '+num(49152)),
    (100,b'\xf9 \xc0 '+num(syms['cleanup'])),(110,b'\xfb:\xf5 "RESULT ";r')]
   extra=tape('cp-client',client)
+  if background is not None:
+   lines.insert(next(i for i,(n,_) in enumerate(lines) if n==90),(85,b'\xef ""\xaf'))
+   extra+=tape('fire-photo',background,start=32768)
  return tape('CP UPLOAD',basic(lines),0,10)+tape('cp-upload',code)+tape('cp-module',module,start=32768)+extra
 
 def dck_hash(data):

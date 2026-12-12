@@ -106,7 +106,7 @@ The 52-updates figure is neither a complete application frame rate nor a video-s
 
 PicoCart can render the next frame while the Z80 draws the current one. The live instruction stream remains stable until drawing finishes; publication of the next stream waits for both sides. In steady state the approximate budget is:
 
-**Frame period ≈ max(next-frame ARM rendering, current-frame Z80 drawing) + instruction compilation and publication/host overhead.**
+**Frame period â‰ˆ max(next-frame ARM rendering, current-frame Z80 drawing) + instruction compilation and publication/host overhead.**
 
 This is throughput after the pipeline fills. The first frame still has to be rendered and prepared before it can be drawn, and pipelining does not remove input-to-display latency or synchronize writes to video refresh.
 
@@ -218,6 +218,18 @@ PicoCart's adapter connects this execution ABI to companion-file loading and a s
 
 Developers can start with the reusable graphics client and supply only a new native module, or write a custom Z80 bridge and application packet protocol. The [module programming guide](writing-accelerator-modules.md) provides a complete minimal C example, toolchain commands, INIT/RUN fields, services, image encoding, mailbox addresses, command sequencing, PUSH setup, cooperative-execution rules and validation steps. The [source/build guide](picocart-source-build.md) describes the prerequisites. Both are included in the downloadable source; the programming guide is also available as a standalone Markdown download on this page.
 
+## Fireplace Sim: a controllable fire
+
+Fireplace Sim v0.9 adds an original pixel-fire application to the same runtime. An 80×64 heat, fuel and velocity field drives native bitmap detail and a 64-entry ULA+ ECM palette. Draft, fuel, air, turbulence and dynamics speed are adjustable. Space stokes; the transient interface hides after adjustment. Scenes cycle from plain fire through the digitized original-photo castle, generated castle, stone with snow and festive decoration. Sound starts off; S cycles ember pops and crackle plus pops on the AY chip. The original-photo layer is stored in the DCK and uploaded through the shared input service; it retains a smooth pixel-level arch and straight jambs. Install both matching files; runtime v2.1 needs no reflash. See [Fireplace Sim controls and implementation](fireplace-sim.md).
+
+## The ARM + TS2068 simulator
+
+The accelerator also includes a downloadable local simulator. It executes the deployed Cortex-M33 application and shared PUSH compiler in picoem, then executes the generated drawing instructions in TSRun's Z80 core and checks the resulting HOME display bytes. A browser or AI tool's browser window shows the 256×192 ULA+ ECM output and accepts controls. The [simulator guide](accelerator-simulator.md) includes dependency setup, launch commands, custom APC use and the HTTP interface.
+
+Run `python3 tools/setup_simulator.py`, `bash tools/build_cycle_runner.sh`, then `python3 emulator/simulator.py --fire` from the extracted simulator download. Open `http://127.0.0.1:8069/` and click Start. Omit `--fire` for Terrain Flight, or pass `--module build/my-module.apc` for a compatible unbound module. On Windows, build in WSL and launch the server with `--wsl`. GitHub Pages provides the download; the Python and Rust workers run locally.
+
+This is an accelerator/display integration harness, not complete board or TS2068 ROM emulation. It models ARM instruction cycles and Z80 T-states with pipeline overlap, while omitting full physical contention and peripheral servicing. Host fps and modeled fps are reported separately. Cartridge boot, custom Z80 upload protocols and AY register behavior have separate integration tests; the browser does not synthesize AY audio. The fast Fireplace Sim desktop C preview on port 8070 is a separate visual-iteration tool, not ARM execution or a hardware benchmark.
+
 ## Want to add acceleration to your program?
 
 Point your AI tool at the [TS2068 accelerator-development skill](https://github.com/jon0x0/AISkill_TS2068/tree/main/skills/ts2068-accelerator-development) in the [TS2068 AI Skill Library](https://github.com/jon0x0/AISkill_TS2068). Ask it to read `SKILL.md` and the bundled programming-interface reference, or install/copy that complete skill directory if your tool supports skills. The skill covers the module ABI, Z80 mailbox, memory ownership, output formats and build workflow. The [human-readable programming guide](writing-accelerator-modules.md) is available alongside it.
@@ -227,7 +239,7 @@ Start with a prompt like this, replacing the bracketed fields:
 ```text
 Read the ts2068-accelerator-development skill at
 https://github.com/jon0x0/AISkill_TS2068/tree/main/skills/ts2068-accelerator-development
-and its references/programming-interface.md.
+and its references/programming-interface.md and references/simulator.md.
 
 Help add PicoCart runtime v2.1 acceleration to my TS2068 program at
 [project path]. Inspect its bottlenecks and memory map first. Offload
@@ -238,8 +250,13 @@ Reuse the published runtime, bridge and module tools where appropriate.
 Keep code, stack and HOME display memory safe through every DOCK mapping,
 and retain a working fallback. Use PUSH output and pipelining if they fit
 this application's output and buffer ownership.
-Validate the module and Z80 integration; distinguish execution-model
-estimates from physical measurements. Deliver source, build instructions
+Use the PicoCart ARM + TS2068 simulator to execute the built APC on the
+emulated Cortex-M33 and verify the generated drawing code in the Z80 core.
+Start its local server and open the preview in my browser or AI tool window;
+exercise controls, inspect the pixels and capture an example image.
+Validate any custom client, cartridge boot and audio paths separately.
+Report modeled ARM/compile/Z80 timings and host fps separately, and
+distinguish execution-model estimates from physical measurements. Deliver source, build instructions
 and matching DCK/APC files without embedding my renderer in a new UF2.
 ```
 

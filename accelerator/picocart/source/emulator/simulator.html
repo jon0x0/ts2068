@@ -1,0 +1,111 @@
+<!doctype html><meta charset="utf-8"><title>PicoCart ARM + TS2068 Simulator</title>
+
+<style>body{background:#111c29;color:#d8e8f6;font:16px system-ui;max-width:1000px;margin:35px auto}canvas{width:768px;height:576px;max-width:100%;image-rendering:pixelated;background:black;border:1px solid #456}button,select{padding:8px;margin:8px}p{max-width:800px}</style>
+
+<h1>PicoCart ARM + TS2068 Simulator</h1>
+
+<p>Execution-cycle mode runs the deployed ARM firmware renderer/compiler and the actual Z80 drawing code. Timing comes from modeled RP2350 cycles at 150 MHz and Z80 T-states at 3.528 MHz, with pipeline overlap. No hardware-speed calibration is applied.</p>
+
+<button id="run">Start</button><select id="quality"><option value="4">20 fps target mesh — same display resolution</option><option value="3">Triangle mesh — original resolution</option><option value="1">Ray marcher — 128 × 96 samples</option><option value="2">Ray marcher — 64 × 48 samples</option></select><select id="timing"><option value="cycles">Execution-cycle model</option></select><span id="stats">Ready — execution-cycle mode</span><br>
+
+<canvas width="256" height="192" id="screen"></canvas>
+
+<p id="controls">O/P or left/right: bank and turn · Up Arrow: pitch down · Down Arrow: pitch up · Q/A: pitch up/down · Space: throttle · Stop releases controls. Click Start to capture arrow keys.</p>
+
+<p>The cycle model currently runs the graphics and compiler routines on one emulated RP2350 core, not the complete board boot. SRAM/XIP contention, the bus-serving core, display contention and host-loop overhead are not fully modeled. Results are model estimates, not certified hardware fps. Hardware measurements are validation, not calibration.</p>
+<p>The host may emulate slower than the modeled hardware. Flight advances by virtual RP2350 time; the statistics distinguish modeled fps from host display fps. The firmware's R/B/F timer HUD reads zero in this function-level harness; use the cycle statistics below.</p>
+<p>Each image contains two 6144-byte display files plus a 64-entry palette. The returned display is checked byte-for-byte after executing the generated Z80 drawing instructions.</p>
+<p id="module">Loading module information…</p><p>This local simulator verifies ARM module output and the Z80 drawing path. It does not run the complete TS2068 ROM/UI or AY audio. For full-machine boot, cartridge photo upload and audio checks, use the separate integration tests.</p>
+<script>
+
+fetch('/config').then(r=>r.json()).then(c=>{document.querySelector('#module').textContent='Loaded: '+c.module;if(c.fire){document.querySelector('#quality').hidden=true;document.querySelector('#controls').textContent='Fireplace Sim: Q/A select parameter · O/P adjust · Space stoke · S sound mode metadata (audio is not synthesized here). Scene is the sixth parameter: Standard → Original castle → Generated castle → Stone and snow → Festive. Click Start first.';}});
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),stats=document.querySelector('#stats'),run=document.querySelector('#run');
+
+let active=false,keys=0,last=null,inflight=false,generation=0,nextDue=0,pending=null;
+
+const out=ctx.createImageData(256,192),colors=new Uint8Array(64*3),times=[];
+
+const controls={o:1,ArrowLeft:1,p:2,ArrowRight:2,q:4,ArrowUp:8,a:8,ArrowDown:4,' ':16,s:32};
+
+function keyName(e){return e.key.length===1?e.key.toLowerCase():e.key;}
+
+addEventListener('keydown',e=>{const bit=controls[keyName(e)];if(active&&bit){keys|=bit;e.preventDefault();}});
+
+addEventListener('keyup',e=>{keys&=~(controls[keyName(e)]||0);});addEventListener('blur',()=>keys=0);
+
+function draw(b){
+
+ for(let c=0;c<64;c++){const v=b[c];colors[c*3]=((v>>2)&7)*255/7;colors[c*3+1]=(v>>5)*255/7;colors[c*3+2]=[0,109,182,255][v&3];}
+
+ for(let y=0;y<192;y++)for(let x=0;x<256;x++){
+
+ const o=((y&192)<<5)|((y&7)<<8)|((y&56)<<2)|(x>>3),attr=b[64+6144+o],bit=(b[64+o]>>(7-(x&7)))&1;
+
+ const reg=((attr>>6)*16+(bit?(attr&7):8+((attr>>3)&7)))*3,i=(y*256+x)*4;
+
+ out.data[i]=colors[reg];out.data[i+1]=colors[reg+1];out.data[i+2]=colors[reg+2];out.data[i+3]=255;
+
+ }ctx.putImageData(out,0,0);
+
+}
+
+function gamepadKeys(){
+
+ if(typeof navigator==='undefined'||typeof navigator.getGamepads!=='function')return 0;
+
+ const pad=Array.from(navigator.getGamepads()).find(p=>p&&p.connected);if(!pad)return 0;
+
+ const down=i=>!!pad.buttons?.[i]?.pressed;let result=0;
+
+ const x=pad.axes?.[0]||0,y=pad.axes?.[1]||0;
+
+ if(x<-.45||down(14))result|=1;if(x>.45||down(15))result|=2;
+
+ if(y<-.45||down(12))result|=8;if(y>.45||down(13))result|=4;
+
+ if([0,1,2,3,4,5,6,7].some(down))result|=16;return result;
+
+}
+
+function timingMode(){return document.querySelector('#timing').value;}
+function clientDt(start,hardware){
+ if(last===null)return hardware?16:33;
+ if(!hardware)return Math.min(255,Math.max(10,Math.round(start-last)));
+ // Actual private 60 Hz tick calculation: one tick minimum, 240 ms cap.
+ const ticks=Math.floor(start*60/1000)-Math.floor(last*60/1000);
+ return Math.min(15,Math.max(1,ticks))*16;
+}
+async function requestFrame(start,epoch){
+ const mode=timingMode(),hardware=mode==='cycles',dt=clientDt(start,hardware);
+ inflight=true;last=start;nextDue=start+1000/30;
+ try{
+ const response=await fetch('/frame',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keys:keys|gamepadKeys(),dt,quality:+document.querySelector('#quality').value,timing:mode})});
+ if(!response.ok)throw Error(await response.text());const bytes=new Uint8Array(await response.arrayBuffer());
+ if(bytes.length!==12356)throw Error('Incorrect frame size');
+ if(active&&epoch===generation){
+  const header=name=>Number(response.headers.get('X-Timing-'+name));
+  const render=header('render-ms'),transfer=header('transfer-ms'),frame=header('frame-ms');
+  const calibrated=true,paced=hardware;
+  if(hardware&&response.headers.get('X-Timing-kind')!=='cycles')throw Error('Execution-cycle backend unavailable; restart the updated server');
+  const present=header('present-ms');
+  if(paced&&(!Number.isFinite(frame)||frame<=0))throw Error('Timing data missing; restart the updated emulator server');
+  pending={bytes,epoch,hardware:paced,calibrated,render,present,transfer,frame,start,due:paced?start+frame:performance.now()};
+  presentFrame(performance.now());
+ }
+ }catch(e){if(epoch===generation){stats.textContent=String(e);active=false;run.textContent='Start';}}
+ finally{inflight=false;}
+}
+function presentFrame(now){
+ if(!pending||now<pending.due)return;
+ const p=pending;pending=null;if(!active||p.epoch!==generation)return;
+ draw(p.bytes);times.push(now-p.start);if(times.length>30)times.shift();
+ const us=new DataView(p.bytes.buffer).getUint32(12352,true),average=times.reduce((a,b)=>a+b,0)/times.length;
+ stats.textContent=p.hardware?`Cycle model: RP ${p.render.toFixed(1)} + compile ${p.present.toFixed(1)} ms · Z80 ${p.transfer.toFixed(1)} ms · ${(1000/p.frame).toFixed(1)} modeled fps · ${(1000/average).toFixed(1)} host fps`:`Desktop render ${(us/1000).toFixed(1)} ms · ${(1000/average).toFixed(1)} fps`;
+ // No overlapping renders, catch-up bursts, or hidden frames advancing flight.
+ nextDue=p.hardware?now:Math.max(nextDue,now);
+}
+function pump(now){presentFrame(now);if(active&&!inflight&&!pending&&now>=nextDue)requestFrame(now,generation);requestAnimationFrame(pump);}
+requestAnimationFrame(pump);
+run.onclick=()=>{active=!active;generation++;pending=null;run.textContent=active?'Stop':'Start';keys=0;times.length=0;if(active){last=null;nextDue=0;}};
+document.querySelector('#quality').onchange=document.querySelector('#timing').onchange=()=>{generation++;pending=null;last=null;nextDue=0;times.length=0;};
+</script>

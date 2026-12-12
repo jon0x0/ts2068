@@ -28,7 +28,7 @@ groups = {
         ('TSRun', 'Josef Jelinek’s TS2068 browser emulator.', [('Emulator', 'https://josef-jelinek.github.io/TSRun/'), ('Project', 'https://github.com/josef-jelinek/TSRun')]),
     ],
     'Accelerators': [
-        ('PicoCart accelerator', 'Loadable ARM modules and generated Z80 PUSH transfers. General-purpose runtime v2.1, Terrain Flight, VU-3D v0.12, source and an explanatory article. Experimental; physical hardware timing is unmeasured.', [('Article and downloads', 'accelerator/picocart/'), ('Firmware', 'accelerator/picocart/#downloads'), ('Source and build guide', 'accelerator/picocart/build.html')]),
+        ('PicoCart accelerator', 'Loadable ARM modules and generated Z80 PUSH transfers. General-purpose runtime v2.1, Terrain Flight, VU-3D v0.12, Fireplace Sim v0.9, a combined ARM/TS2068 browser simulator, source and an explanatory article. Experimental; physical hardware timing is unmeasured.', [('Article and downloads', 'accelerator/picocart/'), ('ARM + TS2068 simulator', 'accelerator/picocart/simulator.html'), ('Firmware and demos', 'accelerator/picocart/#downloads'), ('Source and build guide', 'accelerator/picocart/build.html')]),
     ],
     'Demos': [
         ('SCLD Display Lab', 'Twelve families of native mode-mixing and attribute-timing demos. Switch cartridges instantly in a minimal TSRun player, with CRT disabled, explanations and downloads.', [('Run the demos', 'demos/SCLD/'), ('Cartridge collection', 'demos/SCLD/downloads/SCLD-cartridges.zip'), ('Source & notes', GITHUB+'ts2068/tree/main/demos/SCLD')]),

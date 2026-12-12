@@ -1,0 +1,10 @@
+[package]
+name = "terrain-cycle-runner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rp2350-emu = { path = "../../third_party/picoem/crates/rp2350-emu" }
+
+[profile.release]
+opt-level = 3

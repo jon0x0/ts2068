@@ -4,16 +4,24 @@
     "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   },
   "article.md": {
-    "bytes": 42123,
-    "sha256": "ea32409e0752073a13ac7e51299e6cb0129966d616840489904c61ddff81c3f1"
+    "bytes": 44910,
+    "sha256": "2241d182228343b379b55ce854d9d1c5682b49f84ef6c621fceff6d4ae7322c7"
   },
   "build.html": {
-    "bytes": 8797,
-    "sha256": "00c116f5e9003971531c28953dcd2be2fdf58b051ae7eacdf382f467283d0913"
+    "bytes": 9397,
+    "sha256": "10a62013e37a9f291dbcd819906cfc26d3788d01477299cef1afbf17efb59d78"
+  },
+  "downloads/fireplace-sim-v0.9.zip": {
+    "bytes": 60012,
+    "sha256": "2d1a3358f195f17891f60a3232ba7b58430d7a5d1f5015efac69453e611cb484"
   },
   "downloads/picocart-accelerator-source-v2.1.zip": {
-    "bytes": 453924,
-    "sha256": "4c1e8107fc7c510687be451305141480bf63244a3210efa1cb59e116a548fbcd"
+    "bytes": 4845284,
+    "sha256": "6518474e55c11f53ecf30f9ac3572d6a171723b9e89ad2c6b78f8e10d70e9158"
+  },
+  "downloads/picocart-arm-ts2068-simulator-v0.1.zip": {
+    "bytes": 4845382,
+    "sha256": "4e1d1a110e9d513f46c280a8aab336cff6d1e31c687e4e79d05dc9ae53384f27"
   },
   "downloads/picocart-runtime-v2.1.uf2": {
     "bytes": 331776,
@@ -34,6 +42,10 @@
   "downloads/writing-accelerator-modules.md": {
     "bytes": 15553,
     "sha256": "002d892446db650a9839d60212a0765f9fd9f35e55d32c3e34b30832a8389702"
+  },
+  "evidence/fire-cycles.json": {
+    "bytes": 8648,
+    "sha256": "45b728b0904511c9a7825223ac575814d34f91e7cb71ef6dea53fdbc9a322e20"
   },
   "evidence/picocart-source-rebuild.json": {
     "bytes": 343,
@@ -79,6 +91,18 @@
     "bytes": 8497,
     "sha256": "4577dc0bdf939fb81bf1758b1b52960862c4b6426f46865f8f2ece83e564c98c"
   },
+  "examples/fireplace/Fireplace Sim.apc": {
+    "bytes": 14732,
+    "sha256": "a4777350f2027878aad7e7a6f9f71afe8eb2c93e11a77918605df69dbb267f91"
+  },
+  "examples/fireplace/Fireplace Sim.dck": {
+    "bytes": 16393,
+    "sha256": "7505faf4a4680c7905578784b63955c9e7fa4cc88b0cc34e01cf8bcfe36b117a"
+  },
+  "examples/fireplace/fireplace-sim-picocart.tap": {
+    "bytes": 29549,
+    "sha256": "9fd63fba55314aee31dfc5853401ac46018eda399bdf2cd8b44a4fbd6f538d85"
+  },
   "examples/terrain/optional/Pattern Demo.apc": {
     "bytes": 244,
     "sha256": "f19641cdc463531e27422555dd7c323ca3d671b47fa234e5cb54df7d8a0d68a4"
@@ -115,6 +139,18 @@
     "bytes": 49161,
     "sha256": "79ebe311c65d362e9d28e8fd76d65743306c1ce6642d18a08f9d519fdb830336"
   },
+  "fireplace.html": {
+    "bytes": 10214,
+    "sha256": "78b252511faecf404faab61ce5d3a2c79ee20706f0b57d4af6f7cba181d662ac"
+  },
+  "images/accelerator-simulator.png": {
+    "bytes": 62920,
+    "sha256": "01163bd16437e8432adf1eaed59c931802cc73f3819838ef6881886387e7d117"
+  },
+  "images/fireplace-sim.png": {
+    "bytes": 96663,
+    "sha256": "bbf9a44f25aecb3f4c0a2bbf61e6f1da57657e7e62c87da7f1cca5fe91194cba"
+  },
   "images/terrain-flight.png": {
     "bytes": 7977,
     "sha256": "a014eb8f2ff0141a91a88f004d69af4465e5888de3296a31ccf9aa72dcd4675e"
@@ -128,20 +164,56 @@
     "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
   },
   "index.html": {
-    "bytes": 53139,
-    "sha256": "800da2ea4131f412c835a2ba9d093b3da65d4e3408da464617f69e6a1836bd40"
+    "bytes": 57424,
+    "sha256": "dad56e8b8a5426b50be41d2d8973c88d1d6549d8bb68ba1f7c429f7097dd3934"
   },
   "programming.html": {
-    "bytes": 20834,
-    "sha256": "28d307953d7c2653c19e787d8ca5b512ed004cec0ba1b74db972dc9749db6d04"
+    "bytes": 20873,
+    "sha256": "569c0f57a09fc9699c7a338a4e6d6ea3eb986fb362e3bdf8788be28e77469296"
   },
   "README.md": {
-    "bytes": 6207,
-    "sha256": "46914dcf53b4273bc6f6d55340dd5000243fdc7892db1c63315791748d674e99"
+    "bytes": 6719,
+    "sha256": "f62f913efc915e0756f1225adf616f19a6d6a17d96331afbe73b43668c824cc5"
+  },
+  "simulator.html": {
+    "bytes": 9185,
+    "sha256": "fd2564a1c416ea020577d7c189f55e3706fd30bb0cc42ac964c0b511433fbe54"
   },
   "source/build/COPROC.DCK": {
     "bytes": 16393,
     "sha256": "a31071ba7e05989ba1b5a9523bded6cd651b9eb2383a3683f84ac9ff8ac65c7e"
+  },
+  "source/build/fire-v2.apc": {
+    "bytes": 14732,
+    "sha256": "55ba3a43a7ed86c94e1f32e9aa78e349177ab523bfb35361ff390d505823df42"
+  },
+  "source/build/pattern-v2.apc": {
+    "bytes": 244,
+    "sha256": "520f0dfd107a3d442dfb09eb1083e26839ec585943b050dfc800713a074cf0b7"
+  },
+  "source/build/picocart/romemu.bin": {
+    "bytes": 165648,
+    "sha256": "b07f6baf038f91617988d33e66954b0d699c96912081b6c51f14d8c24530be9b"
+  },
+  "source/build/picocart/romemu.elf": {
+    "bytes": 1435176,
+    "sha256": "97d9a905f6fc864a0767b3a6da4376d44d369e8f0388ef6e58ea7a8c1f04ddf6"
+  },
+  "source/build/picocart-client.bin": {
+    "bytes": 1230,
+    "sha256": "3fbfec6f7e3a2b72eea365c74a927503565d9e5ede9e3905099985819733d788"
+  },
+  "source/build/picocart-client.sym": {
+    "bytes": 2198,
+    "sha256": "974566a3105988cf7b2eff4238288f0dd1ebe6cdd8774b2970f03b1c7b480025"
+  },
+  "source/build/terrain-detail-v2.apc": {
+    "bytes": 10744,
+    "sha256": "de08f2b0ce73b4caab4946bcf53c30997a70eff50c92cf0720944e7e4affb5fe"
+  },
+  "source/build/terrain-v2.apc": {
+    "bytes": 10744,
+    "sha256": "53fde64db3ce2159d7747bade065136094833bd05060c37ed195e2a604b29135"
   },
   "source/docs/accelerator-examples.md": {
     "bytes": 4383,
@@ -158,6 +230,10 @@
   "source/docs/accelerator-scheme.md": {
     "bytes": 9441,
     "sha256": "7a2d9999bfe73bd17ff1e5f51077c871c48c68fad68bc3e76b77b2c6281a5a45"
+  },
+  "source/docs/accelerator-simulator.md": {
+    "bytes": 5601,
+    "sha256": "4adc508e2f2a4388b7eff1db6939b9d22f0cd98715ee5b63d5678e219c39e7bc"
   },
   "source/docs/accelerator-v2.md": {
     "bytes": 5783,
@@ -179,6 +255,14 @@
     "bytes": 4576,
     "sha256": "512232d6907e954f254b3ebb7cb536fecf1d9c6931362e6ae6ca783ee6e945ee"
   },
+  "source/docs/fire-lab.md": {
+    "bytes": 77,
+    "sha256": "73f6a5bc5b2f0aac734f352666bca22ce1b93124c09ec9e74572a53eae4cfcd2"
+  },
+  "source/docs/fireplace-sim.md": {
+    "bytes": 7385,
+    "sha256": "d0d932272ebeaa117b243e538e0636335876b3bd519e318d0eb24c8efe0610d3"
+  },
   "source/docs/full-resolution-diagnostic.txt": {
     "bytes": 1597,
     "sha256": "1ba3e25c0beba91c8289763153c5ab6c788038dc54329d5ffdb56cdeae5019f6"
@@ -188,12 +272,12 @@
     "sha256": "b000c6ef2889b3f0dfabf98d45aff7f86eb3b5ae805c78ac79169dbfef4518d2"
   },
   "source/docs/picocart-acceleration-article.md": {
-    "bytes": 42377,
-    "sha256": "2396833ba6cb098ffffc5f2c6fde29f89db409731f07e00acdc9295a480c10d1"
+    "bytes": 45181,
+    "sha256": "6630ccf16658a480829f5155ceab4017ab36c8c262c0b4b6d10631e2c9f4ccc8"
   },
   "source/docs/picocart-source-build.md": {
-    "bytes": 5280,
-    "sha256": "e68330f8bda0d3cadf5f5bfda2734801e24ecf2f30eea605d38ec00bdcb32f8e"
+    "bytes": 5792,
+    "sha256": "a67e54449cb8293fba1a1ddee3330278335b16a77487e38ff3a7e99e5dcaf5c4"
   },
   "source/docs/protocol.md": {
     "bytes": 5975,
@@ -214,6 +298,62 @@
   "source/docs/writing-accelerator-modules.md": {
     "bytes": 15553,
     "sha256": "002d892446db650a9839d60212a0765f9fd9f35e55d32c3e34b30832a8389702"
+  },
+  "source/emulator/cycle_engine.py": {
+    "bytes": 3060,
+    "sha256": "79f2e88a5afcfaf9aa99e57fa80ea16425f3f14206b98e033bd5ea70e207b5e7"
+  },
+  "source/emulator/index.html": {
+    "bytes": 7009,
+    "sha256": "aba0e4a6b9bde494c88092ccc9460144ee069a2bdf41c985e91e3769d4b00060"
+  },
+  "source/emulator/picoem-firmware-support.patch": {
+    "bytes": 11093,
+    "sha256": "e986e1ca65b789fa9b62eed003e69c0e306f31b6664bf17583004fab27494243"
+  },
+  "source/emulator/picoem-revision.txt": {
+    "bytes": 42,
+    "sha256": "2e8fd9b920d776c0b8f1dec9bf930239d5f04b2ed03c31a3bafd589a7ff1104c"
+  },
+  "source/emulator/rp2350_runner/Cargo.lock": {
+    "bytes": 5380,
+    "sha256": "aa8090281477c73c0279d6a8e5f4d490b63662beebda3193bbde5d58f6fe4743"
+  },
+  "source/emulator/rp2350_runner/Cargo.toml": {
+    "bytes": 194,
+    "sha256": "f8149065ae0e36e143d4863410f1e4f28c56cdefa4f064e8e51d9d845eaf7087"
+  },
+  "source/emulator/rp2350_runner/src/main.rs": {
+    "bytes": 16512,
+    "sha256": "58c960eb7257f7d7583d5c2c081da77a36c8124e30e9c6f3ff25f6e4404d05af"
+  },
+  "source/emulator/runtime.c": {
+    "bytes": 1000,
+    "sha256": "b93a701ee6481d7ce915ebce24779a92517b2f1924e9b9683b697890189a79dd"
+  },
+  "source/emulator/serve.py": {
+    "bytes": 4021,
+    "sha256": "5a6617bc5c9e7865caf7dc53bcf7d66ee723789218ac91100eee78c72287181b"
+  },
+  "source/emulator/simulator.html": {
+    "bytes": 7694,
+    "sha256": "7411ecb3be541c671f06cf14bb2f3a13228b17287338ba9f079e18daa8482592"
+  },
+  "source/emulator/simulator.py": {
+    "bytes": 2862,
+    "sha256": "8e38ac3d3b633ab7f306b61889668f8bc94d04e1568c1b67ded0392ac4d01f9b"
+  },
+  "source/emulator/timing.py": {
+    "bytes": 1062,
+    "sha256": "b8731a6e169e1068d0b7e1038d948c68564c1f68b705e25d1682e1123df2ab1f"
+  },
+  "source/emulator/timing_profile.json": {
+    "bytes": 348,
+    "sha256": "f5d8d9344adc101687a35199d82d28f0efb6b225dd9f37fa4f733a0d49788a90"
+  },
+  "source/emulator/z80_cycle_worker.js": {
+    "bytes": 2106,
+    "sha256": "731f9ced66ea9db905702584e11b61a7d1f34c55b3506e29df8719dce6500d3e"
   },
   "source/firmware/accelerator_format.h": {
     "bytes": 1443,
@@ -367,6 +507,14 @@
     "bytes": 5607,
     "sha256": "fdc7cf1c320602781b76e45f84be1c52220ac01cf9b4ed066ea8fabf394ffbdf"
   },
+  "source/host/fire_audio.inc": {
+    "bytes": 2583,
+    "sha256": "ae6f246d39072052bd0711e3645a4e056a9a4cb8cf3b4f14ef3746e3d9dacf5b"
+  },
+  "source/host/fire_photo.inc": {
+    "bytes": 2049,
+    "sha256": "0fdc14cc3cf443b00611d407f193582557bb30fe7555edb9dc5a6bf7fbff4fe8"
+  },
   "source/host/flight.asm": {
     "bytes": 6524,
     "sha256": "ec6a4d2edfac62be45482d760ca610bf78827ebd320dea64e206b6307d77f036"
@@ -410,6 +558,18 @@
   "source/licenses/tinyusb.txt": {
     "bytes": 1110,
     "sha256": "fb8368d162b37541316d42def63b4b2371f71b7e68a722cfcb31cc6e85746b4d"
+  },
+  "source/modules/castle_photo.ecm": {
+    "bytes": 12288,
+    "sha256": "5e31673eeba2ceb522e648cc19fda31d40e5f0e0ab9e442a6ed5788f260a845e"
+  },
+  "source/modules/castle_photo.inc": {
+    "bytes": 1224,
+    "sha256": "064e2575f80580f76569e8ed64caa2c3387a45664954cfef32740e7ddcf61e8a"
+  },
+  "source/modules/fire_v2.c": {
+    "bytes": 28756,
+    "sha256": "ff2143f528868811c1c112af36058639135681f55f491181c71e519c28381666"
   },
   "source/modules/flight.c": {
     "bytes": 282,
@@ -468,8 +628,12 @@
     "sha256": "4baf58744c066e5b38d4d6f0ed365945329b45ee8b2d31c34b012318a5b56c25"
   },
   "source/README.md": {
-    "bytes": 5280,
-    "sha256": "e68330f8bda0d3cadf5f5bfda2734801e24ecf2f30eea605d38ec00bdcb32f8e"
+    "bytes": 5792,
+    "sha256": "a67e54449cb8293fba1a1ddee3330278335b16a77487e38ff3a7e99e5dcaf5c4"
+  },
+  "source/references/castle-fireplace-original.png": {
+    "bytes": 3716273,
+    "sha256": "8ec05eff8e1ec8826e8ca33e3602f6289f25b584d665986cc7b82cbaed19b146"
   },
   "source/references/wu3d/LICENSE.txt": {
     "bytes": 1527,
@@ -528,8 +692,8 @@
     "sha256": "50569adefc51b118a1cdef324c93c13a3c007e0bb45c68297538c4db4a4d5000"
   },
   "source/tests/test_cart_full_rom.mjs": {
-    "bytes": 3882,
-    "sha256": "1e2c6b89908f5f6b9a1693344a06a7572dc7a0451380ec24d6974468ef5ba75a"
+    "bytes": 3938,
+    "sha256": "7abada51c23e3144d3318737dec1b487af039b73ad92f7a0decf6109d094a524"
   },
   "source/tests/test_compiled_frame.c": {
     "bytes": 1600,
@@ -554,6 +718,22 @@
   "source/tests/test_execution_cycles.py": {
     "bytes": 1114,
     "sha256": "9ef961cf966ca0cfe0ab2079e30904507f3ea08584431048fa61fd012154389d"
+  },
+  "source/tests/test_fire.c": {
+    "bytes": 6564,
+    "sha256": "db6a132e36e9041e1436de3fedd3e5dc19a6af2d756f3a8ee8516ba9e430232d"
+  },
+  "source/tests/test_fire_client.cjs": {
+    "bytes": 3396,
+    "sha256": "6ecb060a142eaca826a99ae5022487f6169315bafbded8b7ac89eb9c54cb19ae"
+  },
+  "source/tests/test_fire_cycles.py": {
+    "bytes": 2328,
+    "sha256": "1d52f114a73bcac10a67b9a68a302571a32b03583730ca2e0bb04c15b83599a7"
+  },
+  "source/tests/test_fire_photo.cjs": {
+    "bytes": 2293,
+    "sha256": "a6cf1d3d755e4efb16503d288d79ac0d78b8e98b9869aafaba51097a38cd9452"
   },
   "source/tests/test_flight.c": {
     "bytes": 777,
@@ -606,6 +786,10 @@
   "source/tests/test_runtime.c": {
     "bytes": 3770,
     "sha256": "847b969b701ca4c210966c3fcc1937e6910bda28f098d2c79bf9ba90b0963893"
+  },
+  "source/tests/test_simulator_http.py": {
+    "bytes": 2438,
+    "sha256": "174f852347f1634dce688ac6c2b53e4905b9f5d01d46a5753f6039b6c783e0ae"
   },
   "source/tests/test_timing_model.py": {
     "bytes": 593,
@@ -672,8 +856,8 @@
     "sha256": "41b5dc7b3ebc013f0273fffd7fe9ec47c5e415487cd8929852510744b5d5c23e"
   },
   "source/tools/algorithm.py": {
-    "bytes": 7446,
-    "sha256": "132ddebf5ed873e18296fa6d642a3a7ea3a3fc37659e17a26c17cff35daf2cb1"
+    "bytes": 7695,
+    "sha256": "a282a5e797ed9622060d841a8967c6bf1c9183892bc41fd066343c210cc3112e"
   },
   "source/tools/benchmark_fast_setup.py": {
     "bytes": 722,
@@ -703,6 +887,10 @@
     "bytes": 208,
     "sha256": "d2fe06107af6d33717a53559116820412c3b456d3ede2f027577f3ee8b7b45aa"
   },
+  "source/tools/build_fire.sh": {
+    "bytes": 1570,
+    "sha256": "2e62591a7e51ef31aa68a371d691679b66313614770bc04855565754ce448af3"
+  },
   "source/tools/build_flight_v2.sh": {
     "bytes": 879,
     "sha256": "ca7183cd023db81ac56c68291c04615367e723e3c162ed45f4096819ef11caec"
@@ -712,8 +900,8 @@
     "sha256": "7a915c798365ca24372a399769ba44b1cc0c07ea55417eec159f913cb87966c3"
   },
   "source/tools/build_module_v2.sh": {
-    "bytes": 720,
-    "sha256": "adfd9c413c559fa5890ba22be82755b37ae17b752ff629c1b536dd7e1405bfbb"
+    "bytes": 737,
+    "sha256": "36b397f306af8c36c9456649713331abedd17c2bf25449102ce1238169b58deb"
   },
   "source/tools/build_picocart_runtime.sh": {
     "bytes": 782,
@@ -744,8 +932,8 @@
     "sha256": "739dc3c33c984d45976155d526fd5a9caa708a7453210a831c13e6c96c0c9479"
   },
   "source/tools/check_picocart_pages.py": {
-    "bytes": 3420,
-    "sha256": "249577e51a520ecd70151ff040b9f6a6a5e8354b11066df1a087763334fde3fb"
+    "bytes": 4254,
+    "sha256": "1c08968c2229b4280112b5a4a811fb80090ce54afbe633b6f8ad1d0315cb7f23"
   },
   "source/tools/check_profile_display.py": {
     "bytes": 601,
@@ -774,6 +962,10 @@
   "source/tools/diagnose_arm_fault.py": {
     "bytes": 294,
     "sha256": "dbd0f33a37140cf89edc036e8b8d1a19d65571d179cfbe2734c1110f24207473"
+  },
+  "source/tools/digitize_castle.py": {
+    "bytes": 2554,
+    "sha256": "95e9cf41042b89fa8a7b2d1fdc9298cf193bdbee314a0111118cf6d84c36703b"
   },
   "source/tools/document_execution_cycles.py": {
     "bytes": 1843,
@@ -806,6 +998,14 @@
   "source/tools/finalize_mesh_package.py": {
     "bytes": 196,
     "sha256": "97438760f71c3769ead08a9e79a025a88e5704617da01dd5d04cb907608feb9b"
+  },
+  "source/tools/fire_preview.c": {
+    "bytes": 1648,
+    "sha256": "e6da5b58abd79b5147ee13787e724b1aa93a65cebf928a9a378308a6dc40db97"
+  },
+  "source/tools/fire_preview.py": {
+    "bytes": 8220,
+    "sha256": "f7f8add30a5bd1c44a0c852fdbfb9c8f2a778c186e23301078e3180ca9a4ead9"
   },
   "source/tools/fit_cache.py": {
     "bytes": 1295,
@@ -870,6 +1070,10 @@
   "source/tools/frame_output.py": {
     "bytes": 704,
     "sha256": "f5d3d4a34a6efc571ef62635c2d04239bc0d0998182c6a047af0bfc5d489bd13"
+  },
+  "source/tools/generate_fire_client.py": {
+    "bytes": 2127,
+    "sha256": "8177c67de2fbe8ea96721831ac0a0df9eb01c66a4dd2f5e7961db78bc40cc41c"
   },
   "source/tools/generate_picocart_client.py": {
     "bytes": 6358,
@@ -1048,8 +1252,8 @@
     "sha256": "28a5c79d1ba7c28b2880e0f1a639d15eda146cffbcc953fee4218f8fbb7e237a"
   },
   "source/tools/prepare_picocart_pages.py": {
-    "bytes": 20987,
-    "sha256": "89784c5a2053edba7f77cba5877f0ea4b8174c94b8c8ef435119a059cc2f7a17"
+    "bytes": 24669,
+    "sha256": "440dc740ed929eacbfe5775d8d8291562d1154a1292e8ccf6c348a2f2b19eb78"
   },
   "source/tools/preview.py": {
     "bytes": 459,
@@ -1114,6 +1318,10 @@
   "source/tools/runtime_protocol.py": {
     "bytes": 364,
     "sha256": "4b8dabed0ff8b464b1b6a16b9482eb003835d131b87b2f819f51a65d41d5224e"
+  },
+  "source/tools/setup_simulator.py": {
+    "bytes": 1332,
+    "sha256": "75bea3c8760b21da546ae057700c4450bf496f5a587d4a6bf07a4a637b57e710"
   },
   "source/tools/sky_finish.py": {
     "bytes": 659,

@@ -20,10 +20,10 @@ class Links(HTMLParser):
             assert attrs.get('alt'),'Image missing descriptive alt text'
             self.links.append(attrs['src'])
 
-for file in [SITE/'index.html',SITE/'build.html',SITE/'programming.html']:
+for file in [SITE/'index.html',SITE/'build.html',SITE/'programming.html',SITE/'simulator.html',SITE/'fireplace.html']:
     parser=Links();parser.feed(file.read_text(encoding='utf-8'))
     assert len(parser.ids)==len(set(parser.ids)),f'Duplicate IDs in {file}'
-    assert parser.h1>=1 and parser.tables>=1
+    assert parser.h1>=1 and (parser.tables>=1 or file.name=='fireplace.html')
     for link in parser.links:
         url=urlsplit(link)
         if url.scheme or url.netloc:continue
@@ -59,3 +59,13 @@ cases={(c['frame'],c['method']):c for c in timing['cases']}
 assert cases['solid','compiled']['z80_tstates']==71575
 assert cases['full','ldir']['z80_tstates']/cases['full','compiled']['z80_tstates']>2.5
 print(f'Pages article, local links/anchors, {len(manifest)} hashes, archive contents and timing evidence: PASS')
+
+with zipfile.ZipFile(SITE/'downloads/fireplace-sim-v0.9.zip') as z:
+    for ext in ['dck','apc']:
+        name='Fireplace Sim.'+ext
+        assert z.read(name)==(SITE/'examples/fireplace'/name).read_bytes()
+with zipfile.ZipFile(SITE/'downloads/picocart-arm-ts2068-simulator-v0.1.zip') as z:
+    for name in ['emulator/simulator.py','emulator/simulator.html','tools/setup_simulator.py','emulator/rp2350_runner/Cargo.lock','build/picocart/romemu.elf','build/picocart-client.bin','build/fire-v2.apc']:
+        assert z.read(name)==(SITE/'source'/name).read_bytes()
+    assert not any('/target/' in n or '__pycache__' in n or n.endswith('.rom') for n in z.namelist())
+print('Fireplace release equality and portable ARM/Z80 simulator fixtures: PASS')

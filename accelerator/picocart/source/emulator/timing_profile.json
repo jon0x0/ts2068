@@ -1,0 +1,16 @@
+{
+  "description": "Approximate PicoCart/RP2350 calibration from user hardware photo, 2026-12-08; initial 128x96 scene used as workload reference. Not cycle accurate.",
+  "stage_ms": [
+    1168,
+    474,
+    60
+  ],
+  "reference_work": [
+    982229,
+    363053,
+    1082368
+  ],
+  "transfer_ms": 85,
+  "copy_tstates": 258038,
+  "cpu_hz": 3500000
+}
