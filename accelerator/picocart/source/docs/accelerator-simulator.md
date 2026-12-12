@@ -1,6 +1,6 @@
-# PicoCart ARM + TS2068 Simulator
+# ARM+TS2068 AI in-browser development emulator
 
-The accelerator includes a local simulator for developing and reviewing ABI-2 applications without a connected PicoCart. Its browser window displays the result of executing the deployed Cortex-M33 module and runtime compiler in picoem, followed by the actual generated Z80 drawing instructions in TSRun. A Python server connects the two workers and supplies the 256×192 ULA+ ECM image to a browser or an AI tool's browser window.
+The ARM+TS2068 AI in-browser development emulator is a local tool for developing and reviewing ABI-2 applications without a connected PicoCart. Its browser window displays the result of executing the deployed Cortex-M33 module and runtime compiler in picoem, followed by the actual generated Z80 drawing instructions in TSRun. A Python server connects the two workers and supplies the 256×192 ULA+ ECM image to a browser or an AI tool's browser window.
 
 | Component | Work performed |
 | --- | --- |

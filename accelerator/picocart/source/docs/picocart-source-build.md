@@ -105,6 +105,6 @@ Preserve `LICENSE`, `NOTICE.txt`, `firmware/picocart/LICENSE` and the third-part
 notices when redistributing. The MIT project license does not relicense
 original VU-3D, Timex ROMs or other third-party assets.
 
-## ARM + TS2068 simulator
+## ARM+TS2068 AI in-browser development emulator
 
 The source and separate simulator download include the combined picoem/TSRun harness, browser UI, setup script and reproducible runtime/module fixtures. See [the simulator guide](accelerator-simulator.md). Extract the simulator archive for a ready-to-build fixture set; Rust, Node, Python and pinned external emulator dependencies are separate from the firmware toolchain. `python3 emulator/simulator.py --fire` serves Fireplace Sim locally; it is distinct from the native C preview.

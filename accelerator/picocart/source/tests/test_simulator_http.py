@@ -26,7 +26,7 @@ def main():
       if process.poll() is not None or time.monotonic()>deadline:raise RuntimeError('Simulator did not start; see build/simulator-http-test.log')
       time.sleep(.1)
     assert config['fire']==fire
-    with urlopen(base,timeout=5) as response:assert b'PicoCart ARM + TS2068 Simulator' in response.read()
+    with urlopen(base,timeout=5) as response:assert b'ARM+TS2068 AI in-browser development emulator' in response.read()
     frames=[]
     for keys in (0,16 if fire else 2):
      request=Request(base+'/frame',json.dumps({'keys':keys,'quality':4}).encode(),{'Content-Type':'application/json'})

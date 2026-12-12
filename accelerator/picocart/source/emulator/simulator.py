@@ -42,7 +42,7 @@ def main():
   def log_message(self,*unused):pass
  try:
   server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
-  print(f'PicoCart ARM + TS2068 simulator: http://127.0.0.1:{args.port}',flush=True)
+  print(f'ARM+TS2068 AI in-browser development emulator: http://127.0.0.1:{args.port}',flush=True)
   server.serve_forever()
  finally:engine.close()
 

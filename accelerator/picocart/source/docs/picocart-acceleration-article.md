@@ -240,7 +240,7 @@ Speed and Scene. The selected label, value and bars hide after three seconds.
 Native joystick directions/fire provide the same operations. H applies to
 the cartridge client, not the ARM/Z80 browser simulator.
 
-## The ARM + TS2068 simulator
+## The ARM+TS2068 AI in-browser development emulator
 
 The accelerator also includes a downloadable local simulator. It executes the deployed Cortex-M33 application and shared PUSH compiler in picoem, then executes the generated drawing instructions in TSRun's Z80 core and checks the resulting HOME display bytes. A browser or AI tool's browser window shows the 256×192 ULA+ ECM output and accepts controls. The [simulator guide](accelerator-simulator.md) includes dependency setup, launch commands, custom APC use and the HTTP interface.
 
@@ -282,7 +282,7 @@ Reuse the published runtime, bridge and module tools where appropriate.
 Keep code, stack and HOME display memory safe through every DOCK mapping,
 and retain a working fallback. Use PUSH output and pipelining if they fit
 this application's output and buffer ownership.
-Use the PicoCart ARM + TS2068 simulator to execute the built APC on the
+Use the ARM+TS2068 AI in-browser development emulator to execute the built APC on the
 emulated Cortex-M33 and verify the generated drawing code in the Z80 core.
 Start its local server and open the preview in my browser or AI tool window;
 exercise controls, inspect the pixels and capture an example image.

@@ -4,24 +4,24 @@
     "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   },
   "article.md": {
-    "bytes": 47668,
-    "sha256": "59f2920b1e9ba5770a3a7940de1c9d804a9286b367cf0c64ec185bc6475b011e"
+    "bytes": 47705,
+    "sha256": "1a2449076c5a6972038620f9a0881a690e8dbd447b4e98a7669028a318dcc283"
   },
   "build.html": {
-    "bytes": 9397,
-    "sha256": "10a62013e37a9f291dbcd819906cfc26d3788d01477299cef1afbf17efb59d78"
+    "bytes": 9481,
+    "sha256": "8be17f3d4a4c26a8d9af740815ec1d2d2bbf3dbcc02baa208d6cbd6793ad8ac9"
   },
   "downloads/fireplace-sim-v0.9.zip": {
     "bytes": 60718,
     "sha256": "c342f2d87e4dd74ef293ebcb4a4906602e51cdccbcc7aec7b137c05eba258ed2"
   },
   "downloads/picocart-accelerator-source-v2.1.zip": {
-    "bytes": 4848995,
-    "sha256": "e2972e40c776e9f904927aa9065b84dc1ed21696e8919ed3c7a47a86556fe0b9"
+    "bytes": 4849046,
+    "sha256": "6390faafa7136e8bdca91880b720ceca9824f12dbdf75d28d924b55a2845475e"
   },
   "downloads/picocart-arm-ts2068-simulator-v0.1.zip": {
-    "bytes": 4850974,
-    "sha256": "19a2a2d7c1fdf61502c86703fd98dd72855f3589b77299c6bd82a765e3b7a1c5"
+    "bytes": 4851018,
+    "sha256": "f3daf589caf43101be394de69ce618d0d94d7c2f02daaa6ec98228925a3524bc"
   },
   "downloads/picocart-runtime-v2.1.uf2": {
     "bytes": 331776,
@@ -140,12 +140,12 @@
     "sha256": "79ebe311c65d362e9d28e8fd76d65743306c1ce6642d18a08f9d519fdb830336"
   },
   "fireplace.html": {
-    "bytes": 12258,
-    "sha256": "0c4385dc591423d3754195d1e6ee3cc397d1ae8cbed3aed3fe7653b78914e6c3"
+    "bytes": 12294,
+    "sha256": "415c6c9c3e7464a270e2bcf8b22b6fc49b9050ce31a7dc8f9d806ee01ffec75d"
   },
   "images/accelerator-simulator.png": {
-    "bytes": 62920,
-    "sha256": "01163bd16437e8432adf1eaed59c931802cc73f3819838ef6881886387e7d117"
+    "bytes": 58439,
+    "sha256": "76e46119ec6183dd9076473b48e2851b821139f16338a713f657c97763344cf9"
   },
   "images/fireplace-sim.png": {
     "bytes": 96663,
@@ -164,20 +164,20 @@
     "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
   },
   "index.html": {
-    "bytes": 60946,
-    "sha256": "47ec49077f34e86bcd4ab4669b028f21fe38d351c8c866de7297df75ac142245"
+    "bytes": 61101,
+    "sha256": "01ebdedb91f3d84278242f0aff2cb0cd726e4f6755f6c3c4fca2a031fc11c86e"
   },
   "programming.html": {
-    "bytes": 20873,
-    "sha256": "569c0f57a09fc9699c7a338a4e6d6ea3eb986fb362e3bdf8788be28e77469296"
+    "bytes": 20909,
+    "sha256": "b05cfe8b6ed334d8f2751451326c4140da851552ac1539a0b5e44f525a9a2aab"
   },
   "README.md": {
-    "bytes": 9126,
-    "sha256": "2c501b8f427db90d060928c5ce13480aeb8e66e3624b12c35ea27014e5a353f9"
+    "bytes": 9149,
+    "sha256": "a8ba12fce8f2a46bfb1ec11e84df8415f255548551b6dd77681bfdc7f96f216a"
   },
   "simulator.html": {
-    "bytes": 15476,
-    "sha256": "a0b4a9246c688ca49b483033bfd385e51af3ebaeecc1c537a3fcedf283929848"
+    "bytes": 15611,
+    "sha256": "896010a031b84ed5fe19d9e77121e82ea68fc546a6ba3a4a6b44df3181ab54f5"
   },
   "source/build/COPROC.DCK": {
     "bytes": 16393,
@@ -232,8 +232,8 @@
     "sha256": "7a2d9999bfe73bd17ff1e5f51077c871c48c68fad68bc3e76b77b2c6281a5a45"
   },
   "source/docs/accelerator-simulator.md": {
-    "bytes": 10486,
-    "sha256": "bb56581db4bc33000854a5c442c83090929cdf3fc8d020fa815391396112408b"
+    "bytes": 10523,
+    "sha256": "1215518b0b74be4dc56be079dadd12a933b29a8af11123d8bbdcf81d1da30738"
   },
   "source/docs/accelerator-v2.md": {
     "bytes": 5783,
@@ -272,12 +272,12 @@
     "sha256": "b000c6ef2889b3f0dfabf98d45aff7f86eb3b5ae805c78ac79169dbfef4518d2"
   },
   "source/docs/picocart-acceleration-article.md": {
-    "bytes": 47973,
-    "sha256": "fd62412f49717e03d039f2009d7dc677ab718b9673f0ea624f2b2d1519f45744"
+    "bytes": 48010,
+    "sha256": "fb5fcad4b2252b09359bcc0ddca874eadcf21b484c4f87f4a8d76d5448b40c07"
   },
   "source/docs/picocart-source-build.md": {
-    "bytes": 5792,
-    "sha256": "a67e54449cb8293fba1a1ddee3330278335b16a77487e38ff3a7e99e5dcaf5c4"
+    "bytes": 5815,
+    "sha256": "002124951a8742f43f0c43f7a9c79dd6c086784bca54edf52273bccba340f33f"
   },
   "source/docs/protocol.md": {
     "bytes": 5975,
@@ -336,12 +336,12 @@
     "sha256": "5a6617bc5c9e7865caf7dc53bcf7d66ee723789218ac91100eee78c72287181b"
   },
   "source/emulator/simulator.html": {
-    "bytes": 7701,
-    "sha256": "207cd5130b773e9da8d98180d1d337a5ef8b688c7f925ef7e4fa3431d9afa1d2"
+    "bytes": 7729,
+    "sha256": "be2066761f920df589f527ccd87a5ecad5526ee41a99879f7cd2fa5fa9c5aa04"
   },
   "source/emulator/simulator.py": {
-    "bytes": 2862,
-    "sha256": "8e38ac3d3b633ab7f306b61889668f8bc94d04e1568c1b67ded0392ac4d01f9b"
+    "bytes": 2876,
+    "sha256": "1e6611d551df26995291edf13356131f1d781a623ee2c802c3f3f4b2f962eb2c"
   },
   "source/emulator/timing.py": {
     "bytes": 1062,
@@ -628,8 +628,8 @@
     "sha256": "4baf58744c066e5b38d4d6f0ed365945329b45ee8b2d31c34b012318a5b56c25"
   },
   "source/README.md": {
-    "bytes": 5792,
-    "sha256": "a67e54449cb8293fba1a1ddee3330278335b16a77487e38ff3a7e99e5dcaf5c4"
+    "bytes": 5815,
+    "sha256": "002124951a8742f43f0c43f7a9c79dd6c086784bca54edf52273bccba340f33f"
   },
   "source/references/castle-fireplace-original.png": {
     "bytes": 3716273,
@@ -788,8 +788,8 @@
     "sha256": "847b969b701ca4c210966c3fcc1937e6910bda28f098d2c79bf9ba90b0963893"
   },
   "source/tests/test_simulator_http.py": {
-    "bytes": 2438,
-    "sha256": "174f852347f1634dce688ac6c2b53e4905b9f5d01d46a5753f6039b6c783e0ae"
+    "bytes": 2452,
+    "sha256": "eee8cb7eafd3884cb3db673ccc72d29d4001a98057b2d08a2c14e72c98feb09e"
   },
   "source/tests/test_timing_model.py": {
     "bytes": 593,
@@ -1252,8 +1252,8 @@
     "sha256": "28a5c79d1ba7c28b2880e0f1a639d15eda146cffbcc953fee4218f8fbb7e237a"
   },
   "source/tools/prepare_picocart_pages.py": {
-    "bytes": 25217,
-    "sha256": "3197f1bb4c1ba8980cefadaa946c517f326e0eeb74ed34ba39c7de6c0e03c6b4"
+    "bytes": 25356,
+    "sha256": "6eacccc7acc2a90ef59c4f53a104a721fcf35498fc7bffd96780ff76b38733f7"
   },
   "source/tools/preview.py": {
     "bytes": 459,
