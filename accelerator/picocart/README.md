@@ -34,6 +34,21 @@ Speed and Scene. The selected label, value and bars hide after three seconds.
 Native joystick directions/fire provide the same operations. H applies to
 the cartridge client, not the ARM/Z80 browser simulator.
 
+### Parameters
+
+| Parameter | Default | Range / options |
+| --- | --- | --- |
+| Draft | +0.50 | −2.00 to +2.00 |
+| Fuel | 1.00 | 0.00 to 2.00 |
+| Air / burn rate | 1.00 | 0.00 to 2.00 |
+| Turbulence | 4.00 | 0.00 to 8.00 |
+| Dynamics speed | 2.00× | 0.50× to 4.00× |
+| Scene | Standard | Standard → Original castle → Generated castle → Stone with snow → Festive |
+
+The bars follow this order. Q/A selects a parameter and O/P adjusts it;
+select Scene and tap O/P to cycle surrounds. Dynamics speed changes fire
+behavior rather than display fps; snow keeps its own timebase.
+
 SCENE cycles Standard -> Original-image castle -> Generated castle -> Stone fireplace with snow -> Festive -> Standard. Standard (decorations off) is the startup default. Tap P/O to cycle forward/backward; holding does not repeat.
 Stone has a textured gray surround and a wider snowy window. Festive has a
 fine-pixel garland, rounded mirrored stockings, a tree, gifts and a snow window.

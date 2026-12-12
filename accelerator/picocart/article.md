@@ -240,6 +240,21 @@ Speed and Scene. The selected label, value and bars hide after three seconds.
 Native joystick directions/fire provide the same operations. H applies to
 the cartridge client, not the ARM/Z80 browser simulator.
 
+### Parameters
+
+| Parameter | Default | Range / options |
+| --- | --- | --- |
+| Draft | +0.50 | −2.00 to +2.00 |
+| Fuel | 1.00 | 0.00 to 2.00 |
+| Air / burn rate | 1.00 | 0.00 to 2.00 |
+| Turbulence | 4.00 | 0.00 to 8.00 |
+| Dynamics speed | 2.00× | 0.50× to 4.00× |
+| Scene | Standard | Standard → Original castle → Generated castle → Stone with snow → Festive |
+
+The bars follow this order. Q/A selects a parameter and O/P adjusts it;
+select Scene and tap O/P to cycle surrounds. Dynamics speed changes fire
+behavior rather than display fps; snow keeps its own timebase.
+
 ## The ARM+TS2068 AI in-browser development emulator
 
 The accelerator also includes a downloadable local simulator. It executes the deployed Cortex-M33 application and shared PUSH compiler in picoem, then executes the generated drawing instructions in TSRun's Z80 core and checks the resulting HOME display bytes. A browser or AI tool's browser window shows the 256×192 ULA+ ECM output and accepts controls. The [simulator guide](accelerator-simulator.md) includes dependency setup, launch commands, custom APC use and the HTTP interface.
