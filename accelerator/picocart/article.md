@@ -222,6 +222,8 @@ Developers can start with the reusable graphics client and supply only a new nat
 
 Fireplace Sim v0.9 adds an original pixel-fire application to the same runtime. An 80×64 heat, fuel and velocity field drives native bitmap detail and a 64-entry ULA+ ECM palette. Draft, fuel, air, turbulence and dynamics speed are adjustable. Space stokes; the transient interface hides after adjustment. Scenes cycle from plain fire through the digitized original-photo castle, generated castle, stone with snow and festive decoration. Sound starts off; S cycles ember pops and crackle plus pops on the AY chip. The original-photo layer is stored in the DCK and uploaded through the shared input service; it retains a smooth pixel-level arch and straight jambs. Install both matching files; runtime v2.1 needs no reflash. See [Fireplace Sim controls and implementation](fireplace-sim.md).
 
+**v0.9 update, 12 December 2026:** the menu now explicitly clears its entire bitmap and colour strip when hidden, including the rightmost scene-name character. Replace both matching files or the TAP; no firmware update or version-number change.
+
 ### Fireplace Sim keyboard commands
 
 | Key | Command |

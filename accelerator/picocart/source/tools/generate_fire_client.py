@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def generate():
  s=(ROOT/'host/picocart_client.asm').read_text()
  s=s.replace('    call joystick_init','    call joystick_init\n    call fire_audio_init',1)
- s=s.replace('    call copy_frame','    call fire_photo_sync\n    call copy_frame\n    call fire_audio_frame',1)
+ s=s.replace('    call copy_frame','    call fire_photo_sync\n    call copy_frame\n    call fire_ui_frame\n    call fire_audio_frame',1)
  s=s.replace('no_boost:\n    call joystick_controls','''no_boost:
     ld bc,0fdfeh ; S toggles sound (module key bit 5)
     in a,(c)

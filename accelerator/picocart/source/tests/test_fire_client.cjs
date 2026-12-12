@@ -27,3 +27,12 @@ assert.equal(regs[9],0);
 run('fire_audio_restore');assert.deepEqual(Array.from(regs.slice(6,14)),Array.from(initial.slice(6,14)));
 heldS=true;assert.equal(run('controls').e&32,32);heldS=false;assert.equal(run('controls').e&32,0);
 console.log('Fire Z80 client: S key, silent default, synchronized one-shot pops, no replay, sound-off mute, AY/I/O restore and memory layout PASS');
+
+// Hidden overlay erases both planes across the full width, including column 31.
+ram[0x57fd]=1;run('fire_ui_frame');
+const screenOffset=(x,y)=>((y&192)<<5)|((y&7)<<8)|((y&56)<<2)|x;
+for(let y=175;y<192;y++)for(let x=0;x<32;x++)for(const base of [0x4000,0x6000])ram[base+screenOffset(x,y)]=0x55;
+ram[0x57fd]=0;run('fire_ui_frame');
+for(let y=175;y<192;y++)for(let x=0;x<32;x++)for(const base of [0x4000,0x6000])assert.equal(ram[base+screenOffset(x,y)],y>=176&&y<191?0:(base===0x4000&&y===191&&x===29?0:0x55),'Overlay bounds');
+ram[0x4000+screenOffset(31,182)]=0x42;run('fire_ui_frame');assert.equal(ram[0x4000+screenOffset(31,182)],0x42,'No repeated clear on steady hidden frames');
+console.log('Fire Z80 overlay: full-width bitmap/colour erase on hide, adjacent rows preserved, no steady-frame clearing PASS');

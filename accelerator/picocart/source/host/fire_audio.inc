@@ -1,6 +1,8 @@
 ; Fire-specific AY-3-8912 service. Channel C noise + one-shot decay envelope.
 ; Envelope terminates on the AY itself, including while PUSH drawing masks IRQs.
 fire_audio_init:
+    ld a,255
+    ld (fire_last_ui),a
     xor a
     ld (fire_last_pop),a
     ld a,0a7h
@@ -136,3 +138,43 @@ fire_restore_ay_loop:
 fire_last_pop: db 0
 fire_crackle_seed: db 0a7h
 fire_ay_saved: defs 8,0
+
+; Clear the entire HOME overlay on a visible-to-hidden transition. The ARM
+; reserves scanlines 176..190 as black when hidden. No steady-frame copy cost.
+fire_ui_frame:
+    ld a,(057fdh)
+    ld d,a
+    ld a,(fire_last_ui)
+    cp d
+    ret z
+    ld a,d
+    ld (fire_last_ui),a
+    or a
+    ret nz
+    ld hl,050c0h
+    ld d,8
+    call fire_ui_rows
+    ld hl,050e0h
+    ld d,7
+    call fire_ui_rows
+    ld hl,070c0h
+    ld d,8
+    call fire_ui_rows
+    ld hl,070e0h
+    ld d,7
+    jp fire_ui_rows
+fire_ui_rows:
+    ld b,32
+    xor a
+fire_ui_cell:
+    ld (hl),a
+    inc l
+    djnz fire_ui_cell
+    inc h
+    ld a,l
+    sub 32
+    ld l,a
+    dec d
+    jr nz,fire_ui_rows
+    ret
+fire_last_ui: db 255

@@ -416,6 +416,11 @@ static void render(ac_call *c){
   unsigned at=offset(xb,y);c->frame[at]=bits;c->frame[6144+at]=attr;
  }
  if(holiday)holiday_scene(c);
+ /* Own the complete overlay strip, including the rightmost scene glyph.
+  * The Z80 client also clears this strip once when visibility changes to off. */
+ for(unsigned y=176;y<191;y++)for(unsigned x=0;x<32;x++){
+  unsigned at=offset(x,y);c->frame[at]=0;c->frame[6144+at]=0;
+ }
  /* Six bars: draft, fuel, air, turbulence, speed, holiday. */
  float controls[6]={(draft+2)*.25f,feed*.5f,air*.5f,curl*.125f,(dynamics-.5f)/3.5f,holiday*.25f};
  if(ui_ms)for(unsigned j=0;j<6;j++)for(unsigned x=0;x<4;x++)for(unsigned y=184;y<189;y++){
@@ -433,6 +438,8 @@ static void render(ac_call *c){
  }
  /* Invisible metadata: both endpoints of these two cells are true black.
   * Fire-specific Z80 client reads it after drawing to synchronize AY pops. */
+ c->frame[offset(29,191)]=ui_ms?1:0;
+ c->frame[6144+offset(29,191)]=0;
  c->frame[offset(30,191)]=sound_on;c->frame[offset(31,191)]=(uint8_t)pop_sequence;
  c->frame[6144+offset(30,191)]=c->frame[6144+offset(31,191)]=0;
 }

@@ -3,6 +3,16 @@
 Pixel fire for TS2068, RP2350 PicoCart runtime v2.1 and compatible ULA+ ECM video.
 The fire simulation is original. The original-castle scene contains a digitization of the user-supplied photograph; the generated castle and other artwork are procedural.
 
+## v0.9 update — menu auto-hide fix (12 December 2026)
+
+The refreshed v0.9 files clear the complete menu strip, including the rightmost
+scene-name character, when it hides. The ARM module reserves all 32 columns of
+scanlines 176–190, and the Z80 client explicitly clears their bitmap and colour
+planes on the hide transition. Steady hidden frames do not repeat that clear.
+Replace both DCK and APC, or use the refreshed TAP. Runtime v2.1 needs no reflash.
+Native rendering and actual Z80 execution verify the clearing; confirmation on
+physical hardware is still pending. The release remains v0.9.
+
 ## Installation
 
 Copy Fireplace Sim.dck and Fireplace Sim.apc together to PICOCART and launch the DCK.
@@ -109,7 +119,7 @@ and white window palette avoids temporal colour-fit flicker.
 
 Absolute input packet: F1, draft (0-200, centre 100), fuel (0-200), air (0-200),
 turbulence (0-200), pause (0/1), scene (0 Standard / 1 Original / 2 Generated / 3 Stone / 4 Festive), speed percent low byte, optional high byte. The 9-byte form supports 50-400; the legacy 8-byte form remains accepted. Zero speed preserves the current speed. Key bits 0-4 retain the standard
-controls; bit 5 carries S. Invisible bitmap offsets 6142/6143 carry sound mode
+controls; bit 5 carries S. Invisible bitmap offset 6141 carries overlay visibility; offsets 6142/6143 carry sound mode
 and ember sequence, consumed by the Z80 only after drawing their frame.
 
 Tests cover deterministic replay, bounded numerical state, extreme controls,

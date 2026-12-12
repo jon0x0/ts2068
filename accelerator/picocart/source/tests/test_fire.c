@@ -25,6 +25,16 @@ int main(void){
  call.keys=0;run(1);call.keys=32;run(1);assert(sound_on==1&&sound_message&&ui_ms>0);run(4);assert(sound_on==1);
  call.keys=0;run(1);call.keys=32;run(1);assert(sound_on==2);call.keys=0;run(1);call.keys=32;run(1);assert(sound_on==0);call.keys=0;run(100);assert(ui_ms==0);
  call.keys=2;run(1);assert(ui_ms>0&&!sound_message);call.keys=0;run(100);assert(ui_ms==0);
+ /* Hide must erase every bitmap/attribute cell, including STANDARD's last D. */
+ for(unsigned scene=0;scene<5;scene++){
+  holiday=scene;scene_palette(&call);castle_dirty=1;paused=1;selected=5;
+  ui_ms=3000;sound_message=0;render(&call);assert(output[offset(29,191)]==1);
+  ui_ms=0;render(&call);assert(output[offset(29,191)]==0);
+  for(unsigned y=176;y<191;y++)for(unsigned x=0;x<32;x++){
+   unsigned at=offset(x,y);assert(output[at]==0&&output[6144+at]==0);
+  }
+ }
+ init();call.input_bytes=0;run(100);
  unsigned mixed=0;for(unsigned y=24;y<150;y++)for(unsigned x=4;x<28;x++){unsigned v=output[offset(x,y)];if(v!=0&&v!=255)mixed++;}assert(mixed>20);
  init();call.input_bytes=0;dynamics=.5f;run(60);unsigned slow=ticks;energy();
  init();call.input_bytes=0;dynamics=2;run(60);assert(ticks>slow*3);energy();assert(palette[8]==0);
