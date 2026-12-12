@@ -222,6 +222,24 @@ Developers can start with the reusable graphics client and supply only a new nat
 
 Fireplace Sim v0.9 adds an original pixel-fire application to the same runtime. An 80×64 heat, fuel and velocity field drives native bitmap detail and a 64-entry ULA+ ECM palette. Draft, fuel, air, turbulence and dynamics speed are adjustable. Space stokes; the transient interface hides after adjustment. Scenes cycle from plain fire through the digitized original-photo castle, generated castle, stone with snow and festive decoration. Sound starts off; S cycles ember pops and crackle plus pops on the AY chip. The original-photo layer is stored in the DCK and uploaded through the shared input service; it retains a smooth pixel-level arch and straight jambs. Install both matching files; runtime v2.1 needs no reflash. See [Fireplace Sim controls and implementation](fireplace-sim.md).
 
+### Fireplace Sim keyboard commands
+
+| Key | Command |
+| --- | --- |
+| Q | Select the previous parameter (wraps) |
+| A | Select the next parameter (wraps) |
+| O | Decrease the selected value, or choose the previous scene |
+| P | Increase the selected value, or choose the next scene |
+| Space | Stoke the fire and throw embers without revealing the controls |
+| S | Cycle Sound off → Ember pops → Crackle + pops → Off |
+| H | Exit the cartridge client and return to BASIC standby |
+
+Tap Q/A to choose a parameter. Hold O/P for numeric changes; tap and release
+O/P for each scene change. The six bars are Draft, Fuel, Air, Turbulence,
+Speed and Scene. The selected label, value and bars hide after three seconds.
+Native joystick directions/fire provide the same operations. H applies to
+the cartridge client, not the ARM/Z80 browser simulator.
+
 ## The ARM + TS2068 simulator
 
 The accelerator also includes a downloadable local simulator. It executes the deployed Cortex-M33 application and shared PUSH compiler in picoem, then executes the generated drawing instructions in TSRun's Z80 core and checks the resulting HOME display bytes. A browser or AI tool's browser window shows the 256×192 ULA+ ECM output and accepts controls. The [simulator guide](accelerator-simulator.md) includes dependency setup, launch commands, custom APC use and the HTTP interface.

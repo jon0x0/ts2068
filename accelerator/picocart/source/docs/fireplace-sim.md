@@ -12,12 +12,21 @@ Physical-board operation and sustained frame rate remain unverified.
 
 ## Controls
 
-Q selects the previous parameter; A selects the next (both wrap). O decreases
-the selected value or chooses the previous scene; P increases it or chooses
-the next scene. Hold O/P for numeric changes; tap and release for each scene. The six bars are draft, fuel, air,
-turbulence, speed and scene. Labels, values and bars hide after three seconds.
-Space stokes and throws embers without revealing the interface. H exits.
-Native joystick directions/fire provide the same operations.
+| Key | Command |
+| --- | --- |
+| Q | Select the previous parameter (wraps) |
+| A | Select the next parameter (wraps) |
+| O | Decrease the selected value, or choose the previous scene |
+| P | Increase the selected value, or choose the next scene |
+| Space | Stoke the fire and throw embers without revealing the controls |
+| S | Cycle Sound off → Ember pops → Crackle + pops → Off |
+| H | Exit the cartridge client and return to BASIC standby |
+
+Tap Q/A to choose a parameter. Hold O/P for numeric changes; tap and release
+O/P for each scene change. The six bars are Draft, Fuel, Air, Turbulence,
+Speed and Scene. The selected label, value and bars hide after three seconds.
+Native joystick directions/fire provide the same operations. H applies to
+the cartridge client, not the ARM/Z80 browser simulator.
 
 SCENE cycles Standard -> Original-image castle -> Generated castle -> Stone fireplace with snow -> Festive -> Standard. Standard (decorations off) is the startup default. Tap P/O to cycle forward/backward; holding does not repeat.
 Stone has a textured gray surround and a wider snowy window. Festive has a

@@ -15,6 +15,48 @@ physical bus contention and are not sustained board frame-rate measurements.
 See article.md, build.html, source/ and evidence/. Preserve all license notices.
 
 
+## Fireplace Sim keyboard commands
+
+
+| Key | Command |
+| --- | --- |
+| Q | Select the previous parameter (wraps) |
+| A | Select the next parameter (wraps) |
+| O | Decrease the selected value, or choose the previous scene |
+| P | Increase the selected value, or choose the next scene |
+| Space | Stoke the fire and throw embers without revealing the controls |
+| S | Cycle Sound off → Ember pops → Crackle + pops → Off |
+| H | Exit the cartridge client and return to BASIC standby |
+
+Tap Q/A to choose a parameter. Hold O/P for numeric changes; tap and release
+O/P for each scene change. The six bars are Draft, Fuel, Air, Turbulence,
+Speed and Scene. The selected label, value and bars hide after three seconds.
+Native joystick directions/fire provide the same operations. H applies to
+the cartridge client, not the ARM/Z80 browser simulator.
+
+SCENE cycles Standard -> Original-image castle -> Generated castle -> Stone fireplace with snow -> Festive -> Standard. Standard (decorations off) is the startup default. Tap P/O to cycle forward/backward; holding does not repeat.
+Stone has a textured gray surround and a wider snowy window. Festive has a
+fine-pixel garland, rounded mirrored stockings, a tree, gifts and a snow window.
+
+Defaults: draft +0.50, fuel 1.00, air 1.00, turbulence 4.00 and SPEED 2.00. SPEED ranges from 0.50 to 4.00. It changes the physical timestep and source timing,
+not display fps or the number of simulation steps. Snow keeps its own timebase.
+S cycles Sound off -> Ember pops -> Crackle + pops -> Off. Sound starts off.
+AY channel C supplies self-terminating noise-envelope pops; crackle adds a soft,
+irregular noise bed on B. AY registers and joystick I/O direction restore on exit.
+The border is black.
+
+The six bars are ordered Draft, Fuel, Air, Turbulence, Speed and Scene; the
+selected bar is marked. Draft starts selected. Values range from −2 to +2 for
+draft, 0–2 for fuel/air, 0–8 for turbulence and 0.5–4× for speed. Q/A selection
+and O/P adjustments reveal the label, current value and bars for three seconds.
+S shows the sound-mode message for about 2.5 seconds. Space does not reveal it.
+H is a cartridge-client exit, not a browser simulator command.
+
+For the combined ARM/Z80 simulator's browser buttons, arrow-key mappings,
+gamepad support and timing readouts, see [keyboard and browser interface](simulator.html#keyboard-and-browser-interface).
+
+
+
 # PicoCart accelerator source and build guide
 
 This source snapshot contains the generic ABI-2 runtime, PicoCart adapter,
