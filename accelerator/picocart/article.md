@@ -242,15 +242,14 @@ the cartridge client, not the ARM/Z80 browser simulator.
 
 ### Parameters
 
-| Parameter | Default | Range / options |
-| --- | --- | --- |
-| Draft | +0.50 | −2.00 to +2.00 |
-| Fuel | 1.00 | 0.00 to 2.00 |
-| Air / burn rate | 1.00 | 0.00 to 2.00 |
-| Turbulence | 4.00 | 0.00 to 8.00 |
-| Dynamics speed | 2.00× | 0.50× to 4.00× |
-| Scene | Standard | Standard → Original castle → Generated castle → Stone with snow → Festive |
-
+| Parameter | Range / options |
+| --- | --- |
+| Draft | −2.00 to +2.00 |
+| Fuel | 0.00 to 2.00 |
+| Air / burn rate | 0.00 to 2.00 |
+| Turbulence | 0.00 to 8.00 |
+| Dynamics speed | 0.50× to 4.00× |
+| Scene | Standard → Original castle → Generated castle → Stone with snow → Festive |
 The bars follow this order. Q/A selects a parameter and O/P adjusts it;
 select Scene and tap O/P to cycle surrounds. Dynamics speed changes fire
 behavior rather than display fps; snow keeps its own timebase.
