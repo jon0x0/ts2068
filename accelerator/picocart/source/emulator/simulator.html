@@ -6,7 +6,7 @@
 
 <p>Execution-cycle mode runs the deployed ARM firmware renderer/compiler and the actual Z80 drawing code. Timing comes from modeled RP2350 cycles at 150 MHz and Z80 T-states at 3.528 MHz, with pipeline overlap. No hardware-speed calibration is applied.</p>
 
-<button id="run">Start</button><select id="quality"><option value="4">20 fps target mesh — same display resolution</option><option value="3">Triangle mesh — original resolution</option><option value="1">Ray marcher — 128 × 96 samples</option><option value="2">Ray marcher — 64 × 48 samples</option></select><select id="timing"><option value="cycles">Execution-cycle model</option></select><span id="stats">Ready — execution-cycle mode</span><br>
+<button id="run">Start</button><select id="quality"><option value="4">Terrain Fast — full display resolution</option><option value="3">Terrain Detail — full display resolution</option><option value="1">Pattern — generic module example</option><option value="2">Terrain Fast — compatibility selector</option></select><select id="timing"><option value="cycles">Execution-cycle model</option></select><span id="stats">Ready — execution-cycle mode</span><br>
 
 <canvas width="256" height="192" id="screen"></canvas>
 

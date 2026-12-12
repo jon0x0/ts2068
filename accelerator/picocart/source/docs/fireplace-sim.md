@@ -12,7 +12,9 @@ Physical-board operation and sustained frame rate remain unverified.
 
 ## Controls
 
-Q/A select a parameter; O/P adjust it. The six bars are draft, fuel, air,
+Q selects the previous parameter; A selects the next (both wrap). O decreases
+the selected value or chooses the previous scene; P increases it or chooses
+the next scene. Hold O/P for numeric changes; tap and release for each scene. The six bars are draft, fuel, air,
 turbulence, speed and scene. Labels, values and bars hide after three seconds.
 Space stokes and throws embers without revealing the interface. H exits.
 Native joystick directions/fire provide the same operations.
@@ -28,6 +30,16 @@ AY channel C supplies self-terminating noise-envelope pops; crackle adds a soft,
 irregular noise bed on B. AY registers and joystick I/O direction restore on exit.
 The border is black.
 
+The six bars are ordered Draft, Fuel, Air, Turbulence, Speed and Scene; the
+selected bar is marked. Draft starts selected. Values range from −2 to +2 for
+draft, 0–2 for fuel/air, 0–8 for turbulence and 0.5–4× for speed. Q/A selection
+and O/P adjustments reveal the label, current value and bars for three seconds.
+S shows the sound-mode message for about 2.5 seconds. Space does not reveal it.
+H is a cartridge-client exit, not a browser simulator command.
+
+For the combined ARM/Z80 simulator's browser buttons, arrow-key mappings,
+gamepad support and timing readouts, see [keyboard and browser interface](accelerator-simulator.md#keyboard-and-browser-interface).
+
 ## Desktop preview
 
 Build with wsl bash tools/build_fire.sh. Fresh trees need the standard loader
@@ -37,6 +49,15 @@ Windows uses build/fire-preview.exe when available, otherwise a WSL helper.
 The preview runs the same C source and decodes actual ECM pixels. Its synthetic
 audio approximates the AY effects. Audio starts only after clicking Sound or S.
 Desktop timing does not predict RP2350 timing.
+
+The page provides Draft, Fuel, Air, Turbulence and Dynamics speed sliders;
+Scene cycles the five surrounds; Stoke / Space triggers an ember burst;
+Pause / Resume freezes or resumes the simulation; Sound / S cycles the three
+sound modes. Space and S are the desktop keyboard shortcuts. Q/A/O/P and
+arrow keys are not connected on this page; use its sliders and buttons instead.
+The page controls stay visible while the in-picture overlay hides. The combined
+ARM/Z80 simulator on port 8069 uses the cartridge-style keys and bars, plus
+Start / Stop, and does not synthesize AY sound.
 
 ## Rendering and simulation
 

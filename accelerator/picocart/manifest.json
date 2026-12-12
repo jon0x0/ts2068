@@ -4,24 +4,24 @@
     "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   },
   "article.md": {
-    "bytes": 44910,
-    "sha256": "2241d182228343b379b55ce854d9d1c5682b49f84ef6c621fceff6d4ae7322c7"
+    "bytes": 46818,
+    "sha256": "f8b9d32dbae1a03d2f419573f1d4b462cad17b101af13fc171db4b5cb267f300"
   },
   "build.html": {
     "bytes": 9397,
     "sha256": "10a62013e37a9f291dbcd819906cfc26d3788d01477299cef1afbf17efb59d78"
   },
   "downloads/fireplace-sim-v0.9.zip": {
-    "bytes": 60012,
-    "sha256": "2d1a3358f195f17891f60a3232ba7b58430d7a5d1f5015efac69453e611cb484"
+    "bytes": 60612,
+    "sha256": "8f6f3cd873d23079e57ba5d426f0a37716a54834d50fda11adb6d274d9085158"
   },
   "downloads/picocart-accelerator-source-v2.1.zip": {
-    "bytes": 4845284,
-    "sha256": "6518474e55c11f53ecf30f9ac3572d6a171723b9e89ad2c6b78f8e10d70e9158"
+    "bytes": 4848463,
+    "sha256": "1e5c352b4772f95cb686496ee1bea7d649643f61e717995f28f31c5bdd51a553"
   },
   "downloads/picocart-arm-ts2068-simulator-v0.1.zip": {
-    "bytes": 4845382,
-    "sha256": "4e1d1a110e9d513f46c280a8aab336cff6d1e31c687e4e79d05dc9ae53384f27"
+    "bytes": 4850443,
+    "sha256": "9d8327a093088a41e787e9c54ae097602ae9446857afd0d8d484009e772ae134"
   },
   "downloads/picocart-runtime-v2.1.uf2": {
     "bytes": 331776,
@@ -140,8 +140,8 @@
     "sha256": "79ebe311c65d362e9d28e8fd76d65743306c1ce6642d18a08f9d519fdb830336"
   },
   "fireplace.html": {
-    "bytes": 10214,
-    "sha256": "78b252511faecf404faab61ce5d3a2c79ee20706f0b57d4af6f7cba181d662ac"
+    "bytes": 11687,
+    "sha256": "a1b3ac905a0629416a9625d496ad94857c03f948947212e1530357829484875a"
   },
   "images/accelerator-simulator.png": {
     "bytes": 62920,
@@ -164,8 +164,8 @@
     "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
   },
   "index.html": {
-    "bytes": 57424,
-    "sha256": "dad56e8b8a5426b50be41d2d8973c88d1d6549d8bb68ba1f7c429f7097dd3934"
+    "bytes": 59570,
+    "sha256": "6b93d253d4999b5153e0033a86ccc04beff618ac5d1e97609c661fe38fb33ff6"
   },
   "programming.html": {
     "bytes": 20873,
@@ -176,8 +176,8 @@
     "sha256": "f62f913efc915e0756f1225adf616f19a6d6a17d96331afbe73b43668c824cc5"
   },
   "simulator.html": {
-    "bytes": 9185,
-    "sha256": "fd2564a1c416ea020577d7c189f55e3706fd30bb0cc42ac964c0b511433fbe54"
+    "bytes": 15476,
+    "sha256": "a0b4a9246c688ca49b483033bfd385e51af3ebaeecc1c537a3fcedf283929848"
   },
   "source/build/COPROC.DCK": {
     "bytes": 16393,
@@ -232,8 +232,8 @@
     "sha256": "7a2d9999bfe73bd17ff1e5f51077c871c48c68fad68bc3e76b77b2c6281a5a45"
   },
   "source/docs/accelerator-simulator.md": {
-    "bytes": 5601,
-    "sha256": "4adc508e2f2a4388b7eff1db6939b9d22f0cd98715ee5b63d5678e219c39e7bc"
+    "bytes": 10486,
+    "sha256": "bb56581db4bc33000854a5c442c83090929cdf3fc8d020fa815391396112408b"
   },
   "source/docs/accelerator-v2.md": {
     "bytes": 5783,
@@ -260,8 +260,8 @@
     "sha256": "73f6a5bc5b2f0aac734f352666bca22ce1b93124c09ec9e74572a53eae4cfcd2"
   },
   "source/docs/fireplace-sim.md": {
-    "bytes": 7385,
-    "sha256": "d0d932272ebeaa117b243e538e0636335876b3bd519e318d0eb24c8efe0610d3"
+    "bytes": 8739,
+    "sha256": "33ac908218e14e0b5c55a38e8d3903855a033028b4bf344eb4efe117cd61f13a"
   },
   "source/docs/full-resolution-diagnostic.txt": {
     "bytes": 1597,
@@ -272,8 +272,8 @@
     "sha256": "b000c6ef2889b3f0dfabf98d45aff7f86eb3b5ae805c78ac79169dbfef4518d2"
   },
   "source/docs/picocart-acceleration-article.md": {
-    "bytes": 45181,
-    "sha256": "6630ccf16658a480829f5155ceab4017ab36c8c262c0b4b6d10631e2c9f4ccc8"
+    "bytes": 47105,
+    "sha256": "7f37d1a21d0119eeefbdbdf7936e251f71ebfdb87f1b291638b2ccea75067646"
   },
   "source/docs/picocart-source-build.md": {
     "bytes": 5792,
@@ -336,8 +336,8 @@
     "sha256": "5a6617bc5c9e7865caf7dc53bcf7d66ee723789218ac91100eee78c72287181b"
   },
   "source/emulator/simulator.html": {
-    "bytes": 7694,
-    "sha256": "7411ecb3be541c671f06cf14bb2f3a13228b17287338ba9f079e18daa8482592"
+    "bytes": 7701,
+    "sha256": "207cd5130b773e9da8d98180d1d337a5ef8b688c7f925ef7e4fa3431d9afa1d2"
   },
   "source/emulator/simulator.py": {
     "bytes": 2862,
@@ -1252,8 +1252,8 @@
     "sha256": "28a5c79d1ba7c28b2880e0f1a639d15eda146cffbcc953fee4218f8fbb7e237a"
   },
   "source/tools/prepare_picocart_pages.py": {
-    "bytes": 24669,
-    "sha256": "440dc740ed929eacbfe5775d8d8291562d1154a1292e8ccf6c348a2f2b19eb78"
+    "bytes": 24734,
+    "sha256": "03f35960e629c45775c97c2105244bc895a435d6302b300178bea353e8d86e05"
   },
   "source/tools/preview.py": {
     "bytes": 459,

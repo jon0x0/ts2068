@@ -33,6 +33,68 @@ python emulator/simulator.py --wsl --fire --node "C:\path\to\node.exe"
 
 The server binds only to localhost. The browser must connect to that running server: GitHub Pages hosts downloads and documentation, not the native ARM worker. An AI tool can open the same local URL, operate the controls and capture screenshots. No Remote Desktop service is required.
 
+## Keyboard and browser interface
+
+Click **Start** before using the keyboard. Letter commands work in either case. **Stop** stops new frame requests and clears keyboard input; Start resumes the existing simulation. Switching away from the window releases keyboard input. There is no reset button: restart the local server for a fresh simulation. H-to-BASIC belongs to the cartridge client and is not a command in this browser harness.
+
+### Fireplace Sim keyboard
+
+| Key | Action |
+| --- | --- |
+| Q | Select the previous parameter; wraps from Draft to Scene |
+| A | Select the next parameter; wraps from Scene to Draft |
+| O / Left Arrow | Decrease the selected value; select the previous scene |
+| P / Right Arrow | Increase the selected value; select the next scene |
+| Up Arrow | Same as A: select the next parameter |
+| Down Arrow | Same as Q: select the previous parameter |
+| Space | Stoke the fire and throw embers, without showing the parameter interface |
+| S | Cycle Sound off → Ember pops → Crackle + pops → Off; browser cycle mode shows the state but produces no AY audio |
+
+Tap and release Q/A for each selection. Hold O/P to adjust numeric values continuously; scene and sound changes occur once per press. Arrow directions follow the shared joystick bit mapping, which is why Up selects the next parameter. The selected parameter starts at Draft.
+
+| Parameter, in bar order | Default | Range or choices |
+| --- | --- | --- |
+| Draft | +0.50 | −2.00 to +2.00 |
+| Fuel | 1.00 | 0.00 to 2.00 |
+| Air / burn rate | 1.00 | 0.00 to 2.00 |
+| Turbulence | 4.00 | 0.00 to 8.00 |
+| Dynamics speed | 2.00× | 0.50× to 4.00×; changes simulation dynamics rather than display fps |
+| Scene | Standard | Standard → Original castle → Generated castle → Stone with snow → Festive → Standard |
+
+The in-picture overlay shows the selected label/value and six bars, with the selected bar marked. Parameter controls reveal it for three seconds of simulation time after the last adjustment. S displays the sound-mode message for about 2.5 seconds. Space leaves the interface hidden. Snow has its own timebase, independent of the fire-speed setting.
+
+### Terrain Flight keyboard
+
+| Key | Action |
+| --- | --- |
+| O / Left Arrow | Bank and turn left |
+| P / Right Arrow | Bank and turn right |
+| Q / Down Arrow | Pitch up / climb |
+| A / Up Arrow | Pitch down / descend |
+| Space | Add throttle while held; releasing lets speed decrease |
+
+A connected browser gamepad also supplies shared joystick input: left/right banks or adjusts, stick/D-pad up sends the same bit as Up Arrow, down sends Down Arrow, and buttons 0–7 stoke or add throttle. The first connected pad is used; browser/gamepad mappings may vary. A held pad control is read again when Start resumes.
+
+### Visible browser controls
+
+| Control or readout | Purpose |
+| --- | --- |
+| Start / Stop | Run or stop frame requests; this is the browser harness pause control |
+| Module selector | Without `--module` or `--fire`: Terrain Fast (default, value 4), Terrain Detail (3), Pattern (1), or Terrain Fast compatibility selector (2). A change reloads the module when the next frame is requested. Hidden for `--fire`; with a custom APC the file remains fixed |
+| Execution-cycle model | The simulator's only timing mode; native desktop preview is a separate application |
+| Loaded | Identifies the configured APC, or Terrain Flight when using the stock selector |
+| RP / compile / Z80 | Modeled ARM rendering, PUSH compilation and Z80 drawing time in milliseconds |
+| Modeled fps / host fps | Estimated pipeline throughput versus how quickly the host actually presents frames |
+| Pixel display | The 256×192 ECM bitmap and attributes decoded through the 64-entry ULA+ palette |
+
+This simulator does not offer the desktop preview's sliders, scene button or audio synthesis. In its Fire mode, use the keyboard and in-picture bars. There is no browser H exit or separate module-reset key.
+
+### Fireplace desktop preview and cartridge interface
+
+The separate preview on port **8070** has five sliders (Draft, Fuel, Air, Turbulence and Dynamics speed), a **Scene** cycle button, **Stoke**, **Pause / Resume**, and **Sound**. Space stokes and S cycles sound; Q/A/O/P and arrow-key controls are not wired into that desktop page. Its sound uses a WebAudio approximation activated by a user click or key. Its displayed simulation time and desktop updates/s are not ARM timings. The sliders and buttons remain on the webpage even when the simulated in-picture overlay hides.
+
+On the actual Fireplace Sim cartridge, use **Q/A**, **O/P**, **Space** and **S** as above, or a native TS2068 joystick. **H** leaves the cartridge client and returns to BASIC standby. AY sound is available there; sound defaults off. The browser Start/Stop buttons and desktop Pause button are host controls, not extra cartridge keyboard commands.
+
 ## Use your own module
 
 ```sh

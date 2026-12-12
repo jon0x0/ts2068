@@ -230,6 +230,20 @@ Run `python3 tools/setup_simulator.py`, `bash tools/build_cycle_runner.sh`, then
 
 This is an accelerator/display integration harness, not complete board or TS2068 ROM emulation. It models ARM instruction cycles and Z80 T-states with pipeline overlap, while omitting full physical contention and peripheral servicing. Host fps and modeled fps are reported separately. Cartridge boot, custom Z80 upload protocols and AY register behavior have separate integration tests; the browser does not synthesize AY audio. The fast Fireplace Sim desktop C preview on port 8070 is a separate visual-iteration tool, not ARM execution or a hardware benchmark.
 
+### Keyboard commands and simulator interface
+
+Click Start in the local simulator to enable controls; Stop pauses frame requests, and Start resumes the existing simulation. The display shows the 256×192 ULA+ ECM result. The timing line separates ARM rendering, PUSH compilation, Z80 drawing, modeled fps and host display fps. The stock module selector chooses Terrain Fast, Terrain Detail or Pattern; Fire mode hides that selector.
+
+| Application | Keys and actions |
+| --- | --- |
+| Fireplace Sim | Q previous parameter, A next; O/P decrease/increase; Space stoke; S cycle Off → Ember pops → Crackle + pops. Select Scene (the sixth bar) and tap O/P to cycle surrounds |
+| Terrain Flight | O/P or Left/Right bank and turn; Q or Down pitches up, A or Up pitches down; Space adds throttle |
+| Fire arrow aliases | Left/Right decrease/increase; Up selects the next parameter (A), Down the previous (Q), following the shared joystick mapping |
+
+Fire's six bars are Draft, Fuel, Air, Turbulence, Speed and Scene. The selected label, value and bars hide after three seconds without adjustment; Space stokes without revealing them. Sound starts off, and S briefly shows the chosen sound mode. The ARM/Z80 browser reports sound state but does not synthesize AY audio. H returns to BASIC on the actual cartridge, not in this function-level browser. The separate desktop C preview instead provides sliders, Scene, Stoke, Pause/Resume and Sound buttons, with Space/S shortcuts and approximate audio.
+
+The [complete keyboard and interface reference](accelerator-simulator.md#keyboard-and-browser-interface) includes parameter ranges/defaults, gamepad support, selector values, timing readouts and the differences between the simulator, desktop preview and cartridge.
+
 ## Want to add acceleration to your program?
 
 Point your AI tool at the [TS2068 accelerator-development skill](https://github.com/jon0x0/AISkill_TS2068/tree/main/skills/ts2068-accelerator-development) in the [TS2068 AI Skill Library](https://github.com/jon0x0/AISkill_TS2068). Ask it to read `SKILL.md` and the bundled programming-interface reference, or install/copy that complete skill directory if your tool supports skills. The skill covers the module ABI, Z80 mailbox, memory ownership, output formats and build workflow. The [human-readable programming guide](writing-accelerator-modules.md) is available alongside it.
@@ -254,6 +268,8 @@ Use the PicoCart ARM + TS2068 simulator to execute the built APC on the
 emulated Cortex-M33 and verify the generated drawing code in the Z80 core.
 Start its local server and open the preview in my browser or AI tool window;
 exercise controls, inspect the pixels and capture an example image.
+Document the available keys, buttons, parameter ranges and timing readouts;
+identify which controls belong to the simulator, preview or cartridge.
 Validate any custom client, cartridge boot and audio paths separately.
 Report modeled ARM/compile/Z80 timings and host fps separately, and
 distinguish execution-model estimates from physical measurements. Deliver source, build instructions
