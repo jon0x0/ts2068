@@ -40,8 +40,9 @@ For the two examples, download:
   — rename `C64614_Omega_Race-8000.bin` to **`OMEGA.BIN`**. This 8192-byte
   standard C64 cartridge matches our local `omegarce.bin`; its header uses
   a supported mapping. No BIN-to-CRT conversion is needed.
+  Source: [Zimmers C64 cartridge archive — browse the collection](https://www.zimmers.net/anonftp/pub/cbm/firmware/misc/c64carts/).
 - **[Commodore Christmas demo D64](https://archive.org/download/sxchristmasdemo/sxchristmasdemo.d64)**
-  ([archive page](https://archive.org/details/sxchristmasdemo)) — keep the name
+  ([Internet Archive source page](https://archive.org/details/sxchristmasdemo)) — keep the name
   **`sxchristmasdemo.d64`**. This is the exact 174,848-byte disk we tested.
 
 ROMs and these third-party examples are external downloads, not bundled in

@@ -18,6 +18,10 @@ instruction model, not on a physical board. Software compatibility varies.
 
 ## Downloads
 
+Example software comes from the [Zimmers C64 cartridge archive](https://www.zimmers.net/anonftp/pub/cbm/firmware/misc/c64carts/)
+(Omega Race) and the [Internet Archive Christmas demo entry](https://archive.org/details/sxchristmasdemo).
+The [Quickstart](quickstart.html#1-download-the-files) links the exact files and explains how to install them.
+
 - [C64Emu2068 experimental package and source](downloads/C64Emu2068-experimental.zip):
   matching C64, C64AY and C64V7 cartridge pairs, shared runtime, original
   AYTEST program, source, build scripts and component licenses.
