@@ -227,6 +227,30 @@ Use directory mode for SAVE. Existing host files are not overwritten; D64
 writes are not supported. KERNAL LOAD/VERIFY/SAVE is accelerated through
 PicoCart storage, without emulating original 1541 transfer delays.
 
+### Try the Commodore Christmas demo
+
+[Download the Commodore SX-64 Christmas demo disk](https://archive.org/download/sxchristmasdemo/sxchristmasdemo.d64)
+([Internet Archive page](https://archive.org/details/sxchristmasdemo)). This is
+the **same disk image we tested**, verified byte-for-byte against our local
+`sxchristmasdemo.d64` (174,848 bytes; SHA-256
+`121769c90941cee83eb1f606dc0cdf1d7dfc668388e92da5d50e2f030d90305c`).
+
+Copy it to **`/C64/sxchristmasdemo.d64` on PICOCART**. Safely eject the drive
+from the PC, start C64, open the media menu with both shifts + D, and select
+the disk with 6/7 and Enter. At BASIC READY, type:
+
+```basic
+LOAD "*",8,1
+RUN
+```
+
+Follow the demo's prompts; continuous play was exercised in the regression
+test. Its loader chains several files, so keep this D64 mounted. The emulator
+tests reach the seasonal greeting and the PRESS ANY KEY TO START prompt;
+the subsequent blank/snow animation is part of the demo, not continuing disk
+loading. See [LOAD compatibility notes](source/docs/LOAD_COMPATIBILITY.md).
+The disk is an external download and is not bundled with the emulator.
+
 ## Video system and display limitations
 
 The emulated VIC produces a **320×200** active picture. Frodo renders it on
