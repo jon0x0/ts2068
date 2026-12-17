@@ -1,0 +1,32 @@
+{
+  "downloads": {
+    "downloads/C64Emu2068-experimental.zip": "715fb226def8f39f544d190dd2245d4b4dca6e3077cb3eee49355d15044b23c7",
+    "downloads/PicoCart_IO_PUSH_2.7.1_USB_Reload_Experimental.uf2": "4c42a6e3abeeec7b3dcf902f73601e074be7a2c7acb0a91104839c5697630718",
+    "downloads/PicoCart-USB-Reload-Fix.zip": "8b9a172cd29b99995735fcc2a0cd7f389a3ee51693343ffcb4d02b1b3179f8d7"
+  },
+  "binary_hashes": {
+    "core_image": 47104,
+    "core_memory": 211696,
+    "core_raw": 49056,
+    "compressed": 35278,
+    "encoding": "LZ4, two byte planes",
+    "core_entry": 1,
+    "core_relocations": 478,
+    "core_elf_sha256": "bc0f86f99e80e64dd121a3736f4a9915c17b367e35930640316bc1bfcf289d51",
+    "module_memory": 212704,
+    "arena_free": 288,
+    "C64.DCK": {
+      "bytes": 65545,
+      "sha256": "a054a577f7bebdc8876a9b29c45fd8d7f5e3c04feb94198c78fd85a7cdd7852d"
+    },
+    "C64.APC": {
+      "bytes": 1076,
+      "sha256": "29e7cf3fe987c3b84a8c7ae986ca3a3a80714fc085fd7e70325b7791e464b142"
+    },
+    "C64CORE.DAT": {
+      "bytes": 35278,
+      "sha256": "e20182c7456a67c60b99f26b6b0c76b014748aba0b698985f4770e0fa8c4936b"
+    }
+  },
+  "validation": "See source/docs/VALIDATION.md. Model results are not physical-board measurements."
+}

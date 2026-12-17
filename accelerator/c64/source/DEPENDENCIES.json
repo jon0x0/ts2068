@@ -1,0 +1,16 @@
+{
+  "frank-c64": {
+    "url": "https://github.com/rh1tech/frank-c64",
+    "revision": "6ac2537a5864a74cb16d1efd455e163aff1c2151",
+    "license": "GPL-2.0-or-later"
+  },
+  "chips": {
+    "url": "https://github.com/floooh/chips",
+    "revision": "7ef8776f637a6424ac615da64de6b968b06de791",
+    "license": "zlib/libpng",
+    "use": "keyboard utility only"
+  },
+  "research_only": {
+    "PicoVideo": "fe66d3544ef21c3e644339e4d798a5338a121e80"
+  }
+}

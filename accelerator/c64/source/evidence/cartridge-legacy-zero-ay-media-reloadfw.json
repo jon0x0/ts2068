@@ -1,0 +1,53 @@
+{
+  "profile": "legacy-zero",
+  "frames": 14,
+  "exchanges": 587,
+  "screenWrites": 156712,
+  "pixelWrites": 0,
+  "sampleWrites": 14,
+  "visited": [
+    7
+  ],
+  "armCycles": "90159118",
+  "z80Tstates": 6657379,
+  "modeledSeconds": 1.8870121882086168,
+  "guestSeconds": 0.25935399006138554,
+  "emulationSeconds": 1.7573013038548753,
+  "realtimeRatio": 0.14758652343366382,
+  "steady": {
+    "guestSeconds": 0.17955276235019,
+    "modeledSeconds": 1.03321768707483
+  },
+  "timing": "Concurrent ARM 150 MHz / Z80 3.528 MHz; delayed mailbox publication; excludes electrical bus contention",
+  "artifacts": {
+    "C64AY.DCK": "7ff36106cd741cf84b03253bbf4702e67de433c654d8fd975c17cae8344dc9e1",
+    "C64AY.APC": "29e7cf3fe987c3b84a8c7ae986ca3a3a80714fc085fd7e70325b7791e464b142",
+    "C64CORE.DAT": "e20182c7456a67c60b99f26b6b0c76b014748aba0b698985f4770e0fa8c4936b"
+  },
+  "costs": {
+    "mailbox-0": 1049,
+    "mailbox-12": 111132,
+    "app-1": 1626269,
+    "app-22": 25713833,
+    "app-23": 2368938,
+    "app-26": 3914675,
+    "app-9": 44501,
+    "app-4": 25352804,
+    "mailbox-28": 510,
+    "app-19-shape17": 20707551,
+    "mailbox-26": 1145112,
+    "mailbox-27": 51168,
+    "app-20": 3900955,
+    "app-21": 468884,
+    "app-19-shape25": 38649,
+    "app-24": 782939,
+    "app-0": 784700,
+    "app-27": 3143068,
+    "app-30": 1804,
+    "mailbox-8": 577
+  },
+  "firmware": {
+    "elf": "4f0e8e36a268369b3824dfade980a2d8296bdafda29a369f6517e82313a0f469",
+    "bin": "97f8f35479d4a2a788c147f236cc89ba3abcb6ddfc9109b23cbc4d8e47113908"
+  }
+}

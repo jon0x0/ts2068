@@ -226,3 +226,15 @@ ARM/Z80 evidence bound to the exact artifacts, and label model results separatel
 from physical QL/TS2068 measurements. Current source and build notes take precedence
 over the archived experiment notes in the source tree. Regenerate the root hub
 with scripts/build_site.py after changing its accelerator card.
+
+## C64 emulator / PicoCart
+
+Published under `accelerator/c64/`. Development remains in C64Emu2068. Run
+`python tools/release.py`, then `python tools/publish_c64.py --hub PATH`
+(with Markdown 3.9), and regenerate the hub with `scripts/build_site.py`.
+The public article is `docs/C64_PUBLIC_GUIDE.md`. The release allowlist owns
+the source snapshot; never copy private ROMs, games, FAT fixtures or the
+whole development tree. Keep DCK/APC/C64CORE.DAT matched, regenerate checksums,
+and distinguish historical model benchmarks from hardware measurements.
+Menu selection is 6/7 and Enter; ROMs/media go directly in PICOCART /C64,
+while boot DCK/APC pairs go at the drive root.

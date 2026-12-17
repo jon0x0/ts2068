@@ -1,0 +1,551 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="C64 on TS2068 and PicoCart: downloads, ROM paths, keyboard, media menu, video and performance."><title>C64 emulator · TS2068 + PicoCart</title><style>body{margin:0;background:#10151c;color:#e7edf5;font:17px/1.65 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:28px 24px 70px}a{color:#8ed8ff}h1,h2,h3{line-height:1.2;scroll-margin-top:24px}
+h1{font-size:clamp(2rem,5vw,3.2rem)}h2{margin-top:2.3em;padding-top:.6em;border-top:1px solid #35414e}
+table{display:block;overflow:auto;border-collapse:collapse;width:100%;margin:1.3em 0}th,td{border:1px solid #45515f;padding:10px 14px;text-align:left}
+th{background:#263644}tr:nth-child(even){background:#19222c}pre{overflow:auto;background:#080c12;padding:18px;border-radius:8px}
+code{font-size:.92em}strong{color:#fff}@media(max-width:600px){main{padding:18px 14px}th,td{padding:8px;font-size:15px}}</style></head><body><main><h1 id="commodore-64-on-the-ts2068-picocart-accelerator">Commodore 64 on the TS2068 + PicoCart accelerator</h1>
+<p>C64Emu2068 runs a PAL Commodore 64 environment on a Timex Sinclair 2068 with
+an RP2350 PicoCart accelerator. The ARM runs the FRANK/Frodo 6510, VIC-II,
+CIA and SID emulation; the Timex supplies keyboard, joysticks, display writes
+and AY sound. Boot to C64 BASIC, load PRGs or D64 disks, or insert supported
+CRT/BIN cartridges through the media menu.</p>
+<p>This is experimental software. Performance below is measured in an ARM/Z80
+instruction model, not on a physical board. Software compatibility varies.</p>
+<p><a href="https://github.com/jon0x0/ts2068/tree/main/accelerator/c64">Project and source</a>
+· <a href="../picocart/">PicoCart accelerator</a>
+· <a href="../ql/">QL emulator</a>
+· <a href="../../">2068 projects</a></p>
+<h2 id="downloads">Downloads</h2>
+<ul>
+<li><a href="downloads/C64Emu2068-experimental.zip">C64Emu2068 experimental package and source</a>:
+  matching C64, C64AY and C64V7 cartridge pairs, shared runtime, original
+  AYTEST program, source, build scripts and component licenses.</li>
+<li><a href="downloads/PicoCart_IO_PUSH_2.7.1_USB_Reload_Experimental.uf2">PicoCart 2.7.1 USB-reload firmware</a>
+  and <a href="downloads/PicoCart-USB-Reload-Fix.zip">firmware source/fix package</a>.</li>
+<li><a href="SHA256SUMS.txt">Download SHA-256 checksums</a>.</li>
+<li><a href="https://github.com/jon0x0/ts2068/tree/main/accelerator/c64/source">Browse emulator source</a>,
+  <a href="source/README.md#build">build instructions</a> and <a href="source/docs/VALIDATION.md">validation history</a>.</li>
+</ul>
+<p>No C64 ROMs or commercial games are included. The linked emulator is GPL v2
+or later; component notices and upstream source are included.</p>
+<h2 id="installation-paths-on-the-picocart-drive">Installation: paths on the PICOCART drive</h2>
+<p>You need a TS2068 and RP2350 PicoCart with experimental <strong>v2.7 or later
+STORAGE and module-owned PUSH services</strong>. The supplied 2.7.1 build fixes
+stale cartridge selection after ordinary USB overwrites. The older general
+accelerator v2.1 download is not sufficient. PicoVideo is optional; mode 7
+is the preferred colour display when supported. Native Timex modes are available.</p>
+<ol>
+<li>Extract the emulator ZIP on your PC.</li>
+<li>Copy <strong>C64.DCK and C64.APC to the root of the PICOCART drive</strong>, side by side.
+   Copy the supplied <strong>C64 folder to that same root</strong>, giving
+   <code>/C64/C64CORE.DAT</code> and <code>/C64/AYTEST.PRG</code>.</li>
+<li>Add the three ROM files below to <strong>that C64 folder on PICOCART</strong>.</li>
+<li>Put your <code>.PRG</code>, <code>.D64</code>, <code>.CRT</code> and supported <code>.BIN</code> images <strong>directly in
+   <code>/C64</code> on PICOCART</strong>. Use ASCII filenames. Subfolders are not scanned.
+   C64 cartridge BINs belong here, not beside the TS2068 boot cartridges.</li>
+<li>Safely eject the PICOCART volume from the PC, then select C64 from the
+   PicoCart cartridge menu. It boots straight into C64 BASIC, with <code>/C64</code>
+   directory mode selected as device 8. The emulator cannot take storage
+   ownership while the PC owns the filesystem.</li>
+</ol>
+<p>For example, if Windows assigns PICOCART drive <strong>F:</strong> (your letter may differ):</p>
+<pre><code class="language-text">F:\                         PICOCART drive root
+  C64.DCK                   TS2068 client cartridge
+  C64.APC                   matching ARM bootstrap
+  C64AY.DCK                 optional AY-startup client
+  C64AY.APC                 matching bootstrap
+  C64V7.DCK                 optional forced-mode-7 diagnostic client
+  C64V7.APC                 matching bootstrap
+  C64\
+    C64CORE.DAT             REQUIRED emulator runtime from the same ZIP
+    BASIC.ROM               8192 bytes, supplied separately
+    KERNAL.ROM              8192 bytes, revision 3, supplied separately
+    CHAR.ROM                4096 bytes, supplied separately
+    AYTEST.PRG              included original sound test
+    GAME.PRG                your loose program
+    DEMO.D64                your disk image
+    GAME.CRT                your supported cartridge image
+    GAME.BIN                your supported raw 8K/16K cartridge
+</code></pre>
+<p>Always update the DCK/APC pair <strong>and <code>/C64/C64CORE.DAT</code> together</strong>. The DAT
+is emulator code, not a guest ROM; missing or mismatched versions stop startup.
+Do not extract the whole source tree onto PicoCart.</p>
+<p>The normal C64 pair starts with DAC audio. C64AY starts with experimental AY
+synthesis; C64V7 starts in forced mode 7, muted, with diagnostic progress colours.
+All use the same core and can switch audio at runtime.</p>
+<p>If a firmware update is needed, back up PICOCART, turn the Timex off, hold
+the RP2350 <strong>BOOTSEL</strong> button while connecting USB, and copy the UF2 to its
+bootloader drive. <strong>UF2 files do not go on the normal PICOCART data drive.</strong>
+See the <a href="source/docs/PICOCART_USB_RELOAD.md">firmware installation notes</a>.</p>
+<h3 id="exact-rom-files-and-download-links">Exact ROM files and download links</h3>
+<p>The <a href="https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/">Zimmers C64 firmware archive</a>
+lists these standard images. Download each binary, rename it as shown, and
+copy it to the <strong>PICOCART</strong> destination. The package does not download ROMs
+automatically. Use ROMs you are entitled to use.</p>
+<table>
+<thead>
+<tr>
+<th>Download filename</th>
+<th>Rename and place on PICOCART</th>
+<th style="text-align: right;">Exact size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/basic.901226-01.bin">basic.901226-01.bin</a></td>
+<td><code>/C64/BASIC.ROM</code></td>
+<td style="text-align: right;">8192 bytes</td>
+</tr>
+<tr>
+<td><a href="https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/kernal.901227-03.bin">kernal.901227-03.bin</a></td>
+<td><code>/C64/KERNAL.ROM</code></td>
+<td style="text-align: right;">8192 bytes</td>
+</tr>
+<tr>
+<td><a href="https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/characters.901225-01.bin">characters.901225-01.bin</a></td>
+<td><code>/C64/CHAR.ROM</code></td>
+<td style="text-align: right;">4096 bytes</td>
+</tr>
+</tbody>
+</table>
+<p>Use the standard revision-3 KERNAL. A combined 16K C64C ROM, ZIP archive,
+downloaded HTML page or a file named <code>BASIC.ROM.bin</code> is not the required file.
+Enable file extensions in Windows Explorer before renaming.</p>
+<h2 id="keyboard-commands">Keyboard commands</h2>
+<p>For local emulator controls, <strong>hold Caps Shift + Symbol Shift</strong>, tap the key,
+then release the chord before the next command. These commands are handled
+by the TS2068 client.</p>
+<table>
+<thead>
+<tr>
+<th>Key with both shifts</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>Open the paused media menu</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Cycle native ECM 2, native hires 6, PicoVideo 7, quad-colour 3, mode 9; unavailable extensions are skipped</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Return to automatic video selection</td>
+</tr>
+<tr>
+<td>V</td>
+<td>Toggle Smart Fit / Viewport</td>
+</tr>
+<tr>
+<td>7 / 6</td>
+<td>Scroll viewport up / down</td>
+</tr>
+<tr>
+<td>5 / 8</td>
+<td>Move viewport to top / bottom</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Cycle DAC SID playback, experimental AY synthesis, mute</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Swap the two joystick port mappings</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Exit to TS2068 BASIC, release storage and restore host display/AY state</td>
+</tr>
+</tbody>
+</table>
+<p>Letters, digits, Enter and Space type into the C64. The guest key mappings are:</p>
+<table>
+<thead>
+<tr>
+<th>C64 key</th>
+<th>TS2068 combination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1–F4</td>
+<td>Caps Shift + 1–4</td>
+</tr>
+<tr>
+<td>F5–F8</td>
+<td>Caps Shift + Symbol Shift + 1–4</td>
+</tr>
+<tr>
+<td>Cursor left / down / up / right</td>
+<td>Caps Shift + 5 / 6 / 7 / 8</td>
+</tr>
+<tr>
+<td>RUN/STOP</td>
+<td>Caps Shift + 9</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Caps Shift + 0</td>
+</tr>
+<tr>
+<td>RESTORE</td>
+<td>Caps Shift + Enter</td>
+</tr>
+<tr>
+<td>Home</td>
+<td>Caps Shift + Symbol Shift + 0</td>
+</tr>
+<tr>
+<td>CTRL</td>
+<td>Caps Shift + Symbol Shift + Enter</td>
+</tr>
+<tr>
+<td>Commodore C=</td>
+<td>Symbol Shift + Space</td>
+</tr>
+</tbody>
+</table>
+<p>Useful BASIC punctuation uses <strong>Symbol Shift</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>TS2068 key with Symbol Shift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"</code></td>
+<td>P (or 2)</td>
+</tr>
+<tr>
+<td><code>,</code> / <code>.</code></td>
+<td>N / M</td>
+</tr>
+<tr>
+<td><code>*</code> / <code>$</code></td>
+<td>B / 4</td>
+</tr>
+<tr>
+<td><code>+</code> / <code>-</code> / <code>=</code></td>
+<td>K / J / L</td>
+</tr>
+<tr>
+<td><code>:</code> / <code>;</code> / <code>/</code> / <code>?</code></td>
+<td>Z / O / V / C</td>
+</tr>
+<tr>
+<td><code>(</code> / <code>)</code></td>
+<td>8 / 9</td>
+</tr>
+</tbody>
+</table>
+<p>The right TS2068 joystick socket defaults to <strong>C64 port 2</strong>, the left to
+<strong>port 1</strong>. Both support directions, diagonals and fire. Swap with both shifts
++ J if a game expects the other port.</p>
+<h2 id="media-menu">Media menu</h2>
+<p>Press both shifts + D, then <strong>release both shifts</strong>. Emulation pauses and
+audio is muted. The native mode-0 menu lists eight images per page in
+filesystem order, with the selected row highlighted.</p>
+<table>
+<thead>
+<tr>
+<th>Menu key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 / 7</td>
+<td>Move down / up; wraps within the page</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Insert the highlighted image</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Next page</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Switch between D64 disks and CRT/BIN cartridges</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Eject the currently selected media type</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>Resume without changing media</td>
+</tr>
+</tbody>
+</table>
+<p>Release keys between moves; holding a key does not auto-repeat. The displayed
+row numbers are labels, <strong>not numeric selection shortcuts</strong>.</p>
+<p>Inserting a <strong>D64</strong> mounts it as device 8; it does not reset the C64, load a
+program or run it. Ejecting a disk returns device 8 to the loose files in
+<code>/C64</code>. Inserting a <strong>CRT/BIN</strong> resets and boots the C64 cartridge; ejecting
+an attached cartridge resets back to BASIC. Disk and cartridge selections
+are independent. Failed insertion leaves the previous selection intact.</p>
+<h2 id="sample-load-and-save-commands">Sample LOAD and SAVE commands</h2>
+<p>Wait for <code>READY.</code>. To list the current device-8 directory (mounted disk or
+loose files):</p>
+<pre><code class="language-basic">LOAD &quot;$&quot;,8
+LIST
+</code></pre>
+<p>After mounting a D64, load its first program at the address stored in the file:</p>
+<pre><code class="language-basic">LOAD &quot;*&quot;,8,1
+RUN
+</code></pre>
+<p>Or choose the program's <strong>name inside the D64</strong>, as shown by its directory:</p>
+<pre><code class="language-basic">LOAD &quot;PROGRAM&quot;,8,1
+RUN
+</code></pre>
+<p>For a loose PRG, first eject any mounted D64 using E in the disk list:</p>
+<pre><code class="language-basic">LOAD &quot;GAME.PRG&quot;,8,1
+RUN
+</code></pre>
+<p>The included sound test is:</p>
+<pre><code class="language-basic">LOAD &quot;AYTEST.PRG&quot;,8,1
+RUN
+</code></pre>
+<p>These examples assume a BASIC/autostart loader; some machine-code programs
+require their documented <code>SYS</code> address instead of <code>RUN</code>. <code>,8,1</code> respects the
+file's stored load address; <code>,8</code> is appropriate for a relocatable BASIC program.
+With directory mode selected, a missing <code>.PRG</code> suffix is tried automatically.
+Do not use <code>LOAD "DEMO.D64",8,1</code> to mount a disk: use the menu.</p>
+<p>To save a BASIC program as a <strong>new loose file</strong> in <code>/C64</code>:</p>
+<pre><code class="language-basic">10 PRINT &quot;HELLO FROM THE TIMEX&quot;
+SAVE &quot;HELLO.PRG&quot;,8
+</code></pre>
+<p>Use directory mode for SAVE. Existing host files are not overwritten; D64
+writes are not supported. KERNAL LOAD/VERIFY/SAVE is accelerated through
+PicoCart storage, without emulating original 1541 transfer delays.</p>
+<h2 id="video-system-and-display-limitations">Video system and display limitations</h2>
+<p>The emulated VIC produces a <strong>320×200</strong> active picture. Frodo renders it on
+the ARM, converts it to a host format, and compiles changed words into Z80
+PUSH transfers. The Z80 writes the Timex/PicoVideo display. Dirty blocks,
+cached conversion and unchanged-row rejection reduce work in static scenes;
+scrolling and animated scenes require more conversion and traffic.</p>
+<table>
+<thead>
+<tr>
+<th>Backend</th>
+<th>Presentation and trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PicoVideo mode 7, default Auto starting point</td>
+<td>512×192 with a custom C64 ULA+ palette. A cell selects two C64 colours; additional colours within it are approximated. Wide text is legible, but horizontal pixel expansion is uneven.</td>
+</tr>
+<tr>
+<td>PicoVideo mode 3, Auto when suitable</td>
+<td>256×192 packed 2bpp, four global colours. Exact four-colour selection for qualifying scenes, not arbitrary C64 multicolour graphics.</td>
+</tr>
+<tr>
+<td>PicoVideo mode 9, manual</td>
+<td>256-colour backend with the most complete colour representation, but very expensive pixel uploads. Not automatically selected.</td>
+</tr>
+<tr>
+<td>Native hires 6</td>
+<td>512×192 monochrome alternative without PicoVideo colour extensions.</td>
+</tr>
+<tr>
+<td>Native ECM 2</td>
+<td>256×192 Timex extended-colour alternative; narrower presentation and native colour constraints.</td>
+</tr>
+</tbody>
+</table>
+<p>Auto enters mode 3 only after four consecutive multicolour frames with paired
+horizontal pixels and at most four colours across the complete source image.
+A fifth colour or fine detail returns immediately to mode 7. Manual mode 3
+maps extra colours to the nearest of its selected four. C64 multicolour modes
+can use more than four colours across a screen, so they do not all qualify.</p>
+<p><strong>Smart Fit</strong> removes eight uniform background rows from the top/bottom when
+possible, preserving character scanlines. Otherwise it resamples all 200
+rows into 192, which can lose fine vertical detail. <strong>Viewport</strong> shows a
+192-row crop that you can scroll over the remaining eight rows. The current
+512-pixel expansion repeats source pixels unevenly; it is not pixel-exact
+320×200 output. A future native 320×200 mode could avoid these compromises.</p>
+<p>The C64 palette is quantized to PicoVideo's GGGRRRBB output levels. Mode 7
+cannot reproduce arbitrary four-colour C64 cells, and the line-based core
+cannot reproduce all mid-scanline raster effects. The border follows VIC
+<code>$D020</code>; this is not full emulation of C64 border-opening effects.</p>
+<p>DAC audio plays 16 kHz SID samples through the AY volume DAC. Large display
+transfers can leave gaps. Experimental AY synthesis keeps the AY generators
+running between updates and reduces Z80 playback overhead, but approximates
+SID timbre and omits filters, sync, ring modulation and sampled speech.
+Mode 9's even pixel ports can also cause ULA speaker buzz independently of
+the selected AY audio mode. Mute is therefore not a cure for that port effect.</p>
+<h2 id="performance-original-c64-prototype-and-display-overhead">Performance: original C64, prototype and display overhead</h2>
+<p>Here <strong>100% means one guest second per elapsed second</strong>, the timing target of
+the emulated PAL C64 (approximately 50.125 frames/s, 0.985 MHz CPU). A physical
+C64 is the real-time reference, not a board benchmark performed for this page.
+The model uses ARM <strong>150 MHz</strong> and Z80 <strong>3.528 MHz</strong>, includes mailbox waits
+and overlapping HOME audio work, and excludes electrical contention and
+physical storage latency. The current software has evolved since several
+of these historical measurements; they are not all measurements of this ZIP.</p>
+<table>
+<thead>
+<tr>
+<th>Recorded workload/version</th>
+<th style="text-align: right;">Real-time speed</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original cycle-based chips prototype</td>
+<td style="text-align: right;">about 5%</td>
+<td>Historical baseline; roughly 20 seconds for one guest second</td>
+</tr>
+<tr>
+<td>Frodo mode-7 BASIC, before CRT support, DAC audio</td>
+<td style="text-align: right;">77.5%</td>
+<td>4.19 guest seconds in 5.405 modeled seconds</td>
+</tr>
+<tr>
+<td>Same pre-CRT BASIC run, muted</td>
+<td style="text-align: right;">102.2%</td>
+<td>4.19 guest seconds in 4.100 modeled seconds</td>
+</tr>
+<tr>
+<td>AY BASIC benchmark, before menu/joystick additions</td>
+<td style="text-align: right;">101.4%</td>
+<td>4.190 guest seconds in 4.131 modeled seconds</td>
+</tr>
+<tr>
+<td>Original AYTEST sound workload</td>
+<td style="text-align: right;">99.0%</td>
+<td>8.978 guest seconds in 9.064 modeled seconds</td>
+</tr>
+<tr>
+<td>CRT neutral-input intro workload, 1200 frames</td>
+<td style="text-align: right;">90.9%</td>
+<td>Workload-specific modeled result</td>
+</tr>
+<tr>
+<td>CRT Karateka game-entry workload, 650 frames</td>
+<td style="text-align: right;">73.9%</td>
+<td>Includes fire/Space input; not a sustained gameplay guarantee</td>
+</tr>
+</tbody>
+</table>
+<p>The 77.5% result is roughly <strong>15.5 times the original prototype's 5%</strong>;
+the near-100% results are roughly 20 times that baseline. These are historical
+comparisons, not controlled same-build speedups or promises for every game.
+At 73.9%, one guest second takes approximately 1.35 modeled seconds.</p>
+<p>The mode-7 optimization measured these <strong>average ARM milliseconds per guest
+frame</strong>, over 210 BASIC frames:</p>
+<table>
+<thead>
+<tr>
+<th>ARM stage</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU/VIC/CIA/SID and framebuffer</td>
+<td style="text-align: right;">14.527</td>
+<td style="text-align: right;">14.714</td>
+</tr>
+<tr>
+<td>Bitmap conversion and first PUSH compilation</td>
+<td style="text-align: right;">6.267</td>
+<td style="text-align: right;">1.286</td>
+</tr>
+<tr>
+<td>Attributes and first PUSH compilation</td>
+<td style="text-align: right;">0.723</td>
+<td style="text-align: right;">0.135</td>
+</tr>
+<tr>
+<td>Further PUSH compilation</td>
+<td style="text-align: right;">0.165</td>
+<td style="text-align: right;">0.135</td>
+</tr>
+<tr>
+<td>PUSH acknowledgement/history</td>
+<td style="text-align: right;">0.868</td>
+<td style="text-align: right;">0.248</td>
+</tr>
+<tr>
+<td>Display preparation subtotal (last four rows)</td>
+<td style="text-align: right;"><strong>8.023</strong></td>
+<td style="text-align: right;"><strong>1.804</strong></td>
+</tr>
+</tbody>
+</table>
+<p>That is a <strong>77.5% reduction in measured ARM display-preparation work</strong>.
+It does not mean total display cost is 1.804 ms: Z80 transfers, polling and
+audio scheduling still matter, and VIC rendering is included in the core row.
+Both versions issued exactly 78,836 screen writes in this workload. Muting
+still synthesizes SID internally; the DAC-versus-muted difference is not a
+measurement of all SID emulation cost.</p>
+<p>Mode 3 uses two 6144-byte pixel planes; mode 7 additionally has 1536 bytes
+of attributes. Changed-word PUSH transfers usually send less than a full
+screen. Mode 9 can require a <strong>98,304-byte page</strong>, about <strong>0.6 seconds</strong> at
+the modeled Z80 pixel-port rate for a complete upload—roughly 1.7 such full
+uploads per second before other work. This is a transfer-cost illustration,
+not a measured frame rate for every scene. Static screens are much cheaper.</p>
+<p>See <a href="source/docs/VALIDATION.md">validation history and methodology</a> and
+<a href="source/docs/ADAPTIVE_VIDEO.md">adaptive-video details</a>. Physical speed,
+display transitions and audio quality still need board measurements.</p>
+<h2 id="compatibility-and-troubleshooting">Compatibility and troubleshooting</h2>
+<ul>
+<li>PRG files and streamed 35/40-track D64 directories/programs are supported.
+  No 1541 CPU, custom fastloaders, general IEC channels, D64 writes,
+  G64/D81/TAP loading or REU is implemented.</li>
+<li>CRT hardware IDs 0 (standard 8K/16K and basic Ultimax) and 32 (read-only
+  EasyFlash) are supported. Flash programming, persistent cartridge saves,
+  freezer functions and other banking hardware are not implemented.</li>
+<li>Raw BINs must be recognized 8K/16K layouts. A CBM80 signature selects
+  standard mapping; a suitable reset vector selects Ultimax. This heuristic
+  cannot guarantee compatibility. Large banked BINs are not automatically
+  EasyFlash; renaming BIN to CRT does not convert it.</li>
+<li>On startup failure or a red border, check the matching core file, ROM names
+  and sizes, firmware services and PC storage ownership. Exit with both
+  shifts + Space before changing the files and relaunching.</li>
+<li>If the menu is empty, check that media is directly in PICOCART's <code>/C64</code>
+  directory and select the correct list with T. If a loose PRG cannot be
+  found, eject the mounted D64 first.</li>
+<li>For distorted text, try Smart Fit, Viewport, or another video backend.
+  For sound gaps, try AY synthesis or mute. For a game that ignores joystick
+  input, try the right socket or swap ports with both shifts + J.</li>
+</ul>
+<h2 id="future-picovideo-possibilities">Future PicoVideo possibilities</h2>
+<p>A future PicoVideo with suitable processing capacity, memory and firmware
+could host this emulator directly and generate its display locally. That
+could eliminate much of the present ARM-to-Z80-to-video transfer path and
+some format-conversion overhead, leaving the Timex to provide input and host
+integration. This is a possible port, <strong>not an implemented feature of the
+current PicoVideo boards or this release</strong>.</p>
+<p>Custom video modes could present native <strong>320×200</strong>, retain all sixteen C64
+colours per pixel, and avoid the 512-wide scaling, 192-line crop and mode-7
+cell-colour compromises. Direct framebuffer access or a board-side renderer
+could reduce upload overhead; a separate SID backend could improve audio
+continuity. Accurate SID offload would need timestamped register writes,
+not the already lossy AY snapshots.</p>
+<p>Memory, storage access, input transport, synchronization and timing still
+need design and measurement. Removing display overhead alone would not
+fix Frodo's raster-timing limitations, implement a 1541, or guarantee full
+speed for all games. The existing renderers remain useful fallbacks.</p>
+<h2 id="sources-and-development">Sources and development</h2>
+<p>The core derives from <a href="https://github.com/rh1tech/frank-c64">FRANK/Frodo</a>
+revision <code>6ac2537a5864a74cb16d1efd455e163aff1c2151</code>; the retained keyboard
+utility comes from <a href="https://github.com/floooh/chips">chips</a> revision
+<code>7ef8776f637a6424ac615da64de6b968b06de791</code>. See
+<a href="source/NOTICES.md">licenses and notices</a>, <a href="source/docs/protocol.md">protocol</a>,
+<a href="source/docs/CRT_SUPPORT.md">cartridge support</a> and
+<a href="source/docs/AY_EXPERIMENT.md">AY synthesis</a>.</p>
+<p>Source development remains in C64Emu2068. This hub holds a publication snapshot;
+the ZIP includes the required upstream source and adaptations. Build with
+Python 3, ARM GCC/G++ and newlib, host GCC/G++, and Pasmo under Linux/WSL.
+Hardware tests and private ROM/game fixtures are separate from the public package.</p></main></body></html>
