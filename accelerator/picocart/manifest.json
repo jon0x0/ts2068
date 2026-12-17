@@ -168,8 +168,8 @@
     "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
   },
   "index.html": {
-    "bytes": 62683,
-    "sha256": "f425ed87c65c8ca72da0a53c0e6cb3780c20194e2d92d988ff9cb466caad034a"
+    "bytes": 62743,
+    "sha256": "724238d2b484a611968073cf2187257133ab5aabbb7c052b31a8d1fbd3790b7b"
   },
   "programming.html": {
     "bytes": 20958,
@@ -1462,5 +1462,41 @@
   "source/upstream/firmware/bringup/pico_sdk_import.cmake": {
     "bytes": 6143,
     "sha256": "e6194a1eaee7ecbf801e5b961c6565390224e03e23f1717f7fc17445d4967370"
+  },
+  "multidemo/build_snapshot.py": {
+    "bytes": 18709,
+    "sha256": "a3e5b22eb74565b43c9dad914b0b1192d1ba082248f9ed69ef38e6974c04bbeb"
+  },
+  "multidemo/CONTENTS-SHA256.txt": {
+    "bytes": 2974,
+    "sha256": "77f404a4028a1350b0062e19f0cd52d7924a1e7cb244e16ec0bdfaa436a906df"
+  },
+  "multidemo/downloads/PicoCart-Multi-Demo-2026-12-16.zip": {
+    "bytes": 595021,
+    "sha256": "d0f088a469a9eb82b791e6dccecd865cad30b8d96ed6009c67a92793b1cb83cf"
+  },
+  "multidemo/downloads/PicoCart_2.10_Local_Updates_2026-12-16_Experimental.uf2": {
+    "bytes": 527360,
+    "sha256": "3d5857df4a22dec8158b12e56a8df053ea78904e064a12575b2a6bfef6bb047c"
+  },
+  "multidemo/downloads/PicoCart_CPU_Fast_2.10_Experimental.uf2": {
+    "bytes": 764928,
+    "sha256": "723516bc1c466dcbbf5c32057cddbfa2be734d1c6ffb031000119edba6256a36"
+  },
+  "multidemo/index.html": {
+    "bytes": 14961,
+    "sha256": "30f1dbf61e13000f53a98ef6c2e1e8f4193126423a916edcce43e772710bb7f2"
+  },
+  "multidemo/INSTALL.txt": {
+    "bytes": 2398,
+    "sha256": "39ba402c740e3f4491b4448ea4c82260dbe169c9c7c34ff1f5894abf70ce88dd"
+  },
+  "multidemo/manifest.json": {
+    "bytes": 5889,
+    "sha256": "9c390569187f1f8135af35297cd4ec6001743276ade1579b4c48b91992261ca4"
+  },
+  "multidemo/SHA256SUMS.txt": {
+    "bytes": 359,
+    "sha256": "84b2ab5aa0810233bc960d1134857b4a1459fab8a5e85e083563add92a8abdab"
   }
 }

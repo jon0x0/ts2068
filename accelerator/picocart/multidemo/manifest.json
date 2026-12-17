@@ -1,0 +1,173 @@
+{
+  "archive_date": "2026-12-16",
+  "timezone": "America/Denver",
+  "source_volume": "PICOCART (F: at capture)",
+  "excluded_windows_metadata": [
+    "System Volume Information",
+    "$RECYCLE.BIN"
+  ],
+  "file_count": 36,
+  "uncompressed_bytes": 1354938,
+  "root_cartridge_count": 12,
+  "files": {
+    "._\uf029": {
+      "bytes": 4096,
+      "sha256": "f4fc23c03c57b23e5fca6f9e91a56a3a098d05b22039c519120de2d3e7033165"
+    },
+    ".metadata_never_index": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".VolumeIcon.icns": {
+      "bytes": 27164,
+      "sha256": "851ea76ac24dfb3eddc990ef33d666bf9b23791bf615ae8d40367837a34adcd4"
+    },
+    "beast_horizons_rev14.dck": {
+      "bytes": 65545,
+      "sha256": "6ebe0879e2afcc132e78c6ebe2eed24a6f7a67cdcff209e180077e5131d80ddd"
+    },
+    "berzerk.dck": {
+      "bytes": 40969,
+      "sha256": "2b6f90970a020f9c00246b967859656f70b447d5fe195e0be7beacf2650b6cf7"
+    },
+    "C64/AYTEST.PRG": {
+      "bytes": 136,
+      "sha256": "c2bc3f9ad4be1f824fb8cb2f234e9a14b7b0a853b75299c33b59313a2fe1cfaa"
+    },
+    "C64/basic.rom": {
+      "bytes": 8192,
+      "sha256": "89878cea0a268734696de11c4bae593eaaa506465d2029d619c0e0cbccdfa62d"
+    },
+    "C64/C64CORE.DAT": {
+      "bytes": 35278,
+      "sha256": "e20182c7456a67c60b99f26b6b0c76b014748aba0b698985f4770e0fa8c4936b"
+    },
+    "C64/centipde.bin": {
+      "bytes": 8192,
+      "sha256": "e53e1d05c9250ff68433f2b913a480b11a7aef28c3e8e0937b49178a208ffff8"
+    },
+    "C64/char.rom": {
+      "bytes": 4096,
+      "sha256": "fd0d53b8480e86163ac98998976c72cc58d5dd8eb824ed7b829774e74213b420"
+    },
+    "C64/choplftr.bin": {
+      "bytes": 16384,
+      "sha256": "ce5784e9d4a1309bcd03b02c85609e8ce6b8a1f791ee7d94b3fb76396115c7a8"
+    },
+    "C64/COMMAND1.D64": {
+      "bytes": 174848,
+      "sha256": "3c49cde88bbbe62d44896bba66123e6da4279b42a42c0b28989a752aecec5d0f"
+    },
+    "C64/gyruss.bin": {
+      "bytes": 16384,
+      "sha256": "2ba4b691251278c9282b0ebfa5438eeb60295acf0ad6013a1106078a812f537e"
+    },
+    "C64/kernal.rom": {
+      "bytes": 8192,
+      "sha256": "83c60d47047d7beab8e5b7bf6f67f80daa088b7a6a27de0d7e016f6484042721"
+    },
+    "C64/lazarian.bin": {
+      "bytes": 16384,
+      "sha256": "771d9a85d43f625090e15a89e9103061e5c95ae71d5261f0db156bdca218bf07"
+    },
+    "C64/omegarce.bin": {
+      "bytes": 8192,
+      "sha256": "950a5eb84d041d44d4fa1cbf609fbea32035ab267dabfe9a9c9a555993945d12"
+    },
+    "C64/polepstn.bin": {
+      "bytes": 16384,
+      "sha256": "8477cfcc3f26370016b4a2971e57efa84d6d444a550416f1a9f2bd3c5deab480"
+    },
+    "C64/riveraid.bin": {
+      "bytes": 16384,
+      "sha256": "0cc9bffecef2582449141979a3a8bd3e597e353c4d57bc58e7bdbab6cea541a6"
+    },
+    "C64/sxchristmasdemo.d64": {
+      "bytes": 174848,
+      "sha256": "121769c90941cee83eb1f606dc0cdf1d7dfc668388e92da5d50e2f030d90305c"
+    },
+    "C64AY.APC": {
+      "bytes": 1076,
+      "sha256": "29e7cf3fe987c3b84a8c7ae986ca3a3a80714fc085fd7e70325b7791e464b142"
+    },
+    "C64AY.DCK": {
+      "bytes": 65545,
+      "sha256": "7ff36106cd741cf84b03253bbf4702e67de433c654d8fd975c17cae8344dc9e1"
+    },
+    "Elite_JCV_TS2068_r4_Hardware.dck": {
+      "bytes": 57353,
+      "sha256": "d95758da86e0839b2124bf682c9425c8a14e52b6307afee0f3c3f75d65bba247"
+    },
+    "Fireplace Sim.apc": {
+      "bytes": 14732,
+      "sha256": "a4777350f2027878aad7e7a6f9f71afe8eb2c93e11a77918605df69dbb267f91"
+    },
+    "Fireplace Sim.dck": {
+      "bytes": 16393,
+      "sha256": "7505faf4a4680c7905578784b63955c9e7fa4cc88b0cc34e01cf8bcfe36b117a"
+    },
+    "QL/QLChess.mdv": {
+      "bytes": 150234,
+      "sha256": "79eb424a71bdb244619b3289b57c48f56227844ec7c419ff08f561c0bd916d90"
+    },
+    "QL2068.APC": {
+      "bytes": 11988,
+      "sha256": "6abd0ab153e0447c9f70c25dc97affc0f9438281da931960ac3fac4e95defa1b"
+    },
+    "QL2068.DCK": {
+      "bytes": 65545,
+      "sha256": "01be4899c08783d3b9af671749de1fe88d35b5cd32b59bf635779201b31395ac"
+    },
+    "README.TXT": {
+      "bytes": 486,
+      "sha256": "ccffa64e44fef41efd026b5d065cabed7875a89f33d9704697d24cb6a1372df0"
+    },
+    "rt_l1_r163.dck": {
+      "bytes": 65545,
+      "sha256": "b2267ada7d0cbf2b5d781caf673d06cb7fb1173d949fc0fbaca82c759113387c"
+    },
+    "sinistar.dck": {
+      "bytes": 65545,
+      "sha256": "9038bf3b0605d7de15b3916d043b5e62b804b788ddcbd73db37d148c4646fe5a"
+    },
+    "Terrain Flight Demo.apc": {
+      "bytes": 10744,
+      "sha256": "eceee14e2bd9684631e3897ac9dbf619e5085be7f2a3ea4a0cd03824df1df7b1"
+    },
+    "Terrain Flight Demo.dck": {
+      "bytes": 16393,
+      "sha256": "a31071ba7e05989ba1b5a9523bded6cd651b9eb2383a3683f84ac9ff8ac65c7e"
+    },
+    "TheCrown.dck": {
+      "bytes": 65545,
+      "sha256": "481a5ada28700ce312b5b8388008195701a523da671f7a0fefe7f835a31540cd"
+    },
+    "VU-3D-PicoCartAccel.apc": {
+      "bytes": 7824,
+      "sha256": "9c767adbb44f07c8d7e41472dc1ecb010d9d6a0ce9152e223650f22d6813b9d2"
+    },
+    "VU-3D-PicoCartAccel.dck": {
+      "bytes": 49161,
+      "sha256": "79ebe311c65d362e9d28e8fd76d65743306c1ce6642d18a08f9d519fdb830336"
+    },
+    "writer.dck": {
+      "bytes": 49161,
+      "sha256": "073bbd0cf46e14f255816f113f4e45e2181f04986930f4db3c9796eaec703efb"
+    }
+  },
+  "downloads": {
+    "PicoCart-Multi-Demo-2026-12-16.zip": {
+      "bytes": 595021,
+      "sha256": "d0f088a469a9eb82b791e6dccecd865cad30b8d96ed6009c67a92793b1cb83cf"
+    },
+    "PicoCart_CPU_Fast_2.10_Experimental.uf2": {
+      "bytes": 764928,
+      "sha256": "723516bc1c466dcbbf5c32057cddbfa2be734d1c6ffb031000119edba6256a36"
+    },
+    "PicoCart_2.10_Local_Updates_2026-12-16_Experimental.uf2": {
+      "bytes": 527360,
+      "sha256": "3d5857df4a22dec8158b12e56a8df053ea78904e064a12575b2a6bfef6bb047c"
+    }
+  },
+  "development_firmware_source": "https://github.com/jon0x0/2068PicoCart/commit/688b4f464e94001777aa77348b58c6f5e32cd5a5"
+}

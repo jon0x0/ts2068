@@ -1,0 +1,38 @@
+What's on your PicoCart? Jumpstart your PicoCart content, a multi-demo.
+Archive date: 16 December 2026 (America/Denver)
+Archive: PicoCart-Multi-Demo-2026-12-16.zip
+Content: 36 files, 12 root DCK cartridges, 1,354,938 bytes extracted.
+
+This is a file-level snapshot of the current PICOCART volume (F: at capture).
+Windows System Volume Information and $RECYCLE.BIN are excluded. PicoCart's
+hidden icon/metadata files and the original README.TXT are retained.
+
+1. Back up your existing PICOCART files. Turn the TS2068 off.
+2. For firmware: hold the RP2350 BOOTSEL button while connecting USB, then
+   copy PicoCart_CPU_Fast_2.10_Experimental.uf2 to the bootloader drive. It restarts automatically.
+   This is the shared v2.10 QL/C64 firmware; retain a matching installation.
+   BOOTSEL is different from MENU. Do not copy the UF2 to normal PICOCART.
+3. Reconnect normally. Extract the multi-demo ZIP to a temporary PC folder.
+   Open that folder and copy its CONTENTS to the root of the PICOCART drive.
+   Do not copy the outer extraction folder. Keep C64/ and QL/ intact; DCK/APC
+   pairs stay together at the root. No compilation or renaming is required.
+   F: was this PC's drive letter; use your actual PICOCART drive letter.
+4. If replacing existing files, preserve your backup and copy matching pairs
+   together. Do not format the drive. Firmware UF2s and this instructions
+   file are separate downloads, not part of the content ZIP.
+5. Wait for copying to finish, then safely eject PICOCART. This releases USB
+   storage ownership for the emulators. With the Timex off, hold MENU while
+   powering it on. Q/7 moves up, A/6 down, Enter/0 selects a cartridge.
+
+Try C64AY, QL2068, Terrain Flight Demo, Fireplace Sim or VU-3D-PicoCartAccel.
+The archive contains QL/QLChess.mdv; it does not add DEMO.MDV or BLANK.MDV.
+C64 media and ROMs are already under C64/. Preserve their names and layout.
+See the web page and linked per-demo guides for controls and display modes.
+
+The separate Local Updates UF2 is the newest source-integration development
+build, commit 688b4f4. It passed firmware/native/UF2 checks, but the complete
+multi-demo snapshot has not been hardware-tested against that new build.
+Both offered firmware profiles are experimental. No PicoVideo update is included.
+
+Content files keep their existing authorship and licensing. The snapshot
+does not relicense the included software.
