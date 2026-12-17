@@ -16,6 +16,8 @@ and is not a claim of universal QL software compatibility.
 
 ## Downloads
 
+- **[Start here: installation quickstart](quickstart.html)** — the latest PicoCart
+  firmware for both QL and C64, ROM placement, support files and a simple QL demo.
 - [QL2068 experimental package](downloads/QL2068-experimental-2026-12-16.zip):
   matched APC, ROM-free cartridge template and builder, v2.10 PicoCart firmware,
   original BASIC test media, instructions and component notices.

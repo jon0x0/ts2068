@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QL PicoCart quickstart · TS2068</title><style>body{margin:0;background:#10151c;color:#e7edf5;font:17px/1.65 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:28px 24px 70px}a{color:#8ed8ff}h1,h2,h3{line-height:1.2;scroll-margin-top:24px}
+h1{font-size:clamp(2rem,5vw,3.2rem)}h2{margin-top:2.3em;padding-top:.6em;border-top:1px solid #35414e}
+table{display:block;overflow:auto;border-collapse:collapse;width:100%;margin:1.3em 0}th,td{border:1px solid #45515f;padding:10px 14px;text-align:left}
+th{background:#263644}tr:nth-child(even){background:#19222c}pre{overflow:auto;background:#080c12;padding:18px;border-radius:8px}
+code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}nav{margin-bottom:25px}strong{color:#fff}
+@media(max-width:600px){main{padding:18px 14px}th,td{padding:8px;font-size:15px}}</style></head><body><main><h1 id="ql-on-picocart-quickstart">QL on PicoCart: quickstart</h1>
+<p><a href="./">Full QL guide</a> · <a href="../c64/">C64 guide</a> · <a href="../../">2068 projects</a></p>
+<p>Use a TS2068 and an <strong>RP2350 PicoCart</strong>. PicoVideo is optional; its mode 7
+provides the preferred colour display. These downloads are experimental.</p>
+<h2 id="1-download-the-files">1. Download the files</h2>
+<p><strong><a href="downloads/QL2068-experimental-2026-12-16.zip">Download the complete QL starter package</a>.</strong>
+It includes the matching cartridge builder and template, ARM module, PicoCart
+firmware, two microdrive images, and notices. The QL ROM is supplied separately.</p>
+<p><strong><a href="downloads/PicoCart_CPU_Fast_2.10_Experimental.uf2">Download the latest PicoCart firmware in use: v2.10 CPU Fast UF2</a>.</strong>
+This firmware works with <strong>both QL and C64</strong>. Install it once; you do not need
+to change firmware when switching between those cartridges. Keep an existing
+matching v2.10 installation. This is PicoCart firmware; no PicoVideo update is included.</p>
+<table>
+<thead>
+<tr>
+<th>Emulator</th>
+<th>Supporting files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QL</td>
+<td><a href="downloads/QL2068-experimental-2026-12-16.zip">QL starter ZIP</a>, <a href="downloads/QL2068-source-2026-12-16.zip">complete source including firmware</a></td>
+</tr>
+<tr>
+<td>C64</td>
+<td><a href="../c64/downloads/C64Emu2068-experimental.zip">C64 emulator ZIP</a>, <a href="../c64/quickstart.html">C64 quickstart</a>, <a href="../c64/#installation-paths-on-the-picocart-drive">C64 setup and ROM links</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="SHA256SUMS.txt">QL download checksums</a> · <a href="../c64/SHA256SUMS.txt">C64 download checksums</a></p>
+<h2 id="2-install-the-picocart-firmware">2. Install the PicoCart firmware</h2>
+<ol>
+<li>Back up the files on the normal <strong>PICOCART</strong> drive and turn the Timex off.</li>
+<li>Hold the PicoCart RP2350 <strong>BOOTSEL</strong> button while connecting its USB cable
+   to the PC. Release BOOTSEL when the USB bootloader drive appears.</li>
+<li>Copy <strong><code>PicoCart_CPU_Fast_2.10_Experimental.uf2</code></strong> to that bootloader drive.
+   It disconnects/restarts after programming. Reconnect normally if necessary
+   to access the PICOCART data drive.</li>
+</ol>
+<p>The UF2 goes on the <strong>BOOTSEL drive</strong>, not the normal PICOCART drive. Do not
+format the normal data drive. The following cartridge and media files go on
+PICOCART after firmware installation.</p>
+<h2 id="3-get-the-exact-ql-rom-and-make-the-cartridge">3. Get the exact QL ROM and make the cartridge</h2>
+<ol>
+<li>Extract the starter ZIP to a folder <strong>on your PC</strong>.</li>
+<li>Download <a href="https://www.sinclairql.net/djw/qlrom/jsrom.zip">the tested Sinclair JS ROM archive, jsrom.zip</a>.
+   Read the <a href="https://www.sinclairql.net/djw/qlrom/index.html">archive's usage notice</a>:
+   it describes European permission and requests permission for download/use
+   in North America. The ROM is not included in our package.</li>
+<li>Extract <strong><code>js.rom</code></strong>, exactly <strong>49,152 bytes</strong>, beside <code>make_cartridge.py</code>
+   and <code>QL2068.DCK.template</code> in the starter folder on your PC.</li>
+<li>With <a href="https://www.python.org/downloads/">Python 3 installed</a>, open a terminal
+   in that folder and run:</li>
+</ol>
+<pre><code class="language-text">python make_cartridge.py js.rom
+</code></pre>
+<p>On Windows, <code>py make_cartridge.py js.rom</code> also works if Python's launcher is installed.
+The result is <strong><code>QL2068.DCK</code></strong>, with the ROM embedded. The builder refuses to
+overwrite an existing output; move an old generated DCK aside before rebuilding.
+Enable filename extensions in Explorer so <code>js.rom</code> does not become <code>js.rom.rom</code>.</p>
+<p>Tested <code>js.rom</code> SHA-256:</p>
+<pre><code class="language-text">fc6a683e44570d7e4a144580729e25ff4b3bd293a9eff5313cfdae11520d5efc
+</code></pre>
+<h2 id="4-copy-the-cartridge-and-microdrives">4. Copy the cartridge and microdrives</h2>
+<p>Copy the generated <strong>QL2068.DCK</strong>, supplied <strong>QL2068.APC</strong>, and supplied <strong>QL</strong>
+folder to the root of PICOCART. If its drive letter is F:, the layout is:</p>
+<pre><code class="language-text">F:\QL2068.DCK
+F:\QL2068.APC
+F:\QL\DEMO.MDV
+F:\QL\BLANK.MDV
+F:\QL\your-game.mdv
+</code></pre>
+<p>Keep the DCK/APC pair matched. The separate ROM, Python builder and template
+stay on the PC; <strong>there is no separate ROM file to copy onto PicoCart</strong>.
+Avoid accidentally creating <code>F:\QL\QL\</code>. Other microdrive images belong in
+<code>F:\QL\</code> and must be writable <strong>QLAY-format</strong> images; renaming another format
+to <code>.MDV</code> does not convert it. See the <a href="./#menus-and-microdrives">media guide</a>.</p>
+<p>Safely eject the PICOCART volume from the PC before starting the emulator so
+the emulator can take ownership of storage.</p>
+<h2 id="5-boot-and-run-the-supplied-demo">5. Boot and run the supplied demo</h2>
+<ol>
+<li>Hold PicoCart <strong>MENU</strong> during Timex power-up to select <strong>QL2068</strong>.
+   In that menu, <strong>Q or 7</strong> moves up, <strong>A or 6</strong> moves down, and <strong>Enter or 0</strong> selects.</li>
+<li>At the QL prompt, press <strong>Caps Shift + 2</strong> for <strong>F2 TV</strong>, or <strong>Caps Shift + 1</strong>
+   for <strong>F1 Monitor</strong>. Allow the startup microdrive search to finish.</li>
+<li>Press <strong>both Shift keys + D</strong> to open the microdrive browser.
+   Use <strong>6/7</strong> for next/previous, <strong>1</strong> to choose MDV1, highlight <strong>DEMO.MDV</strong>,
+   and press <strong>Enter</strong> to mount it. Enter also opens a highlighted folder;
+   <strong>B</strong> goes to its parent. Press <strong>Q</strong> to return to QL.</li>
+<li>Type these commands, pressing Enter after each:</li>
+</ol>
+<pre><code class="language-text">DIR mdv1_
+LRUN &quot;mdv1_boot&quot;
+</code></pre>
+<p>For an underscore, use <strong>Symbol Shift + 0</strong>; for a double quote, use
+<strong>Symbol Shift + P</strong>. <code>DEMO.MDV</code> is the PC image filename; <strong><code>boot</code></strong> is the
+QL program inside it. <code>DIR mdv1_</code> lists the guest filenames.</p>
+<p>The included original demo prints <strong>QL STORAGE OK</strong>. It is deliberately small
+so the first run verifies the ROM, media browser and BASIC loading:</p>
+<pre><code class="language-text">10 POKE 250000,123
+20 PRINT &quot;QL STORAGE OK&quot;
+</code></pre>
+<p>The POKE sets a harmless RAM marker used by the automated loading test.
+<a href="downloads/DEMO.MDV">Download DEMO.MDV</a> · <a href="downloads/boot.bas">Download the BASIC source</a>
+· <a href="downloads/BLANK.MDV">Download BLANK.MDV</a>.
+All are also in the starter ZIP. You can inspect the program with
+<code>LOAD "mdv1_boot"</code>, then <code>LIST</code>, then <code>RUN</code>. Mounting DEMO.MDV in MDV1
+before selecting F1/F2 also lets the ROM load <code>boot</code> automatically.</p>
+<p>For a quick sound check, enter <code>BEEP 10000,50</code>; the QL's basic BEEP is mapped
+to the 2068 AY sound chip. The left joystick socket is the default.</p>
+<h2 id="useful-controls-and-first-run-fixes">Useful controls and first-run fixes</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keys / remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Change host display backend</td>
+<td>Both Shifts + M</td>
+</tr>
+<tr>
+<td>Toggle SmartFit / viewport</td>
+<td>Both Shifts + V</td>
+</tr>
+<tr>
+<td>Toggle faster display / frameskip</td>
+<td>Both Shifts + T</td>
+</tr>
+<tr>
+<td>Flush/eject a microdrive</td>
+<td>Both Shifts + D, then E for the selected drive</td>
+</tr>
+<tr>
+<td>Exit normally and flush media</td>
+<td>Both Shifts + Space</td>
+</tr>
+<tr>
+<td>Missing <code>/QL</code></td>
+<td>Create <code>QL</code> directly at the PICOCART root and copy the images there</td>
+</tr>
+<tr>
+<td>Media I/O error</td>
+<td>Safely eject the PC volume; check the image is writable QLAY format and try the supplied DEMO.MDV</td>
+</tr>
+<tr>
+<td>No cartridge boot</td>
+<td>Check the DCK/APC pair is at the drive root and the QL v2.10 PicoCart firmware is installed</td>
+</tr>
+</tbody>
+</table>
+<p>SmartFit improves the boot prompt, but host colour modes can still approximate
+QL colours and lose fine detail. <a href="./">Full controls, video limitations and performance</a>
+are documented in the main guide.</p></main></body></html>

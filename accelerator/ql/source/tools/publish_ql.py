@@ -92,6 +92,13 @@ code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}na
         '<title>QL emulator · TS2068 + PicoCart</title><style>'+css+'</style></head><body><main>'
         '<nav><a href="../../">2068 projects</a> / <a href="../picocart/">PicoCart accelerator</a> / QL</nav>'
         +body+'</main></body></html>\n', encoding='utf-8')
+    copy(ROOT/'docs/QL_QUICKSTART.md', page/'QUICKSTART.md')
+    quickstart = markdown.markdown((page/'QUICKSTART.md').read_text(encoding='utf-8'),
+                                  extensions=['tables', 'fenced_code', 'toc'])
+    (page/'quickstart.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>QL PicoCart quickstart · TS2068</title><style>'+css+'</style></head><body><main>'
+        +quickstart+'</main></body></html>\n', encoding='utf-8')
     package = ROOT/'build/public-ql-package'
     package.mkdir(parents=True, exist_ok=True)
     template = bytearray((ROOT/'build/ajtaji/storage/QL2068.DCK').read_bytes())
@@ -99,6 +106,11 @@ code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}na
     template[9:32777] = bytes(32768)
     template[49161:65545] = bytes(16384)
     (package/'QL2068.DCK.template').write_bytes(template)
+    # This is the original program in the already-tested QLAY fixture.
+    demo_source = b'10 POKE 250000,123\n20 PRINT "QL STORAGE OK"\n'
+    demo_image = (ROOT/'build/ql-storage/DEMO.MDV').read_bytes()
+    assert demo_image[2*686+116:2*686+116+len(demo_source)] == demo_source
+    (package/'boot.bas').write_bytes(demo_source)
     (package/'README.txt').write_text('QL2068 experimental snapshot — 16 December 2026\n\n'
         'User guide: https://jon0x0.github.io/ts2068/accelerator/ql/\n'
         'Exact tested ROM archive: https://www.sinclairql.net/djw/qlrom/jsrom.zip\n'
@@ -126,6 +138,7 @@ code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}na
         'No PicoVideo firmware update. No QL ROM or commercial software is included.\n'
         'Full source: https://github.com/jon0x0/ts2068/tree/main/accelerator/ql/source\n', encoding='utf-8')
     files = {'README.txt': package/'README.txt', 'QL2068.DCK.template': package/'QL2068.DCK.template',
+        'boot.bas': package/'boot.bas', 'QUICKSTART.md': ROOT/'docs/QL_QUICKSTART.md',
         'make_cartridge.py': ROOT/'tools/make_public_ql_cartridge.py',
         'QL2068.APC': ROOT/'build/ajtaji/storage/QL2068.APC',
         'firmware/PicoCart_CPU_Fast_2.10_Experimental.uf2': ROOT/'build/PicoCart_CPU_Fast_2.10_Experimental.uf2',
@@ -137,10 +150,12 @@ code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}na
         files['notices/'+directory.replace('/', '-')+'-LICENSE'] = ROOT/directory/'LICENSE'
     downloads = page/'downloads'
     downloads.mkdir(exist_ok=True)
+    for name in ['firmware/PicoCart_CPU_Fast_2.10_Experimental.uf2', 'QL/DEMO.MDV', 'QL/BLANK.MDV', 'boot.bas']:
+        copy(files[name], downloads/Path(name).name)
     archive(downloads/f'QL2068-experimental-{STAMP}.zip', files)
     source_files = {p.relative_to(page).as_posix():p for p in source.rglob('*') if p.is_file()}
     archive(downloads/f'QL2068-source-{STAMP}.zip', source_files)
-    (page/'SHA256SUMS.txt').write_text(''.join(f'{digest(p)}  downloads/{p.name}\n' for p in sorted(downloads.glob('*.zip'))))
+    (page/'SHA256SUMS.txt').write_text(''.join(f'{digest(p)}  downloads/{p.name}\n' for p in sorted(downloads.iterdir()) if p.is_file()))
     manifest = {p.relative_to(page).as_posix(): {'bytes':p.stat().st_size, 'sha256':digest(p)}
         for p in sorted(page.rglob('*')) if p.is_file() and p.name != 'manifest.json'}
     (page/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
