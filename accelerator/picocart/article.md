@@ -72,6 +72,14 @@ There are two different gains to distinguish: **accelerating the complete applic
 
 ### The accelerator as a whole: VU-3D
 
+| VU-3D operation | Original Z80 (unaccelerated) | PicoCart accelerated |
+|---|---:|---:|
+| Wireframe | 1,850.246 ms | 83.713 ms |
+| Shaded picture | 34,004.628 ms | 34.608 ms |
+
+Original timings execute the unmodified cartridge in the emulator at 3.528 MHz. Accelerated timings are execution-model estimates, including the ARM and Z80 work covered by the test; physical hardware is unmeasured. These compare application operations, not identical pixels or sustained frame rates.
+
+
 The original VU-3D wineglass shaded-picture operation takes about **34 seconds**. A recorded accelerated normal-display shaded operation takes about **35 milliseconds**, including the ARM processing and Z80 presentation work covered by that test. That is roughly a **thousandfold reduction in time for the operation**. Repeating updates at that cost would correspond to approximately **29 frames/s**, turning a long wait for one shaded picture into interactive shaded rotation. The single-operation timing is not a sustained frame-rate measurement, and the new rasterizer does not produce identical pixels to the original.
 
 The richer Gouraud modes have their own complete-frame estimates: about **16 fps for four-gray ECM**, **13.5 fps for eight-shade colour ECM**, and **11 fps for 512-pixel highres**, for the tested views. Those figures show what the accelerated application can do with enhanced shading and display modes; they are not the reciprocal of the PUSH transfer time. The original monochrome 34-second operation is useful context, but it is not an identical-output benchmark for these additional modes. All accelerated figures here are execution-model estimates pending physical validation.

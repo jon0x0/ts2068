@@ -1,0 +1,28 @@
+{
+  "status": "emulator verified; physical hardware untested",
+  "z80_hz": 3528000,
+  "rp2350_hz": 150000000,
+  "wire": {
+    "original_ms": 1850.2457482993198,
+    "accelerated_ms": 83.71294376417234,
+    "estimated_speedup": 22.102265971098156
+  },
+  "shade": {
+    "original_ms": 34004.62755102041,
+    "accelerated_ms": 34.608395419501136,
+    "estimated_speedup": 982.5542946686134
+  },
+  "cached_wire_ms": [
+    22.390372426303855,
+    22.387645895691612,
+    21.996980272108843,
+    22.017944217687074,
+    22.029896780045352
+  ],
+  "limitations": [
+    "Physical bus service, contention, USB and core scheduling latency unmeasured",
+    "Native rasterizer differs from original; application-operation comparison",
+    "Device file/printer I/O untested; file gateway boundary tested",
+    "512-pixel mode requires compatible detected video hardware; physical validation pending"
+  ]
+}

@@ -4,8 +4,8 @@
     "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   },
   "article.md": {
-    "bytes": 48472,
-    "sha256": "7a54775179d77689e199f912bfc2ae1cd155fd09168e653e310af47bf72db745"
+    "bytes": 48954,
+    "sha256": "fde9e50b995d5529752117693ddcc59f219f7725dc2442214580c4cdcc1b851f"
   },
   "build.html": {
     "bytes": 9530,
@@ -168,8 +168,8 @@
     "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
   },
   "index.html": {
-    "bytes": 62743,
-    "sha256": "724238d2b484a611968073cf2187257133ab5aabbb7c052b31a8d1fbd3790b7b"
+    "bytes": 63379,
+    "sha256": "cbafc9dc387270ba5cdf264ab8d4bd1bdf9e3117f0ca773445c210a64cd95877"
   },
   "programming.html": {
     "bytes": 20958,
@@ -288,8 +288,8 @@
     "sha256": "b000c6ef2889b3f0dfabf98d45aff7f86eb3b5ae805c78ac79169dbfef4518d2"
   },
   "source/docs/picocart-acceleration-article.md": {
-    "bytes": 48793,
-    "sha256": "541a9dd762ba58010cbe242695243d7947b0a5f301be405b21354c83103266a9"
+    "bytes": 49283,
+    "sha256": "89bb09e015d208ed2e9989ee2e973d1cc89860bd79261c0e89732cff1e2c769d"
   },
   "source/docs/picocart-source-build.md": {
     "bytes": 5815,
@@ -1464,8 +1464,8 @@
     "sha256": "e6194a1eaee7ecbf801e5b961c6565390224e03e23f1717f7fc17445d4967370"
   },
   "multidemo/build_snapshot.py": {
-    "bytes": 20574,
-    "sha256": "60f0ced5024212093476445b4abca0ea94e7a18712df154809048091a205841d"
+    "bytes": 20600,
+    "sha256": "96cb7507c0d83559ab9566cc845b6a6176c0e8a818682ceb1cc0b899f0166bb1"
   },
   "multidemo/CONTENTS-SHA256.txt": {
     "bytes": 2974,
@@ -1484,8 +1484,8 @@
     "sha256": "723516bc1c466dcbbf5c32057cddbfa2be734d1c6ffb031000119edba6256a36"
   },
   "multidemo/index.html": {
-    "bytes": 16816,
-    "sha256": "e9330ffc47f0c3e67f6c36491bfbfc88be4e2e4b3e1f21a1ffb99998424bd5b7"
+    "bytes": 16842,
+    "sha256": "367c27b99a7118d87b2658abd889f70a739ec2cf35fe590b49d465d5bfbca319"
   },
   "multidemo/INSTALL.txt": {
     "bytes": 2398,
@@ -1502,5 +1502,17 @@
   "multidemo/images/c64-basic.png": {
     "bytes": 2879,
     "sha256": "0e49686faf9bb7c6958dd03e2a1f11f978a3a317e514a3e7344b8b77a5802f38"
+  },
+  "evidence/vu3d-original-timing.json": {
+    "bytes": 170,
+    "sha256": "bf0ee77070a4a4664a54e6549643dfc4575f4ef178f04537f3b117108601a2ae"
+  },
+  "evidence/vu3d-performance.json": {
+    "bytes": 920,
+    "sha256": "ebae9da75d1d4490e4e5ea0da4dd8bd00d5245718598586dd5976ea22fa424e1"
+  },
+  "images/vu3d-red.png": {
+    "bytes": 7586,
+    "sha256": "fc3746f766fb3d574c3a3872f6d8ab1e1ab16c1657ad4c5e6362c61e7ab3aef7"
   }
 }
