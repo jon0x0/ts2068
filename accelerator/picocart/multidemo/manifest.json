@@ -1,14 +1,14 @@
 {
-  "archive_date": "2026-12-16",
+  "archive_date": "2026-12-17",
   "timezone": "America/Denver",
-  "source_volume": "PICOCART (F: at capture)",
+  "source_volume": "Curated update of the 2026-12-16 PICOCART snapshot, adding the published Fireplace Sim 256 pair.",
   "excluded_windows_metadata": [
     "System Volume Information",
     "$RECYCLE.BIN"
   ],
-  "file_count": 36,
-  "uncompressed_bytes": 1354938,
-  "root_cartridge_count": 12,
+  "file_count": 38,
+  "uncompressed_bytes": 1424651,
+  "root_cartridge_count": 13,
   "files": {
     "._\uf029": {
       "bytes": 4096,
@@ -98,6 +98,14 @@
       "bytes": 57353,
       "sha256": "d95758da86e0839b2124bf682c9425c8a14e52b6307afee0f3c3f75d65bba247"
     },
+    "Fireplace Sim 256.apc": {
+      "bytes": 20552,
+      "sha256": "5144176e48e08cbc0ea0d8bad39d7c8233a93055d5457c08cbe14ef4cf8f2185"
+    },
+    "Fireplace Sim 256.dck": {
+      "bytes": 49161,
+      "sha256": "09480bda5312c541f2e6835286bf9427fa662fd52a7969191dadbf199932d305"
+    },
     "Fireplace Sim.apc": {
       "bytes": 14732,
       "sha256": "a4777350f2027878aad7e7a6f9f71afe8eb2c93e11a77918605df69dbb267f91"
@@ -156,9 +164,9 @@
     }
   },
   "downloads": {
-    "PicoCart-Multi-Demo-2026-12-16.zip": {
-      "bytes": 595021,
-      "sha256": "d0f088a469a9eb82b791e6dccecd865cad30b8d96ed6009c67a92793b1cb83cf"
+    "PicoCart-Multi-Demo-2026-12-17.zip": {
+      "bytes": 630944,
+      "sha256": "d01ef3aef3982d5c27d5d382cb09ee75ecad018feef281df988cad2de727779a"
     },
     "PicoCart_CPU_Fast_2.10_Experimental.uf2": {
       "bytes": 764928,
@@ -169,5 +177,12 @@
       "sha256": "3d5857df4a22dec8158b12e56a8df053ea78904e064a12575b2a6bfef6bb047c"
     }
   },
-  "development_firmware_source": "https://github.com/jon0x0/2068PicoCart/commit/688b4f464e94001777aa77348b58c6f5e32cd5a5"
+  "development_firmware_source": "https://github.com/jon0x0/2068PicoCart/commit/688b4f464e94001777aa77348b58c6f5e32cd5a5",
+  "original_archive_date": "2026-12-16",
+  "base_archive": "PicoCart-Multi-Demo-2026-12-16.zip",
+  "base_archive_sha256": "d0f088a469a9eb82b791e6dccecd865cad30b8d96ed6009c67a92793b1cb83cf",
+  "added_or_updated_files": [
+    "Fireplace Sim 256.apc",
+    "Fireplace Sim 256.dck"
+  ]
 }

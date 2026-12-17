@@ -1,6 +1,7 @@
 """Snapshot PicoCart content read-only and build its dated GitHub Pages guide."""
 from pathlib import Path
 import argparse, hashlib, html, json, shutil, zipfile
+from datetime import date as calendar_date
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -11,14 +12,27 @@ def main():
     parser.add_argument('--site',type=Path,required=True)
     parser.add_argument('--development-firmware',type=Path,required=True)
     parser.add_argument('--date',required=True)
+    parser.add_argument('--source-note',default='')
+    parser.add_argument('--development-name',default='')
     args=parser.parse_args()
     date=args.date
-    label='16 December 2026' if date=='2026-12-16' else date
+    label=calendar_date.fromisoformat(date).strftime('%d %B %Y').lstrip('0')
     page=args.site/'accelerator/picocart/multidemo'
     downloads=page/'downloads';downloads.mkdir(parents=True,exist_ok=True)
     excluded={'System Volume Information','$RECYCLE.BIN'}
     files=sorted((p for p in args.drive.rglob('*') if p.is_file() and p.relative_to(args.drive).parts[0] not in excluded),key=lambda p:p.as_posix().casefold())
     payload={p.relative_to(args.drive).as_posix():p.read_bytes() for p in files}
+    has_fire256=all('Fireplace Sim 256.'+ext in payload for ext in ['dck','apc'])
+    source_note=args.source_note or 'File-level snapshot of the PICOCART volume (F: at capture).'
+    fire256_note='''
+Fireplace Sim 256 is included alongside the original ECM version. It works with
+the OpenSpand HDMI board (the next PicoVideo prototype). Compatible HDMI is
+detected automatically and starts in 256 colours; VGA starts in ECM. V toggles
+ECM/256 colours. Q/A selects a parameter, O/P adjusts it, Space stokes, S cycles
+sound and H exits. The transient controls hide automatically. It uses the shared
+v2.10 PicoCart firmware. Video-board firmware is separate; see:
+https://jon0x0.github.io/ts2068/accelerator/picocart/fireplace-256.html
+''' if has_fire256 else ''
     archive_name=f'PicoCart-Multi-Demo-{date}.zip'
     archive=downloads/archive_name
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
@@ -36,11 +50,12 @@ def main():
     assert current=={n:sha(b) for n,b in payload.items()},'Drive changed during capture'
     firmware_name='PicoCart_CPU_Fast_2.10_Experimental.uf2'
     shutil.copyfile(args.site/'accelerator/ql/downloads'/firmware_name,downloads/firmware_name)
-    development_name=f'PicoCart_2.10_Local_Updates_{date}_Experimental.uf2'
-    shutil.copyfile(args.development_firmware,downloads/development_name)
+    development_name=args.development_name or f'PicoCart_2.10_Local_Updates_{date}_Experimental.uf2'
+    if args.development_firmware.resolve()!=(downloads/development_name).resolve():
+        shutil.copyfile(args.development_firmware,downloads/development_name)
     total=sum(map(len,payload.values()))
     carts=sorted(n for n in payload if n.lower().endswith('.dck') and '/' not in n)
-    manifest={'archive_date':date,'timezone':'America/Denver','source_volume':'PICOCART (F: at capture)',
+    manifest={'archive_date':date,'timezone':'America/Denver','source_volume':source_note,
               'excluded_windows_metadata':['System Volume Information','$RECYCLE.BIN'],
               'file_count':len(payload),'uncompressed_bytes':total,'root_cartridge_count':len(carts),
               'files':{n:{'bytes':len(b),'sha256':sha(b)} for n,b in payload.items()},
@@ -54,7 +69,7 @@ Archive date: {label} (America/Denver)
 Archive: {archive_name}
 Content: {len(payload)} files, {len(carts)} root DCK cartridges, {total:,} bytes extracted.
 
-This is a file-level snapshot of the current PICOCART volume (F: at capture).
+Source: {source_note}
 Windows System Volume Information and $RECYCLE.BIN are excluded. PicoCart's
 hidden icon/metadata files and the original README.TXT are retained.
 
@@ -79,6 +94,7 @@ Try C64AY, QL2068, Terrain Flight Demo, Fireplace Sim or VU-3D-PicoCartAccel.
 The archive contains QL/QLChess.mdv; it does not add DEMO.MDV or BLANK.MDV.
 C64 media and ROMs are already under C64/. Preserve their names and layout.
 See the web page and linked per-demo guides for controls and display modes.
+{fire256_note}
 
 The separate Local Updates UF2 is the newest source-integration development
 build, commit 688b4f4. It passed firmware/native/UF2 checks, but the complete
@@ -121,13 +137,25 @@ does not relicense the included software.
 </ol><p><a href="INSTALL.txt" download>Save these instructions as text</a></p>
 <div class="cols"><div><h3>The final layout</h3><pre><code>PICOCART/\n  C64AY.DCK\n  C64AY.APC\n  QL2068.DCK\n  QL2068.APC\n  Terrain Flight Demo.dck\n  Terrain Flight Demo.apc\n  …other root cartridges…\n  C64/\n    C64CORE.DAT\n    basic.rom\n    kernal.rom\n    char.rom\n    …C64 media…\n  QL/\n    QLChess.mdv</code></pre></div><div><h3>Keep the snapshot intact</h3><p>C64 ROMs, runtime data and software belong under <code>C64/</code>. Moving a C64 <code>.bin</code> to the root can make it appear as a Timex boot cartridge.</p><p>The QL folder in this snapshot contains <code>QLChess.mdv</code>. The separate QL starter guide also offers DEMO.MDV and BLANK.MDV; those are <strong>not</strong> added to this archive.</p><p>The original drive's README and hidden PicoCart icon/metadata files are retained. Only Windows system metadata folders are excluded.</p></div></div></section>
 <section id="firmware"><h2>Experimental PicoCart firmware</h2><p>These are development builds, not official PicoCart releases.</p><p><strong>v2.10 CPU Fast</strong> is the experimental shared firmware identified in the <a href="../../ql/quickstart.html">current QL/C64 quickstart</a>. It supports both emulators; you do not need to reflash when switching between them. The download above is an exact copy of that published UF2.</p>
-<details><summary>Newest source-integration build · optional experimental download</summary><p>The latest fork commit also brings together the extended memory/storage/PUSH APIs and USB overwrite/reload fixes. <a href="downloads/{development_name}" download>Download the {label} Local Updates UF2</a>.</p><p>This build is stamped <code>accelerator-runtime-2.10-local-updates-experimental</code> and comes from <a href="https://github.com/jon0x0/2068PicoCart/commit/688b4f464e94001777aa77348b58c6f5e32cd5a5">firmware commit 688b4f4</a>. Firmware builds, native regressions and UF2 bounds checks passed. The full multi-demo snapshot has not been hardware-tested against this newly combined build. It is a separate development option, not a requirement for the shared v2.10 setup above.</p><p><a href="https://github.com/jon0x0/2068PicoCart/blob/feature/loadable-accelerator-abi2/docs/accelerator-current.md">Source, API and build instructions</a></p></details>
+<details><summary>Newest source-integration build · optional experimental download</summary><p>The latest fork commit also brings together the extended memory/storage/PUSH APIs and USB overwrite/reload fixes. <a href="downloads/{development_name}" download>Download the Local Updates UF2</a>.</p><p>This build is stamped <code>accelerator-runtime-2.10-local-updates-experimental</code> and comes from <a href="https://github.com/jon0x0/2068PicoCart/commit/688b4f464e94001777aa77348b58c6f5e32cd5a5">firmware commit 688b4f4</a>. Firmware builds, native regressions and UF2 bounds checks passed. The full multi-demo snapshot has not been hardware-tested against this newly combined build. It is a separate development option, not a requirement for the shared v2.10 setup above.</p><p><a href="https://github.com/jon0x0/2068PicoCart/blob/feature/loadable-accelerator-abi2/docs/accelerator-current.md">Source, API and build instructions</a></p></details>
 <p class="small">Both firmware profiles are experimental. The content ZIP contains drive files only; firmware stays a separate download so it cannot be mistaken for a cartridge or copied into the data volume.</p></section>
 <section id="contents"><h2>Exactly what's in the archive</h2><p><strong>{label}</strong> snapshot · {len(payload)} files · {total:,} bytes before ZIP compression. No application files were renamed, replaced or added.</p><ul class="cartlist">{cart_list}</ul>
 <details><summary>Full file inventory and sizes</summary><div class="table-wrap"><table><thead><tr><th scope="col">Path inside PICOCART</th><th scope="col">Bytes</th></tr></thead><tbody>{rows}</tbody></table></div></details>
 <p><a href="manifest.json">Snapshot manifest</a> · <a href="CONTENTS-SHA256.txt">Per-file SHA-256 checksums</a> · <a href="SHA256SUMS.txt">ZIP and firmware checksums</a></p></section>
 <footer><p>Multi-demo archive dated <time datetime="{date}">{label}</time> (America/Denver). Captured read-only from PICOCART; the source drive was not changed.</p><p>Included software retains its original authorship and licensing. This snapshot does not relicense its contents.</p><a href="../../../">Back to TS2068 projects</a> · <a href="https://github.com/jon0x0/2068PicoCart">Experimental PicoCart firmware</a></footer>
 </main></body></html>'''
+    if args.source_note:
+        body=body.replace('A snapshot of the contents of the <strong>PICOCART drive (F:\\)</strong>',html.escape(source_note))
+        body=body.replace('No application files were renamed, replaced or added.','The original snapshot files are preserved; the matching Fireplace Sim 256 DCK/APC pair has been added.')
+        body=body.replace('Captured read-only from PICOCART; the source drive was not changed.','Prepared from the previous archive plus the published Fireplace Sim 256 pair; no physical drive was changed.')
+    if has_fire256:
+        body=body.replace('<img src="../images/fireplace-sim.png" alt="Fireplace simulation with a stone surround">','<img src="images/fireplace256.png" alt="Fireplace Sim 256 with shaded festive surround and flames contained below the mantel">')
+        old='<h3>Put a fire on the Timex</h3><p><strong>Fireplace Sim</strong> brings moving flames to the display. Its DCK and APC are already paired. <a href="../quickstart.html">PicoCart guide</a></p>'
+        new='<h3>Fireplace Sim in 256 colours</h3><p><strong>Fireplace Sim 256</strong> works with the OpenSpand HDMI board, the next PicoVideo prototype, and starts in 256 colours when HDMI is detected. <strong>V</strong> switches ECM/256 colours. Shaded stone, snowy windows and festive decoration surround controllable pixel flames.</p><p>The original <strong>Fireplace Sim</strong> ECM pair is also included. <a href="../fireplace-256.html">Firmware, controls and parameters</a> · <a href="https://github.com/jon0x0/ts2068/releases/tag/fireplace-sim-256-v0.9">Additional release</a></p>'
+        assert old in body;body=body.replace(old,new)
+        body=body.replace('  Terrain Flight Demo.apc\n','  Terrain Flight Demo.apc\n  Fireplace Sim 256.dck\n  Fireplace Sim 256.apc\n')
+        put=page/'images/fireplace256.png';put.parent.mkdir(exist_ok=True)
+        shutil.copyfile(args.site/'accelerator/picocart/images/fireplace-mode9-scene-4.png',put)
     (page/'index.html').write_bytes(body.encode('utf-8'))
     print(json.dumps({'page':str(page),'files':len(payload),'cartridges':len(carts),'bytes':total,'zip_bytes':archive.stat().st_size,'date':date},indent=2))
 

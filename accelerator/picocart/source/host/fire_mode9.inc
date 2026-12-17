@@ -45,7 +45,7 @@ fire9_init:
     ld a,052h
     call fire9_read
     cp 7
-    ret nc
+    jr nc,fire9_gamma
     ld (fire9_saved52),a
     ld a,053h
     call fire9_read
@@ -54,14 +54,27 @@ fire9_init:
     cp 080h
     jr z,fire9_window
     cp 0c0h
-    ret nz
+    jr nz,fire9_gamma
 fire9_window:
     ld (fire9_saved53),a
     ld a,2
     ld (fire9_cap),a
+    ld (fire9_mode),a         ; HDMI: start in 256 colours without a V press.
     ld e,0
     ld a,052h
     call fire9_write
+    ret
+fire9_gamma:
+    ; HDMI without a usable window can still identify itself by gamma x10.
+    ; VGA leaves this register FF; do not infer HDMI from version numbers.
+    ld a,054h
+    call fire9_read
+    cp 5
+    ret c
+    cp 31
+    ret nc
+    ld a,1
+    ld (fire9_mode),a
     ret
 fire9_read:
     ld bc,0bf3bh

@@ -1,9 +1,9 @@
 What's on your PicoCart? Jumpstart your PicoCart content, a multi-demo.
-Archive date: 16 December 2026 (America/Denver)
-Archive: PicoCart-Multi-Demo-2026-12-16.zip
-Content: 36 files, 12 root DCK cartridges, 1,354,938 bytes extracted.
+Archive date: 17 December 2026 (America/Denver)
+Archive: PicoCart-Multi-Demo-2026-12-17.zip
+Content: 38 files, 13 root DCK cartridges, 1,424,651 bytes extracted.
 
-This is a file-level snapshot of the current PICOCART volume (F: at capture).
+Source: Curated update of the 2026-12-16 PICOCART snapshot, adding the published Fireplace Sim 256 pair.
 Windows System Volume Information and $RECYCLE.BIN are excluded. PicoCart's
 hidden icon/metadata files and the original README.TXT are retained.
 
@@ -28,6 +28,15 @@ Try C64AY, QL2068, Terrain Flight Demo, Fireplace Sim or VU-3D-PicoCartAccel.
 The archive contains QL/QLChess.mdv; it does not add DEMO.MDV or BLANK.MDV.
 C64 media and ROMs are already under C64/. Preserve their names and layout.
 See the web page and linked per-demo guides for controls and display modes.
+
+Fireplace Sim 256 is included alongside the original ECM version. It works with
+the OpenSpand HDMI board (the next PicoVideo prototype). Compatible HDMI is
+detected automatically and starts in 256 colours; VGA starts in ECM. V toggles
+ECM/256 colours. Q/A selects a parameter, O/P adjusts it, Space stokes, S cycles
+sound and H exits. The transient controls hide automatically. It uses the shared
+v2.10 PicoCart firmware. Video-board firmware is separate; see:
+https://jon0x0.github.io/ts2068/accelerator/picocart/fireplace-256.html
+
 
 The separate Local Updates UF2 is the newest source-integration development
 build, commit 688b4f4. It passed firmware/native/UF2 checks, but the complete

@@ -23,8 +23,10 @@ figures below are software-model estimates, not measured board frame rates.
 3. Copy **Fireplace Sim 256.dck** and **Fireplace Sim 256.apc** together into
    the root of the PicoCart's PICOCART USB drive. Launch the DCK. The photo is embedded;
    no separate artwork file is needed.
-4. Press **V** to switch between ECM and 256-colour output. The client probes
-   the video registers; unsupported boards stay in ECM.
+4. Compatible **HDMI boards start automatically in 256-colour mode**.
+   **V** switches between ECM and 256-colour output. VGA starts in ECM;
+   unsupported boards stay in ECM. Detection uses the HDMI memory-window or
+   gamma-register readback, rather than a firmware version number.
 
 ## Controls
 

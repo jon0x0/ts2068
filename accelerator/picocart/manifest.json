@@ -12,12 +12,12 @@
     "sha256": "e0a042274e4bfaaec5531f08ac6d75931c56a14ba89a4d4509fc847d92cdce19"
   },
   "downloads/Fireplace-Sim-256-Prototype.zip": {
-    "bytes": 137598,
-    "sha256": "bbc3eb2f26436431f25fae9f903e0f4fe27b3cdfd9f38e52b4ca81eb5e471b73"
+    "bytes": 137666,
+    "sha256": "72ec4e542c580f2b804d401d6a69572b9354361eae83136e538488b47a0a55e7"
   },
   "downloads/Fireplace-Sim-256-Source.zip": {
-    "bytes": 3788684,
-    "sha256": "3a35acefba1031f6a39e12f6401bba95156590c1e1b30464846f9f30b0ffb189"
+    "bytes": 3789090,
+    "sha256": "461d6fcc7d84e031ee1e19cd0c08dc3e8e408135367517640c333d9cdb3fc012"
   },
   "downloads/Fireplace-Sim-PicoCart-Quickstart.zip": {
     "bytes": 102712,
@@ -133,11 +133,11 @@
   },
   "examples/fireplace256/Fireplace Sim 256.apc": {
     "bytes": 20552,
-    "sha256": "703be6bc77e10f3bcd70e5c9cf3671c84db0047599e103cd274ecc14a055dc8a"
+    "sha256": "5144176e48e08cbc0ea0d8bad39d7c8233a93055d5457c08cbe14ef4cf8f2185"
   },
   "examples/fireplace256/Fireplace Sim 256.dck": {
     "bytes": 49161,
-    "sha256": "893c0c94f276708edf29229281fc48975413eb43e5176c43fdf8b0d06d493f26"
+    "sha256": "09480bda5312c541f2e6835286bf9427fa662fd52a7969191dadbf199932d305"
   },
   "examples/terrain/optional/Pattern Demo.apc": {
     "bytes": 244,
@@ -176,20 +176,24 @@
     "sha256": "79ebe311c65d362e9d28e8fd76d65743306c1ce6642d18a08f9d519fdb830336"
   },
   "fireplace-256.html": {
-    "bytes": 11629,
-    "sha256": "c135d5925e9cfa6a80f68d034c12286f169fcd547cc475c502c9e752a6bbbeae"
+    "bytes": 11793,
+    "sha256": "aead8c522241dcb2ce9b30441750a0c9cd6553c25beca4f2725bdafdc996ac26"
   },
   "FIREPLACE-256.md": {
-    "bytes": 7311,
-    "sha256": "8eb6f8e13b16dea29e2b9b56407487974049bfbc5f442d2b7c066676e2a301b5"
+    "bytes": 7462,
+    "sha256": "708bdbfc0beda7dea09facb1ad8dc4e0e27ce7e02c54308b5cd5f3afac0452ca"
   },
   "fireplace.html": {
-    "bytes": 14218,
-    "sha256": "f3960bd72814705fdbb422eda7407647190fd88c38adccf7e0ad100b1165982d"
+    "bytes": 14280,
+    "sha256": "5c4bb95509f5937753c9bce080c32da8f3b059769c0aa18154c5f0db80db5fc7"
   },
   "images/accelerator-simulator.png": {
     "bytes": 58439,
     "sha256": "76e46119ec6183dd9076473b48e2851b821139f16338a713f657c97763344cf9"
+  },
+  "images/fireplace-mode9-scene-4.png": {
+    "bytes": 12555,
+    "sha256": "946eac16179bb38dcd9313fa31aae02c68d051d66558a9dac53c1f90242099cf"
   },
   "images/fireplace-mode9-scenes.png": {
     "bytes": 96692,
@@ -216,20 +220,24 @@
     "sha256": "fc3746f766fb3d574c3a3872f6d8ab1e1ab16c1657ad4c5e6362c61e7ab3aef7"
   },
   "index.html": {
-    "bytes": 64828,
-    "sha256": "64fb4cd16964409e79c5964c65eeb9535f852d8a426782408951c4eed5b9636a"
+    "bytes": 64960,
+    "sha256": "cd1941cbdfe893cc7287beec8d2955e54c6a5e0cd3421a4cc8666528b90b5555"
   },
   "multidemo/build_snapshot.py": {
-    "bytes": 20998,
-    "sha256": "e1c4c2a0df2133ac81078ac81730fa3e2146a35286b1d2c628299987563ec32a"
+    "bytes": 23952,
+    "sha256": "1728639b78e721e4a930e5e90e91c2498134aa894d27ac83ee17f2772503bbce"
   },
   "multidemo/CONTENTS-SHA256.txt": {
-    "bytes": 2974,
-    "sha256": "77f404a4028a1350b0062e19f0cd52d7924a1e7cb244e16ec0bdfaa436a906df"
+    "bytes": 3150,
+    "sha256": "717ee17f31d5c8d4398233e13b8919c64a1d1a2a73e2b1ba7e6bab8bb30cd1ef"
   },
   "multidemo/downloads/PicoCart-Multi-Demo-2026-12-16.zip": {
     "bytes": 595021,
     "sha256": "d0f088a469a9eb82b791e6dccecd865cad30b8d96ed6009c67a92793b1cb83cf"
+  },
+  "multidemo/downloads/PicoCart-Multi-Demo-2026-12-17.zip": {
+    "bytes": 630944,
+    "sha256": "d01ef3aef3982d5c27d5d382cb09ee75ecad018feef281df988cad2de727779a"
   },
   "multidemo/downloads/PicoCart_2.10_Local_Updates_2026-12-16_Experimental.uf2": {
     "bytes": 527360,
@@ -243,29 +251,37 @@
     "bytes": 2879,
     "sha256": "0e49686faf9bb7c6958dd03e2a1f11f978a3a317e514a3e7344b8b77a5802f38"
   },
+  "multidemo/images/fireplace256.png": {
+    "bytes": 12555,
+    "sha256": "946eac16179bb38dcd9313fa31aae02c68d051d66558a9dac53c1f90242099cf"
+  },
   "multidemo/index.html": {
-    "bytes": 17240,
-    "sha256": "99e86fbb54633776b28be55e968b4ba60c899a28be6b12a89540b8fcd57cfca1"
+    "bytes": 17989,
+    "sha256": "94f723cca75a1620c92a3629f7525a5b852895ef141b19460f8c0bf05d013b12"
   },
   "multidemo/INSTALL.txt": {
-    "bytes": 2398,
-    "sha256": "39ba402c740e3f4491b4448ea4c82260dbe169c9c7c34ff1f5894abf70ce88dd"
+    "bytes": 2960,
+    "sha256": "a045c186b3417e6833284abae5786e15e77ca7e2e68e36bfe31631db06fef986"
   },
   "multidemo/manifest.json": {
-    "bytes": 5889,
-    "sha256": "9c390569187f1f8135af35297cd4ec6001743276ade1579b4c48b91992261ca4"
+    "bytes": 6529,
+    "sha256": "1742addfbacc969be02ffa674dbc0bd4b6a03be584bd275fac1f4ef38266e6b8"
   },
   "multidemo/SHA256SUMS.txt": {
     "bytes": 359,
-    "sha256": "84b2ab5aa0810233bc960d1134857b4a1459fab8a5e85e083563add92a8abdab"
+    "sha256": "6f7b4f9ce5dddc04a95973fae94e09127a69b05f9a6a5a472935acd174ba4554"
+  },
+  "multidemo/update_archive.py": {
+    "bytes": 3540,
+    "sha256": "ffd3dc9a71a4dd707e863f03ca0d6131a257b1c23b239e6bac6cb3107fec3b3f"
   },
   "programming.html": {
     "bytes": 20958,
     "sha256": "07cb67ab6e71fbb19a95891838ea6d39b3697ace472d70ce4c58571fd5c93f55"
   },
   "quickstart.html": {
-    "bytes": 15480,
-    "sha256": "cf2b489fd55e066344cc099f86a73168554583d8c1f293fdaca1b6bfcfab5b61"
+    "bytes": 15542,
+    "sha256": "d6d3d240500144e5ffb903c47731a4b812ac93f9c81dbb0e6566fdf384b8f0a9"
   },
   "QUICKSTART.md": {
     "bytes": 10262,
@@ -364,8 +380,8 @@
     "sha256": "0ac40ad24f1404239327830b7d3c82ab9211a6b7481adde3c0ab4358350d1b3d"
   },
   "source/docs/fireplace-mode9.md": {
-    "bytes": 7443,
-    "sha256": "e8e6b3240a095b6228fd94c438b5913fbf3274615d357f6feea4174c3adb57f8"
+    "bytes": 7596,
+    "sha256": "024a60904bb06d914ba05fa6a1eb3347db8039c7aa953099a7f7a8b8e8b75ad1"
   },
   "source/docs/fireplace-picocart-quickstart.md": {
     "bytes": 10262,
@@ -624,8 +640,8 @@
     "sha256": "60fc05e415d898a37d6ebf542512bfd7a5c078648836ce6e4275d073dc3b1c22"
   },
   "source/host/fire_mode9.inc": {
-    "bytes": 6730,
-    "sha256": "3f4dedae49223af992009147ba8059067fdcf25ce1337d962d4e1e05971b860d"
+    "bytes": 7108,
+    "sha256": "5dfbae86e04c6c71586f6f5948e783001f5bb75384f80cdbdc9c442335007532"
   },
   "source/host/fire_photo.inc": {
     "bytes": 2049,
@@ -872,8 +888,8 @@
     "sha256": "4537dd42e4d23b051fd5d48fcc93b7adfaae78807b7fc84517da1559e215383c"
   },
   "source/tests/test_fire_mode9_client.cjs": {
-    "bytes": 4161,
-    "sha256": "02356cf4a136722a2c1143ef1dec4e01b2dd49e3d4b9f4079b33a82b5c2f06a9"
+    "bytes": 4575,
+    "sha256": "48e044659afc16f4ad1bc25363c43e67495dc6824beb15b409bf1c0a3e8d1a9d"
   },
   "source/tests/test_fire_photo.cjs": {
     "bytes": 2293,
@@ -1036,8 +1052,8 @@
     "sha256": "2e62591a7e51ef31aa68a371d691679b66313614770bc04855565754ce448af3"
   },
   "source/tools/build_fire_mode9.py": {
-    "bytes": 3297,
-    "sha256": "c74b2271d966f893f29943c38e170078127dd2d921a8d917420b6d9fba68de55"
+    "bytes": 3506,
+    "sha256": "e94c8b4403098930b5daba84778b7183974d96f4b1e82392a287f11236c54fae"
   },
   "source/tools/build_fire_mode9.sh": {
     "bytes": 852,

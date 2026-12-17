@@ -13,6 +13,7 @@ def generate():
  s=s.replace('    and 4\n','    and 0\n').replace('    and 2\n','    and 0\n')
  s=s.replace('    call fire_photo_sync\n    call copy_frame\n    call fire_ui_frame\n    call fire_audio_frame','    call fire9_copy',1)
  s=s.replace('    call fire_audio_restore','    call fire9_restore\n    call fire_audio_restore',1)
+ s=s.replace('    ; First render publishes palette and frame.','    ; Stage the detected default before the very first module render.\n    call fire9_stage\n    ; First render publishes palette and frame.',1)
  s=s.replace('set_dt:\n','set_dt:\n',1)
  needle='    call data_write\n    ret\n\nupload_palette:'
  assert needle in s;s=s.replace(needle,'    call data_write\n    call fire9_inputs\n    ret\n\nupload_palette:',1)
