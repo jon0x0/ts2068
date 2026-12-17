@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Install C64 on PicoCart: firmware, required ROMs and runtime files, Omega Race and Christmas demo."><title>C64 PicoCart Quickstart</title><style>body{margin:0;background:#10151c;color:#e7edf5;font:17px/1.65 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:28px 24px 70px}a{color:#8ed8ff}h1,h2,h3{line-height:1.2;scroll-margin-top:24px}
+h1{font-size:clamp(2rem,5vw,3.2rem)}h2{margin-top:2.3em;padding-top:.6em;border-top:1px solid #35414e}
+table{display:block;overflow:auto;border-collapse:collapse;width:100%;margin:1.3em 0}th,td{border:1px solid #45515f;padding:10px 14px;text-align:left}
+th{background:#263644}tr:nth-child(even){background:#19222c}pre{overflow:auto;background:#080c12;padding:18px;border-radius:8px}
+code{font-size:.92em}strong{color:#fff}@media(max-width:600px){main{padding:18px 14px}th,td{padding:8px;font-size:15px}}</style></head><body><main><h1 id="c64-on-picocart-quickstart">C64 on PicoCart: Quickstart</h1>
+<p>Install the C64 emulator on a <strong>TS2068 + RP2350 PicoCart</strong>, then try an Omega
+Race cartridge and the Commodore Christmas disk demo. PicoVideo is optional;
+its mode 7 provides the preferred colour display. No compiling is required.</p>
+<p><a href="index.html">Full guide and controls</a> · <a href="https://github.com/jon0x0/ts2068/tree/main/accelerator/c64/source">Project source</a></p>
+<h2 id="1-download-the-files">1. Download the files</h2>
+<table>
+<thead>
+<tr>
+<th>Get this</th>
+<th>What it supplies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="downloads/C64-PicoCart-Quickstart.zip">Ready-to-copy C64 Quickstart ZIP</a></strong></td>
+<td><code>C64.DCK</code>, <code>C64.APC</code>, optional <code>C64AY.DCK</code> / <code>C64AY.APC</code>, <code>C64/C64CORE.DAT</code> and the original <code>C64/AYTEST.PRG</code>. All emulator runtime files needed below.</td>
+</tr>
+<tr>
+<td><strong><a href="downloads/PicoCart_IO_PUSH_2.7.1_USB_Reload_Experimental.uf2">C64-tested PicoCart firmware v2.7.1</a></strong></td>
+<td>Experimental STORAGE/module-PUSH firmware, including the USB cartridge-reload fix. Use this for the tested C64 setup.</td>
+</tr>
+<tr>
+<td><a href="downloads/C64Emu2068-experimental.zip">Full emulator/source package</a></td>
+<td>Source, licenses, detailed notes and the optional forced-mode-7 diagnostic cartridge. Not needed just to run.</td>
+</tr>
+<tr>
+<td><a href="SHA256SUMS.txt">Checksums</a></td>
+<td>SHA-256 values for these downloads.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Latest published accelerator firmware:</strong> the hub currently also provides
+<strong>v2.10</strong> in the <a href="../ql/downloads/QL2068-experimental-2026-12-16.zip">QL experimental package</a>,
+under <code>firmware/PicoCart_CPU_Fast_2.10_Experimental.uf2</code>.
+See the <a href="../ql/#downloads">current QL download page</a> for updates. That newer
+build was validated with QL; this C64 package's recorded firmware validation
+is with <strong>v2.7.1</strong>. Do not assume a stock ROM-only PicoCart firmware or the
+older general accelerator v2.1 provides the services required here.</p>
+<p>Download the three C64 ROMs separately from the
+<a href="https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/">Zimmers archive</a>.
+Rename each file exactly as shown. These links were verified against the
+ROM bytes used in our tests.</p>
+<table>
+<thead>
+<tr>
+<th>Download</th>
+<th>Rename to</th>
+<th style="text-align: right;">Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/basic.901226-01.bin">basic.901226-01.bin</a></td>
+<td><code>BASIC.ROM</code></td>
+<td style="text-align: right;">8192</td>
+</tr>
+<tr>
+<td><a href="https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/kernal.901227-03.bin">kernal.901227-03.bin</a></td>
+<td><code>KERNAL.ROM</code></td>
+<td style="text-align: right;">8192</td>
+</tr>
+<tr>
+<td><a href="https://www.zimmers.net/anonftp/pub/cbm/firmware/computers/c64/characters.901225-01.bin">characters.901225-01.bin</a></td>
+<td><code>CHAR.ROM</code></td>
+<td style="text-align: right;">4096</td>
+</tr>
+</tbody>
+</table>
+<p>For the two examples, download:</p>
+<ul>
+<li><strong><a href="https://www.zimmers.net/anonftp/pub/cbm/firmware/misc/c64carts/C64614_Omega_Race-8000.bin">Omega Race cartridge BIN</a></strong>
+  — rename <code>C64614_Omega_Race-8000.bin</code> to <strong><code>OMEGA.BIN</code></strong>. This 8192-byte
+  standard C64 cartridge matches our local <code>omegarce.bin</code>; its header uses
+  a supported mapping. No BIN-to-CRT conversion is needed.</li>
+<li><strong><a href="https://archive.org/download/sxchristmasdemo/sxchristmasdemo.d64">Commodore Christmas demo D64</a></strong>
+  (<a href="https://archive.org/details/sxchristmasdemo">archive page</a>) — keep the name
+  <strong><code>sxchristmasdemo.d64</code></strong>. This is the exact 174,848-byte disk we tested.</li>
+</ul>
+<p>ROMs and these third-party examples are external downloads, not bundled in
+the ZIP. Use copies you are entitled to use. In Windows, enable file extensions
+before renaming, so you do not accidentally create <code>BASIC.ROM.bin</code>.</p>
+<h2 id="2-install-the-picocart-firmware-if-needed">2. Install the PicoCart firmware if needed</h2>
+<p>Keep an existing matching v2.7.1 installation. To install the linked C64-tested
+firmware:</p>
+<ol>
+<li>Back up your PICOCART files and turn the TS2068 <strong>off</strong>.</li>
+<li>Hold PicoCart's <strong>BOOTSEL</strong> button while connecting USB to your PC. This
+   is the firmware-update button, not the cartridge <strong>MENU</strong> button.</li>
+<li>Copy <code>PicoCart_IO_PUSH_2.7.1_USB_Reload_Experimental.uf2</code> to the RP2350
+   <strong>bootloader drive</strong> that appears. The board reboots after the copy.</li>
+<li>Reconnect normally if needed; the normal <strong>PICOCART</strong> data drive should appear.</li>
+</ol>
+<p><strong>Do not copy the UF2 to PICOCART or its C64 folder.</strong> The bootloader drive is
+used only for firmware. All remaining steps use the normal PICOCART drive.</p>
+<h2 id="3-copy-the-emulator-roms-and-examples-onto-picocart">3. Copy the emulator, ROMs and examples onto PICOCART</h2>
+<p>Extract the <strong>Quickstart ZIP</strong>, then copy its contents to the <strong>root of
+PICOCART</strong>, not into an extra enclosing folder. Put the three renamed ROMs
+and both example images directly in its <strong>C64</strong> folder.</p>
+<p>If PICOCART is <code>F:</code> in Windows, the finished layout is:</p>
+<pre><code class="language-text">F:\
+  C64.DCK
+  C64.APC
+  C64AY.DCK                 optional AY-sound startup choice
+  C64AY.APC
+  C64\
+    C64CORE.DAT             required; supplied in the ZIP
+    AYTEST.PRG              supplied original sound test
+    BASIC.ROM              download and rename above
+    KERNAL.ROM              download and rename above
+    CHAR.ROM                download and rename above
+    OMEGA.BIN               Omega Race example
+    sxchristmasdemo.d64     Christmas example
+</code></pre>
+<p>Your drive letter may differ. The <strong>DCK/APC pairs go at the drive root</strong>;
+<strong>ROMs, C64CORE.DAT and C64 media go in <code>/C64</code></strong>. Do not put <code>OMEGA.BIN</code> at
+the root: it is a C64 cartridge image, not a TS2068 boot cartridge.
+Subfolders inside <code>/C64</code> are not scanned. Always update the DCK/APC pairs
+and <code>C64CORE.DAT</code> from the same package.</p>
+<p>Safely <strong>eject PICOCART from the PC</strong> before starting emulation. The emulator
+needs exclusive access to its filesystem.</p>
+<h2 id="4-start-c64-basic">4. Start C64 BASIC</h2>
+<p>With PicoCart installed and the Timex off, hold PicoCart <strong>MENU</strong> while
+switching the Timex on. Select <strong>C64</strong> and press Enter. You should reach the
+C64 BASIC screen with <code>READY.</code>. No disk is mounted initially.</p>
+<p>The alternative <strong>C64AY</strong> entry starts with experimental AY synthesis, which
+reduces Z80 sound-playback overhead but approximates SID sound. Either entry
+can cycle DAC / AY / mute with <strong>Caps Shift + Symbol Shift + S</strong>.</p>
+<h2 id="5-try-omega-race-cartridge-example">5. Try Omega Race — cartridge example</h2>
+<ol>
+<li>Hold <strong>Caps Shift + Symbol Shift</strong>, tap <strong>D</strong>, then release both shifts.</li>
+<li>Press <strong>T</strong> to switch the media menu to <strong>CRT/BIN cartridges</strong>.</li>
+<li>Use <strong>6 / 7</strong> to highlight <code>OMEGA.BIN</code> and press <strong>Enter</strong>. Use N for the
+   next page if necessary. Row numbers are labels, not selection shortcuts.</li>
+<li>The C64 resets and starts the cartridge. <strong>No LOAD or RUN command is needed.</strong>
+   Follow the game's title-screen prompts. C64 function keys F1–F4 map to
+   <strong>Caps Shift + 1–4</strong>. The right Timex joystick is C64 port 2; both shifts</li>
+<li>J swaps the two joystick ports if needed.</li>
+</ol>
+<p>To leave Omega Race, open the media menu again, select the <strong>cartridge list</strong>
+with T if necessary, and press <strong>E</strong> to eject it and return to C64 BASIC.
+This also prepares the machine for the disk example below. Download/header
+verification is not a claim of sustained hardware gameplay validation.</p>
+<h2 id="6-try-the-christmas-demo-disk-example">6. Try the Christmas demo — disk example</h2>
+<ol>
+<li>Eject Omega Race as above if it is still attached.</li>
+<li>Open the media menu with <strong>Caps Shift + Symbol Shift + D</strong>, release the
+   shifts, and use <strong>T</strong> if needed to show <strong>D64 disks</strong>.</li>
+<li>Highlight <code>sxchristmasdemo.d64</code> with <strong>6 / 7</strong> and press <strong>Enter</strong>.</li>
+<li>At C64 <code>READY.</code>, type these two commands, pressing Enter after each:</li>
+</ol>
+<pre><code class="language-basic">LOAD &quot;*&quot;,8,1
+RUN
+</code></pre>
+<p>On the Timex keyboard, <strong>Symbol Shift + P</strong> types <code>"</code>, <strong>Symbol Shift + B</strong>
+types <code>*</code>, and <strong>Symbol Shift + N</strong> types <code>,</code>.</p>
+<p>Follow the demo's prompts and choose continuous play if desired. Leave the
+D64 mounted: the demo loads several files from it. The greeting and PRESS
+ANY KEY TO START prompt were verified in the emulator tests. Its subsequent
+blank/snow animation is part of the demo, not continuing disk loading.</p>
+<h2 id="useful-keys-and-quick-fixes">Useful keys and quick fixes</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open media menu</td>
+<td>Caps Shift + Symbol Shift + D</td>
+</tr>
+<tr>
+<td>Media menu navigation</td>
+<td>6/7, Enter; T changes type; N next page; E ejects; Q resumes</td>
+</tr>
+<tr>
+<td>Cycle sound: DAC / AY / mute</td>
+<td>Caps Shift + Symbol Shift + S</td>
+</tr>
+<tr>
+<td>Cycle display modes</td>
+<td>Caps Shift + Symbol Shift + M</td>
+</tr>
+<tr>
+<td>Return to automatic video</td>
+<td>Caps Shift + Symbol Shift + A</td>
+</tr>
+<tr>
+<td>Exit to TS2068 BASIC and release storage</td>
+<td>Caps Shift + Symbol Shift + Space</td>
+</tr>
+</tbody>
+</table>
+<p>Release the chord between commands. For startup failure, check ROM names
+and sizes, <code>/C64/C64CORE.DAT</code>, matching cartridge pairs, accelerator firmware,
+and that the PC has ejected PICOCART. For an empty media list, check <code>/C64</code>
+placement and the selected disk/cartridge list. For sound gaps, try AY mode.</p>
+<p><a href="index.html">Continue to the full guide</a> for all keyboard commands, video
+limitations, compatibility and modeled performance. Physical-board timing
+and compatibility remain separate from the recorded emulator tests.</p></main></body></html>

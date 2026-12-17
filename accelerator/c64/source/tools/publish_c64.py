@@ -29,6 +29,23 @@ def main():
         source = ROOT / 'dist' / name
         shutil.copyfile(source, downloads / name)
         manifest['downloads/' + name] = hashlib.sha256(source.read_bytes()).hexdigest()
+    quick_zip = downloads / 'C64-PicoCart-Quickstart.zip'
+    with zipfile.ZipFile(downloads / names[0]) as full, zipfile.ZipFile(quick_zip, 'w', zipfile.ZIP_DEFLATED) as install:
+        for name in ['C64.DCK', 'C64.APC', 'C64AY.DCK', 'C64AY.APC', 'C64/C64CORE.DAT', 'C64/AYTEST.PRG']:
+            install.writestr(name, full.read(name))
+        install.writestr('QUICKSTART.txt',
+            'C64Emu2068 for TS2068 + PicoCart\n\n'
+            'Installation, firmware, ROM and demo links:\n'
+            'https://jon0x0.github.io/ts2068/accelerator/c64/quickstart.html\n\n'
+            'Copy DCK/APC pairs to PICOCART root and the C64 folder to /C64.\n'
+            'Supply BASIC.ROM, KERNAL.ROM and CHAR.ROM in /C64 as described online.\n'
+            'Eject PICOCART from the PC before starting the Timex.\n'
+            'All binaries are from the matching full source package:\n'
+            'https://jon0x0.github.io/ts2068/accelerator/c64/downloads/C64Emu2068-experimental.zip\n'
+            'Emulator: GPL-2.0-or-later; see LICENSE and NOTICES.md in that package.\n')
+        for name in ['LICENSE', 'MIT-LICENSE', 'NOTICES.md']:
+            install.writestr(name, full.read(name))
+    manifest['downloads/' + quick_zip.name] = hashlib.sha256(quick_zip.read_bytes()).hexdigest()
     # The release script owns the explicit public-source allowlist. Never copy
     # the development workspace, private fixtures, or its third-party trees wholesale.
     source_root = page / 'source'
@@ -55,6 +72,14 @@ code{font-size:.92em}strong{color:#fff}@media(max-width:600px){main{padding:18px
         '<meta name="description" content="C64 on TS2068 and PicoCart: downloads, ROM paths, keyboard, media menu, video and performance.">'
         '<title>C64 emulator · TS2068 + PicoCart</title><style>' + css + '</style></head><body><main>'
         + body + '</main></body></html>\n', encoding='utf-8')
+    quick_text = (ROOT / 'docs/C64_QUICKSTART.md').read_text(encoding='utf-8')
+    (page / 'QUICKSTART.md').write_text(quick_text, encoding='utf-8')
+    quick_body = markdown.markdown(quick_text, extensions=['tables', 'fenced_code', 'toc'])
+    (page / 'quickstart.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="description" content="Install C64 on PicoCart: firmware, required ROMs and runtime files, Omega Race and Christmas demo.">'
+        '<title>C64 PicoCart Quickstart</title><style>' + css + '</style></head><body><main>'
+        + quick_body + '</main></body></html>\n', encoding='utf-8')
     (page / 'SHA256SUMS.txt').write_text(''.join(f'{digest}  {name}\n' for name, digest in manifest.items()), encoding='utf-8')
     (page / 'manifest.json').write_text(json.dumps({'downloads': manifest,
         'binary_hashes': json.loads((ROOT / 'build/sizes.json').read_text()),

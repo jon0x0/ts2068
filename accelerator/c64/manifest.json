@@ -1,8 +1,9 @@
 {
   "downloads": {
-    "downloads/C64Emu2068-experimental.zip": "bf734d15cbe59e5d270ead9231877573d0b60028f8cc7ea2c54e23c90dcba196",
+    "downloads/C64Emu2068-experimental.zip": "0e7221a5da4fd4d08feccc92aa7f8a5ca941ba72b37b997c88b6baf22a1debd4",
     "downloads/PicoCart_IO_PUSH_2.7.1_USB_Reload_Experimental.uf2": "4c42a6e3abeeec7b3dcf902f73601e074be7a2c7acb0a91104839c5697630718",
-    "downloads/PicoCart-USB-Reload-Fix.zip": "8b9a172cd29b99995735fcc2a0cd7f389a3ee51693343ffcb4d02b1b3179f8d7"
+    "downloads/PicoCart-USB-Reload-Fix.zip": "8b9a172cd29b99995735fcc2a0cd7f389a3ee51693343ffcb4d02b1b3179f8d7",
+    "downloads/C64-PicoCart-Quickstart.zip": "4830344c2d96a51e9b2d4273478af5f3ddfe6d14be9d275bffa8f6b1048e390e"
   },
   "binary_hashes": {
     "core_image": 47104,

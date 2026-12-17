@@ -232,7 +232,9 @@ with scripts/build_site.py after changing its accelerator card.
 Published under `accelerator/c64/`. Development remains in C64Emu2068. Run
 `python tools/release.py`, then `python tools/publish_c64.py --hub PATH`
 (with Markdown 3.9), and regenerate the hub with `scripts/build_site.py`.
-The public article is `docs/C64_PUBLIC_GUIDE.md`. The release allowlist owns
+The public article is `docs/C64_PUBLIC_GUIDE.md`; the opening Quickstart is
+`docs/C64_QUICKSTART.md`. The publisher makes its runtime-only ZIP from the
+matching full release and keeps firmware validation versions explicit. The release allowlist owns
 the source snapshot; never copy private ROMs, games, FAT fixtures or the
 whole development tree. Keep DCK/APC/C64CORE.DAT matched, regenerate checksums,
 and distinguish historical model benchmarks from hardware measurements.

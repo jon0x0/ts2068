@@ -1,5 +1,7 @@
 # Commodore 64 on the TS2068 + PicoCart accelerator
 
+**Start here: [PicoCart Quickstart — firmware, required files and two example demos](quickstart.html).**
+
 C64Emu2068 runs a PAL Commodore 64 environment on a Timex Sinclair 2068 with
 an RP2350 PicoCart accelerator. The ARM runs the FRANK/Frodo 6510, VIC-II,
 CIA and SID emulation; the Timex supplies keyboard, joysticks, display writes

@@ -1,5 +1,7 @@
 # C64Emu2068 â€” accelerated Frodo build
 
+**[Start here: PicoCart Quickstart, firmware and sample demos](https://jon0x0.github.io/ts2068/accelerator/c64/quickstart.html)**
+
 Bootable TS2068/PicoCart C64 emulator using FRANK/Frodo's RP2350-oriented
 line-based CPU, VIC-II, CIAs and SID renderer. This replaces the slow chips
 CPU/VIC/SID prototype. PicoCart v2.7+ STORAGE and module-PUSH firmware is
