@@ -101,11 +101,6 @@ code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}na
         +quickstart+'</main></body></html>\n', encoding='utf-8')
     package = ROOT/'build/public-ql-package'
     package.mkdir(parents=True, exist_ok=True)
-    template = bytearray((ROOT/'build/ajtaji/storage/QL2068.DCK').read_bytes())
-    assert len(template) == 65545
-    template[9:32777] = bytes(32768)
-    template[49161:65545] = bytes(16384)
-    (package/'QL2068.DCK.template').write_bytes(template)
     # This is the original program in the already-tested QLAY fixture.
     demo_source = b'10 POKE 250000,123\n20 PRINT "QL STORAGE OK"\n'
     demo_image = (ROOT/'build/ql-storage/DEMO.MDV').read_bytes()
@@ -113,33 +108,24 @@ code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}na
     (package/'boot.bas').write_bytes(demo_source)
     (package/'README.txt').write_text('QL2068 experimental snapshot — 16 December 2026\n\n'
         'User guide: https://jon0x0.github.io/ts2068/accelerator/ql/\n'
-        'Exact tested ROM archive: https://www.sinclairql.net/djw/qlrom/jsrom.zip\n'
-        'Extract js.rom (49152 bytes). SHA-256:\n'
-        'fc6a683e44570d7e4a144580729e25ff4b3bd293a9eff5313cfdae11520d5efc\n'
-        'Read the archive usage notice at https://www.sinclairql.net/djw/qlrom/index.html\n'
-        'It requests permission for Sinclair ROM downloads/use in North America.\n'
-        'On your PC, put your own 49152-byte QL JS ROM in this extracted folder,\n'
-        'beside make_cartridge.py and QL2068.DCK.template. Name it js.rom. Run here:\n'
-        '  python make_cartridge.py js.rom\n'
-        'This creates QL2068.DCK with the ROM embedded. An existing output is not overwritten.\n'
-        'Another ROM filename/path can be passed explicitly; quote paths containing spaces.\n'
-        'Copy generated QL2068.DCK and supplied QL2068.APC directly to PICOCART root.\n'
+        'Quickstart: https://jon0x0.github.io/ts2068/accelerator/ql/quickstart.html\n'
+        'Copy supplied QL2068.DCK and QL2068.APC directly to PICOCART root.\n'
+        'The DCK includes the tested JS ROM; no build tools or separate ROM are needed.\n'
         'Keep both names and use the matching pair. For drive F: the layout is:\n'
         '  F:/QL2068.DCK\n  F:/QL2068.APC\n'
         '  F:/QL/DEMO.MDV\n  F:/QL/BLANK.MDV\n  F:/QL/your-game.mdv\n'
         'Create QL if absent. Avoid QL/QL nesting. Images must be writable QLAY format.\n'
-        'Keep js.rom, the template and builder on the PC; no separate ROM goes on PicoCart.\n'
+        'No separate ROM goes on PicoCart. See NOTICES.md for ROM provenance.\n'
         'Open both shifts+D, choose target 1 or 2, select an image with Enter, then Q.\n'
         'Image names on the PC differ from guest program names: DIR mdv1_ lists contents.\n'
         'For source builds only, the ROM goes at source/build/js.rom instead.\n'
         'Safely eject the PC volume, restart and select QL2068. Caps+1/2 selects QL F1/F2.\n'
         'Both shifts+D opens the media browser; both shifts+Space exits normally.\n'
         'Install the included v2.10 UF2 through BOOTSEL only if needed; keep matching v2.10.\n'
-        'No PicoVideo firmware update. No QL ROM or commercial software is included.\n'
+        'No PicoVideo firmware update. No commercial QL games are included.\n'
         'Full source: https://github.com/jon0x0/ts2068/tree/main/accelerator/ql/source\n', encoding='utf-8')
-    files = {'README.txt': package/'README.txt', 'QL2068.DCK.template': package/'QL2068.DCK.template',
+    files = {'README.txt': package/'README.txt', 'QL2068.DCK': ROOT/'build/ajtaji/storage/QL2068.DCK',
         'boot.bas': package/'boot.bas', 'QUICKSTART.md': ROOT/'docs/QL_QUICKSTART.md',
-        'make_cartridge.py': ROOT/'tools/make_public_ql_cartridge.py',
         'QL2068.APC': ROOT/'build/ajtaji/storage/QL2068.APC',
         'firmware/PicoCart_CPU_Fast_2.10_Experimental.uf2': ROOT/'build/PicoCart_CPU_Fast_2.10_Experimental.uf2',
         'QL/DEMO.MDV': ROOT/'build/ql-storage/DEMO.MDV', 'QL/BLANK.MDV': ROOT/'build/ql-storage/BLANK.MDV',
@@ -150,7 +136,7 @@ code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}na
         files['notices/'+directory.replace('/', '-')+'-LICENSE'] = ROOT/directory/'LICENSE'
     downloads = page/'downloads'
     downloads.mkdir(exist_ok=True)
-    for name in ['firmware/PicoCart_CPU_Fast_2.10_Experimental.uf2', 'QL/DEMO.MDV', 'QL/BLANK.MDV', 'boot.bas']:
+    for name in ['QL2068.DCK', 'QL2068.APC', 'firmware/PicoCart_CPU_Fast_2.10_Experimental.uf2', 'QL/DEMO.MDV', 'QL/BLANK.MDV', 'boot.bas']:
         copy(files[name], downloads/Path(name).name)
     archive(downloads/f'QL2068-experimental-{STAMP}.zip', files)
     source_files = {p.relative_to(page).as_posix():p for p in source.rglob('*') if p.is_file()}

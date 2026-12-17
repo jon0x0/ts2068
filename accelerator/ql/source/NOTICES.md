@@ -1,7 +1,12 @@
 # Components and attribution
 
-Public QL snapshot: the download contains a ROM-free DCK template and a builder
-for a user-supplied ROM, rather than the local ROM-bearing test cartridge.
+Public QL snapshot: the download contains the ready-to-use tested DCK/APC pair.
+The DCK embeds the 49,152-byte Sinclair QL JS ROM from
+https://www.sinclairql.net/djw/qlrom/jsrom.zip (SHA-256
+fc6a683e44570d7e4a144580729e25ff4b3bd293a9eff5313cfdae11520d5efc).
+Original archive and usage notice: https://www.sinclairql.net/djw/qlrom/index.html.
+The archive describes European permission and requests permission for download/use
+in North America. The ROM remains subject to its own terms, not the emulator's license.
 QL sound parameter/frequency research also used the MIT-licensed esp32ql project:
 https://github.com/rlucencic/esp32ql/blob/main/components/ql/beep.c . The local Z80
 AY implementation uses an independently generated period table; it does not
@@ -42,5 +47,5 @@ include that project's PCM synthesizer.
 
 The diagnostic client and its geometric bitmap font are project source. No
 commercial arcade graphics, music, speech or console ROM files are included.
-The QL DCK embeds the user-supplied QL ROM required by its bootstrap. Third-party
+The QL DCK embeds the JS ROM required by its bootstrap. Third-party
 licences remain separate from the runtime licence.
