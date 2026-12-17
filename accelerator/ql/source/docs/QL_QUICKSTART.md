@@ -8,8 +8,11 @@ provides the preferred colour display. These downloads are experimental.
 ## 1. Download the files
 
 **[Download the complete QL starter package](downloads/QL2068-experimental-2026-12-16.zip).**
-It includes the matching cartridge builder and template, ARM module, PicoCart
-firmware, two microdrive images, and notices. The QL ROM is supplied separately.
+It includes ready-to-use **QL2068.DCK and QL2068.APC**, PicoCart firmware,
+two microdrive images, and notices. No build tools or separate ROM download are needed.
+
+Individual downloads: **[QL2068.DCK](downloads/QL2068.DCK)** and
+**[QL2068.APC](downloads/QL2068.APC)**. Download both and keep their filenames.
 
 **[Download the latest PicoCart firmware in use: v2.10 CPU Fast UF2](downloads/PicoCart_CPU_Fast_2.10_Experimental.uf2).**
 This firmware works with **both QL and C64**. Install it once; you do not need
@@ -36,36 +39,12 @@ The UF2 goes on the **BOOTSEL drive**, not the normal PICOCART drive. Do not
 format the normal data drive. The following cartridge and media files go on
 PICOCART after firmware installation.
 
-## 3. Get the exact QL ROM and make the cartridge
+## 3. Copy the cartridge and microdrives
 
-1. Extract the starter ZIP to a folder **on your PC**.
-2. Download [the tested Sinclair JS ROM archive, jsrom.zip](https://www.sinclairql.net/djw/qlrom/jsrom.zip).
-   Read the [archive's usage notice](https://www.sinclairql.net/djw/qlrom/index.html):
-   it describes European permission and requests permission for download/use
-   in North America. The ROM is not included in our package.
-3. Extract **`js.rom`**, exactly **49,152 bytes**, beside `make_cartridge.py`
-   and `QL2068.DCK.template` in the starter folder on your PC.
-4. With [Python 3 installed](https://www.python.org/downloads/), open a terminal
-   in that folder and run:
+Extract the starter ZIP on your PC, or download the DCK/APC pair and media individually.
+The supplied DCK already contains the tested QL JS ROM.
 
-```text
-python make_cartridge.py js.rom
-```
-
-On Windows, `py make_cartridge.py js.rom` also works if Python's launcher is installed.
-The result is **`QL2068.DCK`**, with the ROM embedded. The builder refuses to
-overwrite an existing output; move an old generated DCK aside before rebuilding.
-Enable filename extensions in Explorer so `js.rom` does not become `js.rom.rom`.
-
-Tested `js.rom` SHA-256:
-
-```text
-fc6a683e44570d7e4a144580729e25ff4b3bd293a9eff5313cfdae11520d5efc
-```
-
-## 4. Copy the cartridge and microdrives
-
-Copy the generated **QL2068.DCK**, supplied **QL2068.APC**, and supplied **QL**
+Copy the supplied **QL2068.DCK**, **QL2068.APC**, and supplied **QL**
 folder to the root of PICOCART. If its drive letter is F:, the layout is:
 
 ```text
@@ -76,8 +55,7 @@ F:\QL\BLANK.MDV
 F:\QL\your-game.mdv
 ```
 
-Keep the DCK/APC pair matched. The separate ROM, Python builder and template
-stay on the PC; **there is no separate ROM file to copy onto PicoCart**.
+Keep the DCK/APC pair matched. **There is no separate ROM file to copy onto PicoCart**.
 Avoid accidentally creating `F:\QL\QL\`. Other microdrive images belong in
 `F:\QL\` and must be writable **QLAY-format** images; renaming another format
 to `.MDV` does not convert it. See the [media guide](./#menus-and-microdrives).
@@ -85,7 +63,7 @@ to `.MDV` does not convert it. See the [media guide](./#menus-and-microdrives).
 Safely eject the PICOCART volume from the PC before starting the emulator so
 the emulator can take ownership of storage.
 
-## 5. Boot and run the supplied demo
+## 4. Boot and run the supplied demo
 
 1. Hold PicoCart **MENU** during Timex power-up to select **QL2068**.
    In that menu, **Q or 7** moves up, **A or 6** moves down, and **Enter or 0** selects.

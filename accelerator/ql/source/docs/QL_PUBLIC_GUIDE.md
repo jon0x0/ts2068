@@ -2,7 +2,7 @@
 
 Run a Sinclair QL environment on a Timex Sinclair 2068, with the PicoCart's RP2350
 executing the emulated CPU and the Timex providing keyboard, joysticks, AY sound
-and display output. QDOS/SuperBASIC boots from your own QL ROM. Two virtual
+and display output. QDOS/SuperBASIC boots from the JS ROM embedded in the supplied cartridge. Two virtual
 microdrives provide directory access, loading, saving and formatting.
 
 This is an experimental hardware project. The current package includes SmartFit,
@@ -17,17 +17,21 @@ and is not a claim of universal QL software compatibility.
 ## Downloads
 
 - **[Start here: installation quickstart](quickstart.html)** — the latest PicoCart
-  firmware for both QL and C64, ROM placement, support files and a simple QL demo.
+  firmware for both QL and C64, file placement, support files and a simple QL demo.
 - [QL2068 experimental package](downloads/QL2068-experimental-2026-12-16.zip):
-  matched APC, ROM-free cartridge template and builder, v2.10 PicoCart firmware,
+  ready-to-use DCK/APC pair, v2.10 PicoCart firmware,
   original BASIC test media, instructions and component notices.
 - [Complete source snapshot](downloads/QL2068-source-2026-12-16.zip), also
   [browseable on GitHub](https://github.com/jon0x0/ts2068/tree/main/accelerator/ql/source).
 - [Download checksums](SHA256SUMS.txt) and [build instructions](source/BUILD.md).
 
-The package contains no QL ROM or commercial QL software. Supply a 48 KiB QL ROM;
-the JS version is the tested version. Test reports record the exact locally built
-DCK, which will differ if you supply another ROM.
+- Direct cartridge downloads: **[QL2068.DCK](downloads/QL2068.DCK)** and
+  **[QL2068.APC](downloads/QL2068.APC)**. Copy both to the PICOCART drive root.
+
+The supplied DCK includes the tested 48 KiB Sinclair QL JS ROM. No Python,
+cartridge assembly or separate ROM download is needed for installation.
+Commercial QL games are not included. ROM provenance and the original archive's
+usage notice are linked in [component notices](source/NOTICES.md).
 
 ![SmartFit reference render preserving the boot-prompt character rows](images/boot-smartfit.png)
 
@@ -37,28 +41,6 @@ the colours in these cells.
 
 ## Installation and first boot
 
-### Download the exact tested ROM
-
-Download **[Sinclair JS ROM — jsrom.zip](https://www.sinclairql.net/djw/qlrom/jsrom.zip)**
-from the [QL ROM archive](https://www.sinclairql.net/djw/qlrom/index.html).
-Extract **`js.rom`** from that ZIP; it is **49,152 bytes** and was verified
-byte-for-byte against this emulator's tested ROM. Its SHA-256 is:
-
-```text
-fc6a683e44570d7e4a144580729e25ff4b3bd293a9eff5313cfdae11520d5efc
-```
-
-The archive states that Sinclair ROMs are released for use in Europe and asks
-users to obtain permission for downloading or use in North America. See its
-usage notice before downloading. The link points to the external archive;
-the ROM is not redistributed in our package.
-
-**Where it goes:** put the extracted `js.rom` beside `make_cartridge.py` on your
-**PC**, then run `python make_cartridge.py js.rom`. Copy the resulting
-**`QL2068.DCK`** and the supplied **`QL2068.APC`** to the **PicoCart drive root**
-(for example `F:\QL2068.DCK` and `F:\QL2068.APC`). The ROM is inside the DCK;
-there is no separate ROM folder on PicoCart. Microdrive images go in **`F:\QL\`**.
-
 ### Install the cartridge
 
 You need a TS2068 and an RP2350 PicoCart with the accelerator firmware. PicoVideo
@@ -66,23 +48,9 @@ is optional: native Timex colour and high-resolution monochrome work without it.
 PicoVideo mode 7 gives the more legible full-width colour display used in current
 hardware evaluation. The package does not update PicoVideo firmware.
 
-1. Extract the **experimental package ZIP** to a folder on your PC. Put your
-   **49,152-byte (48 KiB) QL JS ROM** in that same folder and name it **`js.rom`**.
-   It goes beside `make_cartridge.py`, `QL2068.DCK.template` and `QL2068.APC`.
-   Ensure Windows has not hidden an extra extension such as `js.rom.rom`.
-   Open a terminal in this extracted folder and, with Python 3 installed, run:
-
-   ```text
-   python make_cartridge.py js.rom
-   ```
-
-   This creates `QL2068.DCK` in the current folder, with the ROM embedded in it.
-   The builder refuses to overwrite an existing file; move an older generated
-   DCK aside before rebuilding. `js.rom` is the recommended example filename,
-   not a name the emulator searches for: you may instead pass another filename
-   or a quoted path, such as `python make_cartridge.py "C:\QL ROMs\js.rom"`.
-   **Do not copy a separate ROM onto PicoCart:** the running emulator reads the
-   ROM from the generated DCK, not from `/QL/js.rom` or the drive root.
+1. Download and extract the **experimental package ZIP** on your PC, or download
+   **QL2068.DCK** and **QL2068.APC** directly using the links above.
+   The supplied DCK already contains the tested JS ROM.
 2. If needed, install the supplied **v2.10** UF2 using PicoCart BOOTSEL. Keep an
    existing matching v2.10 installation. The older v2.1 accelerator download on
    the hub is not the firmware for this QL package. Do not copy the UF2 onto the
@@ -101,27 +69,11 @@ selecting F1/F2. Its original BASIC boot program prints `QL STORAGE OK`.
 
 ### File locations at a glance
 
-On the **PC**, before running the builder:
-
-```text
-extracted-package/
-  make_cartridge.py
-  QL2068.DCK.template
-  QL2068.APC
-  js.rom                 <- your own 48 KiB QL ROM
-  QL/
-    DEMO.MDV
-    BLANK.MDV
-  firmware/
-    PicoCart_CPU_Fast_2.10_Experimental.uf2
-```
-
-On the **normal PICOCART drive**, after building and copying (F: is an example;
-use the drive letter assigned to your PicoCart):
+On the **normal PICOCART drive** (F: is an example; use your assigned drive letter):
 
 ```text
 F:\
-  QL2068.DCK             <- generated by make_cartridge.py
+  QL2068.DCK             <- ready-to-use file from the download
   QL2068.APC             <- matching file from the same package
   QL\
     DEMO.MDV
@@ -140,7 +92,7 @@ choose target 1 or 2, highlight the image and press Enter, then Q to resume.
 `QLChess.mdv` is a **PC image filename**. `mdv2_chess` in a QL command is the
 **guest program named `chess` inside the image mounted in MDV2**. Use `DIR mdv2_`
 to see names inside that image. Renaming the PC image does not rename its contents.
-The `.template`, Python script and separate `js.rom` stay on the PC. The UF2 goes
+No separate ROM file is needed on PicoCart. The UF2 goes
 only on the separate **BOOTSEL drive** when updating firmware, never in `/QL`.
 
 For a **source build**, the ROM location is different: place your ROM at

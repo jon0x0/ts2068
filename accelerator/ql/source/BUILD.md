@@ -81,9 +81,10 @@ python3 tools/publish_ql.py --hub /path/to/ts2068
 ```
 
 The publisher requires the verified final binaries and reports. It deliberately
-omits the QL ROM, commercial media, local attachments and build caches. A zeroed
-ROM template plus `make_cartridge.py` lets a user assemble the prebuilt Z80 client
-with their own ROM. Test this round trip against the local DCK before publication.
+omits commercial media, local attachments and build caches from the source snapshot.
+The starter package and individual downloads contain the tested ready-to-use DCK/APC
+pair, including the embedded JS ROM; see NOTICES.md for its provenance.
+The publisher verifies both cartridge files against the recorded ARM/Z80 test hashes.
 The hub's root accelerator card is maintained in `scripts/build_site.py`; rerun
 that generator and check its diff before committing. Source history remains in
 the development workspace, with an explicit manifest for each published snapshot.
