@@ -7,6 +7,7 @@ out=r/(('build/ajtaji/'+variant+('7' if os.environ.get('QL_AJ_VIDEO')=='7' else 
 if os.environ.get('QL_UNIFIED_TEST')=='1':out=r/('build/ajtaji/unified-'+os.environ.get('QL_AUTO_PROFILE','none'))
 if os.environ.get('QL_MODULE_TEST')=='1':out=r/('build/ajtaji/module-'+os.environ.get('QL_AUTO_PROFILE','none'))
 if os.environ.get('QL_STORAGE_TEST')=='1':out=r/('build/ajtaji/storage-'+os.environ.get('QL_AUTO_PROFILE','none')+('-fast' if os.environ.get('QL_TEST_FAST')=='1' else ''))
+if os.environ.get('QL_PROFILE')=='1':out=out.with_name(out.name+'-profile')
 b=(out/'ARM-print.bin').read_bytes()
 report=json.loads((out/'arm-results.json').read_text())
 glyph=[0,0x00c,0x03c,0x0cc,0x30c,0x3ff,0x00c,0x00c,0,0]

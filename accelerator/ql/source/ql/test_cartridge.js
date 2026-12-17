@@ -10,9 +10,10 @@ const views=process.env.QL_VIEW_TEST==='1';
 const general=process.env.QL_GENERAL_TEST==='1';
 const push=process.env.QL_PUSH_TEST==='1';
 const dirty=process.env.QL_DIRTY_TEST==='1';
-const outputDir=resident?(storage?'build/ajtaji/storage-'+autoProfile+(process.env.QL_TEST_FAST==='1'?'-fast':''):modulePush?'build/ajtaji/module-'+autoProfile:unified?'build/ajtaji/unified-'+autoProfile:views?(residentVideo===7?'build/ajtaji/views7':'build/ajtaji/views'):general?(residentVideo===7?'build/ajtaji/general7':'build/ajtaji/general'):push?(residentVideo===7?'build/ajtaji/push7':'build/ajtaji/push'):dirty?(residentVideo===7?'build/ajtaji/dirty7':'build/ajtaji/dirty'):(residentVideo===7?'build/ajtaji/resident7':'build/ajtaji/resident')):'build/ql-boot',stem=resident?(storage?'QL2068':modulePush?'QLMP':unified?'QLALL':views?(residentVideo===7?'QLVW7':'QLVW'):general?(residentVideo===7?'QLGP7':'QLGP'):push?(residentVideo===7?'QLAP7':'QLAP'):dirty?(residentVideo===7?'QLAD7':'QLAD'):(residentVideo===7?'QLAJ7':'QLAJ')):'QL2068';
+let outputDir=resident?(storage?'build/ajtaji/storage-'+autoProfile+(process.env.QL_TEST_FAST==='1'?'-fast':''):modulePush?'build/ajtaji/module-'+autoProfile:unified?'build/ajtaji/unified-'+autoProfile:views?(residentVideo===7?'build/ajtaji/views7':'build/ajtaji/views'):general?(residentVideo===7?'build/ajtaji/general7':'build/ajtaji/general'):push?(residentVideo===7?'build/ajtaji/push7':'build/ajtaji/push'):dirty?(residentVideo===7?'build/ajtaji/dirty7':'build/ajtaji/dirty'):(residentVideo===7?'build/ajtaji/resident7':'build/ajtaji/resident')):'build/ql-boot',stem=resident?(storage?'QL2068':modulePush?'QLMP':unified?'QLALL':views?(residentVideo===7?'QLVW7':'QLVW'):general?(residentVideo===7?'QLGP7':'QLGP'):push?(residentVideo===7?'QLAP7':'QLAP'):dirty?(residentVideo===7?'QLAD7':'QLAD'):(residentVideo===7?'QLAJ7':'QLAJ')):'QL2068';
 const firmwarePrefix=process.env.QL_TEST_FIRMWARE|| (modulePush?'build/io-push-runtime/romemu':general?'build/ajtaji/general-runtime/romemu':push?'build/ajtaji/push-runtime/romemu':resident?'build/ajtaji/runtime/romemu':'build/runtime/romemu');
 const timed68008=process.env.QL_TEST_BUS8==='1'||/bus8|fast-io|cpu-fast/.test(firmwarePrefix);
+if(process.env.QL_PROFILE==='1')outputDir+='-profile';
 fs.mkdirSync(path.join(root,outputDir),{recursive:true});
 const cartridgeDir=storage?'build/ajtaji/storage':modulePush?'build/ajtaji/module-push':unified?'build/ajtaji/unified':outputDir;
 const clientPrefix=storage?'build/ajtaji/storage/client':modulePush?'build/ajtaji/module-push/client':unified?'build/ajtaji/unified/client':resident?outputDir+'/client':'build/ql-client';
@@ -34,13 +35,17 @@ async function main(){
  const log=fs.openSync(path.join(root,outputDir,'arm.log'),'w');
  const child=spawn(command,args,{env:{...process.env,QL_RUNTIME_HANDSHAKE:'1',QL_RUNTIME_FIRMWARE:targetFirmware},stdio:['pipe','pipe',log]});
  let pending=Buffer.alloc(0),waiter=null,dead=null,exchanges=0,frames=0,hsr=0x30,ff=0,request=false,held=[],cycles=0n,screenWrites=0;
+ let phase='startup';const profile={arm:{},z80:{},commands:{},push_tstates:0,push_pages:0,push_code_bytes:0,presentations:0};
  child.stdout.on('data',chunk=>{pending=Buffer.concat([pending,chunk]);if(waiter){const f=waiter;waiter=null;f();}});
  child.on('error',e=>{dead=e;if(waiter){const f=waiter;waiter=null;f();}});
  child.on('exit',code=>{dead=Error('ARM worker exited '+code);if(waiter){const f=waiter;waiter=null;f();}});
  async function exchange(){
-  const cmd=dock[0xb110];child.stdin.write(dock);
+  const cmd=dock[0xb110],op=dock[0xb181];child.stdin.write(dock);
   while(pending.length<65544){if(dead)throw dead;await new Promise(resolve=>{waiter=resolve;});}
-  pending.copy(dock,0,0,65536);cycles+=pending.readBigUInt64LE(65536);pending=pending.subarray(65544);request=false;exchanges++;
+  const cost=Number(pending.readBigUInt64LE(65536));profile.arm[phase]=(profile.arm[phase]||0)+cost;
+  const key=cmd+':'+(cmd===13?op:'-');profile.commands[key]=(profile.commands[key]||0)+cost;
+  pending.copy(dock,0,0,65536);if(cmd===26){profile.push_pages++;profile.push_code_bytes+=dock.readUInt16LE(0xb13a);}
+  cycles+=pending.readBigUInt64LE(65536);pending=pending.subarray(65544);request=false;exchanges++;
   assert.equal(dock[0xb103],0,'mailbox error at command '+cmd);
   if(exchanges%250===0)console.log('exchanges',exchanges,'frames',frames,'mode',ff,'state',ram[symbols.state]);
  }
@@ -68,7 +73,15 @@ async function main(){
  const cpu=createZ80();cpu.pc=0x8008;cpu.sp=0xdff0;const clock={tstates:0,stepAdded:0};let lastPc=0;
  try{
   while(frames<100 && exchanges<20000){
-   runZ80(cpu,bus,4,clock);if(request)await exchange();
+   if(cpu.pc===symbols.main_loop)phase='input';
+   if(cpu.pc===symbols.run_loop)phase='cpu';
+   if(cpu.pc===symbols.view_render)phase='display';
+   if(cpu.pc===symbols.view_present)profile.presentations++;
+   const before=clock.tstates,generated=phase==='display'&&cpu.pc<0x4000;
+   runZ80(cpu,bus,4,clock);
+   const spent=clock.tstates-before;profile.z80[phase]=(profile.z80[phase]||0)+spent;
+   if(generated)profile.push_tstates+=spent;
+   if(request)await exchange();
    assert.notEqual(ram[symbols.state],2,'client failure');
    if(cpu.pc===symbols.main_loop && lastPc!==cpu.pc){
     frames++;if(frames===1&&process.env.QL_TEST_FAST==='1')ram[symbols.view_fast]=1;if(frames===25)snapshot('ARM-start');
@@ -90,6 +103,7 @@ async function main(){
   }
   assert.equal(ff,videoMode);assert.equal(frames,100);
   if(modulePush)assert(exchanges>(process.env.QL_TEST_FAST==='1'?7000:8000),'expected module page publications');
+  const profileSnapshot=JSON.parse(JSON.stringify(profile));
   const totals={arm_cycles:String(cycles),z80_tstates:clock.tstates};
   if(push){dock[0xb118]=3;dock[0xb110]=11;dock[0xb111]=(dock[0xb111]+1)&255;await exchange();}
   dock.fill(0,0xb180,0xb1c0);dock[0xb181]=12;dock[0xb114]=64;dock[0xb115]=0;
@@ -101,7 +115,7 @@ async function main(){
   const display={screen_bytes_written:screenWrites,full_copy_bytes:(frames-1)*(videoMode===7?13824:12288)};
   if((dirty||push)&&!views){const base=fs.readFileSync(path.join(root,residentVideo===7?'build/ajtaji/resident7':'build/ajtaji/resident','ARM-print.bin'));assert.deepEqual(fs.readFileSync(path.join(root,outputDir,'ARM-print.bin')),base,'dirty transfers changed pixels');assert(screenWrites<display.full_copy_bytes/2);}
   if(views&&residentVideo===7&&(!unified||autoProfile==='modern')){assert(pvWrites>=98304);assert.equal(ram[symbols.view_backend],7);assert.equal(ram[symbols.view_fit],3);assert.equal(ram[symbols.view_top],0);fs.writeFileSync(path.join(root,outputDir,'mode9-page.bin'),pvPages[pvRegs[0x50]]);}
-  fs.writeFileSync(path.join(root,outputDir,'arm-results.json'),JSON.stringify({frames,exchanges,mode:ff,timing,display,views,module_push:modulePush,auto_profile:unified?autoProfile:null,mode9_pixel_writes:pvWrites,mode9_page_flips:pvFlips,tested_artifacts},null,2)+'\n');
+  fs.writeFileSync(path.join(root,outputDir,'arm-results.json'),JSON.stringify({frames,exchanges,mode:ff,timing,display,profile:profileSnapshot,views,module_push:modulePush,auto_profile:unified?autoProfile:null,mode9_pixel_writes:pvWrites,mode9_page_flips:pvFlips,tested_artifacts},null,2)+'\n');
   console.log('PASS',frames,'frames',exchanges,'mailbox exchanges');
  }finally{child.stdin.destroy();child.kill();fs.closeSync(log);}
 }

@@ -3,13 +3,29 @@
     "bytes": 8,
     "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   },
+  "downloads/BLANK.MDV": {
+    "bytes": 174930,
+    "sha256": "8981b48de5f39be0691244252b40066d8c600383624e198d92c28299d7de1777"
+  },
+  "downloads/boot.bas": {
+    "bytes": 44,
+    "sha256": "e66d8458e7c314f11fe12ce4fc442faec575992bd91dde153cde9d6714ea637a"
+  },
+  "downloads/DEMO.MDV": {
+    "bytes": 174930,
+    "sha256": "b7f02a2dbb2a397975d84119cced32deaf12a7044bcf7643215bd3818bc03be3"
+  },
+  "downloads/PicoCart_CPU_Fast_2.10_Experimental.uf2": {
+    "bytes": 764928,
+    "sha256": "723516bc1c466dcbbf5c32057cddbfa2be734d1c6ffb031000119edba6256a36"
+  },
   "downloads/QL2068-experimental-2026-12-16.zip": {
-    "bytes": 200457,
-    "sha256": "34f11a3a31d4828e4b0c84556271f9b0297eed079293181a56e56b4c81a4e472"
+    "bytes": 203832,
+    "sha256": "08ce4ee57496ca902435bff8e837beaa271d790a04ec9c13449ce676c3230e81"
   },
   "downloads/QL2068-source-2026-12-16.zip": {
-    "bytes": 2498009,
-    "sha256": "76b18c04986e52c1b59380071dc73bc7e5ede43e2b2eb72cedec382a35c41fa5"
+    "bytes": 2502989,
+    "sha256": "0093161516e370cb1ab4b3c381f6ed315b255803f37cae8b7cc7412c79c5df0a"
   },
   "evidence/boot-batch512.json": {
     "bytes": 645,
@@ -64,16 +80,24 @@
     "sha256": "9e9cbcd340a2745ea0d643232bfb2c856123461cef1e608fa1b783f4f579f0dd"
   },
   "index.html": {
-    "bytes": 27783,
-    "sha256": "1727e989899081f70e816c25d5568a8201acc826243bd0d4de705ca36cdf76d5"
+    "bytes": 27984,
+    "sha256": "9c7e3cec39bc976239b95d5cfd8025a0e0fb414d3634f66feba6467e23e7c0c2"
+  },
+  "quickstart.html": {
+    "bytes": 9744,
+    "sha256": "0c293e618581c077ca9235f73b7330913cd3cbbe10f5ab1ed6162c43a67b665e"
+  },
+  "QUICKSTART.md": {
+    "bytes": 6587,
+    "sha256": "5ac519e42985c90f2ab8303415454006eee473d9562a7c6ae96db6cf42810f9e"
   },
   "README.md": {
-    "bytes": 21797,
-    "sha256": "a2973b0f6a141fab7619033b58562c75de80ed3baafc4c83356445593e9a63ff"
+    "bytes": 21965,
+    "sha256": "5cf5c6d187219dc4254cd14d30668a0fc123e77b0dc606a15130755a78a363d0"
   },
   "SHA256SUMS.txt": {
-    "bytes": 218,
-    "sha256": "40ab63b2f5eaa40eae1a42a7d7e6496436bd53c7d2fafe51dd5e6cbb5080a6cc"
+    "bytes": 594,
+    "sha256": "5d87699a4f3cab2056c1198d045218c55e793c738b6efa3ac47e6ade506fb8c8"
   },
   "source/.gitignore": {
     "bytes": 72,
@@ -156,8 +180,12 @@
     "sha256": "74180d04be3241cb6c842b9873bc159b94febafed1bdbf864b6ffb94523017e9"
   },
   "source/docs/QL_PUBLIC_GUIDE.md": {
-    "bytes": 21797,
-    "sha256": "a2973b0f6a141fab7619033b58562c75de80ed3baafc4c83356445593e9a63ff"
+    "bytes": 21965,
+    "sha256": "5cf5c6d187219dc4254cd14d30668a0fc123e77b0dc606a15130755a78a363d0"
+  },
+  "source/docs/QL_QUICKSTART.md": {
+    "bytes": 6587,
+    "sha256": "5ac519e42985c90f2ab8303415454006eee473d9562a7c6ae96db6cf42810f9e"
   },
   "source/docs/QL_STORAGE_START_HERE.md": {
     "bytes": 6784,
@@ -340,8 +368,8 @@
     "sha256": "684dcd77962012db8279898270ba99f15ac1b22978770ba5ea58369850b510d7"
   },
   "source/ql/test_cartridge.js": {
-    "bytes": 10724,
-    "sha256": "5ed90bdc64175331c1b33bbd9a53f4ca2fe5b6712bb7ea30338b4044e7c88df6"
+    "bytes": 11716,
+    "sha256": "53585e3fb2295428f3bbc5a229a0e2c9430f5ae69447313ef86a79ab3f627da6"
   },
   "source/ql/test_joystick.js": {
     "bytes": 3503,
@@ -1704,8 +1732,8 @@
     "sha256": "d0d6e71a1812928406a818203e73ecad4f662be31c57f80bcdc46e1941c5f5b8"
   },
   "source/tools/publish_ql.py": {
-    "bytes": 9592,
-    "sha256": "c9cf928b2b9a826193968a2ffe30dc12795c88281d0654b0895cbc9ce8d9987e"
+    "bytes": 10756,
+    "sha256": "d894335e863ded7e6bce88ece29093b23fa74443d7dbc7d787e762077f6715ef"
   },
   "source/tools/rebuild_bootstrap.py": {
     "bytes": 1113,
@@ -1746,6 +1774,10 @@
   "source/tools/report_ajtaji_dirty.py": {
     "bytes": 1453,
     "sha256": "5829cdf9ce79c4e83211255c3fdf1aa1362249fb9647ab893ee0aefa024bb127"
+  },
+  "source/tools/report_ql_display_profile.py": {
+    "bytes": 2065,
+    "sha256": "e36cd875c4d1b45f7bdd5221662eb28bff5481ce7b190ea62f646c8c83fa9529"
   },
   "source/tools/reproduce.sh": {
     "bytes": 427,
@@ -1836,8 +1868,8 @@
     "sha256": "891597c2dfafa589360d797629de62751db06106e54c14fe640f73fd330b1f7c"
   },
   "source/tools/verify_ql_boot.py": {
-    "bytes": 2998,
-    "sha256": "4fe69dbcd4abdb1c6e2d0620ed8aa4a6d42829e15945c15d874d1843d4a1c21c"
+    "bytes": 3075,
+    "sha256": "af08e50f455a015ce272a9c827637125b0c746784f00bd434ff6885c8819b04f"
   },
   "source/video/module_presenter_client.inc": {
     "bytes": 563,

@@ -12,8 +12,8 @@
     "sha256": "e0a042274e4bfaaec5531f08ac6d75931c56a14ba89a4d4509fc847d92cdce19"
   },
   "downloads/Fireplace-Sim-PicoCart-Quickstart.zip": {
-    "bytes": 102673,
-    "sha256": "b083fb9dd30030d29db9c1c94a741ac3efc2576beb09f8cfa85e7e8e6f20efbc"
+    "bytes": 102712,
+    "sha256": "052dab894e95d4e20d78ab366093513d234c219b16d1000bec45d6dc2c82cc4f"
   },
   "downloads/fireplace-sim-v0.9.zip": {
     "bytes": 61678,
@@ -176,12 +176,12 @@
     "sha256": "07cb67ab6e71fbb19a95891838ea6d39b3697ace472d70ce4c58571fd5c93f55"
   },
   "quickstart.html": {
-    "bytes": 14891,
-    "sha256": "3fb84519717e1894906d8d8f203954109be01968f9ecc60ec9573043629520aa"
+    "bytes": 15079,
+    "sha256": "585d519107f833e2a870994284903ca30354a19bf2c673ae3f711e7050eda73b"
   },
   "QUICKSTART.md": {
-    "bytes": 10085,
-    "sha256": "5220baac80aec9f487aa0b3518ac285c02ae8635584394898f8ec0346ff724ef"
+    "bytes": 10262,
+    "sha256": "2e247a3687b75fc98e8f09fdd1e280e50c8dffaa19ae84ae50eafd78517a6006"
   },
   "README.md": {
     "bytes": 9776,
@@ -272,8 +272,8 @@
     "sha256": "73f6a5bc5b2f0aac734f352666bca22ce1b93124c09ec9e74572a53eae4cfcd2"
   },
   "source/docs/fireplace-picocart-quickstart.md": {
-    "bytes": 10085,
-    "sha256": "5220baac80aec9f487aa0b3518ac285c02ae8635584394898f8ec0346ff724ef"
+    "bytes": 10262,
+    "sha256": "2e247a3687b75fc98e8f09fdd1e280e50c8dffaa19ae84ae50eafd78517a6006"
   },
   "source/docs/fireplace-sim.md": {
     "bytes": 10234,
