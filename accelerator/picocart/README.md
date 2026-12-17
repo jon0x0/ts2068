@@ -1,3 +1,5 @@
+[Fireplace Sim 256](FIREPLACE-256.md) — additional version for OpenSpand HDMI (next PicoVideo prototype) and mode-9 VGA PicoVideo; runtime v2.10 required.
+
 [PicoCart installation quickstart](QUICKSTART.md) — firmware, support bundle and exact file locations.
 
 PicoCart accelerator runtime v2.1 — experimental hardware evaluation

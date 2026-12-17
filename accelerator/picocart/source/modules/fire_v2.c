@@ -22,7 +22,15 @@ static float source[9],source_target[9],eddy[81],eddy_target[81];
 static unsigned source_wait[9],eddy_wait[81];
 typedef struct {float x,y,u,v,life,initial;} ember;
 static ember embers[24];
-static uint8_t ember_bits[6144],ember_level[6144];
+static uint8_t ember_bits[6144];
+#ifdef FIRE_COMPACT_EMBERS
+#define EMBER_SET(at,value) ((void)(value))
+#define EMBER_GET(at) 31u
+#else
+static uint8_t ember_level[6144];
+#define EMBER_SET(at,value) (ember_level[at]=(uint8_t)(value))
+#define EMBER_GET(at) ember_level[at]
+#endif
 static unsigned pop_wait,pop_burst;
 static unsigned pop_sequence,sound_on,ui_ms,sound_message;
 static uint16_t image_heat[N];
@@ -177,6 +185,10 @@ static void photo_boundary(ac_call *c,unsigned capture){
    c->frame[at]=(uint8_t)saved;c->frame[6144+at]=(uint8_t)attr;
   }
  }
+}
+/* Shared by ECM and mode 9: decorations sit above the enclosed firebox. */
+static unsigned festive_open(unsigned x,unsigned y){
+ return x>=32&&x<224&&y>=58&&y<170;
 }
 static unsigned festive_pixel(int x,int y){
  if(y<20&&x>=16&&x<240){
@@ -372,26 +384,31 @@ static void render(ac_call *c){
  for(unsigned i=0;i<6144;i++)ember_bits[i]=0;
  for(unsigned j=0;j<24;j++)if(embers[j].life>0){
   ember *e=&embers[j];unsigned x=(unsigned)e->x,y=(unsigned)e->y;
+  if(holiday==SCENE_FESTIVE){
+   if(x<32||x>=224||y<4||y>=172)continue;
+   y=58+(y-4)*2/3;
+   if(!festive_open(x,y))continue;
+  }
   if(holiday==SCENE_STONE){x=32+(x-32)*144/192;y=44+(y-4)*126/168;}
   if(holiday==SCENE_PHOTO){x=56+(x-32)*144/192;y=50+(y-4)*126/168;if(!castle_open(x,y))continue;}
   if(holiday==SCENE_CASTLE){x=48+(x-32)*160/192;y=50+(y-4)*124/168;if(!castle_open(x,y))continue;}
   unsigned at=y*32+(x>>3);
   unsigned brightness=9+(unsigned)(22*e->life/e->initial);
-  ember_bits[at]|=128>>(x&7);ember_level[at]=(uint8_t)brightness;
-  if(e->v< -45&&y+1<172){ember_bits[at+32]|=128>>(x&7);ember_level[at+32]=(uint8_t)(brightness>8?brightness-8:1);}
+  ember_bits[at]|=128>>(x&7);EMBER_SET(at,brightness);
+  if(e->v< -45&&y+1<(holiday==SCENE_FESTIVE?170u:172u)){ember_bits[at+32]|=128>>(x&7);EMBER_SET(at+32,brightness>8?brightness-8:1);}
  }
- unsigned winter=holiday==SCENE_STONE,photo=holiday==SCENE_PHOTO,castle=holiday==SCENE_CASTLE||photo;
+ unsigned winter=holiday==SCENE_STONE,photo=holiday==SCENE_PHOTO,castle=holiday==SCENE_CASTLE||photo,festive=holiday==SCENE_FESTIVE;
  for(unsigned y=0;y<192;y++)for(unsigned xb=0;xb<32;xb++){
   if(castle&&!castle_dirty&&y<176){
    unsigned l=castle_left[y],r=castle_right[y];if(!r||xb*8+8<=l||xb*8>=r)continue;
   }
   unsigned values[8],lo=31,hi=0;
-  unsigned active=photo?(xb>=7&&xb<25&&y>=50&&y<176):castle?(xb>=6&&xb<26&&y>=50&&y<174):!winter||(xb>=4&&xb<22&&y>=44&&y<170);
-  unsigned sample_y=active?(photo?winter_y[y-50]:castle?castle_y[y-50]:winter?winter_y[y-44]:y):y;
+  unsigned active=festive?festive_open(xb*8,y):photo?(xb>=7&&xb<25&&y>=50&&y<176):castle?(xb>=6&&xb<26&&y>=50&&y<174):!winter||(xb>=4&&xb<22&&y>=44&&y<170);
+  unsigned sample_y=active?(festive?4+(y-58)*3/2:photo?winter_y[y-50]:castle?castle_y[y-50]:winter?winter_y[y-44]:y):y;
   for(unsigned k=0;k<8;k++){
    unsigned screen_x=xb*8+k,v=0;
    if(active&&(!castle||castle_open(screen_x,y)))v=pixel(photo?winter_x[screen_x-56]:castle?castle_x[screen_x-48]:winter?winter_x[screen_x-32]:screen_x,sample_y);
-   if((ember_bits[y*32+xb]&(128>>k))&&ember_level[y*32+xb]>v)v=ember_level[y*32+xb];
+   if((ember_bits[y*32+xb]&(128>>k))&&EMBER_GET(y*32+xb)>v)v=EMBER_GET(y*32+xb);
    values[k]=v;if(v<lo)lo=v;if(v>hi)hi=v;
   }
   if(lo==hi){unsigned a=fit[lo*32+hi],bank=(a>>6)*16;
@@ -541,5 +558,9 @@ void entry(const ac_services *api,ac_call *c){
   }
   scene_palette(c);for(unsigned j=0;j<SNOW_N;j++)new_flake(&flakes[j],1);}
  if(!paused){accum+=dt;unsigned steps=0;while(accum>=1.0f/30&&steps++<4){step();accum-=1.0f/30;}}
+#ifdef FIRE_RENDER_HOOK
+ FIRE_RENDER_HOOK(c);
+#else
  render(c);
+#endif
 }

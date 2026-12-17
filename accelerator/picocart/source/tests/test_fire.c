@@ -2,6 +2,7 @@
 #include <assert.h>
 #include <math.h>
 #include <stdio.h>
+#include <string.h>
 #include "../modules/fire_v2.c"
 static uint8_t output[12288],palette[64],packet[8]={0xf1,125,100,100,100,0,0,0};
 static ac_call call;
@@ -71,6 +72,17 @@ int main(void){
  assert(castle_dirty==0&&output[wall]==wall_bits&&output[6144+wall]==wall_attr);
  uint8_t extended[9]={0xf1,125,100,100,100,0,0,144,1};call.input=extended;call.input_bytes=9;run(1);assert(dynamics==4);
  for(unsigned scene=0;scene<5;scene++){extended[6]=scene;run(60);energy();}
+ /* Festive fire/embers are confined below the mantel in ECM as well. */
+ init();holiday=SCENE_FESTIVE;scene_palette(&call);ui_ms=0;
+ for(unsigned i=0;i<N;i++)heat[i]=0;
+ for(unsigned j=0;j<24;j++)embers[j].life=0;
+ render(&call);static uint8_t cold_festive[12288];memcpy(cold_festive,output,sizeof output);
+ for(unsigned i=0;i<N;i++)heat[i]=2.2f;
+ for(unsigned j=0;j<24;j++){embers[j].x=20+j*9;embers[j].y=j*7;embers[j].life=embers[j].initial=1;embers[j].v=-60;}
+ render(&call);
+ for(unsigned y=0;y<176;y++)for(unsigned xb=0;xb<32;xb++)if(xb<4||xb>=28||y<58||y>=170){
+  unsigned at=offset(xb,y);assert(output[at]==cold_festive[at]);assert(output[6144+at]==cold_festive[6144+at]);
+ }
  puts("Fire: deterministic replay, pause, draft reversal, fuel extinction, extreme controls, finite bounded state, keyboard selection, ember burst/pause/expiry PASS");
  return 0;
 }

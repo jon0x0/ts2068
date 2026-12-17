@@ -1,0 +1,125 @@
+{
+  "notes": "Instruction model at 150 MHz ARM / 3.528 MHz Z80. Includes real ARM mailbox render/publish and generated bus code with intra-frame overlap. Excludes background setup, client polling/staging instructions, physical contention and scanout timing; not measured board fps.",
+  "samples": [
+    {
+      "mode": 1,
+      "frame": 20,
+      "packets": 5,
+      "pixelWrites": 22336,
+      "armMs": 90.11698666666666,
+      "z80Ms": 84.49178004535148,
+      "pipelinedMs": 153.35508004535149,
+      "modelFps": 6.5208143069291955
+    },
+    {
+      "mode": 1,
+      "frame": 21,
+      "packets": 5,
+      "pixelWrites": 22016,
+      "armMs": 90.06376666666667,
+      "z80Ms": 83.40022675736961,
+      "pipelinedMs": 152.21000009070292,
+      "modelFps": 6.569870569634673
+    },
+    {
+      "mode": 1,
+      "frame": 22,
+      "packets": 5,
+      "pixelWrites": 22400,
+      "armMs": 90.17748666666667,
+      "z80Ms": 84.64342403628117,
+      "pipelinedMs": 153.02891070294785,
+      "modelFps": 6.534712920626812
+    },
+    {
+      "mode": 1,
+      "frame": 23,
+      "packets": 5,
+      "pixelWrites": 22208,
+      "armMs": 90.11168666666667,
+      "z80Ms": 84.05980725623583,
+      "pipelinedMs": 151.9600405895692,
+      "modelFps": 6.580677368341278
+    },
+    {
+      "mode": 1,
+      "frame": 24,
+      "packets": 5,
+      "pixelWrites": 23168,
+      "armMs": 90.36292666666667,
+      "z80Ms": 87.36309523809524,
+      "pipelinedMs": 154.95566190476188,
+      "modelFps": 6.453458929526662
+    },
+    {
+      "mode": 1,
+      "frame": 25,
+      "packets": 5,
+      "pixelWrites": 23360,
+      "armMs": 90.42062,
+      "z80Ms": 88.07114512471655,
+      "pipelinedMs": 154.7817717913832,
+      "modelFps": 6.460709090136353
+    },
+    {
+      "mode": 2,
+      "frame": 20,
+      "packets": 3,
+      "pixelWrites": 22336,
+      "armMs": 77.29814,
+      "z80Ms": 52.10600907029478,
+      "pipelinedMs": 114.38884240362812,
+      "modelFps": 8.742111371941663
+    },
+    {
+      "mode": 2,
+      "frame": 21,
+      "packets": 3,
+      "pixelWrites": 22016,
+      "armMs": 77.25145333333333,
+      "z80Ms": 51.55045351473923,
+      "pipelinedMs": 113.81261351473924,
+      "modelFps": 8.786372345895524
+    },
+    {
+      "mode": 2,
+      "frame": 22,
+      "packets": 3,
+      "pixelWrites": 22400,
+      "armMs": 77.27162666666666,
+      "z80Ms": 52.038548752834465,
+      "pipelinedMs": 113.93904875283447,
+      "modelFps": 8.776622334010165
+    },
+    {
+      "mode": 2,
+      "frame": 23,
+      "packets": 3,
+      "pixelWrites": 22208,
+      "armMs": 77.25424,
+      "z80Ms": 51.89654195011338,
+      "pipelinedMs": 113.63496861678004,
+      "modelFps": 8.800108031642768
+    },
+    {
+      "mode": 2,
+      "frame": 24,
+      "packets": 3,
+      "pixelWrites": 23168,
+      "armMs": 77.40206666666667,
+      "z80Ms": 53.68792517006803,
+      "pipelinedMs": 115.17023850340136,
+      "modelFps": 8.682798724693678
+    },
+    {
+      "mode": 2,
+      "frame": 25,
+      "packets": 3,
+      "pixelWrites": 23360,
+      "armMs": 77.43238,
+      "z80Ms": 54.205498866213155,
+      "pipelinedMs": 115.2267921995465,
+      "modelFps": 8.678537177952748
+    }
+  ]
+}
