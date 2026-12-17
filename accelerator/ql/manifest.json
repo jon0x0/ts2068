@@ -20,12 +20,12 @@
     "sha256": "723516bc1c466dcbbf5c32057cddbfa2be734d1c6ffb031000119edba6256a36"
   },
   "downloads/QL2068-experimental-2026-12-16.zip": {
-    "bytes": 237902,
-    "sha256": "7cdcd36300c984e17e16b0f411c19801d0eaa97844f57ef34a5787c945a27cf3"
+    "bytes": 238122,
+    "sha256": "cae873993ddeec4a352d1b317d29a797ea9ceb2c17e2d4c40deeb620656cfe68"
   },
   "downloads/QL2068-source-2026-12-16.zip": {
-    "bytes": 2501723,
-    "sha256": "43745002c6a43760383db5a161782852b99a0b8f47d6f3643caeb376ae2fb94f"
+    "bytes": 2502100,
+    "sha256": "366f4f76695f22c693268102b0c8f463bb13b9a5ccb299e5985550dba4e56764"
   },
   "downloads/QL2068.APC": {
     "bytes": 11988,
@@ -88,24 +88,24 @@
     "sha256": "9e9cbcd340a2745ea0d643232bfb2c856123461cef1e608fa1b783f4f579f0dd"
   },
   "index.html": {
-    "bytes": 25551,
-    "sha256": "5d7ac0bc4ff27f9ca4b712d24cabfe30a6d6c0d2b444ac7c5ed23cba450aa538"
+    "bytes": 26057,
+    "sha256": "7f68fbe48e86ac72da9656c84b92f4b4c5321666456ce6f0e456accc13f071b9"
   },
   "quickstart.html": {
-    "bytes": 8512,
-    "sha256": "a38b69f6390ab94a76f605ed6e541c559a237a68b6dd4a089b91f8cd577f1a02"
+    "bytes": 9085,
+    "sha256": "4547d486c064ed31c3126c5608cfccc291087f77f90177aa211e1b63b3c5ae71"
   },
   "QUICKSTART.md": {
-    "bytes": 5763,
-    "sha256": "ca94f461047944ee032308c281669e64ad0c637e31c0866d689704ae7c2a1169"
+    "bytes": 6259,
+    "sha256": "6970bc4dd87f0ca448b6c155664e9762442a461b3e0ce631402cc8795b38be7e"
   },
   "README.md": {
-    "bytes": 20372,
-    "sha256": "4f9b6339ae097df5b875948559296c2a05bad5b5a7084da92cae2ba18726d74d"
+    "bytes": 20827,
+    "sha256": "711eab849403a592e1b41062c3a77aae0d77e28bcdf362b5e291e8cd026638d2"
   },
   "SHA256SUMS.txt": {
     "bytes": 770,
-    "sha256": "e3eae83657cacbb844a97bdd933776c20cb06762784b4d8267a3ad086203defa"
+    "sha256": "6fa3d8ecba46c1295f4fa7729990e9144c2820c322470eb0381a6ef51773f188"
   },
   "source/.gitignore": {
     "bytes": 72,
@@ -188,12 +188,12 @@
     "sha256": "d6554c5ba72823dd63ff6287bb53d99c14512246f96b311b5138733cdc58755e"
   },
   "source/docs/QL_PUBLIC_GUIDE.md": {
-    "bytes": 20372,
-    "sha256": "4f9b6339ae097df5b875948559296c2a05bad5b5a7084da92cae2ba18726d74d"
+    "bytes": 20827,
+    "sha256": "711eab849403a592e1b41062c3a77aae0d77e28bcdf362b5e291e8cd026638d2"
   },
   "source/docs/QL_QUICKSTART.md": {
-    "bytes": 5763,
-    "sha256": "ca94f461047944ee032308c281669e64ad0c637e31c0866d689704ae7c2a1169"
+    "bytes": 6259,
+    "sha256": "6970bc4dd87f0ca448b6c155664e9762442a461b3e0ce631402cc8795b38be7e"
   },
   "source/docs/QL_STORAGE_START_HERE.md": {
     "bytes": 6784,

@@ -102,6 +102,15 @@ before selecting F1/F2 also lets the ROM load `boot` automatically.
 For a quick sound check, enter `BEEP 10000,50`; the QL's basic BEEP is mapped
 to the 2068 AY sound chip. The left joystick socket is the default.
 
+## More QL software
+
+Browse the **[Sinclair QL software library](https://www.sinclairql.net/djw/downloads.html)**
+for games, applications, utilities and documentation from the Sinclair QL Pages
+collection originally created by Dilwyn Jones.
+Downloads may be ZIP archives or disk images rather than ready-to-mount microdrives.
+This emulator mounts writable QLAY-format `.MDV` images in `/QL`; other formats
+need preparation or conversion first. Check each program's system requirements.
+
 ## Useful controls and first-run fixes
 
 | Action | Keys / remedy |

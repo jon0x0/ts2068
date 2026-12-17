@@ -181,6 +181,12 @@ to the PC. Writes are not transactional; keep backups of images you modify.
 
 ### Sample QL commands
 
+More programs are available from the **[Sinclair QL software library](https://www.sinclairql.net/djw/downloads.html)**:
+games, applications, utilities and documentation in the Sinclair QL Pages collection
+originally created by Dilwyn Jones. Downloads may be ZIP archives or disk images;
+they are not necessarily ready-to-mount QLAY `.MDV` files. Check each program's
+requirements and prepare compatible microdrive media before copying it to `/QL`.
+
 These are QL SuperBASIC commands, entered after leaving the browser:
 
 ```basic
