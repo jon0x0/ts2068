@@ -224,8 +224,8 @@
     "sha256": "cd1941cbdfe893cc7287beec8d2955e54c6a5e0cd3421a4cc8666528b90b5555"
   },
   "multidemo/build_snapshot.py": {
-    "bytes": 23952,
-    "sha256": "1728639b78e721e4a930e5e90e91c2498134aa894d27ac83ee17f2772503bbce"
+    "bytes": 23953,
+    "sha256": "db27c855d84123c3755f24e4500446f80b321ed0f0399c6c63669ba01114df8e"
   },
   "multidemo/CONTENTS-SHA256.txt": {
     "bytes": 3150,
@@ -256,8 +256,8 @@
     "sha256": "946eac16179bb38dcd9313fa31aae02c68d051d66558a9dac53c1f90242099cf"
   },
   "multidemo/index.html": {
-    "bytes": 17989,
-    "sha256": "94f723cca75a1620c92a3629f7525a5b852895ef141b19460f8c0bf05d013b12"
+    "bytes": 17990,
+    "sha256": "96b33f826248a1aa424c388415e900748526ba501ad5809b9055e512e9b64335"
   },
   "multidemo/INSTALL.txt": {
     "bytes": 2960,
