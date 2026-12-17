@@ -33,6 +33,23 @@ DCK, which will differ if you supply another ROM.</p>
 Actual colour output depends on the selected host backend; mode 7 can approximate
 the colours in these cells.</p>
 <h2 id="installation-and-first-boot">Installation and first boot</h2>
+<h3 id="download-the-exact-tested-rom">Download the exact tested ROM</h3>
+<p>Download <strong><a href="https://www.sinclairql.net/djw/qlrom/jsrom.zip">Sinclair JS ROM — jsrom.zip</a></strong>
+from the <a href="https://www.sinclairql.net/djw/qlrom/index.html">QL ROM archive</a>.
+Extract <strong><code>js.rom</code></strong> from that ZIP; it is <strong>49,152 bytes</strong> and was verified
+byte-for-byte against this emulator's tested ROM. Its SHA-256 is:</p>
+<pre><code class="language-text">fc6a683e44570d7e4a144580729e25ff4b3bd293a9eff5313cfdae11520d5efc
+</code></pre>
+<p>The archive states that Sinclair ROMs are released for use in Europe and asks
+users to obtain permission for downloading or use in North America. See its
+usage notice before downloading. The link points to the external archive;
+the ROM is not redistributed in our package.</p>
+<p><strong>Where it goes:</strong> put the extracted <code>js.rom</code> beside <code>make_cartridge.py</code> on your
+<strong>PC</strong>, then run <code>python make_cartridge.py js.rom</code>. Copy the resulting
+<strong><code>QL2068.DCK</code></strong> and the supplied <strong><code>QL2068.APC</code></strong> to the <strong>PicoCart drive root</strong>
+(for example <code>F:\QL2068.DCK</code> and <code>F:\QL2068.APC</code>). The ROM is inside the DCK;
+there is no separate ROM folder on PicoCart. Microdrive images go in <strong><code>F:\QL\</code></strong>.</p>
+<h3 id="install-the-cartridge">Install the cartridge</h3>
 <p>You need a TS2068 and an RP2350 PicoCart with the accelerator firmware. PicoVideo
 is optional: native Timex colour and high-resolution monochrome work without it.
 PicoVideo mode 7 gives the more legible full-width colour display used in current

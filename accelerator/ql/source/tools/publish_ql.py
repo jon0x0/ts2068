@@ -101,6 +101,11 @@ code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}na
     (package/'QL2068.DCK.template').write_bytes(template)
     (package/'README.txt').write_text('QL2068 experimental snapshot — 16 December 2026\n\n'
         'User guide: https://jon0x0.github.io/ts2068/accelerator/ql/\n'
+        'Exact tested ROM archive: https://www.sinclairql.net/djw/qlrom/jsrom.zip\n'
+        'Extract js.rom (49152 bytes). SHA-256:\n'
+        'fc6a683e44570d7e4a144580729e25ff4b3bd293a9eff5313cfdae11520d5efc\n'
+        'Read the archive usage notice at https://www.sinclairql.net/djw/qlrom/index.html\n'
+        'It requests permission for Sinclair ROM downloads/use in North America.\n'
         'On your PC, put your own 49152-byte QL JS ROM in this extracted folder,\n'
         'beside make_cartridge.py and QL2068.DCK.template. Name it js.rom. Run here:\n'
         '  python make_cartridge.py js.rom\n'

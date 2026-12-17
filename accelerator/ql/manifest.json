@@ -4,12 +4,12 @@
     "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   },
   "downloads/QL2068-experimental-2026-12-16.zip": {
-    "bytes": 200254,
-    "sha256": "2e69b76ef4a81cd0c1287003925fa5e2ab2f02b3f67312c74fc9d5a5c7ebeee1"
+    "bytes": 200457,
+    "sha256": "34f11a3a31d4828e4b0c84556271f9b0297eed079293181a56e56b4c81a4e472"
   },
   "downloads/QL2068-source-2026-12-16.zip": {
-    "bytes": 2497390,
-    "sha256": "320db5e8b4936eb84a550fb48511208af57edb9b4782efeb53dd0f4759624e53"
+    "bytes": 2498009,
+    "sha256": "76b18c04986e52c1b59380071dc73bc7e5ede43e2b2eb72cedec382a35c41fa5"
   },
   "evidence/boot-batch512.json": {
     "bytes": 645,
@@ -64,16 +64,16 @@
     "sha256": "9e9cbcd340a2745ea0d643232bfb2c856123461cef1e608fa1b783f4f579f0dd"
   },
   "index.html": {
-    "bytes": 26284,
-    "sha256": "8a70a25e40f9bc674ae7359b422952df2f41321ac14cf7e9b40cd5ddec194890"
+    "bytes": 27783,
+    "sha256": "1727e989899081f70e816c25d5568a8201acc826243bd0d4de705ca36cdf76d5"
   },
   "README.md": {
-    "bytes": 20675,
-    "sha256": "152acdb5ade4772de7c958abe007ed6464d5fa9ef13c7668d7f55cbeeb3122af"
+    "bytes": 21797,
+    "sha256": "a2973b0f6a141fab7619033b58562c75de80ed3baafc4c83356445593e9a63ff"
   },
   "SHA256SUMS.txt": {
     "bytes": 218,
-    "sha256": "4f2418b8a3323ac3ff2519946d84e55941a7519a1521fcc2a1e7b7e4cba4feae"
+    "sha256": "40ab63b2f5eaa40eae1a42a7d7e6496436bd53c7d2fafe51dd5e6cbb5080a6cc"
   },
   "source/.gitignore": {
     "bytes": 72,
@@ -156,8 +156,8 @@
     "sha256": "74180d04be3241cb6c842b9873bc159b94febafed1bdbf864b6ffb94523017e9"
   },
   "source/docs/QL_PUBLIC_GUIDE.md": {
-    "bytes": 20675,
-    "sha256": "152acdb5ade4772de7c958abe007ed6464d5fa9ef13c7668d7f55cbeeb3122af"
+    "bytes": 21797,
+    "sha256": "a2973b0f6a141fab7619033b58562c75de80ed3baafc4c83356445593e9a63ff"
   },
   "source/docs/QL_STORAGE_START_HERE.md": {
     "bytes": 6784,
@@ -1704,8 +1704,8 @@
     "sha256": "d0d6e71a1812928406a818203e73ecad4f662be31c57f80bcdc46e1941c5f5b8"
   },
   "source/tools/publish_ql.py": {
-    "bytes": 9202,
-    "sha256": "b4312ef7006d79e6191d2e571f0da1764ff98a0b0e4c14abe0182a7fbeb26569"
+    "bytes": 9592,
+    "sha256": "c9cf928b2b9a826193968a2ffe30dc12795c88281d0654b0895cbc9ce8d9987e"
   },
   "source/tools/rebuild_bootstrap.py": {
     "bytes": 1113,
