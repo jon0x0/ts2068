@@ -51,6 +51,7 @@ These trial packages do not implement the proposed automatic mode menu.
 
 | Project | Description | Links |
 | --- | --- | --- |
+| Sinclair QL emulator | QL SuperBASIC on TS2068 + PicoCart, virtual microdrives, SmartFit/video modes, left joystick, AY sound and frameskip. Modeled performance and display limitations documented. | [Guide and downloads](accelerator/ql/) · [Source](accelerator/ql/source/) · [Performance](https://jon0x0.github.io/ts2068/accelerator/ql/#performance-original-ql-and-earlier-emulator-versions) |
 | PicoCart accelerator | Loadable ARM modules, generated Z80 PUSH transfers, runtime v2.1 and matching Terrain Flight / VU-3D v0.12 / Fireplace Sim v0.9 examples, plus a ARM+TS2068 AI in-browser development emulator. Software-verified experimental hardware builds; physical timing unmeasured. | [Article and downloads](accelerator/picocart/) · [Source/build guide](accelerator/picocart/build.html) · [Simulator](accelerator/picocart/simulator.html) |
 
 ## Development tools

@@ -1,0 +1,6 @@
+Source: https://github.com/habedi/rocket68
+Revision: 1e724981eec3665420ab792f3cf7d04d5d039d39
+Retrieved: 2026-12-13 (America/Denver)
+Purpose: C CPU candidate for an early ABI-2 size/behaviour experiment.
+This is not a QLRun CPU port or a claim that this candidate is the final CPU.
+Only the CPU sources, public header and MIT licence are included.

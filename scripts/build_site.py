@@ -28,6 +28,7 @@ groups = {
         ('TSRun', 'Josef Jelinek’s TS2068 browser emulator.', [('Emulator', 'https://josef-jelinek.github.io/TSRun/'), ('Project', 'https://github.com/josef-jelinek/TSRun')]),
     ],
     'Accelerators': [
+        ('Sinclair QL emulator', 'A QL on the TS2068 + PicoCart: SuperBASIC, two virtual microdrives, SmartFit and selectable video, left joystick and AY sound. Includes controls, source, modeled performance and future PicoVideo possibilities.', [('Guide and downloads', 'accelerator/ql/'), ('Keyboard and menus', 'accelerator/ql/#keyboard-commands'), ('Video and performance', 'accelerator/ql/#video-system-and-display-limitations'), ('Project source', GITHUB+'ts2068/tree/main/accelerator/ql/source')]),
         ('PicoCart accelerator', 'Loadable ARM modules and generated Z80 PUSH transfers. General-purpose runtime v2.1, Terrain Flight, VU-3D v0.12, Fireplace Sim v0.9, a ARM+TS2068 AI in-browser development emulator, source and an explanatory article. Experimental; physical hardware timing is unmeasured.', [('Article and downloads', 'accelerator/picocart/'), ('ARM+TS2068 AI in-browser development emulator', 'accelerator/picocart/simulator.html'), ('Firmware and demos', 'accelerator/picocart/#downloads'), ('Source and build guide', 'accelerator/picocart/build.html')]),
     ],
     'Demos': [

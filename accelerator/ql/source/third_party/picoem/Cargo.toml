@@ -1,0 +1,19 @@
+# Minimal workspace for the two bundled emulator crates. Crate sources and
+# manifests are copied unchanged from the locally tested picoem revision.
+[workspace]
+members = ["crates/picoem-common", "crates/rp2350-emu"]
+resolver = "2"
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.88"
+[workspace.dependencies]
+tracing = { version = "0.1" }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+[workspace.lints.clippy]
+unusual_byte_groupings = "allow"
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
+large_enum_variant = "allow"
+enum_variant_names = "allow"

@@ -1,0 +1,175 @@
+{
+  "source": "bundled runtime/tests/fixtures/v2.1/source/firmware",
+  "files": {
+    "accelerator_format.h": {
+      "upstream_sha256": "eec6fa2140e4dab757f3bfab12b9eebadb9bd3e870f0db3816bdb8d9c1956967",
+      "local_sha256": "a4c718712db6d4b8480260b7b5ffcb49effbd2bb39c5838ad146030dbea4f266",
+      "modified": true
+    },
+    "accelerator_v2.h": {
+      "upstream_sha256": "fb8d531966878a8955955857537e62b10f1e501cb10f5716afc7cdec6d783cc1",
+      "local_sha256": "fb8d531966878a8955955857537e62b10f1e501cb10f5716afc7cdec6d783cc1",
+      "modified": false
+    },
+    "arena_memory.inc": {
+      "upstream_sha256": null,
+      "local_sha256": "756e1601d97090fc296a0a57925a7120e7dcc831e8cb3feadfc91e08d885fe62",
+      "added": true
+    },
+    "coprocessor.c": {
+      "upstream_sha256": "801afb20bfbf1d9752cbb16be18056df28c2aeb4f3e4bfb07a0516aa1e1e1d76",
+      "local_sha256": "effceecbf70c64802e4ad103f29349d494ba005e3ae23841a901ee69a882db63",
+      "modified": true
+    },
+    "coprocessor.h": {
+      "upstream_sha256": "13b20e41533d89209c3d2fa7dd9904f04ea353b0a4d2798a89db05871b9ec7e0",
+      "local_sha256": "f317ac83c0b87a3541b2ef997670a5c4d497c79783a25a793e179b9711ffae78",
+      "modified": true
+    },
+    "module_v2_format.h": {
+      "upstream_sha256": "d8c87269261fc6e15d1daa30d136ef356a0f145981a7e263f2666afb8c1c2bfc",
+      "local_sha256": "73dbde538d9b89d5899da9336a91c6bda8704902f9577c11ebc58c2c54e851ce",
+      "modified": true
+    },
+    "runtime_limits.h": {
+      "upstream_sha256": null,
+      "local_sha256": "73cbd6120490c6d6d683a19ff42a1d90464a9bb4009cf90025399dfe0c1c56ac",
+      "added": true
+    },
+    "picocart/algorithm_store.c": {
+      "upstream_sha256": "2dc97c9de62882ad35ab7835892f7c2de20efe86f770535237d41e3aa2c91e7c",
+      "local_sha256": "2dc97c9de62882ad35ab7835892f7c2de20efe86f770535237d41e3aa2c91e7c",
+      "modified": false
+    },
+    "picocart/bin2h.py": {
+      "upstream_sha256": "c21764a2e3cb7f8329c8be99f3c678ab03b4f20c0224fcc1c6cecb68277d1824",
+      "local_sha256": "c21764a2e3cb7f8329c8be99f3c678ab03b4f20c0224fcc1c6cecb68277d1824",
+      "modified": false
+    },
+    "picocart/CMakeLists.txt": {
+      "upstream_sha256": "13c79d59cdc205e305828e82fdf7932307791f9d9093f09da4a576edc31436d1",
+      "local_sha256": "2ac1dc4f7813e5beacb020ab0426e4b3dcdeffaf567aa609e9d943d4ac532021",
+      "modified": true
+    },
+    "picocart/compiled_frame.inc": {
+      "upstream_sha256": "5bc0edb48faeb8b16d233e656e189b3249875f9d2ff4c6c6013d3cf76bfd1017",
+      "local_sha256": "5bc0edb48faeb8b16d233e656e189b3249875f9d2ff4c6c6013d3cf76bfd1017",
+      "modified": false
+    },
+    "picocart/config.c": {
+      "upstream_sha256": "bc8c1468c8e758ab5fe2ecfcfbd0a61db26c683c0324e5433f581921dafbaa4a",
+      "local_sha256": "bc8c1468c8e758ab5fe2ecfcfbd0a61db26c683c0324e5433f581921dafbaa4a",
+      "modified": false
+    },
+    "picocart/config.h": {
+      "upstream_sha256": "97ab5a62b644a38518821ed5015b309f3e36169fcda70c486a7909f6752576ca",
+      "local_sha256": "97ab5a62b644a38518821ed5015b309f3e36169fcda70c486a7909f6752576ca",
+      "modified": false
+    },
+    "picocart/coprocessor_cart.c": {
+      "upstream_sha256": "bde5bee52d789bcde7db003486c00b6e45fc3481d985c508349200723a5c2887",
+      "local_sha256": "25bb03081337613ae779505f67bf6f79b9f3d40d81b2c8009eeee705f37f550c",
+      "modified": true
+    },
+    "picocart/coprocessor_cart.h": {
+      "upstream_sha256": "7691d8d6e3ea6c980df54f8b578e47fa9b49d6e522005d194535b789b3ec1dcf",
+      "local_sha256": "7691d8d6e3ea6c980df54f8b578e47fa9b49d6e522005d194535b789b3ec1dcf",
+      "modified": false
+    },
+    "picocart/flashdisk.c": {
+      "upstream_sha256": "6a2390d6650c0fd17f6385a91a80128b1a6c09a9afe3a990291def8fac3bef83",
+      "local_sha256": "6a2390d6650c0fd17f6385a91a80128b1a6c09a9afe3a990291def8fac3bef83",
+      "modified": false
+    },
+    "picocart/flashdisk.h": {
+      "upstream_sha256": "4b605ef56a9ac4f3bb105210ac6b8fe23b7578d94d7eff0b83fe862e241c9de0",
+      "local_sha256": "4b605ef56a9ac4f3bb105210ac6b8fe23b7578d94d7eff0b83fe862e241c9de0",
+      "modified": false
+    },
+    "picocart/icon.c": {
+      "upstream_sha256": "52ca374faed6585f98a352e4c8fbc3c3500144a6216970900814678461ff233d",
+      "local_sha256": "52ca374faed6585f98a352e4c8fbc3c3500144a6216970900814678461ff233d",
+      "modified": false
+    },
+    "picocart/icon.h": {
+      "upstream_sha256": "afee455a4554fb00b72ddcc018f282f9eb5d28d756a2b66c9589451ad5ced69c",
+      "local_sha256": "afee455a4554fb00b72ddcc018f282f9eb5d28d756a2b66c9589451ad5ced69c",
+      "modified": false
+    },
+    "picocart/LICENSE": {
+      "upstream_sha256": "4baf58744c066e5b38d4d6f0ed365945329b45ee8b2d31c34b012318a5b56c25",
+      "local_sha256": "4baf58744c066e5b38d4d6f0ed365945329b45ee8b2d31c34b012318a5b56c25",
+      "modified": false
+    },
+    "picocart/loader.c": {
+      "upstream_sha256": "e6c2fb6cc51767d9daf4fa85a8ed665b89c0cd48ff193ba975c6ad1b4c5d6b04",
+      "local_sha256": "e6c2fb6cc51767d9daf4fa85a8ed665b89c0cd48ff193ba975c6ad1b4c5d6b04",
+      "modified": false
+    },
+    "picocart/loader.h": {
+      "upstream_sha256": "0c87a20e4668659a8759a4969be645d6c68965dd47d9d3f14b319a5b3146acca",
+      "local_sha256": "0c87a20e4668659a8759a4969be645d6c68965dd47d9d3f14b319a5b3146acca",
+      "modified": false
+    },
+    "picocart/main.c": {
+      "upstream_sha256": "d0640383fab397169a8ad2975967c00d583dc3e86bbe5ae847f9d2b82c4ca810",
+      "local_sha256": "d0640383fab397169a8ad2975967c00d583dc3e86bbe5ae847f9d2b82c4ca810",
+      "modified": false
+    },
+    "picocart/mkimage.py": {
+      "upstream_sha256": "5f58460ef4355abe90a10ae491fa17be77b571400ba8dd126c5e2ef360912586",
+      "local_sha256": "5f58460ef4355abe90a10ae491fa17be77b571400ba8dd126c5e2ef360912586",
+      "modified": false
+    },
+    "picocart/pico_sdk_import.cmake": {
+      "upstream_sha256": "e6194a1eaee7ecbf801e5b961c6565390224e03e23f1717f7fc17445d4967370",
+      "local_sha256": "e6194a1eaee7ecbf801e5b961c6565390224e03e23f1717f7fc17445d4967370",
+      "modified": false
+    },
+    "picocart/tusb_config.h": {
+      "upstream_sha256": "521bcd28c580ec1fdb9e35ec06b8b2ec27123628520af7b71302e0eb82f11213",
+      "local_sha256": "521bcd28c580ec1fdb9e35ec06b8b2ec27123628520af7b71302e0eb82f11213",
+      "modified": false
+    },
+    "picocart/usb_descriptors.c": {
+      "upstream_sha256": "bfbe5393124a8c34d83b6eff923984b836e9878867b45138ebe831c834100369",
+      "local_sha256": "bfbe5393124a8c34d83b6eff923984b836e9878867b45138ebe831c834100369",
+      "modified": false
+    },
+    "picocart/icon/appledouble_root.bin": {
+      "upstream_sha256": "f4fc23c03c57b23e5fca6f9e91a56a3a098d05b22039c519120de2d3e7033165",
+      "local_sha256": "f4fc23c03c57b23e5fca6f9e91a56a3a098d05b22039c519120de2d3e7033165",
+      "modified": false
+    },
+    "picocart/icon/make_icns.py": {
+      "upstream_sha256": "60fcbb26d640dafae7cb97a3a2efe01e2a16d1140506e95de86f37293726e6a7",
+      "local_sha256": "60fcbb26d640dafae7cb97a3a2efe01e2a16d1140506e95de86f37293726e6a7",
+      "modified": false
+    },
+    "picocart/icon/picocart.svg": {
+      "upstream_sha256": "fcb056f429f2d4b2616b799c87c2d1cacd5e684bb3543d571eabbd61362cc5c4",
+      "local_sha256": "fcb056f429f2d4b2616b799c87c2d1cacd5e684bb3543d571eabbd61362cc5c4",
+      "modified": false
+    },
+    "picocart/icon/picocart_1024.png": {
+      "upstream_sha256": "e74bfc265cb33a58cfec987775a0fc99683939bc0d00c115cbe2abab05d8df3d",
+      "local_sha256": "e74bfc265cb33a58cfec987775a0fc99683939bc0d00c115cbe2abab05d8df3d",
+      "modified": false
+    },
+    "picocart/icon/VolumeIcon.icns": {
+      "upstream_sha256": "851ea76ac24dfb3eddc990ef33d666bf9b23791bf615ae8d40367837a34adcd4",
+      "local_sha256": "851ea76ac24dfb3eddc990ef33d666bf9b23791bf615ae8d40367837a34adcd4",
+      "modified": false
+    },
+    "picocart/menu/menu.asm": {
+      "upstream_sha256": "abfc66626b369ef84a75c087f9f59b48daec84f1e64541d3da430d4ff8314792",
+      "local_sha256": "abfc66626b369ef84a75c087f9f59b48daec84f1e64541d3da430d4ff8314792",
+      "modified": false
+    },
+    "picocart/menu/menu.bin": {
+      "upstream_sha256": "e107a34ec5d94447d4833120dc39bb998a58ee3038c43c401cd01ff3cfdc5f28",
+      "local_sha256": "e107a34ec5d94447d4833120dc39bb998a58ee3038c43c401cd01ff3cfdc5f28",
+      "modified": false
+    }
+  }
+}

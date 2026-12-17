@@ -1,0 +1,14 @@
+scan 1 r 0 name DEMO.MDV
+mount 0 r 0
+PASS: stock ROM auto-loads MDV1 boot program
+PASS: all 512x192 mono pixels match solid nonblack mask in Fit and Viewport
+PASS: DIR mdv1_ completed, guest clocks 9708156 physical sector reads 18
+PASS: manually LRUN mdv1_boot after DIR
+scan 1 r 0 name DEMO.MDV
+mount 0 r 0
+PASS: guest SAVE, flush/eject/remount and LRUN of saved BASIC
+scan 2 r 0 name BLANK.MDV
+mount 1 r 0
+FORMAT finished
+PASS: stock ROM FORMAT, SAVE and LRUN on MDV2
+PASS: unmount releases storage lease

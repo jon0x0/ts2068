@@ -1,0 +1,2 @@
+db0d56532579f5b9decbf41f2a7b3d7be1608ff4ea3ba999c6970f5742552adc  downloads/QL2068-experimental-2026-12-16.zip
+de9ce1827ee9855500fb98262b5ee6d7178f24f7853824bbec56cfd4117c26ae  downloads/QL2068-source-2026-12-16.zip

@@ -1,0 +1,11 @@
+{
+  "label": "final",
+  "render_cycles": [
+    9095180,
+    8929295,
+    8929295
+  ],
+  "screen_sha256": "4b862837088ae936f87fa6e855e88e301ee2cba3e05522bb6f8c3336a9f1c523",
+  "attributes_sha256": "e426625a8e55faa3174400b72cf6ff4444209bf0672b8b7d6fabe999acffa43b",
+  "apc_sha256": "27d276b5d78c1fbcbf72e2e994ca6374e5b02ff614e4a5cd831eed82260591d2"
+}

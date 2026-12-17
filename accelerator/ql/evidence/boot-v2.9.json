@@ -1,0 +1,15 @@
+{
+  "label": "prompt-before",
+  "arm_cycles": 440847447,
+  "modeled_seconds": 2.93898298,
+  "guest_pc": 2720,
+  "guest_steps": 1269760,
+  "guest_clocks": 26635442,
+  "screen_sha256": "1528359db735538b069c45f3672fce494c8ef5a6abbf2157a59b6be5f847937e",
+  "batches": 310,
+  "method": "Reset to verified F1/F2 prompt, polled every 10 batches; excludes ROM upload, Z80 and screen presentation",
+  "tested_artifacts": {
+    "build/fast-io-runtime/romemu.elf": "42ce18bf1f9d23c93cc8a895a6690fc65f01a5ed0f79db78664a9787606c1857",
+    "build/ajtaji/storage/QL2068.APC": "656bfc95d4fb3dcd14d515d0c45cf3394a5cb736b727872baec71ac9d63890ad"
+  }
+}

@@ -1,0 +1,429 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Sinclair QL on TS2068 and PicoCart: installation, keyboard, microdrives, AY sound, video and performance."><title>QL emulator · TS2068 + PicoCart</title><style>body{margin:0;background:#10151c;color:#e7edf5;font:17px/1.65 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:28px 24px 70px}a{color:#8ed8ff}h1,h2,h3{line-height:1.2;scroll-margin-top:24px}
+h1{font-size:clamp(2rem,5vw,3.2rem)}h2{margin-top:2.3em;padding-top:.6em;border-top:1px solid #35414e}
+table{display:block;overflow:auto;border-collapse:collapse;width:100%;margin:1.3em 0}th,td{border:1px solid #45515f;padding:10px 14px;text-align:left}
+th{background:#263644}tr:nth-child(even){background:#19222c}pre{overflow:auto;background:#080c12;padding:18px;border-radius:8px}
+code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}nav{margin-bottom:25px}strong{color:#fff}
+@media(max-width:600px){main{padding:18px 14px}th,td{padding:8px;font-size:15px}}</style></head><body><main><nav><a href="../../">2068 projects</a> / <a href="../picocart/">PicoCart accelerator</a> / QL</nav><h1 id="sinclair-ql-on-the-ts2068-picocart-accelerator">Sinclair QL on the TS2068 + PicoCart accelerator</h1>
+<p>Run a Sinclair QL environment on a Timex Sinclair 2068, with the PicoCart's RP2350
+executing the emulated CPU and the Timex providing keyboard, joysticks, AY sound
+and display output. QDOS/SuperBASIC boots from your own QL ROM. Two virtual
+microdrives provide directory access, loading, saving and formatting.</p>
+<p>This is an experimental hardware project. The current package includes SmartFit,
+selectable video backends, a microdrive browser, left-socket joystick support,
+basic AY sound and an optional frameskip mode. It is not a browser-playable QL
+and is not a claim of universal QL software compatibility.</p>
+<p><a href="https://github.com/jon0x0/ts2068/tree/main/accelerator/ql">Project and source</a>
+· <a href="../picocart/">PicoCart accelerator</a>
+· <a href="../../">2068 projects</a></p>
+<h2 id="downloads">Downloads</h2>
+<ul>
+<li><a href="downloads/QL2068-experimental-2026-12-16.zip">QL2068 experimental package</a>:
+  matched APC, ROM-free cartridge template and builder, v2.10 PicoCart firmware,
+  original BASIC test media, instructions and component notices.</li>
+<li><a href="downloads/QL2068-source-2026-12-16.zip">Complete source snapshot</a>, also
+  <a href="https://github.com/jon0x0/ts2068/tree/main/accelerator/ql/source">browseable on GitHub</a>.</li>
+<li><a href="SHA256SUMS.txt">Download checksums</a> and <a href="source/BUILD.md">build instructions</a>.</li>
+</ul>
+<p>The package contains no QL ROM or commercial QL software. Supply a 48 KiB QL ROM;
+the JS version is the tested version. Test reports record the exact locally built
+DCK, which will differ if you supply another ROM.</p>
+<p><img alt="SmartFit reference render preserving the boot-prompt character rows" src="images/boot-smartfit.png" /></p>
+<p>SmartFit decoder reference capture, enlarged with nearest-neighbour pixels.
+Actual colour output depends on the selected host backend; mode 7 can approximate
+the colours in these cells.</p>
+<h2 id="installation-and-first-boot">Installation and first boot</h2>
+<p>You need a TS2068 and an RP2350 PicoCart with the accelerator firmware. PicoVideo
+is optional: native Timex colour and high-resolution monochrome work without it.
+PicoVideo mode 7 gives the more legible full-width colour display used in current
+hardware evaluation. The package does not update PicoVideo firmware.</p>
+<ol>
+<li>Extract the package. With Python 3 installed, run from its directory:</li>
+</ol>
+<p><code>text
+   python make_cartridge.py /path/to/js.rom</code></p>
+<p>This creates <code>QL2068.DCK</code>. The builder refuses to overwrite an existing file.
+2. If needed, install the supplied <strong>v2.10</strong> UF2 using PicoCart BOOTSEL. Keep an
+   existing matching v2.10 installation. The older v2.1 accelerator download on
+   the hub is not the firmware for this QL package. Do not copy the UF2 onto the
+   normal PICOCART data volume.
+3. Copy <strong>both</strong> <code>QL2068.DCK</code> and <code>QL2068.APC</code> to the PICOCART drive root. Copy the
+   supplied <code>QL</code> folder there too. This supplies <code>DEMO.MDV</code> and <code>BLANK.MDV</code>.
+4. Safely eject the PICOCART volume from the PC. Power-cycle the 2068. Hold the
+   PicoCart MENU button during power-up to select QL2068 if another cartridge starts.
+   Pressing MENU during operation requests the cartridge menu at the next restart.
+5. At the QL prompt, <strong>Caps Shift + 1</strong> selects F1 Monitor; <strong>Caps Shift + 2</strong>
+   selects F2 TV. These are QL desktop layouts, separate from the host video mode.
+   Allow the QL's startup microdrive search to finish, then try <code>PRINT 2+2</code>.</p>
+<p>To demonstrate automatic loading, mount DEMO.MDV in MDV1 using the browser before
+selecting F1/F2. Its original BASIC boot program prints <code>QL STORAGE OK</code>.</p>
+<h2 id="keyboard-commands">Keyboard commands</h2>
+<p>Letters, numbers, Enter and Space go to the QL. Caps Shift provides QL Shift for
+ordinary letters. Function and editing keys use these mappings:</p>
+<table>
+<thead>
+<tr>
+<th>TS2068 keys</th>
+<th>QL action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caps Shift + 1, 2, 3, 4, 5</td>
+<td>F1, F2, F3, F4, F5</td>
+</tr>
+<tr>
+<td>Caps Shift + 6 / 7 / 8</td>
+<td>Down / Up / Right</td>
+</tr>
+<tr>
+<td>Caps Shift + 0</td>
+<td>Delete to the left (QL Ctrl+Left)</td>
+</tr>
+<tr>
+<td>Caps Shift + 9</td>
+<td>Escape</td>
+</tr>
+<tr>
+<td>Symbol Shift + 0</td>
+<td>Underscore <code>_</code>, needed in microdrive names</td>
+</tr>
+<tr>
+<td>Symbol Shift + P</td>
+<td>Double quote <code>"</code></td>
+</tr>
+<tr>
+<td>Symbol Shift + K / L</td>
+<td>Plus / equals</td>
+</tr>
+<tr>
+<td>Symbol Shift + N / M</td>
+<td>Comma / full stop</td>
+</tr>
+<tr>
+<td>Symbol Shift + A, S, D, F, G, Q, W, E, R, T, Y, U</td>
+<td>Corresponding QL Ctrl-letter</td>
+</tr>
+</tbody>
+</table>
+<p>Caps+5 is F5, not the Spectrum-style Left key. The left joystick supplies the
+QL Left contact. The compact keyboard mapping does not expose every QL key or
+every Ctrl chord; in particular Ctrl+Space is not mapped by this release. Do not
+confuse the emulator exit chord below with QL Break.</p>
+<h3 id="emulator-shortcuts">Emulator shortcuts</h3>
+<p>Hold <strong>Caps Shift + Symbol Shift</strong>, then press a command key. These chords are
+handled locally and do not type into the QL. Release before repeating a toggle.</p>
+<table>
+<thead>
+<tr>
+<th>Key with both shifts held</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>Pause QL execution and open the microdrive browser</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Cycle available display backends: ECM, high-resolution mono, PicoVideo 7, PicoVideo 9</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Return to Auto: detected PicoVideo uses mode 7; otherwise ECM</td>
+</tr>
+<tr>
+<td>V</td>
+<td>Toggle SmartFit / unscaled vertical viewport</td>
+</tr>
+<tr>
+<td>7 / 6</td>
+<td>Move viewport up / down by eight QL rows</td>
+</tr>
+<tr>
+<td>5 / 8</td>
+<td>Jump to the top / bottom of the QL screen</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Swap the left/right joystick assignments</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Toggle fast display: present one current screen per three CPU/input rounds</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Flush/eject media and exit through the TS2068 reset/BASIC path</td>
+</tr>
+</tbody>
+</table>
+<p>Startup defaults are SmartFit, normal refresh and left joystick as CTL1. Changes
+last for the current session; there is no saved preference or automatic cursor
+following. Display changes preserve guest RAM and CPU state. The T toggle has no
+persistent on-screen indicator in this release.</p>
+<h2 id="menus-and-microdrives">Menus and microdrives</h2>
+<p>The PicoCart cartridge-selection menu chooses which Timex cartridge to run.
+Use Q / 7 to move up, A / 6 to move down, and Enter / 0 to start the selection.
+Its entry 0 starts the 2068 without a cartridge.
+The <strong>QL media browser</strong>, opened with both shifts + D, chooses which disk-image
+file is inserted into each emulated microdrive. It starts at <code>/QL</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Browser key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 / 7</td>
+<td>Next / previous entry</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Open the selected folder or mount the selected MDV file</td>
+</tr>
+<tr>
+<td>1 / 2</td>
+<td>Choose MDV1 / MDV2 as the target drive</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Flush and eject the target drive</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Go to the parent folder</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>Resume the QL</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>bright yellow row</strong> is selected. The numbered mounted paths above the list
+describe what is already in each drive; moving the highlight alone does not
+change a mount. QL execution pauses and AY sound mutes while the browser is open.</p>
+<p>Images must be writable QLAY-format <code>.MDV</code> files (686-byte records). A filename
+ending in <code>.mdv</code> does not establish its format. Files beginning <code>Mdv*Dump</code> need
+conversion using the supplied source tool:</p>
+<pre><code class="language-text">python source/tools/convert_mdump.py input.mdv converted.mdv
+</code></pre>
+<p>Create <code>/QL</code> if it is missing. A busy-volume error means the PC still owns the
+filesystem: safely eject the PC volume before using QL storage. For media I/O
+errors, verify image format, write access and free space; renaming an unsupported
+image is not conversion. The emulator stops on a storage error and retains dirty
+cache data for retry. Eject images or exit normally before returning the volume
+to the PC. Writes are not transactional; keep backups of images you modify.</p>
+<h3 id="sample-ql-commands">Sample QL commands</h3>
+<p>These are QL SuperBASIC commands, entered after leaving the browser:</p>
+<pre><code class="language-basic">DIR mdv1_
+LRUN &quot;mdv1_boot&quot;
+</code></pre>
+<p><code>DIR</code> lists a mounted cartridge; it can take time because it follows the ROM's
+emulated microdrive path. <code>LRUN</code> loads and runs a BASIC program. To inspect it first:</p>
+<pre><code class="language-basic">LOAD &quot;mdv1_boot&quot;
+LIST
+RUN
+</code></pre>
+<p>For your own BASIC program on a writable mounted cartridge:</p>
+<pre><code class="language-basic">10 PRINT &quot;HELLO FROM THE QL&quot;
+SAVE &quot;mdv1_hello&quot;
+LRUN &quot;mdv1_hello&quot;
+</code></pre>
+<p>The supplied BLANK.MDV must be formatted before use. Mount it in MDV2, then:</p>
+<pre><code class="language-basic">FORMAT mdv2_work
+SAVE &quot;mdv2_hello&quot;
+DIR mdv2_
+</code></pre>
+<p><strong>FORMAT destroys the contents of the selected image.</strong> Use the blank test image
+or a disposable copy. Compiled QDOS executables use <code>EXEC</code>/<code>EXEC_W</code>, not <code>LRUN</code>;
+follow each program's instructions and memory requirements.</p>
+<p>For the tested QLChess master, convert its Mdump image to QLAY, mount it in
+<strong>MDV2</strong>, then use <code>LRUN "mdv2_chess"</code>. At the backup prompts select N, then Space.
+This master rejects MDV1. The native test reached the board and YOUR MOVE and
+verified a cursor move; the commercial game is not included.</p>
+<h2 id="joystick-and-ay-sound">Joystick and AY sound</h2>
+<p>The <strong>left TS2068 socket is QL CTL1</strong> by default: directions share the cursor keys
+and fire shares Space. The right socket is CTL2: up/down/left/right/fire map to
+F4/F2/F1/F3/F5. Both can be used alongside the keyboard; both shifts + J swaps them.</p>
+<p>Basic QL sound plays through <strong>AY channel A</strong>, enabled by default. Try:</p>
+<pre><code class="language-basic">BEEP 10000,50
+BEEP 0,50
+BEEP
+</code></pre>
+<p>These produce a timed tone, a continuous tone and stop. Pitch is an approximation
+of the original QL IPC speaker. Duration follows guest time; gradients, wrap,
+random and fuzzy effects are not synthesized yet. Sound updates share display
+metadata, so starts/stops are quantized to presentation boundaries and fast
+display mode makes them less immediate. A newly completed short beep gets one
+audible presentation interval. Normal exit restores the fourteen AY sound registers.</p>
+<h2 id="video-system-and-display-limitations">Video system and display limitations</h2>
+<p>The emulated QL retains its 256-row screen: mode 4 is 512 pixels wide with four
+colours; mode 8 is 256 pixels wide with eight colours and is expanded horizontally
+by the decoder. The current host paths all show <strong>192 rows</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Host backend</th>
+<th>Output</th>
+<th>Compromise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Native TS2068 ECM, mode 2</td>
+<td>256×192, two colours per 8×1 attribute cell</td>
+<td>Reduces QL high-resolution width; mixed-colour cells are approximated</td>
+</tr>
+<tr>
+<td>Native TS2068 high resolution, mode 6</td>
+<td>512×192 monochrome</td>
+<td>Preserves width, but nonblack colours become solid white; colour distinctions disappear</td>
+</tr>
+<tr>
+<td>PicoVideo mode 7</td>
+<td>512×192, ink/paper per 8×8 cell</td>
+<td>Full-width text, but cells containing more than two colours are approximated</td>
+</tr>
+<tr>
+<td>Compatible PicoVideo mode 9</td>
+<td>512×192 RGB332 byte pixels</td>
+<td>Represents all base QL pixel colours; substantially larger transfers</td>
+</tr>
+</tbody>
+</table>
+<p>Auto prefers mode 7 when PicoVideo is detected. M skips unavailable mode 9; its
+page-register probe is not proof that every board revision works. The mode 9
+client is modeled/tested against the documented interface, not physically verified
+scanout in this project. See the <a href="https://github.com/timex-sinclair-projects/PicoVideo/blob/main/docs/mode9.md">PicoVideo interface</a>
+and <a href="https://github.com/timex-sinclair-projects/PicoVideoHDMI">HDMI project</a>.</p>
+<p><strong>SmartFit</strong> first removes 64 uniformly blank rows from the top/bottom margins.
+For the tested JS boot screen it removes 60 above and four below, keeping every
+row of the F1/F2 prompt and copyright text. If there are not enough safe margins,
+it centre-samples 256 rows into 192. That fallback can drop fine strokes.
+Viewport mode shows 192 consecutive rows without vertical reduction; scroll it
+to see the remaining rows. No row blending is used.</p>
+<p>The green parts of red letters or apparent colour displacement around the
+Sinclair boot banner can result from mode 7's shared 8×8 ink/paper cells. This is
+a conversion limitation, not an intentional QL graphic effect. A photograph alone
+does not rule out an additional physical display issue. Try high-resolution mono
+to separate colour fitting from geometry, or compatible mode 9 for per-pixel colour.</p>
+<p>The ARM module decodes QL screen RAM and prepares updates. Mode 7 bitmap updates
+use generated Z80 PUSH instructions and changed-byte history; attributes are
+transferred separately. The guest pauses while a consistent snapshot is emitted.
+Mode 7 has no atomic page flip, so partial updates can be visible. Mode 9 uploads
+twelve 16-row strips and then flips a page; its initial client sends complete pages,
+not dirty rectangles. Pixel-port writes can also affect Timex speaker/MIC/border
+signals; restoring FE does not establish buzz-free hardware operation.</p>
+<h2 id="performance-original-ql-and-earlier-emulator-versions">Performance: original QL and earlier emulator versions</h2>
+<p>The comparison baseline is <strong>guest clocks / 7.5 MHz</strong>, including the implemented
+68008 bus and QL RAM waits. A nominal original QL is <strong>1×</strong> on this clock-equivalent
+scale. We have not timed the same program on an original physical QL: these are
+execution-model estimates, not measured hardware speed ratios or screen FPS.</p>
+<p>The full ARM/Z80 test boots F2 and verifies <code>PRINT 2+2</code>. For about <strong>39.983 seconds
+of guest time</strong>, with RP2350 modeled at 150 MHz and Z80 at 3.528 MHz:</p>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th style="text-align: right;">Modeled serial time</th>
+<th style="text-align: right;">Clock-equivalent speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nominal original-QL clock reference</td>
+<td style="text-align: right;">39.983 s</td>
+<td style="text-align: right;">1.00×</td>
+</tr>
+<tr>
+<td>Before larger CPU batches, normal refresh</td>
+<td style="text-align: right;">29.629 s</td>
+<td style="text-align: right;">1.35×</td>
+</tr>
+<tr>
+<td>Current 512-clock idle batches, normal refresh</td>
+<td style="text-align: right;">25.256 s</td>
+<td style="text-align: right;">1.58×</td>
+</tr>
+<tr>
+<td>Current batches, fast display / frameskip</td>
+<td style="text-align: right;">20.886 s</td>
+<td style="text-align: right;">1.91×</td>
+</tr>
+</tbody>
+</table>
+<p>Serial time adds modeled ARM execution and Z80 work. It excludes physical
+cartridge-bus waits, real flash/cache effects and scheduling overlap; the runner
+uses a deterministic clock rather than reproducing the real cooperative timer.
+The workload includes startup and BASIC idle time. It cannot establish a game's
+speed, sustained hardware real time, or a steady display frame rate.</p>
+<p>The latest CPU change amortizes service-call/state synchronization overhead over
+512 guest clocks when no microdrive is selected. Active microdrives retain
+128-clock batches; the next frame interrupt still bounds execution. CPU-only
+reset-to-verified-prompt work fell <strong>1.874 → 1.476 modeled seconds (21.3% less)</strong>,
+with identical guest instructions, clocks, PC and full screen hash.</p>
+<p>Historically the earlier v2.7 core took 0.966 modeled seconds for the same boot
+instruction count, but it lacked the later 68008/QL wait model and accumulated
+different guest clocks. v2.9 took 2.939 seconds after timing corrections; v2.10
+reduced that to 1.874 before the latest batching change. The old figure is not an
+accuracy-equivalent original-QL benchmark. A separate <code>-O2</code> CPU firmware experiment
+saved only about 1%; it is not the supplied firmware. No overclock is applied.</p>
+<h3 id="display-overhead">Display overhead</h3>
+<p>Frameskip reduces the current full-test modeled cost by <strong>4.370 seconds, or 17.3%</strong>
+(25.256 → 20.886 s), while executing essentially the same guest work. This is the
+measured benefit of fewer presentations on this workload, not all display overhead:
+it still renders one in three rounds, and changed screens cost different amounts.
+Skipped images are discarded; the next presentation renders current guest memory.
+Keyboard/joystick polling continues each round. It is not an adaptive real-time pacer.</p>
+<p>An earlier isolated mode 7 renderer comparison fell <strong>70.2 → 59.5 ms</strong> at the
+modeled 150 MHz, with identical bitmap/attribute hashes. That measures conversion
+work only, on those historical artifacts; it is not current end-to-end frame time.</p>
+<p>A full mode 7 image contains <strong>13,824 bytes</strong> of bitmap/attributes. Mode 9 needs
+<strong>98,304 bytes</strong>, 7.1 times as much pixel data. At an ideal Z80 OTIR rate near
+168,000 bytes/s, mode 9's pixel upload alone takes about <strong>0.585 seconds</strong> before
+decoding, mailbox, page management or bus waits. Changed-byte PUSH updates often
+move much less in mode 7, but cannot eliminate colour fitting or host transfer work.</p>
+<p><a href="evidence/display-normal.json">Normal-mode evidence</a> ·
+<a href="evidence/display-fast.json">Fast-mode evidence</a> ·
+<a href="evidence/boot-batch512.json">CPU boot evidence</a> ·
+<a href="evidence/render-after.json">Renderer comparison</a>.</p>
+<h2 id="a-future-picovideo-hosted-ql">A future PicoVideo-hosted QL</h2>
+<p>A future PicoVideo with suitable CPU, RAM, storage access and firmware could host
+the emulator and render directly into its own display memory. This is a proposed
+architecture, not a feature of today's PicoVideo firmware. The TS2068 could remain
+the keyboard/joystick front end, with AY commands returned to it.</p>
+<p>Co-locating execution and video would remove much of the current guest-screen
+conversion/mailbox/Z80 transfer path, leaving more CPU time for the emulated QL.
+Custom <strong>512×256 four-colour</strong> and <strong>256×256 eight-colour</strong> QL modes could retain all
+256 rows and eliminate the present 8×8 colour restriction. Direct decoding of QL
+screen memory could also preserve flash and improve update timing. Storage and
+input/audio transport would still need design and testing; moving the emulator
+alone does not guarantee these gains or cycle-exact behavior.</p>
+<p>Nearer-term work includes independent audio cadence, more IPC sound effects,
+broader keyboard coverage, mode 9 dirty-page updates, hardware profiling and wider
+software compatibility testing. The current module is effectively at its 208 KiB
+arena limit, so larger features need memory reuse or platform changes.</p>
+<h2 id="status-and-project-links">Status and project links</h2>
+<p>Stock-ROM tests cover boot, keyboard input, directory access, SAVE, FORMAT,
+flush/eject/remount and reload. Assembled Z80 tests cover paired joysticks, basic
+AY output and local controls. Both final normal/fast full-cartridge tests verify
+the BASIC result. Physical boot/display and software observations exist from
+development; a measured hardware performance table and listening/joystick matrix
+are still outstanding. There is no floppy, WIN image, ZIP mount, host-directory
+QDOS driver, networking or full IPC implementation.</p>
+<ul>
+<li><a href="https://github.com/timex-sinclair-projects/2068PicoCart">PicoCart hardware</a>
+  and <a href="../picocart/">accelerator background</a>.</li>
+<li><a href="https://github.com/timex-sinclair-projects/PicoVideo">PicoVideo</a> and
+  <a href="https://github.com/timex-sinclair-projects/PicoVideoHDMI">PicoVideo HDMI</a>.</li>
+<li><a href="https://github.com/josef-jelinek/QLRun">QLRun</a>, the hardware/display reference;
+  <a href="source/NOTICES.md">source notices</a> identify CPU, runtime and test dependencies.</li>
+<li><a href="https://www.sinclairql.net/djw/docs/ebooks/olqlug/QL%20Manual%20-%20Concepts.htm">Original QL manual</a>
+  for QL commands and concepts; the Timex mappings above are specific to this port.</li>
+</ul>
+<p>Published development snapshot: 16 December 2026. The source retains historical
+experiment notes; this guide describes the supplied package.</p></main></body></html>

@@ -1,0 +1,39 @@
+{
+  "pico_sdk": {
+    "url": "https://github.com/raspberrypi/pico-sdk",
+    "revision": "a1438dff1d38bd9c65dbd693f0e5db4b9ae91779",
+    "bundled": false
+  },
+  "picoem": {
+    "url": "https://github.com/0x4D44/picoem",
+    "revision": "8e20a82e64ef0a416e21af20edd964138ecd41be",
+    "bundled_crates": [
+      "picoem-common",
+      "rp2350-emu"
+    ],
+    "local_changes": [
+      "execute_fpu.rs",
+      "execute_thumb32.rs"
+    ],
+    "workspace": "minimal two-crate manifest"
+  },
+  "z80_test_engine": {
+    "url": "https://github.com/josef-jelinek/TSRun",
+    "revision": "3cfca24b184ebe6106f8e88f9edd94a660dfc68d",
+    "file": "z80.js",
+    "sha256": "c11b6deba8b2e20af6f8e4c21b059b87a70a084d7c210df767ae179f8b3ca44b",
+    "bundled_in_release": false
+  },
+  "bootstrap_sha256": "a31071ba7e05989ba1b5a9523bded6cd651b9eb2383a3683f84ac9ff8ac65c7e",
+  "fixtures": {
+    "fire-v2.apc": "f74807417100cc6f9a304c4725fff5781de77ebba3f30f578b1ff665bef97644",
+    "LICENSE": "38d450a2542eca8cef22152091de377a97837ba33a3d8c925d40a80a3327655d",
+    "pattern-v2.apc": "520f0dfd107a3d442dfb09eb1083e26839ec585943b050dfc800713a074cf0b7",
+    "picocart-runtime-v2.1.uf2": "9273c7a0de10e7173df87206ce0adffdb7bee440a052007c47673025dd5fd0f3",
+    "romemu.bin": "b07f6baf038f91617988d33e66954b0d699c96912081b6c51f14d8c24530be9b",
+    "romemu.elf": "97d9a905f6fc864a0767b3a6da4376d44d369e8f0388ef6e58ea7a8c1f04ddf6",
+    "terrain-detail-v2.apc": "de08f2b0ce73b4caab4946bcf53c30997a70eff50c92cf0720944e7e4affb5fe",
+    "terrain-v2.apc": "53fde64db3ce2159d7747bade065136094833bd05060c37ed195e2a604b29135",
+    "vu3d-native.apc": "dd86ff046ef5c2bd5a55a2f8a02225eba3598b20bbf0a3df47d814a5e06903ed"
+  }
+}

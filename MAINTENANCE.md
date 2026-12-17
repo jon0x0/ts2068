@@ -210,3 +210,19 @@ is owned by scripts/build_site.py; regenerate it after updates. Pages serves
 main at /accelerator/picocart/ without another workflow or emulator snapshot.
 
 Fireplace Sim v0.9 and simulator v0.1 were published 12 December 2026. Regenerate the source snapshot, download archives and hashes together. The article example prompt and AISkill_TS2068 accelerator skill document the same simulator workflow.
+
+## QL emulator / PicoCart
+
+Published under `accelerator/ql/`. Development remains in QLEmu2068. Its
+`tools/publish_ql.py --hub PATH` stages an explicit source snapshot, current user
+guide, ROM-free installation package, firmware, original test media and evidence.
+Use Markdown 3.9 for the page generator. Runtime v2.10 is specific to this package;
+do not replace the existing general v2.1 accelerator downloads.
+
+The QL ROM and commercial microdrive images are excluded. The public template
+has empty ROM regions; `make_cartridge.py` combines it with the user's own 48 KiB
+ROM. Verify this round trip against the tested local DCK. Keep normal/fast full
+ARM/Z80 evidence bound to the exact artifacts, and label model results separately
+from physical QL/TS2068 measurements. Current source and build notes take precedence
+over the archived experiment notes in the source tree. Regenerate the root hub
+with scripts/build_site.py after changing its accelerator card.

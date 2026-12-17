@@ -1,0 +1,34 @@
+{
+  "status": "requested targets; no hardware mode IDs or ports assigned",
+  "format": "INDEX4_MSB_FIRST",
+  "palette_entries": 16,
+  "palette_interchange": "RGB888",
+  "visible_origin": "must be supplied by backend; not assumed centered",
+  "modes": [
+    {
+      "name": "williams_landscape",
+      "canvas_width": 304,
+      "canvas_height": 256,
+      "visible_width": 292,
+      "visible_height": 240,
+      "minimum_stride_bytes": 152,
+      "page_bytes": 38912,
+      "two_pages_bytes": 77824
+    },
+    {
+      "name": "williams_portrait",
+      "canvas_width": 256,
+      "canvas_height": 304,
+      "visible_width": 240,
+      "visible_height": 292,
+      "minimum_stride_bytes": 128,
+      "page_bytes": 38912,
+      "two_pages_bytes": 77824
+    }
+  ],
+  "unconfirmed": [
+    "visible_origin", "refresh", "palette_precision", "physical_mode_ids",
+    "registers", "pages", "frame_acknowledgement", "fill", "blit", "scroll",
+    "tiles", "sprites", "raster_palette", "audio_transport"
+  ]
+}

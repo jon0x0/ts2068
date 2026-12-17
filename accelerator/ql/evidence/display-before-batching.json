@@ -1,0 +1,30 @@
+{
+  "frames": 100,
+  "exchanges": 9168,
+  "mode": 7,
+  "timing": {
+    "guest_seconds": 39.98264053333333,
+    "modeled_serial_seconds": 29.629453238866212,
+    "clock_equivalent_ratio": 1.3494221513641165,
+    "method": "Guest clocks including 68008/QL RAM bus waits / 7.5MHz versus modeled ARM/150MHz + Z80/3.528MHz; excludes physical cartridge-bus waits; not cycle-exact",
+    "arm_cycles": "4233505911",
+    "z80_tstates": 4960652
+  },
+  "display": {
+    "screen_bytes_written": 85860,
+    "full_copy_bytes": 1368576
+  },
+  "views": true,
+  "module_push": true,
+  "auto_profile": "legacy",
+  "mode9_pixel_writes": 0,
+  "mode9_page_flips": 0,
+  "tested_artifacts": {
+    "build/ajtaji/storage/QL2068.DCK": "928cf8799246ae40aa18a8774d73733c8f2468df7b3adae30e372461c6da19f3",
+    "build/ajtaji/storage/QL2068.APC": "a13f0b905f6701f98f5e555e33f3845c701f6f04986275febfeb699674c72eef",
+    "build/cpu-fast-runtime/romemu.elf": "35eed020237c085f52c04dec7f78e108c5c887d23ccc1a62306cb81ca574719d",
+    "build/ajtaji/storage/client.bin": "3a269f571b2b5221b958a735b80e1519579b87ca252da2c4cb2c6e9f10b983c5"
+  },
+  "printed_four_verified": true,
+  "test": "Real Z80 client + relocated ARM module + firmware: F2 then PRINT 2+2"
+}
