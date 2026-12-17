@@ -12,12 +12,12 @@
     "sha256": "e0a042274e4bfaaec5531f08ac6d75931c56a14ba89a4d4509fc847d92cdce19"
   },
   "downloads/Fireplace-Sim-256-Prototype.zip": {
-    "bytes": 137666,
-    "sha256": "72ec4e542c580f2b804d401d6a69572b9354361eae83136e538488b47a0a55e7"
+    "bytes": 137688,
+    "sha256": "4947a8692a2b8e92fc0c94905c976de5bd5b6e220fc35905e79a0cfa578daeef"
   },
   "downloads/Fireplace-Sim-256-Source.zip": {
-    "bytes": 3789090,
-    "sha256": "461d6fcc7d84e031ee1e19cd0c08dc3e8e408135367517640c333d9cdb3fc012"
+    "bytes": 3789331,
+    "sha256": "b669e46a6907d2e0768754518f2ccf0d6a73fe4dc169f7b1e41ba2d41bcaca77"
   },
   "downloads/Fireplace-Sim-PicoCart-Quickstart.zip": {
     "bytes": 102712,
@@ -133,11 +133,11 @@
   },
   "examples/fireplace256/Fireplace Sim 256.apc": {
     "bytes": 20552,
-    "sha256": "5144176e48e08cbc0ea0d8bad39d7c8233a93055d5457c08cbe14ef4cf8f2185"
+    "sha256": "76a3bc3f5360531920f43762fc301f4e87a3396da4eba002ec5ed05fdf55dbfc"
   },
   "examples/fireplace256/Fireplace Sim 256.dck": {
     "bytes": 49161,
-    "sha256": "09480bda5312c541f2e6835286bf9427fa662fd52a7969191dadbf199932d305"
+    "sha256": "a12ea783f6d5167d099601254980cf43626330188fc2ba2bf58879fe5be2fbd8"
   },
   "examples/terrain/optional/Pattern Demo.apc": {
     "bytes": 244,
@@ -229,15 +229,15 @@
   },
   "multidemo/CONTENTS-SHA256.txt": {
     "bytes": 3150,
-    "sha256": "717ee17f31d5c8d4398233e13b8919c64a1d1a2a73e2b1ba7e6bab8bb30cd1ef"
+    "sha256": "ae68b5cf2fa6127d6e03cbf55038365bff59f989a6ec713faddf3704eaaa8396"
   },
   "multidemo/downloads/PicoCart-Multi-Demo-2026-12-16.zip": {
     "bytes": 595021,
     "sha256": "d0f088a469a9eb82b791e6dccecd865cad30b8d96ed6009c67a92793b1cb83cf"
   },
   "multidemo/downloads/PicoCart-Multi-Demo-2026-12-17.zip": {
-    "bytes": 630944,
-    "sha256": "d01ef3aef3982d5c27d5d382cb09ee75ecad018feef281df988cad2de727779a"
+    "bytes": 630966,
+    "sha256": "e687b2cb5daaa655ea97ff7bc455cbbea8ba477df7d8cc86cabffbe8a1834ee9"
   },
   "multidemo/downloads/PicoCart_2.10_Local_Updates_2026-12-16_Experimental.uf2": {
     "bytes": 527360,
@@ -265,11 +265,11 @@
   },
   "multidemo/manifest.json": {
     "bytes": 6529,
-    "sha256": "1742addfbacc969be02ffa674dbc0bd4b6a03be584bd275fac1f4ef38266e6b8"
+    "sha256": "c2c43ed69f4c951c799570fb58398ecd2a0fdacaa912dd4ad3f17fefe7845dec"
   },
   "multidemo/SHA256SUMS.txt": {
     "bytes": 359,
-    "sha256": "6f7b4f9ce5dddc04a95973fae94e09127a69b05f9a6a5a472935acd174ba4554"
+    "sha256": "b562c5feaf1061c74ec43f6ea6d6592f58bf51017457bdf05862204e758da110"
   },
   "multidemo/update_archive.py": {
     "bytes": 3540,
@@ -640,8 +640,8 @@
     "sha256": "60fc05e415d898a37d6ebf542512bfd7a5c078648836ce6e4275d073dc3b1c22"
   },
   "source/host/fire_mode9.inc": {
-    "bytes": 7108,
-    "sha256": "5dfbae86e04c6c71586f6f5948e783001f5bb75384f80cdbdc9c442335007532"
+    "bytes": 7496,
+    "sha256": "b5e205c1b71b4fec77216311a4385ccaf5bf5db100431117595ba30d7d9f3cb2"
   },
   "source/host/fire_photo.inc": {
     "bytes": 2049,
@@ -888,8 +888,8 @@
     "sha256": "4537dd42e4d23b051fd5d48fcc93b7adfaae78807b7fc84517da1559e215383c"
   },
   "source/tests/test_fire_mode9_client.cjs": {
-    "bytes": 4575,
-    "sha256": "48e044659afc16f4ad1bc25363c43e67495dc6824beb15b409bf1c0a3e8d1a9d"
+    "bytes": 4729,
+    "sha256": "766e3e7e102e327e0fb065f6158903d9e8c9e1a5bc153af1a032dcf66f08170d"
   },
   "source/tests/test_fire_photo.cjs": {
     "bytes": 2293,

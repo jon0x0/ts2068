@@ -100,11 +100,11 @@
     },
     "Fireplace Sim 256.apc": {
       "bytes": 20552,
-      "sha256": "5144176e48e08cbc0ea0d8bad39d7c8233a93055d5457c08cbe14ef4cf8f2185"
+      "sha256": "76a3bc3f5360531920f43762fc301f4e87a3396da4eba002ec5ed05fdf55dbfc"
     },
     "Fireplace Sim 256.dck": {
       "bytes": 49161,
-      "sha256": "09480bda5312c541f2e6835286bf9427fa662fd52a7969191dadbf199932d305"
+      "sha256": "a12ea783f6d5167d099601254980cf43626330188fc2ba2bf58879fe5be2fbd8"
     },
     "Fireplace Sim.apc": {
       "bytes": 14732,
@@ -165,8 +165,8 @@
   },
   "downloads": {
     "PicoCart-Multi-Demo-2026-12-17.zip": {
-      "bytes": 630944,
-      "sha256": "d01ef3aef3982d5c27d5d382cb09ee75ecad018feef281df988cad2de727779a"
+      "bytes": 630966,
+      "sha256": "e687b2cb5daaa655ea97ff7bc455cbbea8ba477df7d8cc86cabffbe8a1834ee9"
     },
     "PicoCart_CPU_Fast_2.10_Experimental.uf2": {
       "bytes": 764928,

@@ -27,7 +27,8 @@ for(const cap of [0,1,2,3])for(const scene of cap?[0,1,2,3,4]:[0]){
    if(command===12){assert.equal(dock[0xb181],0xf9);assert.equal(dock[0xb184],ram[sy.fire9_mode]);}
    if(command===3||command===9){assert.equal(dock[0xb185],1);assert(next<packets.length);if(command===9)pending=packets[next++];else dock.set(packets[next++],0x8000);}
    if(command===10){assert(pending);dock.set(pending,0x8000);pending=null;}
-   dock[0xb102]=2;dock[0xb103]=0;dock[0xb104]=value;
+   // First SET_INPUT is acknowledged while the runtime is still IDLE.
+   dock[0xb102]=command===12?0:2;dock[0xb103]=0;dock[0xb104]=value;
   }}else if(a>=0x4000)ram[a]=value;
  },ioRead:p=>p===0xff3b?regs[selected]:p===0xfefe?(vheld?0xef:0xff):255,ioWrite:(p,value)=>{
   if((p&255)===0xf4)hsr=value;
@@ -40,7 +41,7 @@ for(const cap of [0,1,2,3])for(const scene of cap?[0,1,2,3,4]:[0]){
  }};
  function run(label){const cpu=createZ80();cpu.pc=sy[label];cpu.sp=0xe800;ram[0xe800]=0;ram[0xe801]=0x7b;const clock={tstates:0,stepAdded:0};while(cpu.pc!==0x7b00&&clock.tstates<20000000)runZ80(cpu,bus,4,clock);assert.equal(cpu.pc,0x7b00,label+' returned');return clock.tstates;}
  run('fire9_init');run('fire_photo_load');assert.deepEqual(Buffer.from(ram.slice(0x8000,0xb000)),asset);
- run('fire_audio_init');assert.equal(ram[sy.fire9_cap],mode);assert.equal(ram[sy.fire9_mode],initial,'HDMI automatic default');run('fire9_stage');
+ run('fire_audio_init');assert.equal(ram[sy.fire9_cap],mode);assert.equal(ram[sy.fire9_mode],initial,'HDMI automatic default');assert(run('fire9_stage')<20000,'Startup SET_INPUT must accept IDLE without timeout');
  if(cap===2)assert.equal(regs[0x52],0,'Disabled previous window while owning video');
  run('fire9_inputs');if(!initial){vheld=true;run('fire9_inputs');}assert.equal(ram[sy.fire9_mode],mode);
  if(cap){

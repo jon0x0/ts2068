@@ -137,7 +137,27 @@ fire9_send:
     ld (0b114h),hl
     ld a,12
     call command
-    jp wait_ready
+    ; SET_INPUT can acknowledge in IDLE before the first RUN, or READY later.
+    ; Wait for its request acknowledgement, not a rendered-frame state.
+    ld bc,0
+fire9_input_wait:
+    ld a,(request)
+    ld d,a
+    ld a,(0b104h)
+    cp d
+    jr z,fire9_input_ack
+    dec bc
+    ld a,b
+    or c
+    jr nz,fire9_input_wait
+    scf
+    ret
+fire9_input_ack:
+    ld a,(0b103h)
+    or a
+    ret z
+    scf
+    ret
 fire9_copy:
     ld a,(fire9_mode)
     or a
