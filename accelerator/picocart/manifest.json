@@ -168,8 +168,8 @@
     "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
   },
   "index.html": {
-    "bytes": 63379,
-    "sha256": "cbafc9dc387270ba5cdf264ab8d4bd1bdf9e3117f0ca773445c210a64cd95877"
+    "bytes": 63545,
+    "sha256": "503fff66d7b4f00d940e8ea6c25bd77011255d24a25b56d2887d508406d9b0e1"
   },
   "programming.html": {
     "bytes": 20958,
@@ -308,8 +308,8 @@
     "sha256": "ed19caffa82a7371feb17c8abb94789709bc5c0c3ffca4588f4a2afa84a26745"
   },
   "source/docs/VU-3D-PicoCartAccel.md": {
-    "bytes": 29480,
-    "sha256": "01dfed107f8fc9c4c994550d431f83d0445e94a55c2ac1bb5af5986ccb521af9"
+    "bytes": 31142,
+    "sha256": "887f5f90ae36bf9794c7ef9a132e26ab74b1b8023be253214a57984050dfed5f"
   },
   "source/docs/writing-accelerator-modules.md": {
     "bytes": 15553,
@@ -1464,8 +1464,8 @@
     "sha256": "e6194a1eaee7ecbf801e5b961c6565390224e03e23f1717f7fc17445d4967370"
   },
   "multidemo/build_snapshot.py": {
-    "bytes": 20600,
-    "sha256": "96cb7507c0d83559ab9566cc845b6a6176c0e8a818682ceb1cc0b899f0166bb1"
+    "bytes": 20998,
+    "sha256": "e1c4c2a0df2133ac81078ac81730fa3e2146a35286b1d2c628299987563ec32a"
   },
   "multidemo/CONTENTS-SHA256.txt": {
     "bytes": 2974,
@@ -1484,8 +1484,8 @@
     "sha256": "723516bc1c466dcbbf5c32057cddbfa2be734d1c6ffb031000119edba6256a36"
   },
   "multidemo/index.html": {
-    "bytes": 16842,
-    "sha256": "367c27b99a7118d87b2658abd889f70a739ec2cf35fe590b49d465d5bfbca319"
+    "bytes": 17240,
+    "sha256": "99e86fbb54633776b28be55e968b4ba60c899a28be6b12a89540b8fcd57cfca1"
   },
   "multidemo/INSTALL.txt": {
     "bytes": 2398,

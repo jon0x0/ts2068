@@ -1,6 +1,21 @@
 # VU-3D-PicoCartAccel v0.12 — native 64-column highres text
 
-Press **G** from Picture to enter the compatible ULA+ viewer, then **H** for
+## From the editor to the red shaded view
+
+Start here once the model is visible in the editor. Tap and release each mode key separately.
+
+1. Press **P** in the editor to open **Picture**.
+2. Press **G** in Picture to enter the enhanced ULA+ viewer. This requires compatible detected video hardware; without it, remain in Picture and use **V** for normal-display Gouraud shading.
+3. In the enhanced viewer, press **S** for shaded surfaces. Check **GOU1** in the header; if it says **GOU0**, press **V** once to enable Gouraud smoothing. V is a toggle here.
+4. Press **C** twice after entering the viewer: gray → green → **red** (seven red levels plus black). Further presses cycle back to gray. This is the palette used by the screenshot.
+5. Use **5 / 6 / 7 / 8** to rotate left / down / up / right. Hold **CAPS SHIFT** with a rotation key for fine motion. **M / R** magnify / reduce; **N / F** move near / far.
+6. Press **Q** to leave the enhanced viewer and return to Picture; press **Q** again in Picture to return to the editor.
+
+While in the enhanced viewer: **W** selects wireframe, **Y** hidden lines, **S** shaded surfaces, **A** toggles line antialiasing, **V** toggles Gouraud, **H** toggles 512×192 highres, and **I**, then **0–7**, selects a tint (**Q** cancels the tint prompt).
+
+Keys depend on the current screen: in **Picture**, **C** opens the original colour prompts, **H** selects hidden lines, and **S** opens the original light/shading prompts. In the **enhanced viewer**, C cycles palettes, H toggles highres, and S selects shaded surfaces directly. Press **G only after P** when starting from the editor.
+
+From the editor, press **P** for Picture, then **G** to enter the compatible ULA+ viewer, then **H** for
 **512×192 graphics and 64-column text**. All help text, AA/Gouraud indicators,
 tint prompts and live numeric fields use native eight-pixel-wide glyphs.
 The right side includes the highres label, fine-rotation and hidden-line cues.
