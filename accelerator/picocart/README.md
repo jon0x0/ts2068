@@ -1,3 +1,5 @@
+[PicoCart installation quickstart](QUICKSTART.md) — firmware, support bundle and exact file locations.
+
 PicoCart accelerator runtime v2.1 — experimental hardware evaluation
 
 Install downloads/picocart-runtime-v2.1.uf2 through the PicoCart BOOTSEL drive.

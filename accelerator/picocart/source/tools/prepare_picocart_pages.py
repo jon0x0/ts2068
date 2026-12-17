@@ -184,6 +184,8 @@ def prepare():
     put(SITE/'index.html',page('Loadable PicoCart acceleration',INTRO+'<section id="downloads">'+DOWNLOADS+'</section><section id="examples">'+EXAMPLES+'</section><article id="article">'+article_html+'</article><section id="evidence"><h2>Evidence and implementation</h2><p><a href="evidence/push-transfer-z80.json">Full-frame transfer cycles</a> · <a href="evidence/push-transfer-z80.txt">Z80 test log</a> · <a href="evidence/vu3d-rotation-performance.json">VU-3D frame estimates</a> · <a href="source/firmware/picocart/compiled_frame.inc">PUSH compiler source</a> · <a href="build.html">Build instructions and source map</a></p></section>'))
     controls=(ROOT/'docs/fireplace-sim.md').read_text(encoding='utf-8').split('## Controls\n',1)[1].split('## Desktop preview',1)[0]
     put(SITE/'README.md',INSTALL+'\n\n## Fireplace Sim keyboard commands\n\n'+controls.replace('accelerator-simulator.md#','simulator.html#')+'\n\n'+(ROOT/'docs/picocart-source-build.md').read_text(encoding='utf-8'))
+    from publish_fire_quickstart import publish as publish_quickstart
+    publish_quickstart(SITE)
     manifest={p.relative_to(SITE).as_posix():dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(SITE.rglob('*')) if p.is_file() and p.name not in ['manifest.json','SHA256SUMS.txt']}
     put(SITE/'manifest.json',json.dumps(manifest,indent=2)+'\n')
     put(SITE/'SHA256SUMS.txt',''.join(v['sha256']+'  '+k+'\n' for k,v in manifest.items()))

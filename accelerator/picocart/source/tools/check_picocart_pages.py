@@ -20,7 +20,7 @@ class Links(HTMLParser):
             assert attrs.get('alt'),'Image missing descriptive alt text'
             self.links.append(attrs['src'])
 
-for file in [SITE/'index.html',SITE/'build.html',SITE/'programming.html',SITE/'simulator.html',SITE/'fireplace.html']:
+for file in [SITE/'index.html',SITE/'build.html',SITE/'programming.html',SITE/'simulator.html',SITE/'fireplace.html',SITE/'quickstart.html']:
     parser=Links();parser.feed(file.read_text(encoding='utf-8'))
     assert len(parser.ids)==len(set(parser.ids)),f'Duplicate IDs in {file}'
     assert parser.h1>=1 and (parser.tables>=1 or file.name=='fireplace.html')
@@ -69,3 +69,8 @@ with zipfile.ZipFile(SITE/'downloads/picocart-arm-ts2068-simulator-v0.1.zip') as
         assert z.read(name)==(SITE/'source'/name).read_bytes()
     assert not any('/target/' in n or '__pycache__' in n or n.endswith('.rom') for n in z.namelist())
 print('Fireplace release equality and portable ARM/Z80 simulator fixtures: PASS')
+
+with zipfile.ZipFile(SITE/'downloads/Fireplace-Sim-PicoCart-Quickstart.zip') as z:
+    for name,source in [('firmware/picocart-runtime-v2.1.uf2','downloads/picocart-runtime-v2.1.uf2'),('PICOCART/Fireplace Sim.dck','examples/fireplace/Fireplace Sim.dck'),('PICOCART/Fireplace Sim.apc','examples/fireplace/Fireplace Sim.apc')]:
+        assert z.read(name)==(SITE/source).read_bytes()
+print('Quickstart firmware and matching cartridge bundle: PASS')

@@ -240,3 +240,5 @@ whole development tree. Keep DCK/APC/C64CORE.DAT matched, regenerate checksums,
 and distinguish historical model benchmarks from hardware measurements.
 Menu selection is 6/7 and Enter; ROMs/media go directly in PICOCART /C64,
 while boot DCK/APC pairs go at the drive root.
+
+Fireplace PicoCart quickstart: `accelerator/picocart/QUICKSTART.md` and `quickstart.html` come from `docs/fireplace-picocart-quickstart.md`. Run `tools/publish_fire_quickstart.py --site <publication path>` to refresh the guide, ready-to-copy firmware/DCK/APC bundle and hashes without rebuilding applications. The current guide distinguishes Fireplace-tested v2.1 from newer QL v2.10; keep the latest-firmware link and compatibility wording current together.
