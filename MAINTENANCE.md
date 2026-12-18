@@ -13,6 +13,9 @@ FFmpeg and TinyH264 WebAssembly; GitHub Pages needs no special headers.
 Never publish user MP4s or BTTF3/Star Wars sample bundles. Keep all hardware
 timing/coexistence claims explicitly experimental. Each output is a TAP folder;
 all clips share one non-autostart PicoCart Video Services DCK/APC pair.
+Launcher v0.2.1 separates `tpi:cd /FOLDER` from filename-only tape mounts;
+TSPico LOAD_TPI does not resolve absolute filenames. Keep that regression
+covered with the actual firmware handler and the already-in-directory case.
 
 ## ZXDesk2068
 
