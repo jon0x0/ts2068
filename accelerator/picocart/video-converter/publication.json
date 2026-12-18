@@ -1,0 +1,159 @@
+{
+  "version": "0.2",
+  "hardware_tested": false,
+  "media_included": false,
+  "files": {
+    "app.mjs": {
+      "bytes": 9901,
+      "sha256": "7a77dbc49c5e5dbe821df340ee8021a1f083fb800ad258fe22c25acbeb5534f3"
+    },
+    "format.mjs": {
+      "bytes": 5429,
+      "sha256": "dcfbe1e9e6ffe5fb504f57ac79eb0cc8a05ce21c2a179635c52585775a483391"
+    },
+    "index.html": {
+      "bytes": 4520,
+      "sha256": "b36b40edc0e2a50c8838084ceb1c2f78faa3ebcdf535b04540fec1975c56cb47"
+    },
+    "licenses.html": {
+      "bytes": 2874,
+      "sha256": "4f6c9ed1ab137d0eb037aa49d33f86472e14b54e69015beb86e6b06ef8a7ae87"
+    },
+    "style.css": {
+      "bytes": 3569,
+      "sha256": "12240b7afe077d50b7bcd3900065e7f7e28fe3f0279220c4424886e72e324232"
+    },
+    "verify-worker.mjs": {
+      "bytes": 854,
+      "sha256": "fd65806354257de5c6980ba6851a3664dc6ea238c45dab8fd98ce289d66588e8"
+    },
+    "assets/decoder.mjs": {
+      "bytes": 10371,
+      "sha256": "c15dee626cee22b10df61697deeb1fd36cbff6cf377ecc9525ba3f14424c69b7"
+    },
+    "assets/decoder.wasm": {
+      "bytes": 118433,
+      "sha256": "842c33075bbe8c1b98a52b7ebcdf4df3caa328b476a5b7a3d18f11947d98fc2e"
+    },
+    "assets/picocart-video-runtime-experimental.uf2": {
+      "bytes": 527360,
+      "sha256": "ef5518f1f88e4984c37212cb45191c1a9dcbdc94cf650e9d33e16b847f2e1b21"
+    },
+    "assets/PicoCart-Video-Services-v0.2.zip": {
+      "bytes": 255135,
+      "sha256": "5e4ebfc761e3384e375abf2ba28b2ae76ebf108953b87ab6e386089ccebea60d"
+    },
+    "assets/picocart-video-source.zip": {
+      "bytes": 478593,
+      "sha256": "31cea93454bf3bda7bbfae5d9ea885938a90258a05d86eae244c4c7555da1bda"
+    },
+    "assets/player-128x96-1.bin": {
+      "bytes": 4765,
+      "sha256": "2402758812e4cb3e5e24370bdce5b272994ed2f312293e422bd0ccc0ef9f4d35"
+    },
+    "assets/player-128x96-2.bin": {
+      "bytes": 4766,
+      "sha256": "1d1ffbcfa7c0c27212e1599fa34c76056ce5e22b4c10a3d01ede2254c5c54d82"
+    },
+    "assets/player-128x96-3.bin": {
+      "bytes": 4767,
+      "sha256": "bf7baea7d84b16f2bd5f9e7cc7d8539a112ffc58f20df50ea40bca6293721e55"
+    },
+    "assets/player-128x96-4.bin": {
+      "bytes": 4768,
+      "sha256": "549d9726b8de8b8572030b2934b1abff19233cd64fc7b2415571a80390e4af9d"
+    },
+    "assets/player-128x96-5.bin": {
+      "bytes": 4769,
+      "sha256": "0c1de22c71f94899637a5b0b6ddf162ab08939cc90ea0d17afdafe0157995b0c"
+    },
+    "assets/player-128x96-6.bin": {
+      "bytes": 4770,
+      "sha256": "762920941d726ec9396b87da0311e6228851d4961b010292c6b59d104f8e1727"
+    },
+    "assets/player-128x96-7.bin": {
+      "bytes": 4771,
+      "sha256": "12cd2949a4ace998e8bf67f80d74cdedea930b3a189180942dbdb4ffd005ecf0"
+    },
+    "assets/player-128x96-8.bin": {
+      "bytes": 4772,
+      "sha256": "d8564852777bb13751bdca06f450d60d69c0adba946ff930147e02dbb684d954"
+    },
+    "assets/player-176x144-1.bin": {
+      "bytes": 4765,
+      "sha256": "dd16542bbfa69fa91c774ab1b7da80b57a5154b4b865f9ce16c055f22e623f01"
+    },
+    "assets/player-176x144-2.bin": {
+      "bytes": 4766,
+      "sha256": "3fef8532dc65c4956fabddd19a74d3e7c6430e9893b20092cad8f52e7819820d"
+    },
+    "assets/player-176x144-3.bin": {
+      "bytes": 4767,
+      "sha256": "bfa2ccd49d6fc4680eed6242144f8c3876ce5af9ac5b639376f659667f551fa9"
+    },
+    "assets/player-176x144-4.bin": {
+      "bytes": 4768,
+      "sha256": "e46ed5510c11e2ddc486211a78e7906d6073c6c8110734c9cb14ac671a9eb7ac"
+    },
+    "assets/player-176x144-5.bin": {
+      "bytes": 4769,
+      "sha256": "60cc986bb98cfefdad728c5ed20702422cad4ec36d2faa12146a77fe8eafbe86"
+    },
+    "assets/player-176x144-6.bin": {
+      "bytes": 4770,
+      "sha256": "aa8ff26ba35ebb6ea48cb65a207b8a4296dc73ae78828f289e9e186afe7685d3"
+    },
+    "assets/player-176x144-7.bin": {
+      "bytes": 4771,
+      "sha256": "3a1ef48ba85f3c9e56792da9afbd2eb055cbab9a14b9c60db63a7c0a25493b64"
+    },
+    "assets/player-176x144-8.bin": {
+      "bytes": 4772,
+      "sha256": "4b83219f429ed5b0f0454ea334f2151cdd8c5282ff6bb0dd47aa3d857d1d6ffe"
+    },
+    "assets/templates.json": {
+      "bytes": 21773,
+      "sha256": "8c94f3d311dad7a58b1396259ea75b94cf223b2fdd21893af3abe8d0938cf7d8"
+    },
+    "vendor/manifest.json": {
+      "bytes": 1853,
+      "sha256": "29756ae5685f2b9ba2d2c2edfde67fd5302003a42a40d003b8aaa697dde76d25"
+    },
+    "vendor/core/ffmpeg-core.js": {
+      "bytes": 112059,
+      "sha256": "b266ab5b952555881dd6310663986994a182acb2b7ff25cf10a25f7a37ac2b21"
+    },
+    "vendor/core/ffmpeg-core.wasm": {
+      "bytes": 32232419,
+      "sha256": "9f57947a5bd530d8f00c5b3f2cb2a3492faa7e5d823315342d6a8656d0a6b7b7"
+    },
+    "vendor/core/package.json": {
+      "bytes": 943,
+      "sha256": "2d55b1f6df4c62955f286ae41b7ca6b27bb4165136ca7572d4101abe147695e0"
+    },
+    "vendor/fflate/index.js": {
+      "bytes": 32665,
+      "sha256": "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf"
+    },
+    "vendor/fflate/LICENSE": {
+      "bytes": 1069,
+      "sha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+    },
+    "vendor/fflate/package.json": {
+      "bytes": 3482,
+      "sha256": "1f39729fc15f568a3aef326e03b3a2b766ad3b6d43705a11bcb66b2979649c89"
+    },
+    "vendor/ffmpeg/814.ffmpeg.js": {
+      "bytes": 3177,
+      "sha256": "976f4174ae7da80c0d4f9523ee6dde3ecbce7dc2ee392b2a5322049abb9b8627"
+    },
+    "vendor/ffmpeg/ffmpeg.js": {
+      "bytes": 4420,
+      "sha256": "ad4cfe957589995dea03fc8de1fd5e9f5cb4558a7282913172203082a65bbfaa"
+    },
+    "vendor/ffmpeg/package.json": {
+      "bytes": 1615,
+      "sha256": "7683753da6b5362d8ed172bf404842d740e3c24f83c0a36e7d89ef0372ad6995"
+    }
+  }
+}

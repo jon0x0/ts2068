@@ -1,5 +1,19 @@
 # Maintaining the TS2068 hub
 
+## PicoCart video converter
+
+The experimental TAP-controlled v0.2 converter is at
+`accelerator/picocart/video-converter/`. Development remains in megabank under
+`web/picocart-video/`. Run `tools/stage_browser_video_pages.py` there to stage
+the allowlisted static assets and restore its parent navigation link after
+regenerating the accelerator article. Run `tools/check_browser_video_pages.py`
+before publishing. The source/service ZIPs and publication hash manifest must
+match the static engines/templates. The browser uses vendored single-thread
+FFmpeg and TinyH264 WebAssembly; GitHub Pages needs no special headers.
+Never publish user MP4s or BTTF3/Star Wars sample bundles. Keep all hardware
+timing/coexistence claims explicitly experimental. Each output is a TAP folder;
+all clips share one non-autostart PicoCart Video Services DCK/APC pair.
+
 ## ZXDesk2068
 
 The normal and 512x192 demos, TAP downloads and source archive live under

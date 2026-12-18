@@ -1,0 +1,47 @@
+{
+  "ffmpeg\\ffmpeg.js": {
+    "url": "https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js",
+    "bytes": 4420,
+    "sha256": "ad4cfe957589995dea03fc8de1fd5e9f5cb4558a7282913172203082a65bbfaa"
+  },
+  "ffmpeg\\814.ffmpeg.js": {
+    "url": "https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/dist/umd/814.ffmpeg.js",
+    "bytes": 3177,
+    "sha256": "976f4174ae7da80c0d4f9523ee6dde3ecbce7dc2ee392b2a5322049abb9b8627"
+  },
+  "ffmpeg\\package.json": {
+    "url": "https://unpkg.com/@ffmpeg/ffmpeg@0.12.15/package.json",
+    "bytes": 1615,
+    "sha256": "7683753da6b5362d8ed172bf404842d740e3c24f83c0a36e7d89ef0372ad6995"
+  },
+  "core\\ffmpeg-core.js": {
+    "url": "https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.js",
+    "bytes": 112059,
+    "sha256": "b266ab5b952555881dd6310663986994a182acb2b7ff25cf10a25f7a37ac2b21"
+  },
+  "core\\ffmpeg-core.wasm": {
+    "url": "https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/ffmpeg-core.wasm",
+    "bytes": 32232419,
+    "sha256": "9f57947a5bd530d8f00c5b3f2cb2a3492faa7e5d823315342d6a8656d0a6b7b7"
+  },
+  "core\\package.json": {
+    "url": "https://unpkg.com/@ffmpeg/core@0.12.10/package.json",
+    "bytes": 943,
+    "sha256": "2d55b1f6df4c62955f286ae41b7ca6b27bb4165136ca7572d4101abe147695e0"
+  },
+  "fflate\\index.js": {
+    "url": "https://unpkg.com/fflate@0.8.2/umd/index.js",
+    "bytes": 32665,
+    "sha256": "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf"
+  },
+  "fflate\\LICENSE": {
+    "url": "https://unpkg.com/fflate@0.8.2/LICENSE",
+    "bytes": 1069,
+    "sha256": "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+  },
+  "fflate\\package.json": {
+    "url": "https://unpkg.com/fflate@0.8.2/package.json",
+    "bytes": 3482,
+    "sha256": "1f39729fc15f568a3aef326e03b3a2b766ad3b6d43705a11bcb66b2979649c89"
+  }
+}

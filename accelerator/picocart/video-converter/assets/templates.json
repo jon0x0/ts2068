@@ -1,0 +1,1058 @@
+{
+  "format": 2,
+  "profiles": {
+    "128x96": {
+      "width": 128,
+      "height": 96,
+      "players": {
+        "1": {
+          "file": "player-128x96-1.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "2": {
+          "file": "player-128x96-2.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "3": {
+          "file": "player-128x96-3.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "4": {
+          "file": "player-128x96-4.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "5": {
+          "file": "player-128x96-5.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "6": {
+          "file": "player-128x96-6.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "7": {
+          "file": "player-128x96-7.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "8": {
+          "file": "player-128x96-8.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        }
+      }
+    },
+    "176x144": {
+      "width": 176,
+      "height": 144,
+      "players": {
+        "1": {
+          "file": "player-176x144-1.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "2": {
+          "file": "player-176x144-2.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "3": {
+          "file": "player-176x144-3.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "4": {
+          "file": "player-176x144-4.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "5": {
+          "file": "player-176x144-5.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "6": {
+          "file": "player-176x144-6.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "7": {
+          "file": "player-176x144-7.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        },
+        "8": {
+          "file": "player-176x144-8.bin",
+          "patches": {
+            "VIDEO_PAGES": [
+              [
+                159,
+                0
+              ],
+              [
+                160,
+                8
+              ],
+              [
+                1324,
+                0
+              ],
+              [
+                1325,
+                8
+              ],
+              [
+                1591,
+                0
+              ],
+              [
+                1592,
+                8
+              ]
+            ],
+            "VIDEO_FRAMES": [
+              [
+                205,
+                0
+              ],
+              [
+                206,
+                8
+              ]
+            ],
+            "VIDEO_TICKS": [
+              [
+                312,
+                0
+              ],
+              [
+                607,
+                0
+              ]
+            ],
+            "VIDEO_PROGRESS_STEP": [
+              [
+                1603,
+                0
+              ],
+              [
+                1604,
+                8
+              ]
+            ]
+          },
+          "directory_offset": 4459,
+          "run": 49152,
+          "palette_offset": 1965,
+          "title_offset": 1629
+        }
+      }
+    }
+  },
+  "services": "PicoCart Video Services"
+}
