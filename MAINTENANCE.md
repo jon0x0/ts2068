@@ -16,6 +16,11 @@ all clips share one non-autostart PicoCart Video Services DCK/APC pair.
 Launcher v0.2.1 separates `tpi:cd /FOLDER` from filename-only tape mounts;
 TSPico LOAD_TPI does not resolve absolute filenames. Keep that regression
 covered with the actual firmware handler and the already-in-directory case.
+Runtime/launcher v0.2.2 adds explicit physical bus park/resume for SRAM
+windows. PicoCart's hardware buffer is not gated by /BE, so the original
+exclusive-memory model was insufficient. Keep the YLD1 capability check,
+address-echo I/O marker decoding and physical gate tests together. Earlier
+video UF2 builds need replacement; the shared DCK/APC remains unchanged.
 
 ## ZXDesk2068
 
