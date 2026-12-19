@@ -1,19 +1,19 @@
 {
-  "version": "0.4",
+  "version": "0.5",
   "hardware_tested": false,
   "media_included": false,
   "files": {
     "app.mjs": {
-      "bytes": 12081,
-      "sha256": "889cb2e9b5e68f0a96424cb07bda986e4414163e04d748da8ea405a0337d1c1d"
+      "bytes": 12277,
+      "sha256": "4a29f34112d9418a30843ac29f96b79821ef582924c8e9cbf174ad4135040e45"
     },
     "format.mjs": {
-      "bytes": 7394,
-      "sha256": "9762fee747f1dba711c0736fcc1fd2600c15ff9b77f7987bc986cc24e1c86c7f"
+      "bytes": 7631,
+      "sha256": "d9a009978f594c6574089cc06fc4bf78ddf1418692831b79de2bb430d2940e64"
     },
     "index.html": {
-      "bytes": 5753,
-      "sha256": "4478242a3f5e86316d20c823fddccaa431f782176e180a20eef0f652ff9c72d9"
+      "bytes": 5830,
+      "sha256": "7c79f13bb6f074c4ffcc6097fcbf4cea8073fbb8c75def1d14d797f32f23ed83"
     },
     "licenses.html": {
       "bytes": 2874,
@@ -32,8 +32,8 @@
       "sha256": "e367383f70ec226c0afe50b32bfd0c5e67e58839d24fd4f0987d9fd66ab5ba1e"
     },
     "verify-worker.mjs": {
-      "bytes": 1277,
-      "sha256": "e20008fdcc1321be04c38768ba50aceb9777c9c1a65bb12998c9c65d35d9ca13"
+      "bytes": 1453,
+      "sha256": "3fd6941db4c6ea1327552336d3a5307f3b104228d5d6a377bb0d0a2a418fe4ad"
     },
     "assets/decoder.mjs": {
       "bytes": 10682,
@@ -60,8 +60,8 @@
       "sha256": "225def65e4d0b5cbf128179dc6e7030e1db1731029bf473a8afdccf234416af7"
     },
     "assets/picocart-video-source.zip": {
-      "bytes": 627318,
-      "sha256": "66ce0fe096ef6757991e343b716c39075a839806a22754faceb27a15c94e6e85"
+      "bytes": 743250,
+      "sha256": "5b02d62586a5614d2d76e208793409e09657f7d49d8404c951ada410a0b5d25c"
     },
     "assets/player-128x96-1.bin": {
       "bytes": 5562,
@@ -95,6 +95,38 @@
       "bytes": 5569,
       "sha256": "78bbd5041fb8ee5b5d4f908f6af8094c747fd8de37af92446d765f2141f19787"
     },
+    "assets/player-128x96-ecm-standard-1.bin": {
+      "bytes": 5563,
+      "sha256": "4db2e93aecdbd9b4b760b4a4808cfcdd121f18adf2fb493adf6faee71c4be0fe"
+    },
+    "assets/player-128x96-ecm-standard-2.bin": {
+      "bytes": 5564,
+      "sha256": "cd86b3c5b8199b342332d82f69b5bca9c9a83b9e3fccf5e2fb781a95b860f522"
+    },
+    "assets/player-128x96-ecm-standard-3.bin": {
+      "bytes": 5565,
+      "sha256": "de8dccc1ddbe80520173ef8ee4f061009bdd7754796918a48bb03f673194c9ea"
+    },
+    "assets/player-128x96-ecm-standard-4.bin": {
+      "bytes": 5566,
+      "sha256": "cc8e2ffb713671af55ac65f9f1eadc58641bddcf0777a39c2004076610cfc86e"
+    },
+    "assets/player-128x96-ecm-standard-5.bin": {
+      "bytes": 5567,
+      "sha256": "9012170cc22f749f41768ce6a5073a999d66519815c8ddd707f685ffe67ff3d3"
+    },
+    "assets/player-128x96-ecm-standard-6.bin": {
+      "bytes": 5568,
+      "sha256": "901c8d65d453ead51feb6b6caefa5cc9a1a31866351cc2df17886e1ea8abb47e"
+    },
+    "assets/player-128x96-ecm-standard-7.bin": {
+      "bytes": 5569,
+      "sha256": "72e1c8d23e6c104eeaa55959de8405021890fd2b08558ec6e60df5036ae075ec"
+    },
+    "assets/player-128x96-ecm-standard-8.bin": {
+      "bytes": 5570,
+      "sha256": "4539f062a14f7656b2dc5b4f435862a6886730b7c91d26fc64609b43d8c02319"
+    },
     "assets/player-176x144-1.bin": {
       "bytes": 5562,
       "sha256": "8534a6e008b274e4be2af1bfc3d993e5bd70e63894ff65d783145ae109d35866"
@@ -127,6 +159,38 @@
       "bytes": 5569,
       "sha256": "bade659a54e4dbf5397026001239f4ee36f0a92f70b9c0d3968def9dcfa8be6c"
     },
+    "assets/player-176x144-ecm-standard-1.bin": {
+      "bytes": 5563,
+      "sha256": "46ccb47f057d8ab9d6ff11f18e9ae73c3f7a0e7db806c0458bf3a81c0a3dcbad"
+    },
+    "assets/player-176x144-ecm-standard-2.bin": {
+      "bytes": 5564,
+      "sha256": "91dfe62694e4507b30c3fdee9da879558a30f8e19a8e28c7c09f3822ad848569"
+    },
+    "assets/player-176x144-ecm-standard-3.bin": {
+      "bytes": 5565,
+      "sha256": "c9bb313d4ddf85f8a4ec306eaf4d55bb862b11e5b35bbad3532ca0780bd520ea"
+    },
+    "assets/player-176x144-ecm-standard-4.bin": {
+      "bytes": 5566,
+      "sha256": "b6cc2e31f84fca431591ffef813f8fe8d0eb0db7cd12de235674e71c3792ebc6"
+    },
+    "assets/player-176x144-ecm-standard-5.bin": {
+      "bytes": 5567,
+      "sha256": "0c21c6782f87e3a9bd0e1823d365169527857770f1584688674603ec380da183"
+    },
+    "assets/player-176x144-ecm-standard-6.bin": {
+      "bytes": 5568,
+      "sha256": "17a4578781518adfd2c489df8a476418e49b0a517b3c38e798a586643a8c3d33"
+    },
+    "assets/player-176x144-ecm-standard-7.bin": {
+      "bytes": 5569,
+      "sha256": "c4202f467581c9ccde1882b12b73940f24fa2f9331777fca5de0e6c09bbb3aca"
+    },
+    "assets/player-176x144-ecm-standard-8.bin": {
+      "bytes": 5570,
+      "sha256": "9bb0f55a9d932851628daa7f2ca875a7ca19a4908496a1e5d3652967c69aba22"
+    },
     "assets/player-256x192-1.bin": {
       "bytes": 5562,
       "sha256": "884d2e9f3f8bf2ae145bca9f47e14bbbee8884240c56d91e1a9f520119ca27c9"
@@ -158,6 +222,38 @@
     "assets/player-256x192-8.bin": {
       "bytes": 5569,
       "sha256": "b3dca86db91ab60df21147f40016f1a22ba4c731f61093a768037f516a6ece31"
+    },
+    "assets/player-256x192-ecm-standard-1.bin": {
+      "bytes": 5563,
+      "sha256": "28646f82aa0902f093450e8eb24a63241b95b23c9b28f3c685ac54e209f3ba80"
+    },
+    "assets/player-256x192-ecm-standard-2.bin": {
+      "bytes": 5564,
+      "sha256": "a54d47272a720ea499520abee45725f49a9cb6747fde732a3182af3d590e9094"
+    },
+    "assets/player-256x192-ecm-standard-3.bin": {
+      "bytes": 5565,
+      "sha256": "b692fc0f0230d8a7d9d0d3198c8a8818c9f19d01d696715b1d6f88f6c62523b5"
+    },
+    "assets/player-256x192-ecm-standard-4.bin": {
+      "bytes": 5566,
+      "sha256": "5d5e738b07c5a915ac34c68f7472e96a4eda91baf6d78f9fa20d3311518caafa"
+    },
+    "assets/player-256x192-ecm-standard-5.bin": {
+      "bytes": 5567,
+      "sha256": "efe2c87dfd33fa4feb8ac8598c163366a518c7f0f2b32c9844c86f31aafd2476"
+    },
+    "assets/player-256x192-ecm-standard-6.bin": {
+      "bytes": 5568,
+      "sha256": "cd4e41fbbedd20a48652e53465bde9a99efa3b5ae0ae01e92184b30049b160d8"
+    },
+    "assets/player-256x192-ecm-standard-7.bin": {
+      "bytes": 5569,
+      "sha256": "b12b4afb93e1d23912cd31024ffea972f232c4803dd32a259bf7dde30ff8d451"
+    },
+    "assets/player-256x192-ecm-standard-8.bin": {
+      "bytes": 5570,
+      "sha256": "bba8d87f7da980ede8db751e352510b7b3c84efb258cebcafeca8735a5c7cfef"
     },
     "assets/player-256x192-hdmi256-1.bin": {
       "bytes": 5846,
@@ -223,6 +319,38 @@
       "bytes": 5569,
       "sha256": "8bd5ef34a73d1e5a7c82a0c5a917590cd00d85f1e3fd442fef54a0a0dda5aeef"
     },
+    "assets/player-256x96-ecm-standard-1.bin": {
+      "bytes": 5563,
+      "sha256": "35d207fd8fde1a91bf4417b5c55934b9799a6552a705fdbba1a6d0b746a2006b"
+    },
+    "assets/player-256x96-ecm-standard-2.bin": {
+      "bytes": 5564,
+      "sha256": "ed8f370522fd22fdacc2488642e2b678b3b58625e835d58f80add19b244016b1"
+    },
+    "assets/player-256x96-ecm-standard-3.bin": {
+      "bytes": 5565,
+      "sha256": "9234b59aeafde863299d58d5e1505dcf465ad70e0bc01ea53f7564c8d9204903"
+    },
+    "assets/player-256x96-ecm-standard-4.bin": {
+      "bytes": 5566,
+      "sha256": "7d4fa3fa333708b31004c3c0dcf19854f58229796c74a32739ace8a3ee471414"
+    },
+    "assets/player-256x96-ecm-standard-5.bin": {
+      "bytes": 5567,
+      "sha256": "138d57b5b8ac68b072dd1a405087dceb09033d1e8aa5db828d57b55c286b84b5"
+    },
+    "assets/player-256x96-ecm-standard-6.bin": {
+      "bytes": 5568,
+      "sha256": "34aeccb4c6a1cb47f43076264a2f2979ecedcbf6cd7d6872f49056fb6d3e8373"
+    },
+    "assets/player-256x96-ecm-standard-7.bin": {
+      "bytes": 5569,
+      "sha256": "f3bc50fcb32ea5511b1b9ea8799f41c29b4a7f4e466d722097c391c682a3221c"
+    },
+    "assets/player-256x96-ecm-standard-8.bin": {
+      "bytes": 5570,
+      "sha256": "2fc175df51376e359c9bb7a71db5f295e7d74083e013c4440713e604280a331b"
+    },
     "assets/player-256x96-hdmi256-1.bin": {
       "bytes": 5846,
       "sha256": "3cec4f1aa3a3dd953aa05f0fe7a9050c01989f996f93123a5acaf05bb3a33cb5"
@@ -256,8 +384,8 @@
       "sha256": "95164fa8469b74482a0cb054eef723aa14657a81e2055985ffce78cfde205acf"
     },
     "assets/templates.json": {
-      "bytes": 81715,
-      "sha256": "22469db396bdce2170ad7c8058479962e106ccf2ce2ff1a531d4d338ff5a95a2"
+      "bytes": 136511,
+      "sha256": "22b091c9e2e41f50525a7b7d872c6c5e4725ef5a1243cded563644e2d19c6198"
     },
     "vendor/manifest.json": {
       "bytes": 1806,

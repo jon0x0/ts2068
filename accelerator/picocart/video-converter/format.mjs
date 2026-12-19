@@ -1,5 +1,6 @@
 // GPL-3.0. PCV1 and Timex TAP formats; kept separate for parity tests.
 export const CAPACITY=511*8192;
+export function standardECMPalette(){return new Uint8Array([0,1,0,1].flatMap(bright=>{const colors=Array.from({length:8},(_,c)=>((c&4?(bright?7:6):0)<<5)|((c&2?(bright?7:6):0)<<2)|(c&1?(bright?3:2):0));return [...colors,...colors];}));}
 export {selectPalette} from './palette.mjs';
 export function hdmiQuantizer(gamma=1.3){const result=[];for(const max of [7,3]){const levels=Array.from({length:max+1},(_,i)=>Math.round(255*(i/max)**gamma));for(let i=0;i<max;i++)result.push(Math.ceil((levels[i]+levels[i+1])/2));}const bytes=new Uint8Array(64);bytes.set(result);return bytes;}
 export function executeHDMIBand(code,band,page,spAddr=0xc000){let pc=0,sp=0,hl=0,writes=0;const word=()=>{const n=code[pc]|code[pc+1]<<8;pc+=2;return n;};if(code[pc++]!==0x31)throw Error('Missing HDMI stack pointer');sp=word();while(pc<12288){const op=code[pc++];if(op===0x21)hl=word();else if(op===0xe5){if(sp<2||sp>16384)throw Error('HDMI write outside ROM window');sp-=2;const at=Math.floor(band/3)*16384+sp;page[at]=hl;page[at+1]=hl>>8;writes+=2;}else{if(op!==0xed||code[pc++]!==0x7b||word()!==spAddr||code[pc++]!==0xc3||word()!==spAddr+2||writes!==(band%3===2?10:11)*512)throw Error('Invalid HDMI PUSH band');return;}}throw Error('Unterminated HDMI PUSH band');}
