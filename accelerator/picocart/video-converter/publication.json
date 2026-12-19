@@ -60,12 +60,12 @@
       "sha256": "225def65e4d0b5cbf128179dc6e7030e1db1731029bf473a8afdccf234416af7"
     },
     "assets/PicoCart-Video-Services-v0.5.zip": {
-      "bytes": 510026,
-      "sha256": "4250bfd89163e07eaddc30e5eff595a31564108e3c6393e7ce2aeeca445f9feb"
+      "bytes": 510848,
+      "sha256": "d62164c13b67057e9ac901a32df109d4fca2c8c5af94c57d372a24bb34206314"
     },
     "assets/picocart-video-source.zip": {
-      "bytes": 745929,
-      "sha256": "6e62e701c47f57810fd8866cde5e3e07858f0e34fdc4ed3ae28eef8e8e751922"
+      "bytes": 747371,
+      "sha256": "ad461b1cf619f127b4be2efdf8323f30be1ee9283b2de0da5f760d727d2819a6"
     },
     "assets/player-128x96-1.bin": {
       "bytes": 5562,

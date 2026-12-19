@@ -1,3 +1,5 @@
+See the refreshed [same-image conversion timings for all three modes](jpeg-current-performance.md), in seconds, with ARM-model and projected results explicitly separated.
+
 # JPEG viewer v0.6: single-image program and HDMI transition fix
 
 The menu now explicitly labels **B: MEGABANK CACHE + FAST LOOP**.

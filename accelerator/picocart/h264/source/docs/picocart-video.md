@@ -1,3 +1,7 @@
+Current [FPS by mode/resolution, 150 MHz and 300 MHz](h264-fps-by-mode.md) includes the original modeled comparison and assumptions.
+
+Current [FPS by mode/resolution, 150 MHz and 300 MHz](h264-fps-by-mode.md) includes the original modeled comparison and assumptions.
+
 # PicoCart H.264 video — experimental v0.3
 
 An additional [regular Timex ECM option](picocart-video-standard-ecm.md) disables

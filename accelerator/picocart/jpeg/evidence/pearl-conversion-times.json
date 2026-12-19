@@ -1,0 +1,47 @@
+{
+  "image": "1665_Girl_with_a_Pearl_Earring.jpg",
+  "source_size": [
+    324,
+    384
+  ],
+  "jpeg_bytes": 29619,
+  "hardware_measured": false,
+  "rows": [
+    {
+      "mode": 0,
+      "name": "Standard ECM / native colours",
+      "display": "256x192",
+      "decode_seconds_at150": 0.23275550666666667,
+      "convert_seconds_at150": 1.12653134,
+      "convert_seconds_at300_projected": 0.56326567,
+      "decode_convert_seconds_at150": 1.3592868466666668,
+      "decode_convert_seconds_at300_projected": 0.6796434233333334,
+      "decode_cycles": 34913326,
+      "convert_cycles": 168979701
+    },
+    {
+      "mode": 1,
+      "name": "ECM ULA+ / custom palette",
+      "display": "256x192",
+      "decode_seconds_at150": 0.23275550666666667,
+      "convert_seconds_at150": 4.5362725600000005,
+      "convert_seconds_at300_projected": 2.2681362800000002,
+      "decode_convert_seconds_at150": 4.769028066666667,
+      "decode_convert_seconds_at300_projected": 2.3845140333333337,
+      "decode_cycles": 34913326,
+      "convert_cycles": 680440884
+    },
+    {
+      "mode": 2,
+      "name": "HDMI mode 9 / fixed GRB332",
+      "display": "512x192",
+      "decode_seconds_at150": 0.216831,
+      "convert_seconds_at150": 0.3146779533333333,
+      "convert_seconds_at300_projected": 0.15733897666666666,
+      "decode_convert_seconds_at150": 0.5315089533333333,
+      "decode_convert_seconds_at300_projected": 0.26575447666666663,
+      "decode_cycles": 32524650,
+      "convert_cycles": 47201693
+    }
+  ]
+}

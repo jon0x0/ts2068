@@ -1,5 +1,5 @@
 """Execute the JPEG APC in the real ARM firmware and validate streaming/output."""
-import json,struct,subprocess,sys
+import json,struct,subprocess,sys,os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
@@ -8,7 +8,8 @@ from build_picocart_video import linux,unix
 def run(source,mode,prefix):
  module=ROOT/'build/image-viewer/PicoCart JPEG.apc'
  log=prefix.with_suffix('.arm.log').open('wb')
- proc=subprocess.Popen(unix([linux(ROOT/'emulator/rp2350_runner/target/release/jpeg-runtime-runner'),linux(ROOT),'--mailbox',linux(module)]),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,bufsize=0)
+ runtime_root=Path(os.environ.get('JPEG_ARM_ROOT',str(ROOT))).resolve()
+ proc=subprocess.Popen(unix([linux(ROOT/'emulator/rp2350_runner/target/release/jpeg-runtime-runner'),linux(runtime_root),'--mailbox',linux(module)]),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,bufsize=0)
  memory=bytearray(65536);seq=0
  def command(op,n=0):
   nonlocal seq

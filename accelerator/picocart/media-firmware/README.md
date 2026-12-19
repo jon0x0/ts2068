@@ -5,6 +5,18 @@ Install one UF2, then choose either matching DCK/APC service pair. There is no
 per-algorithm firmware flash. This experimental media release is separate from
 other applications' tested QL/C64/Fireplace firmware requirements.
 
+## Current cartridge requirement and future standard services
+
+The accelerators currently rely on **selecting the specific cartridge image**
+for the desired function: **PicoCart JPEG** for JPEG decoding/conversion, or
+**PicoCart Video Services** for H264. The matching `.dck` and `.apc` files must
+be present on PicoCart. Installing this fast firmware alone does not make those
+functions available as always-on standard PicoCart commands.
+
+We plan to investigate making these accelerators part of the **standard PicoCart
+services**, callable without first selecting a dedicated cartridge image. That
+integration is future work; the cartridge-selection requirement remains today.
+
 | Profile | Core | Flash | Server | MENU held at boot |
 |---|---|---|---|---|
 | Default 300 MHz | 1.20 V | Divider 6 / 50 MHz | Strobed | Still 300 MHz; shows cartridge menu |

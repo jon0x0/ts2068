@@ -1,0 +1,98 @@
+{
+  "hardware_fps_measured": false,
+  "samples": 24,
+  "clocks_mhz": [
+    150,
+    300
+  ],
+  "rows": [
+    {
+      "mode": "ECM ULA+ window",
+      "decode": "128x96",
+      "display": "128x96 window on 256x192",
+      "picocart_150_fps": 8.150798390227582,
+      "picocart_300_fps": 11.253938664171724,
+      "future_local_150_fps": 15.217087155575024,
+      "future_local_300_fps": 30.43417431115005,
+      "arm_ms_at150": 67.65917666666667,
+      "z80_ms_fixed": 55.02819113756614
+    },
+    {
+      "mode": "ECM ULA+ window",
+      "decode": "176x144",
+      "display": "176x144 window on 256x192",
+      "picocart_150_fps": 5.473236553143428,
+      "picocart_300_fps": 8.096279370821813,
+      "future_local_150_fps": 8.701307309063818,
+      "future_local_300_fps": 17.402614618127636,
+      "arm_ms_at150": 118.38745138888889,
+      "z80_ms_fixed": 64.31979875283447
+    },
+    {
+      "mode": "ECM ULA+ balanced",
+      "decode": "256x96",
+      "display": "256x192; rows doubled",
+      "picocart_150_fps": 5.35618879962245,
+      "picocart_300_fps": 7.525935631762793,
+      "future_local_150_fps": 9.899182681406296,
+      "future_local_300_fps": 19.798365362812593,
+      "arm_ms_at150": 107.65214361111111,
+      "z80_ms_fixed": 79.04777258125472
+    },
+    {
+      "mode": "ECM ULA+ native",
+      "decode": "256x192",
+      "display": "256x192",
+      "picocart_150_fps": 4.004015619880599,
+      "picocart_300_fps": 6.114700098232028,
+      "future_local_150_fps": 6.039111226886093,
+      "future_local_300_fps": 12.078222453772186,
+      "arm_ms_at150": 172.41791444444445,
+      "z80_ms_fixed": 77.33136101662888
+    },
+    {
+      "mode": "HDMI mode 9 / GRB332",
+      "decode": "256x96",
+      "display": "512x192; columns/rows doubled",
+      "picocart_150_fps": 2.2082541954697468,
+      "picocart_300_fps": 2.7718543212376754,
+      "future_local_150_fps": 12.076876687007582,
+      "future_local_300_fps": 24.153753374015164,
+      "arm_ms_at150": 184.15419277777778,
+      "z80_ms_fixed": 268.69222411186695
+    },
+    {
+      "mode": "HDMI mode 9 / GRB332",
+      "decode": "256x192",
+      "display": "512x192; columns doubled",
+      "picocart_150_fps": 2.0830187269006046,
+      "picocart_300_fps": 2.6835120006429847,
+      "future_local_150_fps": 8.78951012983718,
+      "future_local_300_fps": 17.57902025967436,
+      "arm_ms_at150": 214.85300222222222,
+      "z80_ms_fixed": 265.21949404761904
+    },
+    {
+      "mode": "RGB565 local framebuffer (future)",
+      "decode": "256x96",
+      "display": "256x192 proposed",
+      "picocart_150_fps": null,
+      "picocart_300_fps": null,
+      "future_local_150_fps": 12.173224127204431,
+      "future_local_300_fps": 24.346448254408863,
+      "arm_ms_at150": null,
+      "z80_ms_fixed": null
+    },
+    {
+      "mode": "RGB565 local framebuffer (future)",
+      "decode": "256x192",
+      "display": "256x192 proposed",
+      "picocart_150_fps": null,
+      "picocart_300_fps": null,
+      "future_local_150_fps": 8.840433620911657,
+      "future_local_300_fps": 17.680867241823314,
+      "arm_ms_at150": null,
+      "z80_ms_fixed": null
+    }
+  ]
+}
