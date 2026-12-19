@@ -2,7 +2,7 @@
 
 ## PicoCart video converter
 
-The experimental TAP-controlled v0.2 converter is at
+The experimental TAP-controlled v0.3 converter is at
 `accelerator/picocart/video-converter/`. Development remains in megabank under
 `web/picocart-video/`. Run `tools/stage_browser_video_pages.py` there to stage
 the allowlisted static assets and restore its parent navigation link after
@@ -21,6 +21,14 @@ windows. PicoCart's hardware buffer is not gated by /BE, so the original
 exclusive-memory model was insufficient. Keep the YLD1 capability check,
 address-echo I/O marker decoding and physical gate tests together. Earlier
 video UF2 builds need replacement; the shared DCK/APC remains unchanged.
+
+v0.3 replaces the shared service once, while retaining the v0.2.2 UF2. It adds
+256x96 doubled-scanline and native 256x192 intra-only profiles, four-bank palette
+training, BT.601 normalization, SRAM looping and real-clock load estimates/pacing.
+Original v0.2.2 playback is user-confirmed on hardware; new quality profiles have
+software validation only. Preserve the old service ZIP for historical downloads.
+Keep first-scanline publication, intra-only reference allocation, decoder rewind,
+clock-wrap/ETA, Python/browser byte parity and old-size compatibility tests.
 
 ## ZXDesk2068
 
