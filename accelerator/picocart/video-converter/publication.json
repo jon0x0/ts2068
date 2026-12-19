@@ -4,16 +4,16 @@
   "media_included": false,
   "files": {
     "app.mjs": {
-      "bytes": 12277,
-      "sha256": "4a29f34112d9418a30843ac29f96b79821ef582924c8e9cbf174ad4135040e45"
+      "bytes": 12315,
+      "sha256": "4b1cd4a7e18995c3d00a0f1cf75179ae9c0bfaebf8956f1348c23bd9aa571aae"
     },
     "format.mjs": {
       "bytes": 7631,
       "sha256": "d9a009978f594c6574089cc06fc4bf78ddf1418692831b79de2bb430d2940e64"
     },
     "index.html": {
-      "bytes": 6061,
-      "sha256": "9cc932170ac193e59fd3684e94944a9e2b895282ea06706642854577fcd131c8"
+      "bytes": 6124,
+      "sha256": "d61ce0320f3deb998a08e115f2cf4c442cfec1317f10415b345018e5ebc7b795"
     },
     "licenses.html": {
       "bytes": 2874,
@@ -60,12 +60,12 @@
       "sha256": "225def65e4d0b5cbf128179dc6e7030e1db1731029bf473a8afdccf234416af7"
     },
     "assets/PicoCart-Video-Services-v0.5.zip": {
-      "bytes": 510848,
-      "sha256": "d62164c13b67057e9ac901a32df109d4fca2c8c5af94c57d372a24bb34206314"
+      "bytes": 510853,
+      "sha256": "7c7650965ed99abac65be40d56bed51b9c455e08bc0778ed3f655fb9f9d543e0"
     },
     "assets/picocart-video-source.zip": {
-      "bytes": 747371,
-      "sha256": "ad461b1cf619f127b4be2efdf8323f30be1ee9283b2de0da5f760d727d2819a6"
+      "bytes": 747384,
+      "sha256": "dd847b2bcc6e487a762de466660f66213f8822dc6c01aa7a368c0324103cbe51"
     },
     "assets/player-128x96-1.bin": {
       "bytes": 5562,

@@ -2,7 +2,7 @@
 
 JPEG decoding, fit-to-screen scaling and image conversion run on a loadable
 PicoCart ARM module. The Z80 remains responsible for drawing, using generated
-PUSH code. Border is black. Standard ECM, ECM ULA+ and HDMI mode 9 are supported.
+PUSH code. Border is black. Standard ECM, ECM ULA+ and Pico Video 512x192x256 color mode are supported (HDMI mode 9).
 The menu defaults to the best detected hardware; **M** changes mode for the session.
 
 ## Install and controls
@@ -30,8 +30,8 @@ After loading it once: `LET f$="1665_Girl_with_a_Pearl_Earring.jpg": LET t=5: GO
 The RPC-derived linear-light conversion uses brightness 60, contrast 70,
 saturation 60 and serpentine Sierra Lite dithering. Scaling preserves aspect
 ratio. ECM ULA+ uses per-image custom palettes. Standard ECM uses native Timex
-colours; HDMI uses the fixed GRB332 256-colour cube (not a custom palette).
-HDMI's 512x192 pixels are half-width; 512x384 input bounds preserve image shape
+colours; Pico Video uses the fixed GRB332 256-colour cube (not a custom palette).
+Pico Video's 512x192 pixels are half-width; 512x384 input bounds preserve image shape
 and horizontal detail. The viewer handles smaller inputs without stretching.
 
 Use `python converter/prepare_jpeg_images.py INPUT OUTPUT --max-bytes 60000`.
@@ -48,7 +48,7 @@ B stages all complete images that fit before playback. Changing graphics mode
 requires recaching. It replaces the used MegaBank SRAM; it checks identity,
 mapping ownership and write protection, and verifies each written page.
 4 MiB/controller v4+ is required for this optional demo, not normal JPEG viewing.
-HDMI needs at most 25 pages / 200 KiB per image: 20 images fit in 500/512 pages.
+Pico Video needs at most 25 pages / 200 KiB per image: 20 images fit in 500/512 pages.
 ECM/ULA+ use at most four pages / 32 KiB per image. Larger directories report SRAM
 FULL and play the prefix that fits. SPACE cancels preparation or stops playback.
 
@@ -56,7 +56,7 @@ FULL and play the prefix that fits. SPACE cancels preparation or stops playback.
 |---|---:|---:|---:|
 | Standard ECM | 38.34 ms | 26.1 | 313 KiB/s |
 | ECM ULA+ | 40.84 ms | 24.5 | 294 KiB/s |
-| HDMI full 512x192 | 333.33 ms | 3.0 | 288 KiB/s |
+| Pico Video 512x192x256 color mode | 333.33 ms | 3.0 | 288 KiB/s |
 
 These are real PUSH-code execution results in a 3.528 MHz Z80 model, not measured
 hardware rates. Playback performs no SD reads or JPEG decoding. Staging uses
@@ -74,7 +74,7 @@ separate 255-byte channel reads for this JPEG and needs no TSPico firmware chang
 The fast path supports up to 65,533 JPEG bytes; larger/unsupported files fall
 back to channels. **The 67.272 seconds is the old channel result**, not a current
 native-streaming load time; a new end-to-end hardware time has not been recorded.
-HDMI quantization was
+Pico Video quantization was
 separately optimized with byte-identical output on 20 photos: ARM-model conversion
 fell from 4.46 s to 0.315 s at 150 MHz (about 0.158 s projected at 300 MHz).
 That CPU projection excludes transfer/setup and must not be called a load time.
@@ -91,18 +91,18 @@ CPU cycles from the 150 MHz model; it is a projection, not a new hardware run.
 |---|---|---:|---:|---:|---:|
 | Standard ECM / native colours | 256x192 | 1.127 | 0.563 | 1.359 | 0.680 |
 | ECM ULA+ / custom palette | 256x192 | 4.536 | 2.268 | 4.769 | 2.385 |
-| HDMI mode 9 / fixed GRB332 | 512x192 | 0.315 | 0.157 | 0.532 | 0.266 |
+| Pico Video 512x192x256 color mode | 512x192 | 0.315 | 0.157 | 0.532 | 0.266 |
 
 Decode, SD/native preparation, paced transfer, Z80 drawing and page flips are
 separate costs. Even the decode+convert columns are CPU-only, not image-load
 times. ULA+ palette search/cell fitting is substantially more expensive than
-the optimized fixed-cube HDMI conversion. A new end-to-end physical timing
+the optimized fixed-cube Pico Video conversion. A new end-to-end physical timing
 for the native-streaming workaround remains outstanding.
 
 
 ## Status, source and licenses
 
-v0.6 defers HDMI activation until the new image is complete and latched, fixing
+v0.6 defers Pico Video activation until the new image is complete and latched, fixing
 the likely source of a stale-image flash. Automated tests cover this; physical
 confirmation is outstanding. Hardware JPEG display is user-confirmed; automatic
 mode detection and latest cache modes still need broader hardware validation.

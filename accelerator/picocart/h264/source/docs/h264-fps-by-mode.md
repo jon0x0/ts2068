@@ -8,8 +8,8 @@
 | ECM ULA+ window | 176x144 | 176x144 window on 256x192 | 5.5 | 8.1 | 8.7 | 17.4 |
 | ECM ULA+ balanced | 256x96 | 256x192; rows doubled | 5.4 | 7.5 | 9.9 | 19.8 |
 | ECM ULA+ native | 256x192 | 256x192 | 4.0 | 6.1 | 6.0 | 12.1 |
-| HDMI mode 9 / GRB332 | 256x96 | 512x192; columns/rows doubled | 2.2 | 2.8 | 12.1 | 24.2 |
-| HDMI mode 9 / GRB332 | 256x192 | 512x192; columns doubled | 2.1 | 2.7 | 8.8 | 17.6 |
+| Pico Video 512x192x256 color mode | 256x96 | 512x192; columns/rows doubled | 2.2 | 2.8 | 12.1 | 24.2 |
+| Pico Video 512x192x256 color mode | 256x192 | 512x192; columns doubled | 2.1 | 2.7 | 8.8 | 17.6 |
 | RGB565 local framebuffer (future) | 256x96 | 256x192 proposed | — | — | 12.2 | 24.3 |
 | RGB565 local framebuffer (future) | 256x192 | 256x192 proposed | — | — | 8.8 | 17.7 |
 

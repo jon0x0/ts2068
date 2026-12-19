@@ -10,10 +10,10 @@ CPU cycles from the 150 MHz model; it is a projection, not a new hardware run.
 |---|---|---:|---:|---:|---:|
 | Standard ECM / native colours | 256x192 | 1.127 | 0.563 | 1.359 | 0.680 |
 | ECM ULA+ / custom palette | 256x192 | 4.536 | 2.268 | 4.769 | 2.385 |
-| HDMI mode 9 / fixed GRB332 | 512x192 | 0.315 | 0.157 | 0.532 | 0.266 |
+| Pico Video 512x192x256 color mode | 512x192 | 0.315 | 0.157 | 0.532 | 0.266 |
 
 Decode, SD/native preparation, paced transfer, Z80 drawing and page flips are
 separate costs. Even the decode+convert columns are CPU-only, not image-load
 times. ULA+ palette search/cell fitting is substantially more expensive than
-the optimized fixed-cube HDMI conversion. A new end-to-end physical timing
+the optimized fixed-cube Pico Video conversion. A new end-to-end physical timing
 for the native-streaming workaround remains outstanding.

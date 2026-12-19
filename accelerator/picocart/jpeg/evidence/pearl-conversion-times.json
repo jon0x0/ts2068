@@ -33,7 +33,7 @@
     },
     {
       "mode": 2,
-      "name": "HDMI mode 9 / fixed GRB332",
+      "name": "Pico Video 512x192x256 color mode",
       "display": "512x192",
       "decode_seconds_at150": 0.216831,
       "convert_seconds_at150": 0.3146779533333333,

@@ -51,7 +51,7 @@
       "z80_ms_fixed": 77.33136101662888
     },
     {
-      "mode": "HDMI mode 9 / GRB332",
+      "mode": "Pico Video 512x192x256 color mode",
       "decode": "256x96",
       "display": "512x192; columns/rows doubled",
       "picocart_150_fps": 2.2082541954697468,
@@ -62,7 +62,7 @@
       "z80_ms_fixed": 268.69222411186695
     },
     {
-      "mode": "HDMI mode 9 / GRB332",
+      "mode": "Pico Video 512x192x256 color mode",
       "decode": "256x192",
       "display": "512x192; columns doubled",
       "picocart_150_fps": 2.0830187269006046,

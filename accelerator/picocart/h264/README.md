@@ -2,7 +2,7 @@
 
 One loadable `PicoCart Video Services.dck/.apc` pair plays every converted video.
 TinyH264 decodes restricted H264 on the RP2350; the Z80 executes compiled PUSH
-instructions into ECM or the hidden HDMI page. TSPico loads compressed data into
+instructions into ECM or the hidden Pico Video page. TSPico loads compressed data into
 4 MiB MegaBank SRAM first. Playback loops from SRAM, with black border and
 SPACE returning to BASIC. No direct Pico-to-Pico DMA or audio is implemented.
 
@@ -33,12 +33,12 @@ loop without reloading TAPs. Existing RAM-disk contents in used pages are replac
 |---|---|---|---|
 | Standard Timex ECM | 128x96, 176x144, 256x96 or 256x192 | Up to 256x192, 8x1 cells | Native colours; ULA+ off |
 | ECM ULA+ | Same | Up to 256x192, 8x1 cells | Four trained per-video banks / 64 programmable slots |
-| HDMI mode 9 | 256x96 or 256x192 | 512x192, duplicated columns | Fixed 256-colour GRB332 |
+| Pico Video 512x192x256 color mode | 256x96 or 256x192 | 512x192, duplicated columns | Fixed 256-colour GRB332 |
 
 Balanced 256x96 doubles scanlines. Native 256x192 uses intra-only encoding.
 6 fps is the default input/cap, not a promise of hardware playback speed.
 The player retains every frame and slows playback if it misses the cap.
-HDMI requires registers 50h–53h / the memory write window, dual pages and VSYNC.
+Pico Video requires registers 50h–53h / the memory write window, dual pages and VSYNC.
 Conversion matches gamma 1.3 by default; it does not change EEPROM/card gamma.
 
 Desktop equivalent:
@@ -62,8 +62,8 @@ deliberately restricted decoder, not an arbitrary H264-file player.
 | ECM ULA+ window | 176x144 | 176x144 window on 256x192 | 5.5 | 8.1 | 8.7 | 17.4 |
 | ECM ULA+ balanced | 256x96 | 256x192; rows doubled | 5.4 | 7.5 | 9.9 | 19.8 |
 | ECM ULA+ native | 256x192 | 256x192 | 4.0 | 6.1 | 6.0 | 12.1 |
-| HDMI mode 9 / GRB332 | 256x96 | 512x192; columns/rows doubled | 2.2 | 2.8 | 12.1 | 24.2 |
-| HDMI mode 9 / GRB332 | 256x192 | 512x192; columns doubled | 2.1 | 2.7 | 8.8 | 17.6 |
+| Pico Video 512x192x256 color mode | 256x96 | 512x192; columns/rows doubled | 2.2 | 2.8 | 12.1 | 24.2 |
+| Pico Video 512x192x256 color mode | 256x192 | 512x192; columns doubled | 2.1 | 2.7 | 8.8 | 17.6 |
 | RGB565 local framebuffer (future) | 256x96 | 256x192 proposed | — | — | 12.2 | 24.3 |
 | RGB565 local framebuffer (future) | 256x192 | 256x192 proposed | — | — | 8.8 | 17.7 |
 
@@ -98,7 +98,7 @@ Existing 6 fps clips remain capped at 6 fps even when the estimate is higher.
 
 These are CPU-model/projection figures and exclude SRAM-to-cart input, PUSH
 publication, Z80 drawing and scanout. They are not end-to-end fps. The larger
-HDMI picture transfers 98,304 bytes per frame; its Z80 drawing cost remains
+Pico Video picture transfers 98,304 bytes per frame; its Z80 drawing cost remains
 even when the PicoCart decoder is overclocked. A 300 MHz PicoCart does not
 increase the TS2068's 3.528 MHz clock.
 
@@ -106,7 +106,7 @@ The new default firmware uses 300 MHz / 1.20 V and the strobe-qualified server,
 including MENU-held boots. 150 MHz recovery is provided. The default build has
 verified physical boot/clock and USB writes; original H264 playback was user-
 confirmed, while latest profile-specific sustained fps still needs measurement.
-Both H264 HDMI and JPEG decode/convert/PUSH cache passed actual ARM tests on
+Both H264 Pico Video and JPEG decode/convert/PUSH cache passed actual ARM tests on
 the same exact shared firmware binary. Functional/model tests do not qualify
 every board, power supply or overclock.
 
