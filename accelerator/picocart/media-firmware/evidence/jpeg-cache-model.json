@@ -1,0 +1,15 @@
+{
+  "hardware": "HDMI",
+  "selected": "HDMI",
+  "cache_images": 20,
+  "cache_pages": 500,
+  "frames": 4,
+  "fast_interval_ms": [
+    333.3290816326531,
+    333.34353741496597
+  ],
+  "sd_reads_during_playback": 0,
+  "jpeg_decodes_during_playback": 0,
+  "push_code": "actual ARM module output executed by Z80",
+  "hardware_tested": false
+}

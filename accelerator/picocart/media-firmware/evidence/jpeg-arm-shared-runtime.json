@@ -1,0 +1,15 @@
+{
+  "mode": 2,
+  "jpeg_bytes": 7363,
+  "chunks": 3,
+  "decode_cycles": 8911333,
+  "convert_cycles": 47229960,
+  "clock_hz": 150000000,
+  "decode_cpu_model_ms": 59.40888666666667,
+  "convert_cpu_model_ms": 314.8664,
+  "hardware_measured": false,
+  "cache_pages": 25,
+  "cache_bytes": 204800,
+  "cache_compile_cycles": 1230939,
+  "cache_sp": 55560
+}

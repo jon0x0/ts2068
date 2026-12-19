@@ -279,3 +279,23 @@ Menu selection is 6/7 and Enter; ROMs/media go directly in PICOCART /C64,
 while boot DCK/APC pairs go at the drive root.
 
 Fireplace PicoCart quickstart: `accelerator/picocart/QUICKSTART.md` and `quickstart.html` come from `docs/fireplace-picocart-quickstart.md`. Run `tools/publish_fire_quickstart.py --site <publication path>` to refresh the guide, ready-to-copy firmware/DCK/APC bundle and hashes without rebuilding applications. The current guide distinguishes Fireplace-tested v2.1 from newer QL v2.10; keep the latest-firmware link and compatibility wording current together.
+
+## JPEG / H264 media projects — 19 December 2026
+
+Current pages live under accelerator/picocart/{h264,jpeg,media-firmware}/.
+JPEG v0.6 has MENU.TAP and JPGVIEW.TAP; H264 release v0.5 packages the current
+v0.4 shared service with documentation and the common media firmware v0.3.
+The firmware source branch is jon0x0/2068PicoCart feature/jpeg-h264-fast-default.
+300 MHz remains enabled when MENU is held. Explicit 150 MHz recovery is provided.
+The root Accelerators entries are owned by scripts/build_site.py; regenerate
+index.html after changes. Preserve legacy project download URLs.
+
+Brief Star Wars and BTTF3 still/GIF output previews were explicitly authorized
+by Jon for this publication. They are not hardware recordings or measured fps.
+Keep full input MP4s, original movies and local full-movie TAP bundles out of
+public downloads. The JPEG demo package includes the 20 prepared sample JPEGs explicitly
+authorized by Jon for publication. Keep their original artwork/photo rights
+separate from the code license. Do not add unrelated personal image folders.
+Never publish device flash backups, serial logs, private paths or installed SDKs.
+Performance tables distinguish original hardware measurements, user-confirmed
+operation, ARM/Z80 model results and 300 MHz projections.
