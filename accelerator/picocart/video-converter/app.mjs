@@ -21,6 +21,7 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
   const directory=$('folder').value,title=$('title').value,[width,height]=$('size').value.split('x').map(Number),fps=Number($('fps').value),start=Number($('start').value),requested=$('duration').value?Number($('duration').value):null;
   const displayHeight=width===256?192:height,intraOnly=width===256&&height===192,framing=$('fit').value,mode=$('mode').value,gamma=Number($('gamma').value),hdmi=mode==='hdmi256';
   if(hdmi&&width!==256)throw Error('HDMI needs a full-width picture size.');
+  if(hdmi&&(!Number.isFinite(gamma)||gamma<.5||gamma>3))throw Error('HDMI gamma must be between 0.5 and 3.0.');
   if(!/^[A-Z0-9_]{1,8}$/.test(directory))throw Error('Use a folder name with 1–8 uppercase letters, digits or underscores.');
   status('Loading the local video encoder…',.01);ff=new FFmpegWASM.FFmpeg();ff.on('log',({message})=>log(message));let encoding=false;
   ff.on('progress',({progress})=>{if(encoding)status('Encoding H.264… '+Math.round(Math.max(0,Math.min(1,progress))*100)+'%',.1+Math.max(0,Math.min(1,progress))*.35);});

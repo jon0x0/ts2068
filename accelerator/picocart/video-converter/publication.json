@@ -4,8 +4,8 @@
   "media_included": false,
   "files": {
     "app.mjs": {
-      "bytes": 11969,
-      "sha256": "c29ec9911d7a37091d74d594d6d1a58e64a3ba61813553fd57f850e7bba30f4c"
+      "bytes": 12081,
+      "sha256": "889cb2e9b5e68f0a96424cb07bda986e4414163e04d748da8ea405a0337d1c1d"
     },
     "format.mjs": {
       "bytes": 7394,
@@ -60,8 +60,8 @@
       "sha256": "225def65e4d0b5cbf128179dc6e7030e1db1731029bf473a8afdccf234416af7"
     },
     "assets/picocart-video-source.zip": {
-      "bytes": 627275,
-      "sha256": "625dcbb41788c0918e4ccd30bb3d70fca7262dfe72e7a4902ddbebfe60bd5934"
+      "bytes": 627318,
+      "sha256": "66ce0fe096ef6757991e343b716c39075a839806a22754faceb27a15c94e6e85"
     },
     "assets/player-128x96-1.bin": {
       "bytes": 5562,
