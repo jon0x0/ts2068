@@ -30,6 +30,13 @@ software validation only. Preserve the old service ZIP for historical downloads.
 Keep first-scanline publication, intra-only reference allocation, decoder rewind,
 clock-wrap/ETA, Python/browser byte parity and old-size compatibility tests.
 
+PicoCart Video v0.4 adds optional HDMI mode 9 (fixed 256-colour GRB332) while
+keeping ECM and the existing UF2/ABI. Update the shared DCK/APC once. PVC2 selects
+RGB output; 18 module-generated PUSH bands use ordinary raw publication and the
+HOME ROM capture window. Keep VSYNC page-flip waits, register/stack restoration,
+ECM/HDMI cache switching and the extra Python/browser template parity tests.
+The new SWHDMI/BTHDMI samples are local only and must not enter this repository.
+
 ## ZXDesk2068
 
 The normal and 512x192 demos, TAP downloads and source archive live under

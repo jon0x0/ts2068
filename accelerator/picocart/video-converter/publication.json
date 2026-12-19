@@ -1,19 +1,19 @@
 {
-  "version": "0.3",
+  "version": "0.4",
   "hardware_tested": false,
   "media_included": false,
   "files": {
     "app.mjs": {
-      "bytes": 11088,
-      "sha256": "f1a88389180842e5f17291f49992c5f6e100400beab359b6e75be5aa6404b35b"
+      "bytes": 11969,
+      "sha256": "c29ec9911d7a37091d74d594d6d1a58e64a3ba61813553fd57f850e7bba30f4c"
     },
     "format.mjs": {
-      "bytes": 6110,
-      "sha256": "6c1b603c294e0880c53c24c5771772713124c1df9fd2ffa5d2662ce22e1cc16c"
+      "bytes": 7394,
+      "sha256": "9762fee747f1dba711c0736fcc1fd2600c15ff9b77f7987bc986cc24e1c86c7f"
     },
     "index.html": {
-      "bytes": 5246,
-      "sha256": "6c9b763dc94da08955d4f3e7e7ae547fbadc478757c1bce9bde30c32cfd8d9cb"
+      "bytes": 5753,
+      "sha256": "4478242a3f5e86316d20c823fddccaa431f782176e180a20eef0f652ff9c72d9"
     },
     "licenses.html": {
       "bytes": 2874,
@@ -32,16 +32,16 @@
       "sha256": "e367383f70ec226c0afe50b32bfd0c5e67e58839d24fd4f0987d9fd66ab5ba1e"
     },
     "verify-worker.mjs": {
-      "bytes": 883,
-      "sha256": "8a5e465e10424241d94eb6b2ec60b5cb14bac391b1c64bef97910508d7d5ecdb"
+      "bytes": 1277,
+      "sha256": "e20008fdcc1321be04c38768ba50aceb9777c9c1a65bb12998c9c65d35d9ca13"
     },
     "assets/decoder.mjs": {
-      "bytes": 10569,
-      "sha256": "d27ba5dfad76333eb97635587b693d7f8377d63d494aa0d3ab22c9c5e58339f7"
+      "bytes": 10682,
+      "sha256": "a672ef79123843b20a011253a2859bb62bc45f47d11e39cb94a8785d3c4628db"
     },
     "assets/decoder.wasm": {
-      "bytes": 121257,
-      "sha256": "b528326b32835c77564651bb435cf06a2e944d7e9c278aac6aa11d7312bfb50b"
+      "bytes": 122417,
+      "sha256": "c445aae235e78f579d097bf4507cb8aefb1cfd1cf02691dec5ff17f1c1f6b5d7"
     },
     "assets/picocart-video-runtime-experimental.uf2": {
       "bytes": 528384,
@@ -55,9 +55,13 @@
       "bytes": 258910,
       "sha256": "f40c7384e90c240f71c0090af78dfe6bb1eed398cf6f68639681aec5cddb8cdf"
     },
+    "assets/PicoCart-Video-Services-v0.4.zip": {
+      "bytes": 259564,
+      "sha256": "225def65e4d0b5cbf128179dc6e7030e1db1731029bf473a8afdccf234416af7"
+    },
     "assets/picocart-video-source.zip": {
-      "bytes": 564193,
-      "sha256": "be5a5f4a3a3b159fd866976e208dcdd31c898e631960ab6023b304243d68cc85"
+      "bytes": 627275,
+      "sha256": "625dcbb41788c0918e4ccd30bb3d70fca7262dfe72e7a4902ddbebfe60bd5934"
     },
     "assets/player-128x96-1.bin": {
       "bytes": 5562,
@@ -155,6 +159,38 @@
       "bytes": 5569,
       "sha256": "b3dca86db91ab60df21147f40016f1a22ba4c731f61093a768037f516a6ece31"
     },
+    "assets/player-256x192-hdmi256-1.bin": {
+      "bytes": 5846,
+      "sha256": "d1e639db982252b76ca7d1e084b8981c6c3ed02a80c2d9e7a80cf7347063bbaf"
+    },
+    "assets/player-256x192-hdmi256-2.bin": {
+      "bytes": 5847,
+      "sha256": "9c253233cc3ed1db54536fe66e999ebbff787fa4d063aac9768bdc3c772440d7"
+    },
+    "assets/player-256x192-hdmi256-3.bin": {
+      "bytes": 5848,
+      "sha256": "769c89b36ee23cfaf09fb32da0d0609f358ff99c331fad0650dd1b86e3fd9056"
+    },
+    "assets/player-256x192-hdmi256-4.bin": {
+      "bytes": 5849,
+      "sha256": "1b6a892d250f749ce6f9cb4caf30d60f1b6ff4bcf4a1022cdbc4786173dc372c"
+    },
+    "assets/player-256x192-hdmi256-5.bin": {
+      "bytes": 5850,
+      "sha256": "feca55787a31031a4fc547f51e6ba7a808e51a1a34a57fbb0db19e7849d327f5"
+    },
+    "assets/player-256x192-hdmi256-6.bin": {
+      "bytes": 5851,
+      "sha256": "b83dfc657ebc5d9b3f661992b841c9cdaffcbe9edcccbddf569fc8fa3bdef375"
+    },
+    "assets/player-256x192-hdmi256-7.bin": {
+      "bytes": 5852,
+      "sha256": "d9063a5f9195a395db5f9c93b0f197c6853a082b545679ac803aa34cdb3639c6"
+    },
+    "assets/player-256x192-hdmi256-8.bin": {
+      "bytes": 5853,
+      "sha256": "dd0d6e183db2585a9d798568600439c506628364834ab73c8d5d101fe93961a5"
+    },
     "assets/player-256x96-1.bin": {
       "bytes": 5562,
       "sha256": "dc50bb4926f17e288e3e04cb0dab2074f0b1be374e133c35cbc2a7d98f1a0755"
@@ -187,9 +223,41 @@
       "bytes": 5569,
       "sha256": "8bd5ef34a73d1e5a7c82a0c5a917590cd00d85f1e3fd442fef54a0a0dda5aeef"
     },
+    "assets/player-256x96-hdmi256-1.bin": {
+      "bytes": 5846,
+      "sha256": "3cec4f1aa3a3dd953aa05f0fe7a9050c01989f996f93123a5acaf05bb3a33cb5"
+    },
+    "assets/player-256x96-hdmi256-2.bin": {
+      "bytes": 5847,
+      "sha256": "389390c7add5bb76254dd1b09fc60f3e3e30db1f0c79818a96a7e92ff9cbd7ba"
+    },
+    "assets/player-256x96-hdmi256-3.bin": {
+      "bytes": 5848,
+      "sha256": "6e30e8e0fdafc35ee514cf8a3d0acd3f22889301f5e40f04d292deb001de7c78"
+    },
+    "assets/player-256x96-hdmi256-4.bin": {
+      "bytes": 5849,
+      "sha256": "012f32a10d6379a4d79e0caf332ca7c2d3ff5e6ef18a3d46fc798b883be57b38"
+    },
+    "assets/player-256x96-hdmi256-5.bin": {
+      "bytes": 5850,
+      "sha256": "d61f3c355d894cfc80c4b11aaca906893e85928a331520792878f883cb49c518"
+    },
+    "assets/player-256x96-hdmi256-6.bin": {
+      "bytes": 5851,
+      "sha256": "3f42740b14e45bebd3dbec0e9c9c6d81610ed62d4af0360d7e777d5c54d3200e"
+    },
+    "assets/player-256x96-hdmi256-7.bin": {
+      "bytes": 5852,
+      "sha256": "bac5130d74f31a0377384f93fe38aea98a2ee782ee97ced33a04592bfc0eb185"
+    },
+    "assets/player-256x96-hdmi256-8.bin": {
+      "bytes": 5853,
+      "sha256": "95164fa8469b74482a0cb054eef723aa14657a81e2055985ffce78cfde205acf"
+    },
     "assets/templates.json": {
-      "bytes": 54407,
-      "sha256": "e6630b42dfa255e28e530a7b4fb6d5007f4166b939db46bd7811018601db5354"
+      "bytes": 81715,
+      "sha256": "22469db396bdce2170ad7c8058479962e106ccf2ce2ff1a531d4d338ff5a95a2"
     },
     "vendor/manifest.json": {
       "bytes": 1806,
