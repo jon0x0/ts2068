@@ -1,9 +1,13 @@
-; Isolated viewer and staging in HOME C900-D9FF polygon scratch.
+; Isolated viewer and compact staging in HOME C900-DF9F polygon scratch.
 ; original editor/ROM/scanner code is never executed with DF2 covering it.
 org 0c900h
 include "build/vu3d-controls.inc"
 gray_start:
     ld (style),a
+    ld a,b
+    ld (ula_present),a
+    ld (ula_ecm_cap),a
+    ld a,(style)
     cp 9
     ld a,(quality)
     jr nz,initial_quality
@@ -12,14 +16,22 @@ initial_quality:
     ld (options),a
     di
     ld (return_sp),sp
-    ld sp,0d8f0h
+    ld sp,0df90h
     xor a
     ld (gray_capable),a
     ld (hires),a
     ld (ramp),a
+    ld (text_wide),a
+    ld (selector_saved),a
+    ld (mode_saved),a
+    ld a,(ula_present)
+    or a
+    jr z,native_entry
     ld bc,0bf3bh
     in a,(c)
     ld (old_selector),a
+    ld a,1
+    ld (selector_saved),a
     ld d,0
     ld hl,old_palette
 save_palette:
@@ -35,58 +47,33 @@ save_palette:
     call read_reg
     ld (old_enable),a
     cp 2
-    jp nc,gray_cancel
+    jp nc,native_entry
     ld a,65
     call read_reg
     ld (old_mode),a
     cp 7
-    jp nc,gray_cancel
-    ; Preserve the complete future DF2, including bridge, BASIC and scanner.
-    ld a,080h
+    jp nc,native_palette_entry
+    ld a,1
+    ld (mode_saved),a
+    call m9_probe
+    jr viewer_backup
+native_entry:
+    xor a
+    ld (ula_present),a
+native_palette_entry:
+    xor a
+    ld (ula_ecm_cap),a
+    ld a,3
+    ld (hires),a
+viewer_backup:
+    ; Both standard and ULA+ ECM need DF2, so the isolated viewer is used
+    ; even on an original TS2068 without any palette/video extension.
+    ld a,004h
     out (0f4h),a
     ld hl,06000h
-    ld de,0e000h
+    ld de,04000h
     ld bc,6144
     ldir
-    xor a
-    out (0f4h),a
-    ld e,0
-    ld a,64
-    call write_reg
-    ld hl,06000h
-    ld de,06001h
-    ld bc,6143
-    ld (hl),0c7h
-    ldir
-    ld d,0
-gray_palette:
-    ld a,d
-    and 3
-    ld hl,gray_values
-    ld c,a
-    ld b,0
-    add hl,bc
-    ld e,(hl)
-    ld a,d
-    call write_reg
-    inc d
-    ld a,d
-    cp 64
-    jr nz,gray_palette
-    ld a,65
-    ld e,2
-    call write_reg
-    ld a,65
-    call read_reg
-    cp 2
-    jp nz,gray_exit
-    ld a,1
-    ld (gray_capable),a
-    ld a,64
-    ld e,1
-    call write_reg
-    ld a,2
-    out (0ffh),a
     ld a,030h
     out (0f4h),a
     ld a,(0b111h)
@@ -95,11 +82,10 @@ gray_palette:
     ld (generation),a
     xor a
     out (0f4h),a
-    call gray_render
-    jp c,gray_exit
-    ; Display first, then consume the light-selection/entry key. In
-    ; particular Right must not become Reduce in this modal viewer.
-    call all_released
+    inc a
+    ld (gray_capable),a
+    ld e,2
+    jp set_video
 gray_controls:
     ld bc,0fbfeh
     in a,(c)
@@ -152,6 +138,15 @@ turn:
     jr gray_controls
 view_keys:
     call extra_keys
+    ; Fixed camera increments: 4 normally, 1 with Shift. Rotation above
+    ; retains its continuous 12/3 angular step and held-key repetition.
+    ld a,(step)
+    cp 20
+    ld hl,1
+    jr nz,camera_step_set
+    ld l,4
+camera_step_set:
+    ld (step),hl
     ld bc,0fefeh
     in a,(c)
     bit 3,a ; C
@@ -222,6 +217,7 @@ set_depth:
 camera_changed:
     call gray_render
     jp c,gray_exit
+    call all_released
     jp gray_controls
 negative_step:
     ld hl,0
@@ -240,13 +236,17 @@ all_released:
     ret
 toggle_hires:
     ld a,(hires)
-    xor 1
-    ld (hires),a
-    ld e,2
+    cp 1
+    jr z,select_default_ecm
+    ld a,1
+    jp video_cycle_set
+select_default_ecm:
+    ld a,(ula_ecm_cap)
     or a
-    jr z,set_video
-    ld e,6
-    jr set_video
+    ld a,0
+    jp nz,video_cycle_set
+    ld a,3
+    jp video_cycle_set
 cycle_ramp:
     ld a,(ramp)
     inc a
@@ -255,25 +255,63 @@ cycle_ramp:
     xor a
 ramp_set:
     ld (ramp),a
-    xor a
-    ld (hires),a
+    ld a,(hires)
+    cp 2
+    jp z,video_cycle_set
+    cp 3
+    jp z,video_cycle_set
+    jp select_default_ecm
     ld e,2
 set_video:
+    ld a,(ula_present)
+    or a
+    jr z,video_accepted
+    ld a,(hires)
+    cp 3
+    jr z,video_accepted
+    cp 1
+    jr z,video_accepted
+    ld a,(ula_ecm_cap)
+    or a
+    jr z,video_accepted
     ld a,65
     call write_reg
     ld a,65
     call read_reg
     cp e
     jr z,video_accepted
-    ; Unsupported 512 mode: roll back to ECM without leaving the viewer.
+    ld a,(hires)
+    or a
+    jp nz,select_default_ecm
     xor a
+    ld (ula_ecm_cap),a
+    ld a,3
     ld (hires),a
-    ld a,65
-    ld e,2
-    call write_reg
 video_accepted:
     ld a,1
+    ld (force_refresh),a
     ld (chrome_dirty),a
+    ld a,(hires)
+    cp 1
+    jr z,wide_selected
+    cp 2
+wide_selected:
+    ld a,0
+    jr nz,width_ready
+    inc a
+width_ready:
+    ld (text_wide),a
+    ld a,(ula_present)
+    or a
+    jp z,video_native
+    ld a,(hires)
+    cp 3
+    jp z,video_native
+    cp 1
+    jp z,video_native
+    ld a,(ula_ecm_cap)
+    or a
+    jp z,video_native
     ld d,0
 video_palette:
     ld a,(hires)
@@ -357,14 +395,33 @@ video_color:
     ld a,55
     ld e,0ffh
     call write_reg
-    ld a,(hires)
+    ld e,1
+    ld a,64
+    call write_reg
+    ld a,(text_wide)
     or a
     ld a,03eh
     jr nz,video_port
+    ld a,0c7h
+    jr video_attributes
+video_native:
+    ld a,(ula_present)
+    or a
+    jr z,native_disabled
+    ld e,0
+    ld a,64
+    call write_reg
+native_disabled:
+    ld a,(text_wide)
+    or a
+    ld a,03eh
+    jr nz,video_port
+    ld a,7
+video_attributes:
     ld hl,06000h
     ld de,06001h
     ld bc,6143
-    ld (hl),0c7h
+    ld (hl),a
     ldir
     ld a,2
 video_port:
@@ -382,6 +439,9 @@ gray_exit:
     xor a
     out (0f4h),a
     out (0ffh),a
+    ld a,(ula_present)
+    or a
+    jr z,restore_workspace
     ld e,0
     ld a,64
     call write_reg
@@ -396,20 +456,22 @@ restore_palette:
     ld a,d
     cp 64
     jr nz,restore_palette
+    ld a,(mode_saved)
+    or a
+    jr z,mode_restored
     ld a,(old_mode)
     ld e,a
     ld a,65
     call write_reg
+mode_restored:
     ld a,(old_enable)
     ld e,a
     ld a,64
     call write_reg
-    ld bc,0bf3bh
-    ld a,(old_selector)
-    out (c),a
-    ld a,080h
+restore_workspace:
+    ld a,004h
     out (0f4h),a
-    ld hl,0e000h
+    ld hl,04000h
     ld de,06000h
     ld bc,6144
     ldir
@@ -427,6 +489,14 @@ restore_palette:
 gray_style_kept:
     call 0ab75h
     db 0,2,"                                ",0
+    call m9_restore
+    ld a,(selector_saved)
+    or a
+    jr z,selector_restored
+    ld bc,0bf3bh
+    ld a,(old_selector)
+    out (c),a
+selector_restored:
     ld sp,(return_sp)
     ret
 gray_cancel:
@@ -442,11 +512,15 @@ gray_render:
     ; Formatter also clears the busy marker at (0,0), so draw help afterwards.
     ld a,0c9h
     ld (08418h),a
+    ld a,0c3h
+    ld (0a9b4h),a
     ld hl,footer_address
     ld (0a9b5h),hl
 format_footer_begin:
     call 08385h
 format_footer_end:
+    ld a,0cdh
+    ld (0a9b4h),a
     ld hl,0ae35h
     ld (0a9b5h),hl
     ld a,0cdh
@@ -455,6 +529,7 @@ format_footer_end:
     ld a,(chrome_dirty)
     or a
     jp z,hints_done
+    ld (m9_chrome_dirty),a
     xor a
     ld (chrome_dirty),a
     call gray_text
@@ -462,7 +537,7 @@ format_footer_end:
     call gray_text
     db 0,1,"5-8:TURN W:WIRE S:SHADE Q:BACK  ",0
     call gray_text
-    db 0,2,"A:AA0 V:GOU0 C:RAMP H:HI I:TINT ",0
+    db 0,2,"A:AA0 B:GOU0 C:RAMP V:VID I:TINT",0
     ld a,(options)
     and 080h
     ld a,'0'
@@ -479,15 +554,34 @@ aa_caption:
 smooth_caption:
     ld bc,0020bh
     call gray_glyph
-    ld a,(hires)
+    ld a,(text_wide)
     or a
-    jr z,hints_done
+    jr nz,wide_caption
+    ld a,(hires)
+    cp 3
+    jr z,plain_caption
+    call gray_text
+    db 24,0,"ECM ULA+",0
+    jp hints_done
+plain_caption:
+    call gray_text
+    db 24,0,"ECM STD ",0
+    jp hints_done
+wide_caption:
+    ld a,(hires)
+    cp 2
+    jr z,m9_caption
     call gray_text
     db 51,0,"HIRES 512X192",0
+    jr video_caption_done
+m9_caption:
+    call gray_text
+    db 51,0,"MODE9 512X192",0
+video_caption_done:
     call gray_text
     db 38,1,"SHIFT:FINE Y:HIDDEN",0
     call gray_text
-    db 38,2,"V:FLAT/GOURAUD",0
+    db 38,2,"B:FLAT/GOURAUD",0
     call gray_text
     db 32,23," 512X192 | 64COL TEXT | Q:BACK",0
 hints_done:
@@ -513,6 +607,15 @@ hints_done:
     or 080h
 parameter_light:
     ld (parameters+15),a
+    xor a
+    ld (parameters+17),a
+    ld a,(hires)
+    cp 3
+    jr nz,select_surface
+    call plain_ink
+    inc a
+    ld (parameters+17),a
+select_surface:
     ld a,(style)
     cp 2
     jr c,parameter_style
@@ -520,6 +623,8 @@ parameter_light:
 parameter_style:
     ld b,a
     ld a,(hires)
+    cp 3
+    jr z,parameter_plain
     or a
     ld a,b
     jr z,parameter_ecm
@@ -529,6 +634,12 @@ parameter_style:
     jr parameter_quality
 parameter_hires_wire:
     or 010h
+    jr parameter_quality
+parameter_plain:
+    ld a,(style)
+    cp 2
+    jr c,parameter_quality
+    ld a,2
     jr parameter_quality
 parameter_ecm:
     or 020h
@@ -542,25 +653,30 @@ parameter_quality:
     ld (0b181h),a
     ld hl,3900
     ld (0b182h),hl
-    ld a,17
+    ld a,18
     ld (0b184h),a
     ld hl,parameters
     ld de,0b185h
-    ld bc,17
+    ld bc,18
     ldir
     ld hl,64
     ld (0b114h),hl
     ld a,12
     call command
-    jr c,render_return
+    jp c,render_return
     ld a,13
     call command
-    jr c,render_return
+    jp c,render_return
     ld a,(0b105h)
     ld b,a
     ld a,(generation)
     cp b
     jr nz,render_error
+    ld a,(hires)
+    cp 2
+    jp z,m9_render
+    call refresh_stream
+    jp c,render_return
     ld hl,compiled_sp
     ld (0b116h),hl
     xor a
@@ -571,15 +687,15 @@ parameter_quality:
     ld (0b11ah),a
     ld a,11
     call command
-    jr c,render_return
+    jp c,render_return
     ld a,2
     ld (0b181h),a
     ld a,12
     call command
-    jr c,render_return
+    jp c,render_return
     ld a,3
     call command
-    jr c,render_return
+    jp c,render_return
     ld (compiled_sp),sp
     ld a,033h
     out (0f4h),a
@@ -638,7 +754,7 @@ write_reg:
     ret
 gray_text:
     pop hl
-    ld a,(hires)
+    ld a,(text_wide)
     or a
     jr nz,text64
     call 0ab7ah
@@ -675,7 +791,7 @@ text_end:
     jp (hl)
 gray_glyph:
     push af
-    ld a,(hires)
+    ld a,(text_wide)
     or a
     jr nz,glyph_high
     pop af
@@ -705,26 +821,39 @@ glyph_row:
     djnz glyph_row
     pop bc
     ret
-; Redirect the original glyph address calculation only during numeric
-; formatting. Sparse D100..D81F uses the same 256-byte glyph row stride.
+; The original numeric formatter writes into a compact 256-byte stage.
+; Its glyph writer is temporarily redirected; no visible intermediate digits.
 footer_address:
-    call 0ae35h
-    ld a,d
-    add a,081h
-    ld d,a
+    push bc
+    ld e,c
+    ld d,0
+    push hl
+    ld hl,footer_stage
+    add hl,de
+    ex de,hl
+    pop hl
+    ld b,8
+footer_glyph_row:
+    ld a,(hl)
+    inc hl
+    ld (de),a
     ld a,e
-    and 31
+    add a,32
     ld e,a
+    jr nc,footer_glyph_next
+    inc d
+footer_glyph_next:
+    djnz footer_glyph_row
+    pop bc
     ret
 publish_footer:
-    ld hl,0d100h
+    ld hl,footer_stage
     ld de,050e0h
     ld a,8
 publish_row:
     push af
-    push hl
     push de
-    ld a,(hires)
+    ld a,(text_wide)
     or a
     jr nz,publish64
     ld bc,32
@@ -746,8 +875,6 @@ publish_pair:
 publish_next:
     pop de
     inc d
-    pop hl
-    inc h
     pop af
     dec a
     jr nz,publish_row
@@ -780,7 +907,7 @@ footer_restore:
     ld a,1
     ld (footer_ready),a
     ld hl,050e0h
-    ld de,0d900h
+    ld de,footer_template
     ld a,8
 footer_save:
     ld bc,32
@@ -791,18 +918,10 @@ footer_save:
     jr nz,footer_save
     jr footer_load
 footer_load:
-    ld hl,0d900h
-    ld de,0d100h
-    ld a,8
-footer_row:
-    ld bc,32
+    ld hl,footer_template
+    ld de,footer_stage
+    ld bc,256
     ldir
-    ex de,hl
-    ld bc,224
-    add hl,bc
-    ex de,hl
-    dec a
-    jr nz,footer_row
     ret
 ; These controls never call the scanner inside the live DF2 area.
 extra_keys:
@@ -816,7 +935,11 @@ extra_keys:
     jp z,extra_style
     ld bc,0fefeh
     in a,(c)
-    bit 4,a ; V: Gouraud interpolation
+    bit 4,a ; V: cycle detected video modes
+    jp z,cycle_video
+    ld bc,07ffeh
+    in a,(c)
+    bit 4,a ; B: Gouraud interpolation
     ld e,040h
     jp z,extra_option
     ld bc,0fbfeh
@@ -835,6 +958,13 @@ extra_keys:
     call all_released
     call gray_text
     db 0,2,"TINT:0-7 BLACK TO WHITE Q:CANCEL ",0
+    ld a,(hires)
+    cp 2
+    jr nz,extra_digit_start
+    ld a,1
+    ld (m9_chrome_dirty),a
+    call gray_render
+    jp c,gray_exit
 extra_digit_start:
     ld hl,digit_keys
     ld d,0
@@ -857,6 +987,7 @@ extra_digit:
     call all_released
     ld a,1
     ld (chrome_dirty),a
+    ld (m9_chrome_dirty),a
     call gray_render
     jp c,gray_exit
     jp gray_controls
@@ -865,8 +996,12 @@ extra_tint:
     ld (tint),a
     ld a,3
     ld (ramp),a
-    xor a
-    ld (hires),a
+    ld a,(hires)
+    cp 2
+    jp z,video_cycle_set
+    cp 3
+    jp z,video_cycle_set
+    jp select_default_ecm
     ld e,2
     jp set_video
 extra_option:
@@ -881,17 +1016,24 @@ extra_redraw:
     pop hl
     ld a,1
     ld (chrome_dirty),a
+    ld (m9_chrome_dirty),a
     call gray_render
     jp c,gray_exit
     call all_released
     jp gray_controls
 digit_keys: db 0efh,1,0f7h,1,0f7h,2,0f7h,4,0f7h,8,0f7h,16,0efh,16,0efh,8
+include "host/vu3d_mode9.inc"
 style: db 2
 chrome_dirty: db 1
 footer_ready: db 0
 options: db 0
 tint: db 7
-hires: db 0
+hires: db 0 ; 0=ECM ULA+, 1=native highres, 2=Mode9, 3=standard ECM
+text_wide: db 0
+ula_present: db 0
+ula_ecm_cap: db 0
+selector_saved: db 0
+mode_saved: db 0
 ramp: db 0
 return_sp: dw 0
 step: dw 20
@@ -901,8 +1043,11 @@ gray_capable: db 0
 old_selector: db 0
 old_enable: db 0
 old_mode: db 0
-old_palette EQU 0d380h
+old_palette EQU 0dd00h
+footer_stage EQU 0db00h
+footer_template EQU 0dc00h
+force_refresh: db 1
 gray_values: db 0,049h,0b6h,0ffh
 blue_values: db 0,0,1,1,2,2,3,3
-parameters: defs 17,0
+parameters: defs 18,0
 end

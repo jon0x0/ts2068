@@ -1,0 +1,26 @@
+{
+  "version": "0.14",
+  "hardware_fix_confirmed": false,
+  "module_bytes": 10064,
+  "module_ram_bytes": 197072,
+  "standard_ecm": true,
+  "standard_ecm_without_ula": true,
+  "video_cycle": [
+    "ECM STD",
+    "ECM ULA+",
+    "highres",
+    "Mode 9"
+  ],
+  "mode9_routes": [
+    "HDMI window",
+    "pixel ports"
+  ],
+  "continuous_cursor_rotation": true,
+  "debounced_camera_steps": [
+    4,
+    1
+  ],
+  "current_compiler_sha256": "4ae184a23c0179345801e65a3d0281df2fc4c4ac919938399b1f3cdc074976a4",
+  "matching_pair": true,
+  "generic_runtime_unchanged": true
+}

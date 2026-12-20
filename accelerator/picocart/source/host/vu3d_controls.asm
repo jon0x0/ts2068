@@ -69,7 +69,7 @@ rotation_step:
     jr z,rotation_magnitude
     neg
 rotation_magnitude:
-    cp 20
+    cp 4
     ld a,3
     jr nz,rotation_selected
     ld a,12
@@ -81,4 +81,19 @@ rotation_store:
     ld c,a
     ret
 view_mode_ptr: dw 0 ; builder links the main bridge's current mode cell
+camera_release:
+    ld bc,07ffeh
+    in a,(c)
+    and 00ch
+    cp 00ch
+    jr nz,camera_release
+    ld bc,0fbfeh
+    in a,(c)
+    bit 3,a
+    jr z,camera_release
+    ld bc,0fdfeh
+    in a,(c)
+    bit 3,a
+    jr z,camera_release
+    ret
 end

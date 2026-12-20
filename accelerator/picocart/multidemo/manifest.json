@@ -1,19 +1,15 @@
 {
-  "archive_date": "2026-12-19",
+  "archive_date": "2026-12-20",
   "timezone": "America/Denver",
-  "source_volume": "Curated previous multi-demo compilation with the December 19 QL cartridge pair.",
+  "source_volume": "Curated update of the 2026-12-19 published multi-demo: only the VU-3D pair is replaced with v0.14.",
   "excluded_windows_metadata": [
     "System Volume Information",
     "$RECYCLE.BIN"
   ],
   "file_count": 38,
-  "uncompressed_bytes": 1426503,
+  "uncompressed_bytes": 1428743,
   "root_cartridge_count": 13,
   "files": {
-    ".VolumeIcon.icns": {
-      "bytes": 27164,
-      "sha256": "851ea76ac24dfb3eddc990ef33d666bf9b23791bf615ae8d40367837a34adcd4"
-    },
     "._\uf029": {
       "bytes": 4096,
       "sha256": "f4fc23c03c57b23e5fca6f9e91a56a3a098d05b22039c519120de2d3e7033165"
@@ -22,21 +18,29 @@
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
+    ".VolumeIcon.icns": {
+      "bytes": 27164,
+      "sha256": "851ea76ac24dfb3eddc990ef33d666bf9b23791bf615ae8d40367837a34adcd4"
+    },
+    "beast_horizons_rev14.dck": {
+      "bytes": 65545,
+      "sha256": "6ebe0879e2afcc132e78c6ebe2eed24a6f7a67cdcff209e180077e5131d80ddd"
+    },
+    "berzerk.dck": {
+      "bytes": 40969,
+      "sha256": "2b6f90970a020f9c00246b967859656f70b447d5fe195e0be7beacf2650b6cf7"
+    },
     "C64/AYTEST.PRG": {
       "bytes": 136,
       "sha256": "c2bc3f9ad4be1f824fb8cb2f234e9a14b7b0a853b75299c33b59313a2fe1cfaa"
     },
-    "C64/C64CORE.DAT": {
-      "bytes": 35278,
-      "sha256": "e20182c7456a67c60b99f26b6b0c76b014748aba0b698985f4770e0fa8c4936b"
-    },
-    "C64/COMMAND1.D64": {
-      "bytes": 174848,
-      "sha256": "3c49cde88bbbe62d44896bba66123e6da4279b42a42c0b28989a752aecec5d0f"
-    },
     "C64/basic.rom": {
       "bytes": 8192,
       "sha256": "89878cea0a268734696de11c4bae593eaaa506465d2029d619c0e0cbccdfa62d"
+    },
+    "C64/C64CORE.DAT": {
+      "bytes": 35278,
+      "sha256": "e20182c7456a67c60b99f26b6b0c76b014748aba0b698985f4770e0fa8c4936b"
     },
     "C64/centipde.bin": {
       "bytes": 8192,
@@ -49,6 +53,10 @@
     "C64/choplftr.bin": {
       "bytes": 16384,
       "sha256": "ce5784e9d4a1309bcd03b02c85609e8ce6b8a1f791ee7d94b3fb76396115c7a8"
+    },
+    "C64/COMMAND1.D64": {
+      "bytes": 174848,
+      "sha256": "3c49cde88bbbe62d44896bba66123e6da4279b42a42c0b28989a752aecec5d0f"
     },
     "C64/gyruss.bin": {
       "bytes": 16384,
@@ -122,6 +130,14 @@
       "bytes": 486,
       "sha256": "ccffa64e44fef41efd026b5d065cabed7875a89f33d9704697d24cb6a1372df0"
     },
+    "rt_l1_r163.dck": {
+      "bytes": 65545,
+      "sha256": "b2267ada7d0cbf2b5d781caf673d06cb7fb1173d949fc0fbaca82c759113387c"
+    },
+    "sinistar.dck": {
+      "bytes": 65545,
+      "sha256": "9038bf3b0605d7de15b3916d043b5e62b804b788ddcbd73db37d148c4646fe5a"
+    },
     "Terrain Flight Demo.apc": {
       "bytes": 10744,
       "sha256": "eceee14e2bd9684631e3897ac9dbf619e5085be7f2a3ea4a0cd03824df1df7b1"
@@ -135,28 +151,12 @@
       "sha256": "481a5ada28700ce312b5b8388008195701a523da671f7a0fefe7f835a31540cd"
     },
     "VU-3D-PicoCartAccel.apc": {
-      "bytes": 7824,
-      "sha256": "9c767adbb44f07c8d7e41472dc1ecb010d9d6a0ce9152e223650f22d6813b9d2"
+      "bytes": 10064,
+      "sha256": "f244e3ba5d699a3fdd2f699d60e25c4acdbb8337b097d2110ed7d6950a73374f"
     },
     "VU-3D-PicoCartAccel.dck": {
       "bytes": 49161,
-      "sha256": "79ebe311c65d362e9d28e8fd76d65743306c1ce6642d18a08f9d519fdb830336"
-    },
-    "beast_horizons_rev14.dck": {
-      "bytes": 65545,
-      "sha256": "6ebe0879e2afcc132e78c6ebe2eed24a6f7a67cdcff209e180077e5131d80ddd"
-    },
-    "berzerk.dck": {
-      "bytes": 40969,
-      "sha256": "2b6f90970a020f9c00246b967859656f70b447d5fe195e0be7beacf2650b6cf7"
-    },
-    "rt_l1_r163.dck": {
-      "bytes": 65545,
-      "sha256": "b2267ada7d0cbf2b5d781caf673d06cb7fb1173d949fc0fbaca82c759113387c"
-    },
-    "sinistar.dck": {
-      "bytes": 65545,
-      "sha256": "9038bf3b0605d7de15b3916d043b5e62b804b788ddcbd73db37d148c4646fe5a"
+      "sha256": "1de3f025bae131fed0b95463f57136335c49832bf1202bbb9e7038c007fb6e54"
     },
     "writer.dck": {
       "bytes": 49161,
@@ -164,6 +164,10 @@
     }
   },
   "downloads": {
+    "PicoCart-Multi-Demo-2026-12-20.zip": {
+      "bytes": 635094,
+      "sha256": "622ae4017373f03d9a750ace148cca010b98794867d92c94bfa8f79dc92f3669"
+    },
     "PicoCart_CPU_Fast_2.10_Experimental.uf2": {
       "bytes": 764928,
       "sha256": "723516bc1c466dcbbf5c32057cddbfa2be734d1c6ffb031000119edba6256a36"
@@ -171,20 +175,17 @@
     "PicoCart_2.10_Local_Updates_2026-12-16_Experimental.uf2": {
       "bytes": 527360,
       "sha256": "3d5857df4a22dec8158b12e56a8df053ea78904e064a12575b2a6bfef6bb047c"
-    },
-    "PicoCart-Multi-Demo-2026-12-19.zip": {
-      "bytes": 631553,
-      "sha256": "96861dde8255ee8206a27cee86e01001612296bba102bdf847fb796cb5e36513"
     }
   },
   "development_firmware_source": "https://github.com/jon0x0/2068PicoCart/commit/688b4f464e94001777aa77348b58c6f5e32cd5a5",
+  "previous_archive": "PicoCart-Multi-Demo-2026-12-19.zip",
+  "previous_archive_sha256": "96861dde8255ee8206a27cee86e01001612296bba102bdf847fb796cb5e36513",
+  "added_or_updated_files": [
+    "VU-3D-PicoCartAccel.dck",
+    "VU-3D-PicoCartAccel.apc"
+  ],
+  "vu3d_version": "0.14",
   "original_archive_date": "2026-12-16",
   "base_archive": "PicoCart-Multi-Demo-2026-12-16.zip",
-  "base_archive_sha256": "d0f088a469a9eb82b791e6dccecd865cad30b8d96ed6009c67a92793b1cb83cf",
-  "added_or_updated_files": [
-    "QL2068.DCK",
-    "QL2068.APC"
-  ],
-  "previous_archive": "PicoCart-Multi-Demo-2026-12-17.zip",
-  "previous_archive_sha256": "e687b2cb5daaa655ea97ff7bc455cbbea8ba477df7d8cc86cabffbe8a1834ee9"
+  "base_archive_sha256": "d0f088a469a9eb82b791e6dccecd865cad30b8d96ed6009c67a92793b1cb83cf"
 }

@@ -14,6 +14,8 @@ def main():
     parser.add_argument('--date',required=True)
     parser.add_argument('--source-note',default='')
     parser.add_argument('--development-name',default='')
+    parser.add_argument('--runtime-firmware',type=Path)
+    parser.add_argument('--change-note',default='')
     args=parser.parse_args()
     date=args.date
     label=calendar_date.fromisoformat(date).strftime('%d %B %Y').lstrip('0')
@@ -49,7 +51,9 @@ https://jon0x0.github.io/ts2068/accelerator/picocart/fireplace-256.html
     current={p.relative_to(args.drive).as_posix():sha(p.read_bytes()) for p in args.drive.rglob('*') if p.is_file() and p.relative_to(args.drive).parts[0] not in excluded}
     assert current=={n:sha(b) for n,b in payload.items()},'Drive changed during capture'
     firmware_name='PicoCart_CPU_Fast_2.10_Experimental.uf2'
-    shutil.copyfile(args.site/'accelerator/ql/downloads'/firmware_name,downloads/firmware_name)
+    runtime_source=args.runtime_firmware or args.site/'accelerator/ql/downloads'/firmware_name
+    if runtime_source.resolve()!=(downloads/firmware_name).resolve():
+        shutil.copyfile(runtime_source,downloads/firmware_name)
     development_name=args.development_name or f'PicoCart_2.10_Local_Updates_{date}_Experimental.uf2'
     if args.development_firmware.resolve()!=(downloads/development_name).resolve():
         shutil.copyfile(args.development_firmware,downloads/development_name)
@@ -96,13 +100,21 @@ C64 media and ROMs are already under C64/. Preserve their names and layout.
 See the web page and linked per-demo guides for controls and display modes.
 {fire256_note}
 
-The separate Local Updates UF2 is the newest source-integration development
+The separate Local Updates UF2 is an additional source-integration development
 build, commit 688b4f4. It passed firmware/native/UF2 checks, but the complete
 multi-demo snapshot has not been hardware-tested against that new build.
 Both offered firmware profiles are experimental. No PicoVideo update is included.
 
 Content files keep their existing authorship and licensing. The snapshot
 does not relicense the included software.
+'''
+    if args.change_note:
+        instructions+='\nContent update: '+args.change_note+'\n'
+    instructions+='''
+VU-3D-PicoCartAccel v0.14: B toggles Gouraud in the enhanced viewer.
+V cycles ECM STD / ECM ULA+ / native highres / Mode 9, skipping unsupported
+entries. Standard ECM works without ULA+. Hold 5-8 for continuous rotation;
+M/R and N/F take one small step per press (Shift is finer). Replace both files.
 '''
     (page/'INSTALL.txt').write_bytes(instructions.encode('utf-8'))
     rows=''.join(f'<tr><td><code>{html.escape(n)}</code></td><td>{len(b):,}</td></tr>' for n,b in payload.items())
@@ -123,7 +135,7 @@ does not relicense the included software.
 <section aria-labelledby="explore"><h2 id="explore">A few places to start</h2><div class="cards">
 <article class="card"><img src="../images/terrain-flight.png" alt="Terrain Flight demo running on the TS2068"><div class="copy"><h3>Fly over a landscape</h3><p>Load <strong>Terrain Flight Demo</strong> and explore the ARM accelerator. <a href="../#downloads">Demo guide</a></p></div></article>
 <article class="card"><img src="../images/fireplace-sim.png" alt="Fireplace simulation with a stone surround"><div class="copy"><h3>Put a fire on the Timex</h3><p><strong>Fireplace Sim</strong> brings moving flames to the display. Its DCK and APC are already paired. <a href="../quickstart.html">PicoCart guide</a></p></div></article>
-<article class="card"><img src="../images/vu3d-red.png" alt="VU-3D wineglass with Gouraud shading in the C-selected red palette"><div class="copy"><h3>Make something in 3D</h3><p><strong>From the editor:</strong> P → Picture, G → enhanced viewer, S → shaded surfaces. If GOU0 is shown, tap V for GOU1. Tap C twice for the red palette. 5–8 rotate (CAPS SHIFT for fine motion); M/R magnify/reduce, N/F near/far. Q returns to Picture; Q again returns to the editor. The enhanced viewer requires compatible detected ULA+ video.</p><p>Try <strong>VU-3D-PicoCartAccel</strong>, or select C64AY and QL2068 for a different machine. <a href="https://github.com/jon0x0/ts2068/blob/main/accelerator/picocart/source/docs/VU-3D-PicoCartAccel.md#from-the-editor-to-the-red-shaded-view">VU-3D guide</a></p></div></article>
+<article class="card"><img src="../images/vu3d-mode9.png" alt="VU-3D v0.14 wineglass with red Gouraud shading in Mode 9"><div class="copy"><h3>Make something in 3D</h3><p><strong>VU-3D v0.14:</strong> P → Picture, G → enhanced viewer, S → shaded surfaces. B toggles Gouraud. V cycles ECM STD → ECM ULA+ → highres → Mode 9, skipping unsupported modes. Tap C twice for red. Hold 5–8 to rotate (CAPS SHIFT for fine motion); M/R and N/F take small steps once per press. Q returns to Picture; Q again returns to the editor. Standard ECM works without ULA+.</p><p><a href="../vu3d.html">VU-3D guide and separate v0.14 download</a>. Select C64AY or QL2068 for a different machine.</p></div></article>
 </div><p class="small">Images illustrate the demos; they are not a new hardware test of this archive. <a href="../../c64/">C64 controls</a> · <a href="../../ql/quickstart.html">QL controls</a>. PicoVideo is optional for the emulators; see their guides for display choices.</p></section>
 <section id="emulators"><h2>Two more machines on your Timex</h2>
 <div class="cards emulators">
@@ -145,9 +157,10 @@ does not relicense the included software.
 <footer><p>Multi-demo archive dated <time datetime="{date}">{label}</time> (America/Denver). Captured read-only from PICOCART; the source drive was not changed.</p><p>Included software retains its original authorship and licensing. This snapshot does not relicense its contents.</p><a href="../../../">Back to TS2068 projects</a> · <a href="https://github.com/jon0x0/2068PicoCart">Experimental PicoCart firmware</a></footer>
 </main></body></html>'''
     if args.source_note:
-        body=body.replace('A snapshot of the contents of the <strong>PICOCART drive (F:\\)</strong>',html.escape(source_note))
-        body=body.replace('No application files were renamed, replaced or added.','The original snapshot files are preserved; the matching Fireplace Sim 256 DCK/APC pair has been added.')
-        body=body.replace('Captured read-only from PICOCART; the source drive was not changed.','Prepared from the previous archive plus the published Fireplace Sim 256 pair; no physical drive was changed.')
+        body=body.replace('A snapshot of the contents of the <strong>PICOCART drive (F:\\)</strong>',html.escape(source_note.rstrip('.')))
+        change=args.change_note or 'The original snapshot files are preserved; the matching Fireplace Sim 256 DCK/APC pair has been added.'
+        body=body.replace('No application files were renamed, replaced or added.',html.escape(change))
+        body=body.replace('Captured read-only from PICOCART; the source drive was not changed.',html.escape(source_note)+' No physical drive was changed.')
     if has_fire256:
         body=body.replace('<img src="../images/fireplace-sim.png" alt="Fireplace simulation with a stone surround">','<img src="images/fireplace256.png" alt="Fireplace Sim 256 with shaded festive surround and flames contained below the mantel">')
         old='<h3>Put a fire on the Timex</h3><p><strong>Fireplace Sim</strong> brings moving flames to the display. Its DCK and APC are already paired. <a href="../quickstart.html">PicoCart guide</a></p>'

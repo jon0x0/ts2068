@@ -1,9 +1,9 @@
 What's on your PicoCart? Jumpstart your PicoCart content, a multi-demo.
-Archive date: 19 December 2026 (America/Denver)
-Archive: PicoCart-Multi-Demo-2026-12-19.zip
-Content: 38 files, 13 root DCK cartridges, 1,426,503 bytes extracted.
+Archive date: 20 December 2026 (America/Denver)
+Archive: PicoCart-Multi-Demo-2026-12-20.zip
+Content: 38 files, 13 root DCK cartridges, 1,428,743 bytes extracted.
 
-Source: Curated previous multi-demo compilation with the December 19 QL cartridge pair.
+Source: Curated update of the 2026-12-19 published multi-demo: only the VU-3D pair is replaced with v0.14.
 Windows System Volume Information and $RECYCLE.BIN are excluded. PicoCart's
 hidden icon/metadata files and the original README.TXT are retained.
 
@@ -38,7 +38,7 @@ v2.10 PicoCart firmware. Video-board firmware is separate; see:
 https://jon0x0.github.io/ts2068/accelerator/picocart/fireplace-256.html
 
 
-The separate Local Updates UF2 is the newest source-integration development
+The separate Local Updates UF2 is an additional source-integration development
 build, commit 688b4f4. It passed firmware/native/UF2 checks, but the complete
 multi-demo snapshot has not been hardware-tested against that new build.
 Both offered firmware profiles are experimental. No PicoVideo update is included.
@@ -46,8 +46,9 @@ Both offered firmware profiles are experimental. No PicoVideo update is included
 Content files keep their existing authorship and licensing. The snapshot
 does not relicense the included software.
 
-December 19 QL update: replace both QL2068.DCK and QL2068.APC together.
-Mode 9 is preferred when detected; Mode 7/native display are fallbacks.
-The right joystick socket is CTL1 by default; both shifts + J swaps sockets.
-All other content and the shared firmware downloads remain unchanged.
-The separate write-tracked candidate is not the pair in this compilation.
+Content update: Only the matching VU-3D v0.14 DCK/APC pair has changed; all other content files are byte-identical to the previous archive.
+
+VU-3D-PicoCartAccel v0.14: B toggles Gouraud in the enhanced viewer.
+V cycles ECM STD / ECM ULA+ / native highres / Mode 9, skipping unsupported
+entries. Standard ECM works without ULA+. Hold 5-8 for continuous rotation;
+M/R and N/F take one small step per press (Shift is finer). Replace both files.

@@ -25,18 +25,18 @@ The Megabank variant uses `terrain-flight-v2-megabank.tap` from `build_v2.sh`, o
 
 ## VU-3D: accelerate an existing application
 
-1. Install the matching v0.12 `VU-3D-PicoCartAccel.dck`/`.apc` pair with runtime v2.1. See the [VU-3D guide](VU-3D-PicoCartAccel.md) for installation.
+1. Install the matching v0.14 `VU-3D-PicoCartAccel.dck`/`.apc` pair. Existing general-purpose firmware supports ECM/highres; CPU Fast v2.10 also supports Mode 9. See the [VU-3D guide](VU-3D-PicoCartAccel.md).
 2. Release keys between presses. Use `2`, `X`, `6` to display the built-in wineglass, then `P`, `S`, `A`, `L`, `G` for the documented shading workflow.
-3. In Picture, press V to select GOURAUD directly. Rotate with 5–8; CAPS SHIFT gives finer movement. M/R changes magnification and N/F changes distance. The selected shading remains active.
+3. In the enhanced viewer, B toggles Gouraud and V cycles video modes. Hold 5–8 to rotate; CAPS SHIFT gives finer movement. M/R changes magnification and N/F changes distance once per press. In the original Picture screen, V still selects GOURAUD directly.
 4. Compare W wireframe and the T style cycle. Keep the original editor and camera controls visible in the demonstration.
 
 Suggested caption: “VU-3D remains a Z80 application. Its native module receives geometry and camera data, renders the view, and returns output through an application bridge. Model data is cached for ordinary camera updates.”
 
 ## VU-3D: video capability and recovery
 
-1. With compatible ULA+/ECM video, open the isolated viewer with G from Picture. C cycles gray/green/red ramps; I then 0–7 selects a tint. H switches ECM/highres; V toggles Gouraud.
+1. Open the isolated viewer with G from Picture. V cycles ECM STD → ECM ULA+ → highres → Mode 9, skipping unsupported modes; B toggles Gouraud. C cycles gray/green/red choices and I then 0–7 selects a tint. H remains an ECM/highres shortcut.
 2. Rotate, then press Q to restore Picture and its workspace/video state. Exercise another view after returning.
-3. Separately demonstrate the no-compatible-ULA+ configuration: Gouraud uses Bayer dithering in the normal 256×192 display and selected ink/paper colours. This is still native acceleration; ULA+ is not required for that path.
+3. Without ULA+, the viewer still supports native standard ECM with dithered shading and native highres. Q restores Picture, which retains its original normal-display Gouraud option and colour prompts.
 
 Suggested caption: “The accelerator and the video enhancement are independent roles. ECM adds palette ramps; normal-display Gouraud remains available without ULA+.”
 

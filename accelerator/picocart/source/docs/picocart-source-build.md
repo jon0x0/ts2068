@@ -2,7 +2,10 @@
 
 This source snapshot contains the generic ABI-2 runtime, PicoCart adapter,
 Megabank adapter, Z80 clients/uploaders and application modules. The public
-downloads use PicoCart runtime v2.1 and VU-3D-PicoCartAccel v0.12. They are
+downloads retain PicoCart runtime v2.1 and now include VU-3D-PicoCartAccel v0.14.
+Standard ECM, ULA+ ECM and native highres work with that runtime; the optional
+Mode 9 path uses CPU Fast v2.10. The board firmware remains general purpose.
+These are
 experimental hardware-evaluation builds, not physically certified releases.
 
 ## Requirements

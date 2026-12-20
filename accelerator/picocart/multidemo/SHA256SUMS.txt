@@ -1,3 +1,3 @@
+622ae4017373f03d9a750ace148cca010b98794867d92c94bfa8f79dc92f3669  downloads/PicoCart-Multi-Demo-2026-12-20.zip
 723516bc1c466dcbbf5c32057cddbfa2be734d1c6ffb031000119edba6256a36  downloads/PicoCart_CPU_Fast_2.10_Experimental.uf2
 3d5857df4a22dec8158b12e56a8df053ea78904e064a12575b2a6bfef6bb047c  downloads/PicoCart_2.10_Local_Updates_2026-12-16_Experimental.uf2
-96861dde8255ee8206a27cee86e01001612296bba102bdf847fb796cb5e36513  downloads/PicoCart-Multi-Demo-2026-12-19.zip

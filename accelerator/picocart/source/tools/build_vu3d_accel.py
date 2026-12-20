@@ -52,14 +52,14 @@ def build(source,bridge,apc,output):
     for a in (0x8414,0x8420):
         assert struct.unpack_from('<H',image,a)[0]==0x6927
     gray=(ROOT/'build/vu3d-gray.bin').read_bytes()
-    assert len(gray)<0x800
-    image[0xf800:0xf800+len(gray)]=gray
+    assert len(gray)<0x1200
+    image[0xec00:0xec00+len(gray)]=gray
     controls=bytearray((ROOT/'build/vu3d-controls.bin').read_bytes())
     assert len(controls)<0xf0
     cs=symbols(ROOT/'build/vu3d-controls.sym')
     struct.pack_into('<H',controls,cs['view_mode_ptr']-0x6800,syms['view_mode'])
     image[0x8600:0x8600+len(controls)]=controls
-    descriptors=[2,2,2,0,2,3,0,3]
+    descriptors=[2,2,3,0,2,3,0,3]
     dck=bytes([0]+descriptors)+b''.join(image[i*8192:(i+1)*8192] for i,d in enumerate(descriptors) if d)
     module=bytearray(Path(apc).read_bytes());validate(module,'picocart')
     binding=fnv(image);binding=((binding^0x30)*16777619)&0xffffffff;binding=((binding^0x20)*16777619)&0xffffffff

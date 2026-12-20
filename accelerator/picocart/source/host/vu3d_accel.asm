@@ -94,8 +94,10 @@ install:
     ld hl,number_key
     ld (07fc5h),hl
     ; WU-3D-like normal ~7 degrees, Shift one quarter of that.
-    ld a,5
+    ld a,1
     ld (08189h),a
+    ld a,4
+    ld (0818eh),a
     ld hl,print_handler
     ld (07bb6h),hl
     ld hl,07ae0h
@@ -132,6 +134,7 @@ number_release:
     pop af
     ret
 view_resume:
+    call camera_release
     ld a,(picture_active)
     or a
     jp z,08161h
@@ -229,9 +232,6 @@ camera_keys:
     jp z,0817fh
     bit 4,a ; G = detected four-gray ECM viewer
     jr nz,original_picture_loop
-    ld a,(gray_supported)
-    or a
-    jr z,original_picture_loop
     call wire
     call gray_enter
     jp 08385h
@@ -269,9 +269,6 @@ shade_mode:
     ld a,(render_mode)
     cp 2
     jr nz,shade_done
-    ld a,(gray_supported)
-    or a
-    jr z,shade_done
     call gray_enter
     call accelerate
     jr c,shade_fallback
@@ -282,9 +279,6 @@ shade_fallback:
     call 09b6ch
     jp 09b39h
 gray_enter:
-    ld a,(gray_supported)
-    or a
-    ret z
     ld a,(available)
     or a
     ret z
@@ -299,12 +293,14 @@ gray_enter:
     ld (banner_dirty),a
     ld a,080h
     out (0f4h),a
-    ld hl,0f800h
+    ld hl,0ec00h
     ld de,0c900h
     ld bc,gray_length
     ldir
     xor a
     out (0f4h),a
+    ld a,(gray_supported)
+    ld b,a
     ld a,(view_mode)
     call 0c900h
 gray_returned:
@@ -499,7 +495,7 @@ generation_checked:
 upload_camera:
     ld hl,parameters
     ld de,3900
-    ld bc,17
+    ld bc,18
     call upload
     jp c,failed
     ; Re-negotiate each time. Other Z80 editor operations have modified HOME
@@ -672,6 +668,6 @@ source: dw 0
 offset: dw 0
 remaining: dw 0
 packet_length: db 0
-parameters: defs 17,0
+parameters: defs 18,0
 staging: defs 59,0
 end

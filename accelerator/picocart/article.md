@@ -8,6 +8,19 @@ VU-3D illustrates the motivation. Its editor and modelling workflow are worth ke
 
 ## Accelerating VU-3D
 
+
+**VU-3D-PicoCartAccel v0.14** now separates **ECM STD**, **ECM ULA+**, native
+512-pixel highres and optional PicoVideo Mode 9. V cycles supported modes in
+the enhanced viewer; B toggles Gouraud. Standard ECM works without ULA+ and
+uses native ink/paper with dithered shading. Mode 9 gives each physical pixel
+its own GRB332 colour; it does not provide 256 shades of gray. Holding 5–8
+still rotates continuously, while M/R and N/F take small steps once per press.
+This release also fixes stale attribute bytes on colour changes with the newer
+cached-transfer runtime. See the [current VU-3D guide](https://jon0x0.github.io/ts2068/accelerator/picocart/vu3d.html) and
+[multi-demo download](https://jon0x0.github.io/ts2068/accelerator/picocart/multidemo/). The performance comparisons below describe
+their recorded historical builds, not new physical measurements of v0.14.
+
+
 The pioneering 3D program **VU-3D** benefits greatly from an add-on accelerator. Painfully long shaded renders and hidden-line calculations give way to interactive, real-time views, including fully shaded rotation. The additions go beyond speed: **Gouraud shading**, **ULA+ support with four shades of gray or eight shades of red or green**, and **true 512×192 highres** expand what the original program can display. The accelerated VU-3D retains the original Z80 modeller, figure editor, menus, camera and colour controls. The application sends its vertices, polygons, camera and light to the native module, which performs transformation, projection, clipping, triangulation, visibility and rasterization. Geometry is cached so a camera change need not resend the model. The resulting drawing stream updates the picture while retaining the surrounding controls.
 
 Holding the rotation keys generates new views of the actual model; shading remains selected during rotation, magnification and distance changes. CAPS SHIFT provides finer rotation. The performance figures below describe execution-model results, with physical-board confirmation still pending.
@@ -38,7 +51,7 @@ Development then attacked several different costs. Terrain-cell coefficients and
 
 Further changes added analytic normals, skipped geometry behind the near plane, deduplicated colour candidates and used material-local palette fitting in Fast mode. Compiled PUSH drawing reduced the Z80 copy cost, while pipelining overlapped the next render with the current draw. Moving the complete terrain engine into ABI-2 modules then made further algorithm changes possible without embedding another renderer in the firmware.
 
-One recorded fast-mesh instruction-model example has a **112.247 ms steady-state frame period**, about **8.9 fps**, following a 131.715 ms initial fill. That is a particular modeled scene, not an average or a latest physical measurement. The Fast experiment targets **20 fps**, which requires a total period of 50 ms; it is not a verified hardware result. The 26–35 fps PUSH figures earlier in this article describe transfer capacity, not achieved terrain rendering throughput. See [execution-cycle evidence](execution-cycles.txt) and the [optimization notes](terrain-mesh-fast-v0.10.txt).
+One recorded fast-mesh instruction-model example has a **112.247 ms steady-state frame period**, about **8.9 fps**, following a 131.715 ms initial fill. That is a particular modeled scene, not an average or a latest physical measurement. The Fast experiment targets **20 fps**, which requires a total period of 50 ms; it is not a verified hardware result. The 26–35 fps PUSH figures earlier in this article describe transfer capacity, not achieved terrain rendering throughput. See [execution-cycle evidence](https://jon0x0.github.io/ts2068/accelerator/picocart/source/docs/execution-cycles.txt) and the [optimization notes](https://jon0x0.github.io/ts2068/accelerator/picocart/source/docs/terrain-mesh-fast-v0.10.txt).
 
 There is still visible instability at some ridge tops as the viewpoint moves. It remains an image-quality issue to resolve, rather than something acceleration has automatically fixed. Conservative intersection and more detailed edge/silhouette refinement have been explored, but the corrective algorithms tried so far have not delivered the necessary combination of stability and performance. Denser geometry and additional sampling spend the same frame budget needed for responsive flight. The remaining work is to stabilize those silhouettes without giving back the gains, then measure the complete pipeline on hardware. Screen tearing during publication is a separate remaining issue.
 
@@ -106,7 +119,7 @@ The difference between roughly 28 and 38 ms comes from the image contents. The c
 
 ## VU-3D uses a smaller viewport
 
-VU-3D draws a clipped viewport and keeps the surrounding controls intact. In the captured workflow, the two-plane PUSH stage takes roughly **19 ms**, a transfer-only capacity of about 52 updates per second. Current complete Gouraud-frame estimates are approximately **16 frames/s for four-gray ECM**, **13.5 for eight-shade colour ECM**, and **11 for 512-pixel highres**. Those include rendering, compilation and Z80 work for the tested views; model complexity and the amount of changed screen data affect the result.
+VU-3D draws a clipped viewport and keeps the surrounding controls intact. In the captured workflow, the two-plane PUSH stage takes roughly **19 ms**, a transfer-only capacity of about 52 updates per second. The earlier v0.12 complete Gouraud-frame estimates were approximately **16 frames/s for four-gray ECM**, **13.5 for eight-shade colour ECM**, and **11 for 512-pixel highres**. Those include rendering, compilation and Z80 work for the tested views; model complexity and the amount of changed screen data affect the result.
 
 The 52-updates figure is neither a complete application frame rate nor a video-synchronized presentation rate. Screen updates can tear, and long interrupt-disabled transfers affect interrupt-driven activity. These are experimental software timings, not measured sustained frame rates from a physical PicoCart.
 
@@ -212,7 +225,7 @@ APC, AMB and APV identify hardware targets. The header checks the target indepen
 
 The simplest PicoCart route is a matching pair such as `Terrain Flight Demo.dck` and `Terrain Flight Demo.apc`. Copy both into the root of the PICOCART drive, safely eject it, and select the DCK from the menu. The firmware finds the companion APC with the same basename, validates it and prepares the module. The APC is a support file, not another menu entry. Supplied pairs also bind the module to the associated cartridge image so accidentally mixing builds can be detected.
 
-For a compatible module-only update, replace the APC; a changed host bridge or protocol can also require a matching DCK. Firmware changes are needed when the general runtime or hardware interface changes. VU-3D v0.12 needs both of its matching files, but uses the same general-purpose PicoCart runtime v2.1 as the other ABI-2 examples.
+For a compatible module-only update, replace the APC; a changed host bridge or protocol can also require a matching DCK. Firmware changes are needed when the general runtime or hardware interface changes. VU-3D v0.14 needs both matching files. Its standard ECM, ULA+ ECM and native highres paths remain compatible with the general-purpose v2.1 runtime; Mode 9 uses the raw-output interface in CPU Fast v2.10. No application-specific firmware is needed.
 
 The other route packages the module inside a TAP. A tape device such as TSPico loads the Z80 uploader, which sends the embedded ARM package to the accelerator in acknowledged chunks. An upload-and-run tape then starts the supplied client. The tape carries the program to the accelerator; the ARM code still runs on the accelerator's processor. TSPico is the delivery device in this arrangement.
 
@@ -224,11 +237,11 @@ The shared runtime in `firmware/coprocessor.c` validates the target envelope and
 
 PicoCart's adapter connects this execution ABI to companion-file loading and a sequenced DOCK mailbox. A Z80 client stages input, commits a command and request number, then waits for the matching acknowledgement. Runtime v2.1 accepts up to 64 input bytes, with byte zero reserved for keys. Raw results occupy the 12 KiB transfer window. For images, the adapter can instead compile the module's output into cartridge-mapped Z80 PUSH code. Separate prepare and publish commands keep the current stream stable while the next frame is calculated.
 
-Developers can start with the reusable graphics client and supply only a new native module, or write a custom Z80 bridge and application packet protocol. The [module programming guide](writing-accelerator-modules.md) provides a complete minimal C example, toolchain commands, INIT/RUN fields, services, image encoding, mailbox addresses, command sequencing, PUSH setup, cooperative-execution rules and validation steps. The [source/build guide](picocart-source-build.md) describes the prerequisites. Both are included in the downloadable source; the programming guide is also available as a standalone Markdown download on this page.
+Developers can start with the reusable graphics client and supply only a new native module, or write a custom Z80 bridge and application packet protocol. The [module programming guide](https://jon0x0.github.io/ts2068/accelerator/picocart/source/docs/writing-accelerator-modules.md) provides a complete minimal C example, toolchain commands, INIT/RUN fields, services, image encoding, mailbox addresses, command sequencing, PUSH setup, cooperative-execution rules and validation steps. The [source/build guide](https://jon0x0.github.io/ts2068/accelerator/picocart/source/docs/picocart-source-build.md) describes the prerequisites. Both are included in the downloadable source; the programming guide is also available as a standalone Markdown download on this page.
 
 ## Fireplace Sim: a controllable fire
 
-Fireplace Sim v0.9 adds an original pixel-fire application to the same runtime. An 80×64 heat, fuel and velocity field drives native bitmap detail and a 64-entry ULA+ ECM palette. Draft, fuel, air, turbulence and dynamics speed are adjustable. Space stokes; the transient interface hides after adjustment. Scenes cycle from plain fire through the digitized original-photo castle, generated castle, stone with snow and festive decoration. Sound starts off; S cycles ember pops and crackle plus pops on the AY chip. The original-photo layer is stored in the DCK and uploaded through the shared input service; it retains a smooth pixel-level arch and straight jambs. Install both matching files; runtime v2.1 needs no reflash. See [Fireplace Sim controls and implementation](fireplace-sim.md).
+Fireplace Sim v0.9 adds an original pixel-fire application to the same runtime. An 80×64 heat, fuel and velocity field drives native bitmap detail and a 64-entry ULA+ ECM palette. Draft, fuel, air, turbulence and dynamics speed are adjustable. Space stokes; the transient interface hides after adjustment. Scenes cycle from plain fire through the digitized original-photo castle, generated castle, stone with snow and festive decoration. Sound starts off; S cycles ember pops and crackle plus pops on the AY chip. The original-photo layer is stored in the DCK and uploaded through the shared input service; it retains a smooth pixel-level arch and straight jambs. Install both matching files; runtime v2.1 needs no reflash. See [Fireplace Sim controls and implementation](https://jon0x0.github.io/ts2068/accelerator/picocart/source/docs/fireplace-sim.md).
 
 **v0.9 update, 12 December 2026:** the menu now explicitly clears its entire bitmap and colour strip when hidden, including the rightmost scene-name character. Replace both matching files or the TAP; no firmware update or version-number change.
 
@@ -266,7 +279,7 @@ behavior rather than display fps; snow keeps its own timebase.
 
 ## The ARM+TS2068 AI in-browser development emulator
 
-The accelerator also includes a downloadable local simulator. It executes the deployed Cortex-M33 application and shared PUSH compiler in picoem, then executes the generated drawing instructions in TSRun's Z80 core and checks the resulting HOME display bytes. A browser or AI tool's browser window shows the 256×192 ULA+ ECM output and accepts controls. The [simulator guide](accelerator-simulator.md) includes dependency setup, launch commands, custom APC use and the HTTP interface.
+The accelerator also includes a downloadable local simulator. It executes the deployed Cortex-M33 application and shared PUSH compiler in picoem, then executes the generated drawing instructions in TSRun's Z80 core and checks the resulting HOME display bytes. A browser or AI tool's browser window shows the 256×192 ULA+ ECM output and accepts controls. The [simulator guide](https://jon0x0.github.io/ts2068/accelerator/picocart/source/docs/accelerator-simulator.md) includes dependency setup, launch commands, custom APC use and the HTTP interface.
 
 Run `python3 tools/setup_simulator.py`, `bash tools/build_cycle_runner.sh`, then `python3 emulator/simulator.py --fire` from the extracted simulator download. Open `http://127.0.0.1:8069/` and click Start. Omit `--fire` for Terrain Flight, or pass `--module build/my-module.apc` for a compatible unbound module. On Windows, build in WSL and launch the server with `--wsl`. GitHub Pages provides the download; the Python and Rust workers run locally.
 
@@ -284,11 +297,11 @@ Click Start in the local simulator to enable controls; Stop pauses frame request
 
 Fire's six bars are Draft, Fuel, Air, Turbulence, Speed and Scene. The selected label, value and bars hide after three seconds without adjustment; Space stokes without revealing them. Sound starts off, and S briefly shows the chosen sound mode. The ARM/Z80 browser reports sound state but does not synthesize AY audio. H returns to BASIC on the actual cartridge, not in this function-level browser. The separate desktop C preview instead provides sliders, Scene, Stoke, Pause/Resume and Sound buttons, with Space/S shortcuts and approximate audio.
 
-The [complete keyboard and interface reference](accelerator-simulator.md#keyboard-and-browser-interface) includes parameter ranges/defaults, gamepad support, selector values, timing readouts and the differences between the simulator, desktop preview and cartridge.
+The [complete keyboard and interface reference](https://jon0x0.github.io/ts2068/accelerator/picocart/source/docs/accelerator-simulator.md#keyboard-and-browser-interface) includes parameter ranges/defaults, gamepad support, selector values, timing readouts and the differences between the simulator, desktop preview and cartridge.
 
 ## Want to add acceleration to your program?
 
-Point your AI tool at the [TS2068 accelerator-development skill](https://github.com/jon0x0/AISkill_TS2068/tree/main/skills/ts2068-accelerator-development) in the [TS2068 AI Skill Library](https://github.com/jon0x0/AISkill_TS2068). Ask it to read `SKILL.md` and the bundled programming-interface reference, or install/copy that complete skill directory if your tool supports skills. The skill covers the module ABI, Z80 mailbox, memory ownership, output formats and build workflow. The [human-readable programming guide](writing-accelerator-modules.md) is available alongside it.
+Point your AI tool at the [TS2068 accelerator-development skill](https://github.com/jon0x0/AISkill_TS2068/tree/main/skills/ts2068-accelerator-development) in the [TS2068 AI Skill Library](https://github.com/jon0x0/AISkill_TS2068). Ask it to read `SKILL.md` and the bundled programming-interface reference, or install/copy that complete skill directory if your tool supports skills. The skill covers the module ABI, Z80 mailbox, memory ownership, output formats and build workflow. The [human-readable programming guide](https://jon0x0.github.io/ts2068/accelerator/picocart/source/docs/writing-accelerator-modules.md) is available alongside it.
 
 Start with a prompt like this, replacing the bracketed fields:
 

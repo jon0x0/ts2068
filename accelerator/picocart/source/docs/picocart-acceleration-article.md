@@ -8,6 +8,19 @@ VU-3D illustrates the motivation. Its editor and modelling workflow are worth ke
 
 ## Accelerating VU-3D
 
+
+**VU-3D-PicoCartAccel v0.14** now separates **ECM STD**, **ECM ULA+**, native
+512-pixel highres and optional PicoVideo Mode 9. V cycles supported modes in
+the enhanced viewer; B toggles Gouraud. Standard ECM works without ULA+ and
+uses native ink/paper with dithered shading. Mode 9 gives each physical pixel
+its own GRB332 colour; it does not provide 256 shades of gray. Holding 5–8
+still rotates continuously, while M/R and N/F take small steps once per press.
+This release also fixes stale attribute bytes on colour changes with the newer
+cached-transfer runtime. See the [current VU-3D guide](https://jon0x0.github.io/ts2068/accelerator/picocart/vu3d.html) and
+[multi-demo download](https://jon0x0.github.io/ts2068/accelerator/picocart/multidemo/). The performance comparisons below describe
+their recorded historical builds, not new physical measurements of v0.14.
+
+
 The pioneering 3D program **VU-3D** benefits greatly from an add-on accelerator. Painfully long shaded renders and hidden-line calculations give way to interactive, real-time views, including fully shaded rotation. The additions go beyond speed: **Gouraud shading**, **ULA+ support with four shades of gray or eight shades of red or green**, and **true 512×192 highres** expand what the original program can display. The accelerated VU-3D retains the original Z80 modeller, figure editor, menus, camera and colour controls. The application sends its vertices, polygons, camera and light to the native module, which performs transformation, projection, clipping, triangulation, visibility and rasterization. Geometry is cached so a camera change need not resend the model. The resulting drawing stream updates the picture while retaining the surrounding controls.
 
 Holding the rotation keys generates new views of the actual model; shading remains selected during rotation, magnification and distance changes. CAPS SHIFT provides finer rotation. The performance figures below describe execution-model results, with physical-board confirmation still pending.
@@ -106,7 +119,7 @@ The difference between roughly 28 and 38 ms comes from the image contents. The c
 
 ## VU-3D uses a smaller viewport
 
-VU-3D draws a clipped viewport and keeps the surrounding controls intact. In the captured workflow, the two-plane PUSH stage takes roughly **19 ms**, a transfer-only capacity of about 52 updates per second. Current complete Gouraud-frame estimates are approximately **16 frames/s for four-gray ECM**, **13.5 for eight-shade colour ECM**, and **11 for 512-pixel highres**. Those include rendering, compilation and Z80 work for the tested views; model complexity and the amount of changed screen data affect the result.
+VU-3D draws a clipped viewport and keeps the surrounding controls intact. In the captured workflow, the two-plane PUSH stage takes roughly **19 ms**, a transfer-only capacity of about 52 updates per second. The earlier v0.12 complete Gouraud-frame estimates were approximately **16 frames/s for four-gray ECM**, **13.5 for eight-shade colour ECM**, and **11 for 512-pixel highres**. Those include rendering, compilation and Z80 work for the tested views; model complexity and the amount of changed screen data affect the result.
 
 The 52-updates figure is neither a complete application frame rate nor a video-synchronized presentation rate. Screen updates can tear, and long interrupt-disabled transfers affect interrupt-driven activity. These are experimental software timings, not measured sustained frame rates from a physical PicoCart.
 
@@ -212,7 +225,7 @@ APC, AMB and APV identify hardware targets. The header checks the target indepen
 
 The simplest PicoCart route is a matching pair such as `Terrain Flight Demo.dck` and `Terrain Flight Demo.apc`. Copy both into the root of the PICOCART drive, safely eject it, and select the DCK from the menu. The firmware finds the companion APC with the same basename, validates it and prepares the module. The APC is a support file, not another menu entry. Supplied pairs also bind the module to the associated cartridge image so accidentally mixing builds can be detected.
 
-For a compatible module-only update, replace the APC; a changed host bridge or protocol can also require a matching DCK. Firmware changes are needed when the general runtime or hardware interface changes. VU-3D v0.12 needs both of its matching files, but uses the same general-purpose PicoCart runtime v2.1 as the other ABI-2 examples.
+For a compatible module-only update, replace the APC; a changed host bridge or protocol can also require a matching DCK. Firmware changes are needed when the general runtime or hardware interface changes. VU-3D v0.14 needs both matching files. Its standard ECM, ULA+ ECM and native highres paths remain compatible with the general-purpose v2.1 runtime; Mode 9 uses the raw-output interface in CPU Fast v2.10. No application-specific firmware is needed.
 
 The other route packages the module inside a TAP. A tape device such as TSPico loads the Z80 uploader, which sends the embedded ARM package to the accelerator in acknowledged chunks. An upload-and-run tape then starts the supplied client. The tape carries the program to the accelerator; the ARM code still runs on the accelerator's processor. TSPico is the delivery device in this arrangement.
 

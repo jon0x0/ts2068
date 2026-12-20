@@ -315,3 +315,23 @@ models but has not been flashed or hardware-benchmarked. Development remains
 in QLEmu2068; tools/publish_ql_update.py stages the verified update.
 Preserve previous download URLs, keep firmware profiles distinct, regenerate
 source archives/manifests after edits, and keep commercial games out of QL packages.
+
+## VU-3D accelerator v0.14 and multi-demo update
+
+Published 20 December 2026 under accelerator/picocart. Development remains in
+megabank. tools/publish_vu3d.py stages the scoped application source, matching
+DCK/APC, v0.14/source ZIPs, vu3d.html, current controls and validated evidence.
+It updates the general source ZIP without replacing its v2.1 firmware source.
+The new dated multi-demo is curated from the latest published compilation,
+replacing only the VU-3D pair. Keep both offered firmware binaries and all
+other applications byte-identical; preserve historical archives and the QL
+December 19 notice. Never snapshot private drive/media contents for this update.
+
+V cycles ECM STD / ECM ULA+ / native highres / detected Mode 9 in the enhanced
+viewer; B toggles Gouraud there. Original Picture V remains Gouraud. Normal
+ECM works without ULA+; Mode 9 uses raw publication in CPU Fast v2.10. The
+current application package includes no firmware downgrade. Physical tests
+remain separate from the included ARM/Z80 and native-software checks.
+tools/build_picocart_multidemo.py owns the dated snapshot builder. The source
+article and guide, direct downloads, general source archive and nested/global
+manifests must be updated together. scripts/build_site.py owns the hub card.

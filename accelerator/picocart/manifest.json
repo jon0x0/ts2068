@@ -4,8 +4,8 @@
     "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
   },
   "article.md": {
-    "bytes": 48954,
-    "sha256": "fde9e50b995d5529752117693ddcc59f219f7725dc2442214580c4cdcc1b851f"
+    "bytes": 50477,
+    "sha256": "18a9b350f6c14c912f65a8b9ac58aa718169d11369c71a01aaa5689c1c802039"
   },
   "build.html": {
     "bytes": 9530,
@@ -28,8 +28,8 @@
     "sha256": "9537117a12fc045a7994c02f9b8177964c661ed39cc1bbc1eb656926c58773fb"
   },
   "downloads/picocart-accelerator-source-v2.1.zip": {
-    "bytes": 4850925,
-    "sha256": "6f6e084277969f250e54a28bb42e3b4184ccb27152e21ea485c7bd3dad948a0f"
+    "bytes": 4882069,
+    "sha256": "e29b5b87a9bc7fb07db43a75ca1feb3a9a64547b52c8a3a8620edaa1f3ee2afe"
   },
   "downloads/picocart-arm-ts2068-simulator-v0.1.zip": {
     "bytes": 4852896,
@@ -50,6 +50,14 @@
   "downloads/VU-3D-PicoCartAccel-v0.12.zip": {
     "bytes": 339834,
     "sha256": "07bbd4b63ce811fcaec48ace9373ff5955fea26dd5cc142b0e3be7337a354f01"
+  },
+  "downloads/VU-3D-PicoCartAccel-v0.14-Source.zip": {
+    "bytes": 89184,
+    "sha256": "29fac1933d19c6b76a137b738ece2b67b33f4213e2f526e98ad6e44cf6cff0d1"
+  },
+  "downloads/VU-3D-PicoCartAccel-v0.14.zip": {
+    "bytes": 154450,
+    "sha256": "65dbfc64a1f9756f0fc97dc6ecdaf0751e73fbf2eaee25e4f7a23418244cbe32"
   },
   "downloads/writing-accelerator-modules.md": {
     "bytes": 15553,
@@ -115,6 +123,26 @@
     "bytes": 1239,
     "sha256": "d39bb5530a7d2b04846e7f74d634dc4d8a021bd7f7e9e0d594f3fcfba1e77736"
   },
+  "evidence/vu3d-v0.14-validation.json": {
+    "bytes": 563,
+    "sha256": "18872f35c6765e7c4d7d68b3a9617e7c216177c1fb94070450b47cc9637548a1"
+  },
+  "evidence/vu3d-v14-fallback.json": {
+    "bytes": 245,
+    "sha256": "028f87dff897a277c7ec6c947ce658fd0406f7ddd8de4ac8edc6c8122ce95e4f"
+  },
+  "evidence/vu3d-v14-hdmi.json": {
+    "bytes": 261,
+    "sha256": "c4bf21ee12b4c786e6d90526119b528db3a94807ec3954e328028a55d08fed9b"
+  },
+  "evidence/vu3d-v14-native.json": {
+    "bytes": 245,
+    "sha256": "6120e2e5118056d86e112f6d936d4dfd689d697073bef18e8c9b84f06d26cbb6"
+  },
+  "evidence/vu3d-v14-ula.json": {
+    "bytes": 252,
+    "sha256": "715b02e626cd11ffe4b091d2c12d0a66722f7715213a77596287ab9ee6627bc6"
+  },
   "evidence/vu3d-view-profile.json": {
     "bytes": 8497,
     "sha256": "4577dc0bdf939fb81bf1758b1b52960862c4b6426f46865f8f2ece83e564c98c"
@@ -168,12 +196,12 @@
     "sha256": "b75938a778fbab9973d7798f7c10615b455dc41ac4ab04e8b08e6e2e6545502e"
   },
   "examples/vu3d/VU-3D-PicoCartAccel.apc": {
-    "bytes": 7824,
-    "sha256": "9c767adbb44f07c8d7e41472dc1ecb010d9d6a0ce9152e223650f22d6813b9d2"
+    "bytes": 10064,
+    "sha256": "f244e3ba5d699a3fdd2f699d60e25c4acdbb8337b097d2110ed7d6950a73374f"
   },
   "examples/vu3d/VU-3D-PicoCartAccel.dck": {
     "bytes": 49161,
-    "sha256": "79ebe311c65d362e9d28e8fd76d65743306c1ce6642d18a08f9d519fdb830336"
+    "sha256": "1de3f025bae131fed0b95463f57136335c49832bf1202bbb9e7038c007fb6e54"
   },
   "fireplace-256.html": {
     "bytes": 11793,
@@ -1352,16 +1380,24 @@
     "sha256": "b75e22fded6df80726fb5ff174369c2666a198c1bbcae1272450b7348529adb2"
   },
   "images/vu3d-hires.png": {
-    "bytes": 7423,
-    "sha256": "2635108f9a704170d83656d3820133c3e15e4c05c1f47da0296d11eec5af4c19"
+    "bytes": 7152,
+    "sha256": "8d71ef57cbcdb157d73c2b802de9fa167750628f8580f84c4ea6fe43a6e3f316"
+  },
+  "images/vu3d-mode9.png": {
+    "bytes": 7387,
+    "sha256": "00ea04e672884c74d4574365258688753dd615aa65c699ab1b529fff8acaa296"
+  },
+  "images/vu3d-plain.png": {
+    "bytes": 5591,
+    "sha256": "26e2bb64979a714143c170e5b10eac94148eeea475ed9c6d756b8b6828d1a88b"
   },
   "images/vu3d-red.png": {
     "bytes": 7586,
     "sha256": "fc3746f766fb3d574c3a3872f6d8ab1e1ab16c1657ad4c5e6362c61e7ab3aef7"
   },
   "index.html": {
-    "bytes": 66275,
-    "sha256": "9f8a5aa45f5cb0d1dabc785203b01dcc8b40e7110cc2e0f6ae585a8f4d15a7ab"
+    "bytes": 66341,
+    "sha256": "4379776149d693e0ea810942a5858ec722b8ce7400c62ec6e989666236c5f8b1"
   },
   "jpeg/.gitattributes": {
     "bytes": 8,
@@ -1676,12 +1712,12 @@
     "sha256": "b3edcea699e22274080249ece27f4430a41b06517d2a1089ffdeec0bb1614341"
   },
   "multidemo/build_snapshot.py": {
-    "bytes": 23953,
-    "sha256": "db27c855d84123c3755f24e4500446f80b321ed0f0399c6c63669ba01114df8e"
+    "bytes": 24521,
+    "sha256": "b18dbe5250c35612c926221e1b80f034c49c02ccaf8c88c88bd94381f73e0722"
   },
   "multidemo/CONTENTS-SHA256.txt": {
     "bytes": 3150,
-    "sha256": "e8ac53b5e1128fe552e8a045c26677ca21f56950ed10cb88cdef61805d1e8649"
+    "sha256": "3180db205fa70f40858dfdf83f0f17bf47c31db17fc6a61e7da604a76a5b3461"
   },
   "multidemo/downloads/PicoCart-Multi-Demo-2026-12-16.zip": {
     "bytes": 595021,
@@ -1694,6 +1730,10 @@
   "multidemo/downloads/PicoCart-Multi-Demo-2026-12-19.zip": {
     "bytes": 631553,
     "sha256": "96861dde8255ee8206a27cee86e01001612296bba102bdf847fb796cb5e36513"
+  },
+  "multidemo/downloads/PicoCart-Multi-Demo-2026-12-20.zip": {
+    "bytes": 635094,
+    "sha256": "622ae4017373f03d9a750ace148cca010b98794867d92c94bfa8f79dc92f3669"
   },
   "multidemo/downloads/PicoCart_2.10_Local_Updates_2026-12-16_Experimental.uf2": {
     "bytes": 527360,
@@ -1712,20 +1752,20 @@
     "sha256": "946eac16179bb38dcd9313fa31aae02c68d051d66558a9dac53c1f90242099cf"
   },
   "multidemo/index.html": {
-    "bytes": 18512,
-    "sha256": "953fc88b6af6daf9c28633f4f80999febc1546b9de5b11d60a0263b73461d5f4"
+    "bytes": 18539,
+    "sha256": "76f825a58ee4d92b66daf245bcdb1eca8cbd975e2beb7b49fd1084afb532df30"
   },
   "multidemo/INSTALL.txt": {
-    "bytes": 3309,
-    "sha256": "5851b14e5b586e93848f02ba2e2d29729798fc60d610ddec6544e10b4889cef3"
+    "bytes": 3408,
+    "sha256": "edd21dd360b77c93c0fab621cc045fd7e60c9ff02eb6adfcd17aee8c7acb7736"
   },
   "multidemo/manifest.json": {
-    "bytes": 6647,
-    "sha256": "31d56eebee8e8c91785da9ea452437e30a86fc46287abced07839f4aa6857d3a"
+    "bytes": 6719,
+    "sha256": "8099fb83c2b2b34a2dc46f1910da4779f28a63d4fc64b949f53e464dc59dfab8"
   },
   "multidemo/SHA256SUMS.txt": {
     "bytes": 359,
-    "sha256": "70a0c8eae041f77a142ddb215ad86f0b7bad43c2e856e639c1fc5d83eddc1b2e"
+    "sha256": "26114e01e0eb7af7310dbb13de5736b874f5032388d47992fe7d3dcab3391944"
   },
   "multidemo/update_archive.py": {
     "bytes": 3540,
@@ -1748,12 +1788,8 @@
     "sha256": "2e247a3687b75fc98e8f09fdd1e280e50c8dffaa19ae84ae50eafd78517a6006"
   },
   "README.md": {
-    "bytes": 9934,
-    "sha256": "af6aaeb54105bd468f8dc7d1489239bf4510c195af44dbba7937472eea51d74a"
-  },
-  "SHA256SUMS.txt": {
-    "bytes": 95056,
-    "sha256": "aba4283a2860209ef8daae2a29979118b2c53f3de81a35492e407a888788dcfe"
+    "bytes": 9994,
+    "sha256": "9ae6edaa2b87b2a25bb678138b5189aeb05f13a174b4871af413202ffa91ae06"
   },
   "simulator.html": {
     "bytes": 15660,
@@ -1795,9 +1831,13 @@
     "bytes": 10744,
     "sha256": "53fde64db3ce2159d7747bade065136094833bd05060c37ed195e2a604b29135"
   },
+  "source/build/vu3d-current-compiled.inc": {
+    "bytes": 3481,
+    "sha256": "4ae184a23c0179345801e65a3d0281df2fc4c4ac919938399b1f3cdc074976a4"
+  },
   "source/docs/accelerator-examples.md": {
-    "bytes": 4383,
-    "sha256": "3bd683b88274f356490a1acf2d40789543989b9463a2fc0627e66d6e97308568"
+    "bytes": 4549,
+    "sha256": "1329cc7a879a87a0d53573598ef15e543c3cd733cd71af860098acf83d3ead58"
   },
   "source/docs/accelerator-format.md": {
     "bytes": 5981,
@@ -1864,12 +1904,12 @@
     "sha256": "b000c6ef2889b3f0dfabf98d45aff7f86eb3b5ae805c78ac79169dbfef4518d2"
   },
   "source/docs/picocart-acceleration-article.md": {
-    "bytes": 49283,
-    "sha256": "89bb09e015d208ed2e9989ee2e973d1cc89860bd79261c0e89732cff1e2c769d"
+    "bytes": 49957,
+    "sha256": "8bf3d1aa873bf38ffdd4426d20fb74384a4be71b80469090157f70b6bf41a9ce"
   },
   "source/docs/picocart-source-build.md": {
-    "bytes": 5815,
-    "sha256": "002124951a8742f43f0c43f7a9c79dd6c086784bca54edf52273bccba340f33f"
+    "bytes": 5987,
+    "sha256": "8710e4c8feae5e92c5e3daa04a8138333f290e57c589a8df8c530761275be9b5"
   },
   "source/docs/protocol.md": {
     "bytes": 5975,
@@ -1883,9 +1923,13 @@
     "bytes": 2654,
     "sha256": "ed19caffa82a7371feb17c8abb94789709bc5c0c3ffca4588f4a2afa84a26745"
   },
+  "source/docs/VU-3D-PicoCartAccel-history.md": {
+    "bytes": 31316,
+    "sha256": "71b4424e47a7f41fc5d2f6295156e97f081a75961a574ee2f9ce212dff10c39b"
+  },
   "source/docs/VU-3D-PicoCartAccel.md": {
-    "bytes": 31142,
-    "sha256": "887f5f90ae36bf9794c7ef9a132e26ab74b1b8023be253214a57984050dfed5f"
+    "bytes": 8384,
+    "sha256": "c0a8e6387119d4cee4539de20c5a4d05dcfbd63914cb25fdc0b879ec83ebb5b0"
   },
   "source/docs/writing-accelerator-modules.md": {
     "bytes": 15553,
@@ -2128,16 +2172,20 @@
     "sha256": "4bc54d794d751f933c0ac7bc8a5a6f91827f30b8d5de458e1bffdcba74651e78"
   },
   "source/host/vu3d_accel.asm": {
-    "bytes": 12669,
-    "sha256": "898abb095894a511b134527ce3a50a76137523fb99981856adf0b3f361929ae6"
+    "bytes": 12593,
+    "sha256": "a453965d2b263bffcecee426e78fa916fa7af875dc95ca48e899dd5b01e65eb7"
   },
   "source/host/vu3d_controls.asm": {
-    "bytes": 1800,
-    "sha256": "e7e34a48b69deeec471b57040d4a3bfc33d9bbe38d275a531e4638d919cda0d5"
+    "bytes": 2035,
+    "sha256": "6e7d36509647b2f06e5d0dfefc09db9783889bb57d7e8a241bd47a8f23867ea7"
   },
   "source/host/vu3d_gray.asm": {
-    "bytes": 14897,
-    "sha256": "77db92310d578e4015091f057a3ae3e93212e5f8572907425cb9f30887b7c10b"
+    "bytes": 17867,
+    "sha256": "e80bec8d80fe51441b091768d30cc7a6596a65fa1ba0660bc37ab7388a212c79"
+  },
+  "source/host/vu3d_mode9.inc": {
+    "bytes": 6857,
+    "sha256": "99dbc3b30b143fcb355effb0f334b19517a368033f2599197340fb8232a1e4e6"
   },
   "source/LICENSE": {
     "bytes": 1103,
@@ -2216,8 +2264,8 @@
     "sha256": "fdc7cf1c320602781b76e45f84be1c52220ac01cf9b4ed066ea8fabf394ffbdf"
   },
   "source/modules/vu3d_accel.c": {
-    "bytes": 13923,
-    "sha256": "7bd7984fe9a1ddc4a443df3e66a1e0f44c69623bc88608992c3ed7f889e19448"
+    "bytes": 18960,
+    "sha256": "f2a641bfe7a66ceac3e5a8d1cbb7c8bc8479645940044669294dba04b0e9ec96"
   },
   "source/NOTICE.txt": {
     "bytes": 1008,
@@ -2232,8 +2280,8 @@
     "sha256": "4baf58744c066e5b38d4d6f0ed365945329b45ee8b2d31c34b012318a5b56c25"
   },
   "source/README.md": {
-    "bytes": 5815,
-    "sha256": "002124951a8742f43f0c43f7a9c79dd6c086784bca54edf52273bccba340f33f"
+    "bytes": 5987,
+    "sha256": "8710e4c8feae5e92c5e3daa04a8138333f290e57c589a8df8c530761275be9b5"
   },
   "source/references/castle-fireplace-original.png": {
     "bytes": 3716273,
@@ -2424,24 +2472,24 @@
     "sha256": "c61e6940adfecfba8ce3087be0b7684b64d073870974f38f7d3e692233c18e5e"
   },
   "source/tests/test_vu3d_accel.mjs": {
-    "bytes": 30767,
-    "sha256": "9bfe65ef0ba14b576dafbb2a41c11182aeba0e7b8b74d3f9cfd9a63a299e61ac"
+    "bytes": 37734,
+    "sha256": "3fe8932f1c47280fbfe63ba87192a54303059e5d14f1ef761369f3d195493461"
   },
   "source/tests/test_vu3d_bank_restore.mjs": {
     "bytes": 2107,
     "sha256": "6ff6c4abda4ea7959c00a243687dd0bae59cefe9989a6cc643eaedcf05c36cfc"
   },
   "source/tests/test_vu3d_renderer.c": {
-    "bytes": 7094,
-    "sha256": "90aa37a473243016b64b9973f937277cf00fddbab1c77537648b879b5dafbf6d"
+    "bytes": 8933,
+    "sha256": "9ab8cacc0ea8f48b2a43d30b4f727a5f33f2b11573b0c68d2c7218f252e5d4d4"
   },
   "source/tests/test_z80_loaders.js": {
     "bytes": 5164,
     "sha256": "090607432d6fdac0a887a815af6c2372e279596ed9e3c699f62547158ea0a983"
   },
   "source/tests/vu3d_desktop_worker.c": {
-    "bytes": 1273,
-    "sha256": "95b86f94bd9b1e2dca2d38fdc56daf969b1c1d09d8d0b4a9acb5517d15330bf4"
+    "bytes": 1898,
+    "sha256": "795770a79ab246f7204448fdeea9f925eb0b145a99e240d755f985cb5b4ab722"
   },
   "source/tools/add_compiled_client.py": {
     "bytes": 2880,
@@ -2535,6 +2583,10 @@
     "bytes": 737,
     "sha256": "36b397f306af8c36c9456649713331abedd17c2bf25449102ce1238169b58deb"
   },
+  "source/tools/build_picocart_multidemo.py": {
+    "bytes": 24521,
+    "sha256": "b18dbe5250c35612c926221e1b80f034c49c02ccaf8c88c88bd94381f73e0722"
+  },
   "source/tools/build_picocart_runtime.sh": {
     "bytes": 782,
     "sha256": "f40bce987e7c95a7eaa3d01e3eecd35cbe92c6f221bf7dec160bb83ef6214eb9"
@@ -2544,12 +2596,12 @@
     "sha256": "c06404b8c9381b3a2f37df9c79cd51586db9120da6c930b7be476b4a2b854e12"
   },
   "source/tools/build_vu3d_accel.py": {
-    "bytes": 4208,
-    "sha256": "bd6256166ed0e7a25b910de34716ad26d028efc02c4cd395f1ee32af37f9b840"
+    "bytes": 4209,
+    "sha256": "e12343363824c2e9bd73f938d9d3b8f8eb4d4c07832cf3f4de7c45d2a3dab7ec"
   },
   "source/tools/build_vu3d_accel.sh": {
-    "bytes": 2734,
-    "sha256": "0d217f4d48fe9a0253514a1685659fcb051c8aed56790bc71b94475ce508d532"
+    "bytes": 2917,
+    "sha256": "e79f4b6d904c0b3357fcab217a031116fb47545c60d079aedaeee75720b22a9d"
   },
   "source/tools/calibrate_timing.py": {
     "bytes": 747,
@@ -2863,6 +2915,10 @@
     "bytes": 12480,
     "sha256": "e7eac7d13f5e89d6f873b3256a82e0cf4b719df28ea8c82c97f17cb0b064c095"
   },
+  "source/tools/package_vu3d_accel_v14.py": {
+    "bytes": 6626,
+    "sha256": "0b4fa1e73a7dc3e886b81d9c217938261dbbc0317af5cd00eb53304459088d05"
+  },
   "source/tools/paired_file_test.py": {
     "bytes": 2092,
     "sha256": "935d8d209a70c79954f7684aaccdfc6be238ac12162165ad4c1f98d972803cf9"
@@ -2888,8 +2944,8 @@
     "sha256": "28a5c79d1ba7c28b2880e0f1a639d15eda146cffbcc953fee4218f8fbb7e237a"
   },
   "source/tools/prepare_picocart_pages.py": {
-    "bytes": 25790,
-    "sha256": "6f71a5dbce4817a8b423951b16a4685970a1fb3b7108829a57236a8ab375be37"
+    "bytes": 26006,
+    "sha256": "23ce759b5a01e49e24ead7dba58b93b8bacec390dc160de24a9846003ec3fd22"
   },
   "source/tools/preview.py": {
     "bytes": 459,
@@ -2902,6 +2958,10 @@
   "source/tools/publish_fire_quickstart.py": {
     "bytes": 2835,
     "sha256": "fb15cc385c081fe14914af9c5e11be815ebb88d9aa8dd73563cead335561f39d"
+  },
+  "source/tools/publish_vu3d.py": {
+    "bytes": 12810,
+    "sha256": "b1c730b643b62da24108319cf0643f0df22497901453db0f1106c47463db7732"
   },
   "source/tools/quadratic_trace.py": {
     "bytes": 1980,
@@ -3518,5 +3578,13 @@
   "video-converter/verify-worker.mjs": {
     "bytes": 1453,
     "sha256": "3fd6941db4c6ea1327552336d3a5307f3b104228d5d6a377bb0d0a2a418fe4ad"
+  },
+  "VU-3D-PicoCartAccel.md": {
+    "bytes": 8384,
+    "sha256": "c0a8e6387119d4cee4539de20c5a4d05dcfbd63914cb25fdc0b879ec83ebb5b0"
+  },
+  "vu3d.html": {
+    "bytes": 12756,
+    "sha256": "c8bce6c82e78280c97e67bb7a9d7eee2e0088695032ced9fd857699ed0699849"
   }
 }

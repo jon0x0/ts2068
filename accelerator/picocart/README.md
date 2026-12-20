@@ -8,7 +8,7 @@ Install downloads/picocart-runtime-v2.1.uf2 through the PicoCart BOOTSEL drive.
 This updates the firmware region; it is not a replacement FAT disk image.
 Then copy both matching DCK/APC files to the PICOCART drive root, safely eject,
 and select the DCK from MENU. Install firmware only once for these ABI-2 demos.
-VU-3D v0.12 requires both new files; an existing runtime v2.1 needs no reflash.
+VU-3D v0.14 requires both matching files. Existing v2.1 supports ECM/highres; Mode 9 uses CPU Fast v2.10. See [the VU-3D guide](vu3d.html).
 
 The Terrain TAP embeds its native module and uploads it to an already running
 compatible accelerator before starting the client. A separate APC beside a TAP

@@ -28,6 +28,13 @@ int main(void){
  scene(0);assert(ink()>200&&ink()<600);assert(!(output[addr(128,104)]&(128>>(128&7))));
  scene(1);assert(ink()>200&&ink()<600); // Hidden line has no filled interior.
  scene(2);assert(ink()>3000);assert(output[addr(128,104)]||output[addr(129,104)]);
+ // Standard ECM is an ordinary dithered bitmap with Spectrum ink/paper
+ // attributes per scanline, not ULA+ palette-bank indices.
+ for(unsigned colour=0;colour<8;colour++){
+  model[3917]=colour+1;input[1]=2;entry(&services,&call);
+  for(unsigned y=TOP;y<BOTTOM;y++)for(unsigned x=0;x<256;x+=8)assert(output[6144+addr(x,y)]==colour);
+ }
+ model[3917]=0;entry(&services,&call);
  uint8_t bayer_image[6144];memcpy(bayer_image,output,6144);unsigned shaded_ink=ink();
  scene(3);assert(ink()>2000);assert(memcmp(bayer_image,output,6144));
  scene(4);assert(ink()>=shaded_ink);assert(memcmp(bayer_image,output,6144));
@@ -71,7 +78,7 @@ int main(void){
  }
  scene(7);assert(ink()>0);scene(8);assert(ink()>0);
  // Graded AA line coverage in ECM, and depth rejection of occluded lines.
- scene(32|128);memset(output,0,sizeof output);memset(depth,0,sizeof depth);
+ scene(32|128);memset(output,0,sizeof output);memset(depth,0,sizeof scratch.full);
  line((V){-30,-30,96,0},(V){30,30.3f,96,0},0);pack_gray(output);
  unsigned middle=0;for(unsigned i=0;i<W*(BOTTOM-TOP);i++)if((depth[i].bits&7)>0&&(depth[i].bits&7)<3)middle++;
  assert(middle>10);
@@ -94,6 +101,29 @@ int main(void){
   model[3916]=smooth_bases[i];entry(&services,&call);memcpy(flat_curve,output,sizeof output);
   model[3916]|=64;entry(&services,&call);assert(memcmp(flat_curve,output,sizeof output));
  }
+ // Direct-colour pages are rendered at 512 pixels, use a bounded depth band,
+ // retain their snapshot across packets, and keep independent page histories.
+ model[3916]=6|64;
+ static uint8_t direct_reference[512*192];
+ for(unsigned path=1;path<=2;path++){
+  direct_active=0;memset(direct_chrome,0,sizeof direct_chrome);direct_chrome[0]=128;
+  memset(input,0,sizeof input);input[1]=3;input[2]=path;input[3]=2;input[4]=0;input[5]=0xdf;input[8]=1;
+  entry(&services,&call);assert(!memcmp(output,"V9C\1",4));
+  assert(scratch.direct.pixels[0]==255&&scratch.direct.pixels[1]==0);
+  memcpy(direct_reference,scratch.direct.pixels,sizeof direct_reference);
+  unsigned colours=0;for(unsigned y=TOP;y<BOTTOM;y++)for(unsigned x=0;x<512;x++){
+   unsigned v=direct_reference[y*512+x];assert(!(v&0xe3));colours|=1u<<(v>>2);
+  }assert(__builtin_popcount(colours)>=4);
+  unsigned packets=1,writes=output[8]|(unsigned)output[9]<<8;
+  while(!output[4]){
+   unsigned size=output[6]|(unsigned)output[7]<<8;assert(size>=40&&size<=sizeof output);
+   input[7]=1;entry(&services,&call);writes+=output[8]|(unsigned)output[9]<<8;assert(++packets<100);
+   assert(!memcmp(direct_reference,scratch.direct.pixels,sizeof direct_reference));
+  }assert(writes==512*192);
+  input[7]=input[8]=0;entry(&services,&call);assert(output[4]&&output[8]==0&&output[9]==0);
+  input[6]=1;entry(&services,&call);assert(!output[4]&&(output[8]||output[9]));
+ }
+ input[1]=2;direct_mode=direct_active=0;
  scene(5);assert(ink()>0);
  scene(6);unsigned left=ink(),right=0;
  for(unsigned i=6144;i<12288;i++)right+=__builtin_popcount(output[i]);

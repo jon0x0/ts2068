@@ -1,0 +1,16 @@
+{
+  "backend": "actual ARM + real Z80",
+  "visited": [
+    0,
+    1,
+    2,
+    3,
+    0
+  ],
+  "plainFrames": 27,
+  "plain_ecm_red_ink": true,
+  "continuous_rotation": true,
+  "debounced_camera": true,
+  "exact_restoration": true,
+  "nativeRegisterWrites": 0
+}

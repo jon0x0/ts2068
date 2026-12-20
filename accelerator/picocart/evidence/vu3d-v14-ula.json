@@ -1,0 +1,15 @@
+{
+  "backend": "native C + real Z80",
+  "visited": [
+    0,
+    1,
+    3,
+    0
+  ],
+  "plainFrames": 47,
+  "plain_ecm_red_ink": true,
+  "continuous_rotation": true,
+  "debounced_camera": true,
+  "exact_restoration": true,
+  "nativeRegisterWrites": 0
+}
