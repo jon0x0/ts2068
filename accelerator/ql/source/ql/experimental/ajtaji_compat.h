@@ -22,4 +22,18 @@ void m68k_reset(M68kCpu*);
 void m68k_set_irq(M68kCpu*,int);
 void m68k_step(M68kCpu*);
 unsigned m68k_run_chunk(M68kCpu*,unsigned,unsigned);
+/* Optional, append-only resident-service extension. Output spans are measured
+ * in eight-pixel source words; the guest remains paused until final ACK. */
+typedef struct {
+ uint32_t size;
+ uint8_t top,policy,control,page;
+ uint16_t cursor,force;
+ uint8_t *frame;
+ uint32_t frame_bytes;
+ uint8_t *pixels;
+ void (*row)(uint8_t*,unsigned,unsigned);
+} aj_video_request;
+int m68k_video_spans(M68kCpu*,const aj_video_request*);
+int m68k_video_ack(M68kCpu*,unsigned);
+void m68k_video_mark(M68kCpu*,unsigned);
 

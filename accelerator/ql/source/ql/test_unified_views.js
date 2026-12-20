@@ -1,6 +1,6 @@
 /* Actual assembled local controls and Mode 9 OTIR route; no guest CPU shim. */
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert'),crypto=require('crypto');
-const root=path.resolve(__dirname,'..'),dir='build/ajtaji/unified';
+const root=path.resolve(__dirname,'..'),dir=process.env.QL_TEST_CLIENT_DIR||'build/ajtaji/unified';
 const context={};vm.runInNewContext(fs.readFileSync(path.join(root,'third_party/z80/z80.js'),'utf8').replace(/^export /gm,'')+'\nthis.api={createZ80,runZ80}',context);
 const {createZ80,runZ80}=context.api,sym={};
 for(const m of fs.readFileSync(path.join(root,dir,'client.sym'),'utf8').matchAll(/(\w+)\s+EQU\s+0?([0-9A-F]+)H/g))sym[m[1]]=parseInt(m[2],16);
@@ -13,7 +13,15 @@ function machine(present){
  let hsr=0x30,ff=2,selected=0,held=[],address=0,writes=0,flipAt=-1,commands=[],rendering=false;
  const bus={read:a=>hsr&(1<<(a>>13))?dock[a]:ram[a],write:(a,v)=>{
   if(hsr&(1<<(a>>13))){dock[a]=v;if(a===0xb111){const cmd=dock[0xb110];commands.push(cmd);
-   if(rendering&&cmd===3){assert.equal(dock[0xb181],18);const y=dock[0xb184];for(let i=0;i<8192;i++)dock[0x8000+i]=(y*512+i+(i>>9))&255;}
+   if(rendering&&cmd===3){
+    const op=dock[0xb181],y=dock[0xb184];
+    if(op===18){for(let i=0;i<8192;i++)dock[0x8000+i]=(y*512+i+(i>>9))&255;}
+    else if(op===30){const first=dock[0xb184]|dock[0xb185]<<8,start=first>>2,n=Math.min(23,192-start),next=(start+n)*4;
+     dock.set([81,57,84,49,n,next&255,next>>8,next===768?1:0],0x8000);
+     for(let k=0;k<n;k++){const at=0x8040+k*514;dock[at]=start+k;dock[at+1]=12;for(let x=0;x<512;x++)dock[at+2+x]=(x+((start+k)&15))&255;}}
+    else{assert.equal(op,29);const n=Math.min(23,192-y),next=y+n;dock.set([81,57,68,49,n,next,next===192?1:0],0x8000);
+     for(let k=0;k<n;k++){const at=0x8040+k*513;dock[at]=y+k;for(let x=0;x<512;x++)dock[at+1+x]=(x+((y+k)&15))&255;}}
+   }
    dock[0xb104]=v;dock[0xb103]=0;
   }}else ram[a]=v;
  },ioRead:p=>{if(p===0xbf3b)return present?selected:255;if(p===0xff3b)return regs[selected];let a=255;for(const [row,bit] of held)if(!(p&(1<<(8+row))))a&=~(1<<bit);return a;},
@@ -32,18 +40,18 @@ function machine(present){
  return {ram,dock,regs,pages,invoke,at,put,press,tap,chord,startRender:()=>{rendering=true;},state:()=>({hsr,ff,writes,flipAt,commands})};
 }
 for(const present of [false,true]){
- const m=machine(present);m.invoke('view_save');assert.equal(m.at('mode9_available'),present?1:0);m.invoke('view_auto');assert.equal(m.at('view_backend'),present?7:2);m.put('view_backend',2);
+ const m=machine(present);m.invoke('view_save');assert.equal(m.at('mode9_available'),present?1:0);m.invoke('view_auto');assert.equal(m.at('view_backend'),present?9:2);m.put('view_backend',2);
  m.press([0,4]);assert.equal(m.at('view_fit'),0);m.press([0,4]);assert.equal(m.at('view_fit'),0);m.tap([0,4]);assert.equal(m.at('view_fit'),3);
  m.tap([4,4]);assert.equal(m.at('view_fit'),0);assert.equal(m.at('view_top'),8);
  for(let i=0;i<12;i++)m.tap([4,4]);assert.equal(m.at('view_top'),64);
  for(let i=0;i<12;i++)m.tap([4,3]);assert.equal(m.at('view_top'),0);
  m.tap([4,2]);assert.equal(m.at('view_top'),64);m.tap([3,4]);assert.equal(m.at('view_top'),0);
  for(const mode of (present?[6,7,9,2]:[6,7,2])){m.tap([7,2]);assert.equal(m.at('view_backend'),mode);}
- if(present){
+ if(present&&!process.env.QL_TEST_CONTROLS_ONLY){
   m.put('view_backend',9);m.startRender();m.invoke('view_render9',[],10000000);
   const s=m.state();assert.equal(s.writes,98304);assert.equal(s.flipAt,98304);assert.equal(m.regs[0x40],1);assert.equal(m.regs[0x41],9);
   for(let y=0;y<192;y++)for(let x=0;x<512;x++)assert.equal(m.pages[1][y*512+x],(x+(y&15))&255);
-  assert(s.commands.every(c=>c===12||c===3));assert.equal(s.commands.length,24);
+  assert(s.commands.every(c=>c===12||c===3));assert([18,24].includes(s.commands.length));
   m.invoke('view_restore');assert.equal(m.regs[0x40],0);assert.equal(m.regs[0x41],0);assert.equal(m.regs[0x50],0);assert.equal(m.regs[0x51],0);
  }
  m.invoke('keyboard',[...m.chord,[7,0]]);assert.equal(m.state().ff,0);assert.equal(m.state().hsr,0);
@@ -53,5 +61,7 @@ for(const [profile,expected] of [['legacy',7],['unknown',2]]){
  m.put('view_backend',6);m.tap([1,0]);assert.equal(m.at('view_backend'),expected,'A returns to auto');
 }
 const artifacts=['ql/view_display.inc','video/presenter_client.inc',dir+'/client.bin',dir+'/client.sym'];
-const report={passed:true,checks:['automatic selection: absent/4.6/mode9/unknown','return to auto','local chord consumption/debounce','viewport bounds','fit toggle','4-mode cycle','absent mode9 skip','98304 pixel port writes','flip after complete upload','register restoration','exit'],tested_artifacts:Object.fromEntries(artifacts.map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,n))).digest('hex')]))};
+const checks=['automatic selection: absent/4.6/mode9/unknown','return to auto','local chord consumption/debounce','viewport bounds','fit toggle','4-mode cycle','absent mode9 skip','exit'];
+if(!process.env.QL_TEST_CONTROLS_ONLY)checks.push('98304 pixel port writes','flip after complete upload','register restoration');
+const report={passed:true,checks,tested_artifacts:Object.fromEntries(artifacts.map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,n))).digest('hex')]))};
 fs.writeFileSync(path.join(root,dir,'view-controls-results.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS:',report.checks.join(', '));

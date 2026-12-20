@@ -1,0 +1,65 @@
+{
+  "frames": 100,
+  "exchanges": 9457,
+  "mode": 6,
+  "timing": {
+    "guest_seconds": 17.763803733333333,
+    "modeled_serial_seconds": 20.325208193469386,
+    "clock_equivalent_ratio": 0.8739789311993839,
+    "method": "68000 guest clocks / 7.5MHz versus modeled ARM/150MHz + Z80/3.528MHz; excludes physical bus waits and 68008 bus timing",
+    "arm_cycles": "1690134928",
+    "z80_tstates": 31955361
+  },
+  "display": {
+    "screen_bytes_written": 33864,
+    "full_copy_bytes": 1368576
+  },
+  "profile": {
+    "arm": {
+      "startup": 3575819,
+      "input": 323752,
+      "cpu": 1223847793,
+      "display": 462387564
+    },
+    "z80": {
+      "startup": 2054573,
+      "input": 598730,
+      "cpu": 1401444,
+      "display": 27900614
+    },
+    "commands": {
+      "0:-": 1076,
+      "12:-": 2682140,
+      "13:1": 1773,
+      "3:-": 154433285,
+      "13:2": 2028084,
+      "13:3": 76137,
+      "13:9": 265342,
+      "13:4": 1221978673,
+      "28:-": 7504,
+      "13:19": 297509981,
+      "26:-": 1219455,
+      "27:-": 96534,
+      "13:20": 8621134,
+      "13:21": 1213810
+    },
+    "push_tstates": 831619,
+    "push_pages": 173,
+    "push_code_bytes": 112331,
+    "presentations": 99
+  },
+  "views": true,
+  "module_push": true,
+  "auto_profile": "modern",
+  "mode9_pixel_writes": 1475584,
+  "mode9_page_flips": 17,
+  "tested_artifacts": {
+    "build/ajtaji/storage/QL2068.DCK": "85efb9d75ff5233603af4e38bb084c6aba697a8ba051a6c8ad95ccc0da361316",
+    "build/ajtaji/storage/QL2068.APC": "33c57500076fbfd1bf660c32f17db9be8da849cc23950c71a2090f88cea1c87a",
+    "../../megabank/build/picocart-clock-profiles/300/romemu.elf": "3b801b323f11fcf9aee10a4d10ce874ca13d947abc57fcdaf910d4b06cc54c0e",
+    "build/ajtaji/storage/client.bin": "f262f8ab45f772e3502e55d253b53228872da7998259e0618ed6ef5dfb798388"
+  },
+  "mode9_printed_four_verified": true,
+  "printed_four_verified": true,
+  "test": "Real Z80 client + relocated ARM module + firmware: F2 then PRINT 2+2"
+}

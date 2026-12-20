@@ -67,5 +67,5 @@ joystick_next:
     ret
 joystick_ctl1: db 4,128,2,16,0,0,0,64
 joystick_ctl2: db 1,8,2,16,0,0,0,32
-joystick_swap: db 0
+joystick_swap: db 1
 joystick_mixer: db 0

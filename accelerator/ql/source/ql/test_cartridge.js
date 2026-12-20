@@ -14,9 +14,10 @@ let outputDir=resident?(storage?'build/ajtaji/storage-'+autoProfile+(process.env
 const firmwarePrefix=process.env.QL_TEST_FIRMWARE|| (modulePush?'build/io-push-runtime/romemu':general?'build/ajtaji/general-runtime/romemu':push?'build/ajtaji/push-runtime/romemu':resident?'build/ajtaji/runtime/romemu':'build/runtime/romemu');
 const timed68008=process.env.QL_TEST_BUS8==='1'||/bus8|fast-io|cpu-fast/.test(firmwarePrefix);
 if(process.env.QL_PROFILE==='1')outputDir+='-profile';
+if(process.env.QL_TEST_OUTPUT)outputDir=process.env.QL_TEST_OUTPUT;
 fs.mkdirSync(path.join(root,outputDir),{recursive:true});
-const cartridgeDir=storage?'build/ajtaji/storage':modulePush?'build/ajtaji/module-push':unified?'build/ajtaji/unified':outputDir;
-const clientPrefix=storage?'build/ajtaji/storage/client':modulePush?'build/ajtaji/module-push/client':unified?'build/ajtaji/unified/client':resident?outputDir+'/client':'build/ql-client';
+const cartridgeDir=process.env.QL_TEST_CARTRIDGE_DIR||(storage?'build/ajtaji/storage':modulePush?'build/ajtaji/module-push':unified?'build/ajtaji/unified':outputDir);
+const clientPrefix=process.env.QL_TEST_CLIENT_PREFIX||(storage?'build/ajtaji/storage/client':modulePush?'build/ajtaji/module-push/client':unified?'build/ajtaji/unified/client':resident?outputDir+'/client':'build/ql-client');
 const artifacts=[`${cartridgeDir}/${stem}.DCK`,`${cartridgeDir}/${stem}.APC`,firmwarePrefix+'.elf',clientPrefix+'.bin'];
 function hashes(){return Object.fromEntries(artifacts.map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,n))).digest('hex')]))}
 const tested_artifacts=hashes();
@@ -91,7 +92,7 @@ async function main(){
      if(unified){for(const k of Object.keys(keys))delete keys[k];Object.assign(keys,{72:[7,2],76:[7,2],80:[7,2],84:[7,2],86:[7,2],88:[7,2],90:[0,4],92:[4,2],94:[4,3],96:[3,4],98:[0,4]});}
      held=keys[frames]?[[0,0],[7,1],keys[frames]]:[];
     }
-    if(unified&&frames===1)assert.equal(ram[symbols.view_backend],autoProfile==='none'?2:7,'auto startup');
+    if(unified&&frames===1)assert.equal(ram[symbols.view_backend],autoProfile==='none'?2:autoProfile==='modern'?9:7,'auto startup');
     if(unified&&autoProfile==='modern'&&frames===2)held=[[0,0],[7,1],[7,2]];
     if(unified&&autoProfile==='modern'&&frames===3)held=[];
     if(unified&&autoProfile==='modern'&&frames===4)held=[[0,0],[7,1],[7,2]];
@@ -101,7 +102,7 @@ async function main(){
    }
    lastPc=cpu.pc;
   }
-  assert.equal(ff,videoMode);assert.equal(frames,100);
+  assert.equal(ff,unified&&autoProfile==='modern'?6:videoMode);assert.equal(frames,100);
   if(modulePush)assert(exchanges>(process.env.QL_TEST_FAST==='1'?7000:8000),'expected module page publications');
   const profileSnapshot=JSON.parse(JSON.stringify(profile));
   const totals={arm_cycles:String(cycles),z80_tstates:clock.tstates};
@@ -114,7 +115,7 @@ async function main(){
   assert.deepEqual(hashes(),tested_artifacts);
   const display={screen_bytes_written:screenWrites,full_copy_bytes:(frames-1)*(videoMode===7?13824:12288)};
   if((dirty||push)&&!views){const base=fs.readFileSync(path.join(root,residentVideo===7?'build/ajtaji/resident7':'build/ajtaji/resident','ARM-print.bin'));assert.deepEqual(fs.readFileSync(path.join(root,outputDir,'ARM-print.bin')),base,'dirty transfers changed pixels');assert(screenWrites<display.full_copy_bytes/2);}
-  if(views&&residentVideo===7&&(!unified||autoProfile==='modern')){assert(pvWrites>=98304);assert.equal(ram[symbols.view_backend],7);assert.equal(ram[symbols.view_fit],3);assert.equal(ram[symbols.view_top],0);fs.writeFileSync(path.join(root,outputDir,'mode9-page.bin'),pvPages[pvRegs[0x50]]);}
+  if(views&&residentVideo===7&&(!unified||autoProfile==='modern')){assert(pvWrites>=98304);assert.equal(ram[symbols.view_backend],unified?9:7);assert.equal(ram[symbols.view_fit],3);assert.equal(ram[symbols.view_top],0);fs.writeFileSync(path.join(root,outputDir,'mode9-page.bin'),pvPages[pvRegs[0x50]]);}
   fs.writeFileSync(path.join(root,outputDir,'arm-results.json'),JSON.stringify({frames,exchanges,mode:ff,timing,display,profile:profileSnapshot,views,module_push:modulePush,auto_profile:unified?autoProfile:null,mode9_pixel_writes:pvWrites,mode9_page_flips:pvFlips,tested_artifacts},null,2)+'\n');
   console.log('PASS',frames,'frames',exchanges,'mailbox exchanges');
  }finally{child.stdin.destroy();child.kill();fs.closeSync(log);}

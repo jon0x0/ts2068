@@ -299,3 +299,19 @@ separate from the code license. Do not add unrelated personal image folders.
 Never publish device flash backups, serial logs, private paths or installed SDKs.
 Performance tables distinguish original hardware measurements, user-confirmed
 operation, ARM/Z80 model results and 300 MHz projections.
+
+## QL December 19 display and sound update
+
+The standard QL downloads and the December 19 multi-demo compilation use the
+same verified DCK/APC pair: QSound, CPU batching, tile-cached Mode 9, Mode 9
+auto-selection when detected, and the right socket as default CTL1. Existing
+compatible shared firmware remains supported. The multi-demo update replaces
+only the QL pair; all other archived file contents are unchanged.
+
+The separate QL write-span candidate includes its matched 300 MHz firmware,
+complete source and rollback. It requires the appended resident service API;
+do not substitute its APC into the standard bundle. It has passed functional
+models but has not been flashed or hardware-benchmarked. Development remains
+in QLEmu2068; tools/publish_ql_update.py stages the verified update.
+Preserve previous download URLs, keep firmware profiles distinct, regenerate
+source archives/manifests after edits, and keep commercial games out of QL packages.

@@ -101,8 +101,11 @@ view_auto_command:
     call view_auto
     jr view_changed
 view_auto:
-    ; Prefer the established 512x192 attribute mode for readable startup text.
-    ; Mode 9 remains available through manual cycling.
+    ; Prefer confirmed Mode 9, then attribute mode, then native ECM.
+    ld a,(mode9_available)
+    or a
+    ld a,9
+    jr nz,view_auto_set
     ld a,(mode7_available)
     or a
     ld a,7
@@ -321,53 +324,129 @@ view_render_done:
     ld (view_dirty),a
     jp audio_play
 view_render9:
+if WRITE_SPANS
+    jp view_render_spans
+else
     ld a,(view_page)
     xor 1
     ld (view_page),a
     ld e,a
     ld a,051h
     call pv_write
-    xor a
-    ld (strip_y),a
+    ld hl,0
+    ld (strip_y),hl
 view_strip:
     ld a,(view_top)
     ld (0b182h),a
     ld a,(view_fit)
     ld (0b183h),a
-    ld a,(strip_y)
-    ld (0b184h),a
-    ld a,16
-    ld (0b185h),a
-    ld a,18
+    ld hl,(strip_y)
+    ld (0b184h),hl
+    ld a,(view_page)
+    ld (0b186h),a
+    ld a,(view_dirty)
+    ld (0b187h),a
+    ld a,30
     ld (0b181h),a
     ld a,12
     call command
     ld a,3
     call command
-    xor a
-    out (0e1h),a
-    ld a,(strip_y)
+    ld a,(08004h)
+    ld (strip_rows),a
+    or a
+    jp z,view_strip_done
+    ld hl,08040h
+view_delta_row:
+    ld a,(hl)
+    inc hl
+    ld d,a
+    ld a,(hl)
+    inc hl
+    ld (strip_width),a
+    cp 12
+    jr nz,view_tile_address
+    ; A coalesced full row needs no column arithmetic.
+    ld a,d
     add a,a
     out (0e2h),a
-    ld a,(strip_y)
-    rlca
-    and 1
+    ld a,0
+    adc a,0
     out (0e3h),a
-    ld hl,08000h
-    ld c,0e0h
-    ld d,32
-view_otir:
-    ld b,0
-    otir
-    dec d
-    jr nz,view_otir
     xor a
-    out (0feh),a
-    ld a,(strip_y)
-    add a,16
-    ld (strip_y),a
-    cp 192
-    jr nz,view_strip
+    out (0e1h),a
+    ld bc,000e0h
+    ld d,16
+    jr view_outi
+view_tile_address:
+    ld e,a
+    rrca
+    and 128
+    out (0e1h),a
+    ld a,e
+    srl a
+    and 1
+    ld e,a
+    ld a,d
+    add a,a
+    ld d,0
+    rl d
+    or e
+    out (0e2h),a
+    ld a,d
+    out (0e3h),a
+    ld bc,000e0h
+    ld a,(strip_width)
+    and 12
+    add a,4
+    ld d,a
+view_outi:
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    outi
+    dec d
+    jr nz,view_outi
+    ld a,(strip_rows)
+    dec a
+    ld (strip_rows),a
+    jp nz,view_delta_row
+view_strip_done:
+    ld a,(08007h)
+    or a
+    jr nz,view_delta_done
+    ld hl,(08005h)
+    ld (strip_y),hl
+    jp view_strip
+view_delta_done:
     ld a,(view_page)
     ld e,a
     ld a,050h
@@ -386,13 +465,19 @@ view_page_wait:
     or c
     jr nz,view_page_wait
     jp view_render_done
+endif
+if WRITE_SPANS
+include "ql/spans_client.inc"
+endif
 view_backend: db VIDEO_MODE
 view_fit: db 3
 view_top: db 0
 view_latch: db 0
 view_dirty: db 1
 view_page: db 0
-strip_y: db 0
+strip_y: dw 0
+strip_rows: db 0
+strip_width: db 0
 mode7_available: db 0
 mode9_available: db 0
 ; Caps+Symbol+T toggles one presentation per three CPU/input rounds.

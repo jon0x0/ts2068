@@ -1,8 +1,10 @@
-; QL IPC BEEP -> AY channel A. Updated with each presented guest frame.
+; QSound -> all AY channels; IPC BEEP -> channel A, per presented frame.
 ; Pitch table uses the IPC's 11MHz/15 clock and TS2068 AY 1.76475MHz.
 ; Duration/status are maintained in guest cycles by hardware.inc.
 ; Extended gradient/random/fuzzy effects are not synthesized yet.
 audio_save:
+    xor a
+    ld (audio_envelope_valid),a
     ld hl,audio_saved
     ld b,14
     xor a
@@ -43,6 +45,8 @@ audio_write:
     pop af
     ret
 audio_mute:
+    xor a
+    ld (audio_envelope_valid),a
     ld e,0
     ld a,8
     call audio_write
@@ -51,6 +55,13 @@ audio_mute:
     inc a
     jp audio_write
 audio_play:
+    ld a,(0b160h)
+    cp 'Q'
+    jr nz,audio_ipc
+    ld a,(0b161h)
+    cp 'Y'
+    jp z,audio_qsound
+audio_ipc:
     ld a,(0b160h)
     cp 'A'
     jp nz,audio_mute
@@ -71,6 +82,12 @@ audio_same:
     and 1
 audio_check:
     jp z,audio_mute
+    ld a,(joystick_mixer)
+    and 128
+    or 62
+    ld e,a
+    ld a,7
+    call audio_write
     ld a,(0b164h)
     ld e,a
     ld a,(0b16ah)
@@ -105,6 +122,59 @@ audio_period:
     ld e,12
     jp audio_write
 audio_generation: db 0
+; QSound metadata contains converted registers 0..13 at B164..B171.
+; Keep TS2068 port A as an input and port B's original direction.
+audio_qsound:
+    ld hl,0b164h
+    xor a
+    ld b,13
+audio_qsound_loop:
+    ld e,(hl)
+    cp 7
+    jr nz,audio_qsound_write
+    push af
+    ld a,e
+    and 63
+    ld e,a
+    ld a,(joystick_mixer)
+    and 128
+    or e
+    ld e,a
+    pop af
+audio_qsound_write:
+    call audio_write
+    inc hl
+    inc a
+    djnz audio_qsound_loop
+    ; Register 13 is a strobe: equal values must retrigger on guest writes,
+    ; but an unchanged frame must never restart the hardware envelope.
+    ld a,(audio_envelope_valid)
+    or a
+    jr z,audio_qsound_envelope
+    ld hl,0b172h
+    ld de,audio_envelope
+    ld b,4
+audio_qsound_compare:
+    ld a,(de)
+    cp (hl)
+    jr nz,audio_qsound_envelope
+    inc hl
+    inc de
+    djnz audio_qsound_compare
+    ret
+audio_qsound_envelope:
+    ld hl,0b172h
+    ld de,audio_envelope
+    ld bc,4
+    ldir
+    ld a,1
+    ld (audio_envelope_valid),a
+    ld a,(0b171h)
+    ld e,a
+    ld a,13
+    jp audio_write
+audio_envelope_valid: db 0
+audio_envelope: defs 4
 audio_saved: defs 14
 audio_periods:
 include "ql/audio_periods.inc"

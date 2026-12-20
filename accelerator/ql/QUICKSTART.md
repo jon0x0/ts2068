@@ -2,12 +2,18 @@
 
 [Full QL guide](./) · [C64 guide](../c64/) · [2068 projects](../../)
 
-Use a TS2068 and an **RP2350 PicoCart**. PicoVideo is optional; its mode 7
-provides the preferred colour display. These downloads are experimental.
+Use a TS2068 and an **RP2350 PicoCart**. PicoVideo is optional. Mode 9 is selected when detected, with Mode 7 or native
+ECM as fallback. These downloads are experimental.
+
+The standard download contains the December 19 QSound, cached-display and
+joystick-default updates. Its DCK/APC pair works with existing compatible
+firmware. The optional [write-tracking candidate](downloads/QL_WriteSpans_300MHz_Candidate.zip)
+requires its own new 300 MHz firmware and matched cartridge, and is separate
+from this quickstart and the main multi-demo compilation.
 
 ## 1. Download the files
 
-**[Download the complete QL starter package](downloads/QL2068-experimental-2026-12-16.zip).**
+**[Download the complete QL starter package](downloads/QL2068-experimental-2026-12-19.zip).**
 It includes ready-to-use **QL2068.DCK and QL2068.APC**, PicoCart firmware,
 two microdrive images, and notices. No build tools or separate ROM download are needed.
 
@@ -21,7 +27,7 @@ matching v2.10 installation. This is PicoCart firmware; no PicoVideo update is i
 
 | Emulator | Supporting files |
 | --- | --- |
-| QL | [QL starter ZIP](downloads/QL2068-experimental-2026-12-16.zip), [complete source including firmware](downloads/QL2068-source-2026-12-16.zip) |
+| QL | [QL starter ZIP](downloads/QL2068-experimental-2026-12-19.zip), [complete source including firmware](downloads/QL2068-source-2026-12-19.zip) |
 | C64 | [C64 emulator ZIP](../c64/downloads/C64Emu2068-experimental.zip), [C64 quickstart](../c64/quickstart.html), [C64 setup and ROM links](../c64/#installation-paths-on-the-picocart-drive) |
 
 [QL download checksums](SHA256SUMS.txt) · [C64 download checksums](../c64/SHA256SUMS.txt)
@@ -100,7 +106,7 @@ All are also in the starter ZIP. You can inspect the program with
 before selecting F1/F2 also lets the ROM load `boot` automatically.
 
 For a quick sound check, enter `BEEP 10000,50`; the QL's basic BEEP is mapped
-to the 2068 AY sound chip. The left joystick socket is the default.
+to the 2068 AY sound chip. The right joystick socket drives QL CTL1 by default; both shifts + J swaps sockets.
 
 ## More QL software
 

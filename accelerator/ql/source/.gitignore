@@ -2,3 +2,7 @@ build/
 __pycache__/
 tools/arm_runner/target/
 runtime/arm_runner/target/
+
+# Exact generated core used by the published firmware candidate.
+!runtime/clock300/build/
+!runtime/clock300/build/*

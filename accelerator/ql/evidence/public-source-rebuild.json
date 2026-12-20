@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "artifacts": {
+    "cartridge": {
+      "matches": true,
+      "sha256": "0b59d33ebdb146ae4c556397a8e4128ddb5adc2026e32801e5da3593b4366b25",
+      "bytes": 65545
+    },
+    "module": {
+      "matches": true,
+      "sha256": "c6adfb65d44fcfbed78076fb89cdefd3fd6807d4208f57ca27bdd9e0f579417d",
+      "bytes": 13256
+    },
+    "firmware": {
+      "matches": true,
+      "sha256": "eaa833f5155df35995b728f0b7d5ca250f80445961edc6331699d151faded8fe",
+      "bytes": 280024
+    },
+    "uf2": {
+      "matches": true,
+      "sha256": "691569be12e29833bc2f24919e8583e15f5c97d21b2bd4aa70c2ddd9a158500d",
+      "bytes": 560128
+    }
+  },
+  "method": "Clean extraction of published source archive, external pinned Pico SDK, GCC 9.2.1; all cartridge/module/firmware bytes match tested candidate."
+}

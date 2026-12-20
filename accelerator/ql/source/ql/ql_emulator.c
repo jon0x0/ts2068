@@ -13,7 +13,28 @@ static M68kCpu cpu;
 static uint32_t loaded, total_steps, last_steps, last_us;
 static uint8_t ready, display_control;
 static const ac_services *api;
-static uint8_t attributes7[1536],histogram7[64][8],pixels7[512],pair7[64];
+static uint8_t attributes7[1536];
+#ifdef QL_MODULE_PUSH
+/* Raster scratch is dead before the compiled display stream is created.
+ * Share its storage with that stream rather than reserving both at once. */
+static union {
+ struct {uint8_t histogram[64][8],pixels[512],pair[64];} raster;
+ uint8_t code[
+#ifdef QL_STORAGE
+ 1152
+#else
+ 4096
+#endif
+ ];
+} display_work;
+#define histogram7 display_work.raster.histogram
+#define pixels7 display_work.raster.pixels
+#define pair7 display_work.raster.pair
+#define mp_code display_work.code
+#else
+static uint8_t histogram7[64][8],pixels7[512],pair7[64];
+#endif
+static uint8_t rgb9_valid,rgb9_control[2],rgb9_top[2],rgb9_policy[2];
 #ifdef QL_PUSH_BUILD
 static uint8_t push_attribute_valid,push_generation;
 #endif
@@ -58,6 +79,7 @@ static void mdv_advance(void),mdv_control_write(unsigned),mdv_write(unsigned),md
 static unsigned mdv_status(void),mdv_track(unsigned);
 #endif
 #include "hardware.inc"
+#include "qsound.inc"
 
 static uint8_t read8(M68kCpu *c, uint32_t a) {
     (void)c; a &= 0xfffffu;
@@ -72,6 +94,7 @@ static uint8_t read8(M68kCpu *c, uint32_t a) {
 #endif
         ];
     if (a>=0x18000u && a<0x1c000u) return hw_read(a);
+    if(a>=0xc0000u&&a<0xc4000u)return qs_read(a);
     return 0xff;
 }
 static uint16_t read16(M68kCpu *c, uint32_t a) {
@@ -82,11 +105,17 @@ static uint32_t read32(M68kCpu *c, uint32_t a) {
 }
 static void write8(M68kCpu *c, uint32_t a, uint8_t v) {
     (void)c; a &= 0xfffffu;
-    if (a >= 0x20000u && a < 0x40000u) ram[(a-0x20000u)
+    if (a >= 0x20000u && a < 0x40000u) {
+        unsigned offset=(a-0x20000u)
 #ifdef QL_AJTAJI
         ^1u
 #endif
-        ]=v;
+        ;
+#ifdef QL_TRACKED_SPANS
+        if(a<0x30000u&&ram[offset]!=v)m68k_video_mark(&cpu,(a-0x20000u)>>1);
+#endif
+        ram[offset]=v;
+    }
     else if (a == 0x18063u) display_control=v;
     else if(a>=0x18000u && a<0x1c000u) {
         hw_write(a,v);
@@ -94,6 +123,7 @@ static void write8(M68kCpu *c, uint32_t a, uint8_t v) {
         if(a==0x18021u)m68k_set_irq(&cpu,interrupts?2:0);
 #endif
     }
+    else if(a>=0xc0000u&&a<0xc4000u)qs_write(a,v);
 }
 static void write16(M68kCpu *c, uint32_t a, uint16_t v) {
     write8(c,a,(uint8_t)(v>>8)); write8(c,a+1,(uint8_t)v);
@@ -133,9 +163,28 @@ static void row(uint8_t *out, unsigned y, unsigned flash) {
 #else
             unsigned a=s[group*2],b=s[group*2+1];
 #endif
-            for(unsigned bit=0;bit<8;bit++){
-                unsigned p1=(a>>(7-bit))&1u,p2=(b>>(7-bit))&1u;
-                out[group*8+bit]=(uint8_t)((p1<<2)|(p2<<1)|(p1&p2));
+            /* Four pixels per word; memcpy permits byte-aligned destinations. */
+            static const uint32_t spread[16]={0x0u,0x1000000u,0x10000u,0x1010000u,0x100u,0x1000100u,0x10100u,0x1010100u,0x1u,0x1000001u,0x10001u,0x1010001u,0x101u,0x1000101u,0x10101u,0x1010101u};
+            for(unsigned half=0;half<2;half++){
+                unsigned shift=half?0:4;
+                uint32_t p1=spread[(a>>shift)&15],p2=spread[(b>>shift)&15];
+                uint32_t packed=(p1<<2)|(p2<<1)|(p1&p2);
+                __builtin_memcpy(out+group*8+half*4,&packed,4);
+            }
+        }
+        return;
+    }
+    if(!flash){
+        if(display_control&2u){api->fill(out,0,512);return;}
+        for(unsigned group=0;group<64;group++){
+#ifdef QL_AJTAJI
+            unsigned a=s[group*2+1],b=s[group*2];
+#else
+            unsigned a=s[group*2],b=s[group*2+1];
+#endif
+            for(unsigned pixel=0;pixel<4;pixel++){
+                unsigned shift=6-pixel*2,colour=(((a>>shift)&2u)<<1)|((b>>shift)&3u);
+                out[group*8+pixel*2]=out[group*8+pixel*2+1]=(uint8_t)colour;
             }
         }
         return;
@@ -200,8 +249,19 @@ static void display_row(uint8_t *out,unsigned y,unsigned top,unsigned policy){
  unsigned sy=!policy?top+y:policy==2?(y*4u+2u)/3u:y*4u/3u;
  row(out,sy,0);
 }
-/* Palette bytes 32..47 accompany existing display transfers; no audio RPC. */
+/* Palette bytes 32..53 accompany existing display transfers; no audio RPC.
+ * AY = IPC BEEP, QY = converted QSound regs at 36..49, envelope serial 50..53.
+ * Byte 63 remains owned by the module display compiler. */
 static void audio_publish(ac_call *c){
+ if(qs_active){
+  c->palette[32]='Q';c->palette[33]='Y';
+  api->copy(c->palette+36,qs_regs,14);
+  for(unsigned r=0;r<6;r+=2){unsigned p=qs_period(qs_regs[r]|(qs_regs[r+1]<<8),4095);c->palette[36+r]=(uint8_t)p;c->palette[37+r]=(uint8_t)(p>>8);}
+  c->palette[42]=(uint8_t)qs_period(qs_regs[6],31);
+  unsigned p=qs_period(qs_regs[11]|(qs_regs[12]<<8),65535);
+  c->palette[47]=(uint8_t)p;c->palette[48]=(uint8_t)(p>>8);
+  put32(c->palette+50,qs_envelope);return;
+ }
  c->palette[32]='A';c->palette[33]='Y';c->palette[34]=sound_generation;c->palette[35]=sound_active()|(sound_on<<1);
  api->copy(c->palette+36,sound_data,8);
  put32(c->palette+44,(uint32_t)(guest_cycles-sound_started)/540u);
@@ -213,6 +273,11 @@ static void audio_publish(ac_call *c){
 #endif
 #ifdef QL_STORAGE
 #include "media.inc"
+#endif
+#ifdef QL_TRACKED_SPANS
+#include "spans_display.inc"
+#else
+#include "rgb9_delta.inc"
 #endif
 __attribute__((section(".text.entry")))
 void entry(const ac_services *services, ac_call *c) {
@@ -253,7 +318,10 @@ void entry(const ac_services *services, ac_call *c) {
 #endif
         cpu.read8_cb=read8;cpu.read16_cb=read16;cpu.read32_cb=read32;
         cpu.write8_cb=write8;cpu.write16_cb=write16;cpu.write32_cb=write32;
-        loaded=total_steps=last_steps=last_us=0;ready=display_control=0;
+        loaded=total_steps=last_steps=last_us=0;ready=display_control=0;qs_reset();rgb9_valid=0;
+#ifdef QL_TRACKED_SPANS
+        span_busy=0;
+#endif
         api->fill(c->palette,0,64);
         /* Every ECM cell uses white ink and black paper. */
         for(unsigned i=0;i<4;i++) c->palette[i*16+7]=255;
@@ -263,6 +331,12 @@ void entry(const ac_services *services, ac_call *c) {
     if (!c->input || c->input_bytes<2) {response(c,QL_BAD_PACKET,0,0);return;}
     const uint8_t *p=c->input;
     unsigned op=p[1],status=QL_OK,n=0;
+#ifdef QL_TRACKED_SPANS
+    if(span_busy&&op==QL_RUN){response(c,QL_BAD_PACKET,op,0);return;}
+    if(op!=QL_RGB9_SPANS&&op!=QL_RGB9_SPAN_ACK&&op!=QL_RGB9&&op!=QL_RUN&&op!=QL_KEYS&&op!=QL_TIMING&&op!=QL_STATUS&&op!=QL_PEEK){m68k_video_spans(&cpu,0);span_busy=0;}
+#else
+    if(op!=QL_RGB9_DELTA && op!=QL_RGB9_TILES && op!=QL_RGB9 && op!=QL_RUN && op!=QL_KEYS && op!=QL_TIMING && op!=QL_STATUS)rgb9_valid=0;
+#endif
 #ifdef QL_STORAGE
     media_scratch=c->frame+4096;
 #endif
@@ -317,7 +391,7 @@ void entry(const ac_services *services, ac_call *c) {
         display_valid=0;
 #endif
         if(loaded!=ROM_BYTES) {status=QL_NOT_READY;break;}
-        api->fill(ram,0,sizeof(ram));display_control=0;
+        api->fill(ram,0,sizeof(ram));display_control=0;qs_reset();
         hw_reset();m68k_reset(&cpu);ready=1;total_steps=0;break;
     case QL_RUN: {
         if(!ready) {status=QL_NOT_READY;break;}
@@ -335,7 +409,7 @@ void entry(const ac_services *services, ac_call *c) {
 #ifdef QL_AJTAJI_BATCH
             /* Keep fine polling during microdrive transfers. Otherwise amortize
              * service calls over more instructions, bounded by the next IRQ. */
-            unsigned budget=mdv_selected?128u:512u;
+            unsigned budget=mdv_selected?128u:4096u;
             if(149760u-frame_cycles<budget)budget=149760u-frame_cycles;
             if(mdv_selected && !gap_active && 36000u-gap_cycles<budget)budget=36000u-gap_cycles;
             unsigned done=m68k_run_chunk(&cpu,limit-last_steps,budget);
@@ -401,6 +475,21 @@ void entry(const ac_services *services, ac_call *c) {
 #ifdef QL_PUSH_BUILD
     case QL_PUSH_ATTRIBUTES:
         api->copy(c->frame,attributes7,sizeof(attributes7));mp_output(c);return;
+#endif
+#ifdef QL_TRACKED_SPANS
+    case QL_RGB9_SPANS:
+        if(!ready||c->input_bytes<8||p[2]>64||p[3]>3||le16(p+4)>12288||p[6]>1||span_output(c,p)){status=QL_BAD_PACKET;break;}
+        return;
+    case QL_RGB9_SPAN_ACK:
+        if(c->input_bytes<3||m68k_video_ack(&cpu,p[2])){status=QL_BAD_PACKET;break;}
+        span_busy=0;break;
+#else
+    case QL_RGB9_DELTA:
+        if(!ready || c->input_bytes<7 || p[2]>64 || p[3]>3 || p[4]>192 || p[5]>1){status=QL_BAD_PACKET;break;}
+        rgb9_delta(c,p,0);return;
+    case QL_RGB9_TILES:
+        if(!ready || c->input_bytes<8 || p[2]>64 || p[3]>3 || le16(p+4)>768 || p[6]>1){status=QL_BAD_PACKET;break;}
+        rgb9_delta(c,p,1);return;
 #endif
     case QL_RGB9: {
         audio_publish(c);

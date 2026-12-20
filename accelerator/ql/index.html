@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Sinclair QL on TS2068 and PicoCart: installation, keyboard, microdrives, AY sound, video and performance."><title>QL emulator · TS2068 + PicoCart</title><style>body{margin:0;background:#10151c;color:#e7edf5;font:17px/1.65 system-ui,sans-serif}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QL emulator · TS2068 + PicoCart</title><style>body{margin:0;background:#10151c;color:#e7edf5;font:17px/1.65 system-ui,sans-serif}
 main{max-width:1040px;margin:auto;padding:28px 24px 70px}a{color:#8ed8ff}h1,h2,h3{line-height:1.2;scroll-margin-top:24px}
 h1{font-size:clamp(2rem,5vw,3.2rem)}h2{margin-top:2.3em;padding-top:.6em;border-top:1px solid #35414e}
 table{display:block;overflow:auto;border-collapse:collapse;width:100%;margin:1.3em 0}th,td{border:1px solid #45515f;padding:10px 14px;text-align:left}
@@ -10,20 +10,37 @@ executing the emulated CPU and the Timex providing keyboard, joysticks, AY sound
 and display output. QDOS/SuperBASIC boots from the JS ROM embedded in the supplied cartridge. Two virtual
 microdrives provide directory access, loading, saving and formatting.</p>
 <p>This is an experimental hardware project. The current package includes SmartFit,
-selectable video backends, a microdrive browser, left-socket joystick support,
-basic AY sound and an optional frameskip mode. It is not a browser-playable QL
+selectable video backends, a microdrive browser, paired joystick support,
+QSound three-channel AY sound and an optional frameskip mode. It is not a browser-playable QL
 and is not a claim of universal QL software compatibility.</p>
 <p><a href="https://github.com/jon0x0/ts2068/tree/main/accelerator/ql">Project and source</a>
 · <a href="../picocart/">PicoCart accelerator</a>
 · <a href="../../">2068 projects</a></p>
+<h2 id="december-19-update">December 19 update</h2>
+<p>The standard cartridge adds QSound AY output, larger CPU batches, faster pixel
+conversion and cached/coalesced Mode 9 tile updates. It now starts in Mode 9
+when detected, otherwise Mode 7 or native ECM. The <strong>right joystick socket is
+CTL1 by default</strong>; both shifts + J still swaps the sockets. Replace the matched
+DCK/APC pair together; these changes do not require replacing existing compatible
+PicoCart firmware. The current development hardware runs its PicoCart at 300 MHz.</p>
+<p>An additional <strong>write-tracked eight-pixel span candidate</strong> is available separately.
+It requires its matched <strong>new 300 MHz firmware</strong>; its APC will not run on older
+firmware. Do not mix it with the standard cartridge. It passed native, Z80 and
+full ARM/Z80 boot tests, but has not been flashed or measured for hardware FPS.
+<a href="downloads/QL_WriteSpans_300MHz_Candidate.zip">Candidate package</a> ·
+<a href="source/docs/QL_WRITE_SPANS.md">Design, measurements and build notes</a>.</p>
+<p>The synthetic narrow-sprite test reduces transfers from 2,560 to 128 pixel bytes
+with tracking; unchanged frames send no pixels. Full-screen uploads require
+about 11–12% more ARM work, so this is a sparse-update tradeoff. These modeled
+costs are not Bruce Lee hardware frame-rate measurements.</p>
 <h2 id="downloads">Downloads</h2>
 <ul>
 <li><strong><a href="quickstart.html">Start here: installation quickstart</a></strong> — the latest PicoCart
   firmware for both QL and C64, file placement, support files and a simple QL demo.</li>
-<li><a href="downloads/QL2068-experimental-2026-12-16.zip">QL2068 experimental package</a>:
+<li><a href="downloads/QL2068-experimental-2026-12-19.zip">QL2068 experimental package</a>:
   ready-to-use DCK/APC pair, v2.10 PicoCart firmware,
   original BASIC test media, instructions and component notices.</li>
-<li><a href="downloads/QL2068-source-2026-12-16.zip">Complete source snapshot</a>, also
+<li><a href="downloads/QL2068-source-2026-12-19.zip">Complete source snapshot</a>, also
   <a href="https://github.com/jon0x0/ts2068/tree/main/accelerator/ql/source">browseable on GitHub</a>.</li>
 <li>
 <p><a href="SHA256SUMS.txt">Download checksums</a> and <a href="source/BUILD.md">build instructions</a>.</p>
@@ -165,7 +182,7 @@ handled locally and do not type into the QL. Release before repeating a toggle.<
 </tr>
 <tr>
 <td>A</td>
-<td>Return to Auto: detected PicoVideo uses mode 7; otherwise ECM</td>
+<td>Return to Auto: detected Mode 9, then Mode 7, otherwise ECM</td>
 </tr>
 <tr>
 <td>V</td>
@@ -193,7 +210,7 @@ handled locally and do not type into the QL. Release before repeating a toggle.<
 </tr>
 </tbody>
 </table>
-<p>Startup defaults are SmartFit, normal refresh and left joystick as CTL1. Changes
+<p>Startup defaults are SmartFit, normal refresh and right joystick as CTL1. Changes
 last for the current session; there is no saved preference or automatic cursor
 following. Display changes preserve guest RAM and CPU state. The T toggle has no
 persistent on-screen indicator in this release.</p>
@@ -285,8 +302,13 @@ follow each program's instructions and memory requirements.</p>
 This master rejects MDV1. The native test reached the board and YOUR MOVE and
 verified a cursor move; the commercial game is not included.</p>
 <h2 id="joystick-and-ay-sound">Joystick and AY sound</h2>
-<p>The <strong>left TS2068 socket is QL CTL1</strong> by default: directions share the cursor keys
-and fire shares Space. The right socket is CTL2: up/down/left/right/fire map to
+<p>The standard cartridge also supports the original QSound register interface
+used by Bruce Lee: three AY channels, noise and envelopes are forwarded to the
+TS2068 AY chip, with periods scaled from 750 kHz to 1.76475 MHz. Joystick inputs
+remain available. Sound is still updated at presentation boundaries; simultaneous
+QSound/IPC mixing is not implemented. <a href="source/docs/QL_QSOUND.md">Sound implementation and validation</a>.</p>
+<p>The <strong>right TS2068 socket is QL CTL1</strong> by default: directions share the cursor keys
+and fire shares Space. The left socket is CTL2: up/down/left/right/fire map to
 F4/F2/F1/F3/F5. Both can be used alongside the keyboard; both shifts + J swaps them.</p>
 <p>Basic QL sound plays through <strong>AY channel A</strong>, enabled by default. Try:</p>
 <pre><code class="language-basic">BEEP 10000,50
@@ -334,7 +356,7 @@ by the decoder. The current host paths all show <strong>192 rows</strong>.</p>
 </tr>
 </tbody>
 </table>
-<p>Auto prefers mode 7 when PicoVideo is detected. M skips unavailable mode 9; its
+<p>Auto prefers Mode 9 when detected, then Mode 7, then native ECM. M skips unavailable mode 9; its
 page-register probe is not proof that every board revision works. The mode 9
 client is modeled/tested against the documented interface, not physically verified
 scanout in this project. See the <a href="https://github.com/timex-sinclair-projects/PicoVideo/blob/main/docs/mode9.md">PicoVideo interface</a>
@@ -353,12 +375,11 @@ to separate colour fitting from geometry, or compatible mode 9 for per-pixel col
 <p>The ARM module decodes QL screen RAM and prepares updates. Mode 7 bitmap updates
 use generated Z80 PUSH instructions and changed-byte history; attributes are
 transferred separately. The guest pauses while a consistent snapshot is emitted.
-Mode 7 has no atomic page flip, so partial updates can be visible. Mode 9 uploads
-twelve 16-row strips and then flips a page; its initial client sends complete pages,
-not dirty rectangles. Pixel-port writes can also affect Timex speaker/MIC/border
+Mode 7 has no atomic page flip, so partial updates can be visible. Mode 9 sends cached/coalesced changed tiles to the hidden page before flipping;
+the optional tracked build narrows those updates to word-aligned spans. Pixel-port writes can also affect Timex speaker/MIC/border
 signals; restoring FE does not establish buzz-free hardware operation.</p>
-<h2 id="performance-original-ql-and-earlier-emulator-versions">Performance: original QL and earlier emulator versions</h2>
-<p>The comparison baseline is <strong>guest clocks / 7.5 MHz</strong>, including the implemented
+<h2 id="historical-december-16-performance-original-ql-and-earlier-emulator-versions">Historical December 16 performance: original QL and earlier emulator versions</h2>
+<p>The historical comparison baseline is <strong>guest clocks / 7.5 MHz</strong>, including the implemented
 68008 bus and QL RAM waits. A nominal original QL is <strong>1×</strong> on this clock-equivalent
 scale. We have not timed the same program on an original physical QL: these are
 execution-model estimates, not measured hardware speed ratios or screen FPS.</p>
@@ -400,7 +421,7 @@ cartridge-bus waits, real flash/cache effects and scheduling overlap; the runner
 uses a deterministic clock rather than reproducing the real cooperative timer.
 The workload includes startup and BASIC idle time. It cannot establish a game's
 speed, sustained hardware real time, or a steady display frame rate.</p>
-<p>The latest CPU change amortizes service-call/state synchronization overhead over
+<p>The December 16 CPU change amortized service-call/state synchronization overhead over
 512 guest clocks when no microdrive is selected. Active microdrives retain
 128-clock batches; the next frame interrupt still bounds execution. CPU-only
 reset-to-verified-prompt work fell <strong>1.874 → 1.476 modeled seconds (21.3% less)</strong>,
@@ -410,8 +431,14 @@ instruction count, but it lacked the later 68008/QL wait model and accumulated
 different guest clocks. v2.9 took 2.939 seconds after timing corrections; v2.10
 reduced that to 1.874 before the latest batching change. The old figure is not an
 accuracy-equivalent original-QL benchmark. A separate <code>-O2</code> CPU firmware experiment
-saved only about 1%; it is not the supplied firmware. No overclock is applied.</p>
-<h3 id="display-overhead">Display overhead</h3>
+saved only about 1%; it is not the supplied firmware. Those historical measurements used stock clocks; current development hardware uses a 300 MHz PicoCart.</p>
+<h3 id="current-display-updates">Current display updates</h3>
+<p>The standard Mode 9 path caches both display pages and coalesces adjacent
+128-pixel tiles. The narrow-animation model sends 2,560 rather than 8,704 pixel
+bytes with the former row cache. <a href="source/docs/QL_TILE_DISPLAY.md">Tile results</a>.
+The optional firmware candidate adds word-write tracking and eight-pixel spans.
+<a href="evidence/write-spans-benchmark.json">Span results</a>. Neither result measures real game FPS.</p>
+<h3 id="historical-december-16-display-overhead">Historical December 16 display overhead</h3>
 <p>Frameskip reduces the current full-test modeled cost by <strong>4.370 seconds, or 17.3%</strong>
 (25.256 → 20.886 s), while executing essentially the same guest work. This is the
 measured benefit of fewer presentations on this workload, not all display overhead:
@@ -443,7 +470,7 @@ screen memory could also preserve flash and improve update timing. Storage and
 input/audio transport would still need design and testing; moving the emulator
 alone does not guarantee these gains or cycle-exact behavior.</p>
 <p>Nearer-term work includes independent audio cadence, more IPC sound effects,
-broader keyboard coverage, mode 9 dirty-page updates, hardware profiling and wider
+broader keyboard coverage, hardware profiling and wider
 software compatibility testing. The current module is effectively at its 208 KiB
 arena limit, so larger features need memory reuse or platform changes.</p>
 <h2 id="status-and-project-links">Status and project links</h2>
@@ -464,5 +491,5 @@ QDOS driver, networking or full IPC implementation.</p>
 <li><a href="https://www.sinclairql.net/djw/docs/ebooks/olqlug/QL%20Manual%20-%20Concepts.htm">Original QL manual</a>
   for QL commands and concepts; the Timex mappings above are specific to this port.</li>
 </ul>
-<p>Published development snapshot: 16 December 2026. The source retains historical
+<p>Published development snapshot: 19 December 2026. Historical performance figures are labeled above. The source retains historical
 experiment notes; this guide describes the supplied package.</p></main></body></html>

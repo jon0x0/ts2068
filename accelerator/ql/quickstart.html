@@ -1,15 +1,20 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QL PicoCart quickstart · TS2068</title><style>body{margin:0;background:#10151c;color:#e7edf5;font:17px/1.65 system-ui,sans-serif}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QL emulator · TS2068 + PicoCart</title><style>body{margin:0;background:#10151c;color:#e7edf5;font:17px/1.65 system-ui,sans-serif}
 main{max-width:1040px;margin:auto;padding:28px 24px 70px}a{color:#8ed8ff}h1,h2,h3{line-height:1.2;scroll-margin-top:24px}
 h1{font-size:clamp(2rem,5vw,3.2rem)}h2{margin-top:2.3em;padding-top:.6em;border-top:1px solid #35414e}
 table{display:block;overflow:auto;border-collapse:collapse;width:100%;margin:1.3em 0}th,td{border:1px solid #45515f;padding:10px 14px;text-align:left}
 th{background:#263644}tr:nth-child(even){background:#19222c}pre{overflow:auto;background:#080c12;padding:18px;border-radius:8px}
 code{font-size:.92em}img{max-width:100%;height:auto;image-rendering:pixelated}nav{margin-bottom:25px}strong{color:#fff}
-@media(max-width:600px){main{padding:18px 14px}th,td{padding:8px;font-size:15px}}</style></head><body><main><h1 id="ql-on-picocart-quickstart">QL on PicoCart: quickstart</h1>
+@media(max-width:600px){main{padding:18px 14px}th,td{padding:8px;font-size:15px}}</style></head><body><main><nav><a href="../../">2068 projects</a> / <a href="../picocart/">PicoCart accelerator</a> / QL</nav><h1 id="ql-on-picocart-quickstart">QL on PicoCart: quickstart</h1>
 <p><a href="./">Full QL guide</a> · <a href="../c64/">C64 guide</a> · <a href="../../">2068 projects</a></p>
-<p>Use a TS2068 and an <strong>RP2350 PicoCart</strong>. PicoVideo is optional; its mode 7
-provides the preferred colour display. These downloads are experimental.</p>
+<p>Use a TS2068 and an <strong>RP2350 PicoCart</strong>. PicoVideo is optional. Mode 9 is selected when detected, with Mode 7 or native
+ECM as fallback. These downloads are experimental.</p>
+<p>The standard download contains the December 19 QSound, cached-display and
+joystick-default updates. Its DCK/APC pair works with existing compatible
+firmware. The optional <a href="downloads/QL_WriteSpans_300MHz_Candidate.zip">write-tracking candidate</a>
+requires its own new 300 MHz firmware and matched cartridge, and is separate
+from this quickstart and the main multi-demo compilation.</p>
 <h2 id="1-download-the-files">1. Download the files</h2>
-<p><strong><a href="downloads/QL2068-experimental-2026-12-16.zip">Download the complete QL starter package</a>.</strong>
+<p><strong><a href="downloads/QL2068-experimental-2026-12-19.zip">Download the complete QL starter package</a>.</strong>
 It includes ready-to-use <strong>QL2068.DCK and QL2068.APC</strong>, PicoCart firmware,
 two microdrive images, and notices. No build tools or separate ROM download are needed.</p>
 <p>Individual downloads: <strong><a href="downloads/QL2068.DCK">QL2068.DCK</a></strong> and
@@ -28,7 +33,7 @@ matching v2.10 installation. This is PicoCart firmware; no PicoVideo update is i
 <tbody>
 <tr>
 <td>QL</td>
-<td><a href="downloads/QL2068-experimental-2026-12-16.zip">QL starter ZIP</a>, <a href="downloads/QL2068-source-2026-12-16.zip">complete source including firmware</a></td>
+<td><a href="downloads/QL2068-experimental-2026-12-19.zip">QL starter ZIP</a>, <a href="downloads/QL2068-source-2026-12-19.zip">complete source including firmware</a></td>
 </tr>
 <tr>
 <td>C64</td>
@@ -96,7 +101,7 @@ All are also in the starter ZIP. You can inspect the program with
 <code>LOAD "mdv1_boot"</code>, then <code>LIST</code>, then <code>RUN</code>. Mounting DEMO.MDV in MDV1
 before selecting F1/F2 also lets the ROM load <code>boot</code> automatically.</p>
 <p>For a quick sound check, enter <code>BEEP 10000,50</code>; the QL's basic BEEP is mapped
-to the 2068 AY sound chip. The left joystick socket is the default.</p>
+to the 2068 AY sound chip. The right joystick socket drives QL CTL1 by default; both shifts + J swaps sockets.</p>
 <h2 id="more-ql-software">More QL software</h2>
 <p>Browse the <strong><a href="https://www.sinclairql.net/djw/downloads.html">Sinclair QL software library</a></strong>
 for games, applications, utilities and documentation from the Sinclair QL Pages

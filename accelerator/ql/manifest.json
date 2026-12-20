@@ -23,17 +23,29 @@
     "bytes": 238122,
     "sha256": "cae873993ddeec4a352d1b317d29a797ea9ceb2c17e2d4c40deeb620656cfe68"
   },
+  "downloads/QL2068-experimental-2026-12-19.zip": {
+    "bytes": 239585,
+    "sha256": "25766d78120420f138ceba16fad717e60e763cc47984dc1258abc91ff3426192"
+  },
   "downloads/QL2068-source-2026-12-16.zip": {
     "bytes": 2502100,
     "sha256": "366f4f76695f22c693268102b0c8f463bb13b9a5ccb299e5985550dba4e56764"
   },
+  "downloads/QL2068-source-2026-12-19.zip": {
+    "bytes": 2730659,
+    "sha256": "9c1871f3e1ca7f94ccc27408900960d3b996684878f45edabf1cb1310f3cde78"
+  },
   "downloads/QL2068.APC": {
-    "bytes": 11988,
-    "sha256": "6abd0ab153e0447c9f70c25dc97affc0f9438281da931960ac3fac4e95defa1b"
+    "bytes": 13840,
+    "sha256": "33c57500076fbfd1bf660c32f17db9be8da849cc23950c71a2090f88cea1c87a"
   },
   "downloads/QL2068.DCK": {
     "bytes": 65545,
-    "sha256": "01be4899c08783d3b9af671749de1fe88d35b5cd32b59bf635779201b31395ac"
+    "sha256": "85efb9d75ff5233603af4e38bb084c6aba697a8ba051a6c8ad95ccc0da361316"
+  },
+  "downloads/QL_WriteSpans_300MHz_Candidate.zip": {
+    "bytes": 3140775,
+    "sha256": "099f18501c5bd01b01898d7da881f193895af5cff57bea05431b53d10bfafd8b"
   },
   "evidence/boot-batch512.json": {
     "bytes": 645,
@@ -51,6 +63,14 @@
     "bytes": 634,
     "sha256": "36b64d3dd4899d3d8ffc505ee8793dd96dc2b8ab8e071f78ad0f6cb3548fccd2"
   },
+  "evidence/current-defaults-boot.json": {
+    "bytes": 2030,
+    "sha256": "d38f9921550123b266a330cf5b59784baaac81e9bd8c7c2a74880db187d1ad7f"
+  },
+  "evidence/default-controls.json": {
+    "bytes": 687,
+    "sha256": "ca8682a7a965e6f0633a6bba1be61bf2200ffccd198ad3db809cd01ce951d0e9"
+  },
   "evidence/display-before-batching.json": {
     "bytes": 1250,
     "sha256": "363c7a83181184b9a16873e621fa0f42a0e2887e6386d0aed9eaffa5ada7d8f1"
@@ -62,6 +82,10 @@
   "evidence/display-normal.json": {
     "bytes": 1241,
     "sha256": "554ddc5b0a0ac5b10eba90cbc28e51369dfdb463d84ca3e3cc93a43c92780640"
+  },
+  "evidence/public-source-rebuild.json": {
+    "bytes": 834,
+    "sha256": "b8c78306381775b58e344a909645806edc1c066b8511d1e175eee99ae124ad24"
   },
   "evidence/publication-checks.json": {
     "bytes": 359,
@@ -83,37 +107,49 @@
     "bytes": 507,
     "sha256": "c94f862ed1c36a1d18c8c0049cdf5a2488ac4f6fcc278e55ad6f36665ebed1a9"
   },
+  "evidence/write-spans-benchmark.json": {
+    "bytes": 3265,
+    "sha256": "f49eb6cfbcf7d5681c3e2e1d000acc6ebc2a1fa723764897d1aedc3e4f02aaba"
+  },
+  "evidence/write-spans-boot.json": {
+    "bytes": 2023,
+    "sha256": "73570043f8b87808a135560fd97bbba6c72920089554606035062699136593fe"
+  },
+  "evidence/write-spans-z80.json": {
+    "bytes": 196,
+    "sha256": "6f40bd408f3ca43a52f07de4a804b85ce4311aa7bb0a140e5d8f0c55af581f33"
+  },
   "images/boot-smartfit.png": {
     "bytes": 2053,
     "sha256": "9e9cbcd340a2745ea0d643232bfb2c856123461cef1e608fa1b783f4f579f0dd"
   },
   "index.html": {
-    "bytes": 26057,
-    "sha256": "7f68fbe48e86ac72da9656c84b92f4b4c5321666456ce6f0e456accc13f071b9"
+    "bytes": 28021,
+    "sha256": "1a8522530b3e7e3373ba8822de85b9f7c040f849f11afa82f4ff347268230f61"
   },
   "quickstart.html": {
-    "bytes": 9085,
-    "sha256": "4547d486c064ed31c3126c5608cfccc291087f77f90177aa211e1b63b3c5ae71"
+    "bytes": 9496,
+    "sha256": "f8f3573dae5c9786c9311b773fe8049f8fb5df02a62eb16aa42a5353d62bc4ef"
   },
   "QUICKSTART.md": {
-    "bytes": 6259,
-    "sha256": "6970bc4dd87f0ca448b6c155664e9762442a461b3e0ce631402cc8795b38be7e"
+    "bytes": 6711,
+    "sha256": "0e0aab0a5a00fc28c64b1efff36b89eae9739519cca56654075b29f5d6ca0b44"
   },
   "README.md": {
-    "bytes": 20827,
-    "sha256": "711eab849403a592e1b41062c3a77aae0d77e28bcdf362b5e291e8cd026638d2"
+    "bytes": 23204,
+    "sha256": "2e8fa84beabd14de1798fb7c6b1406bbe7249ad8e6b81b1b850da6c4c4bcc76c"
   },
   "SHA256SUMS.txt": {
-    "bytes": 770,
-    "sha256": "6fa3d8ecba46c1295f4fa7729990e9144c2820c322470eb0381a6ef51773f188"
+    "bytes": 1089,
+    "sha256": "96b30a743f1a44109c8a4adee3f12b2beecc05cc3a05aafc0506433915fce02f"
   },
   "source/.gitignore": {
-    "bytes": 72,
-    "sha256": "17a808affb52e40e1a95b89a49357fd182e9d2f738ebd78c4aa376d53cb959e5"
+    "bytes": 189,
+    "sha256": "12d7b93508ee51a6508b74262f47a117b4c57281046656cfd9d5e607c9061efb"
   },
   "source/BUILD.md": {
-    "bytes": 3887,
-    "sha256": "d6554c5ba72823dd63ff6287bb53d99c14512246f96b311b5138733cdc58755e"
+    "bytes": 4275,
+    "sha256": "5d7c97bd67e02f62f6b81e8a43d89d94cfd87f64b542f64e42b5969047245524"
   },
   "source/DEPENDENCIES.json": {
     "bytes": 1722,
@@ -171,6 +207,10 @@
     "bytes": 3703,
     "sha256": "f9c7dac23d03df47ef7580c4c8e3904fe50c39089a84d40a506f31fa77449bfa"
   },
+  "source/docs/QL_ANIMATION_SPEED.md": {
+    "bytes": 4916,
+    "sha256": "ac619288f8a97c3d8b41da9a4589e557bf10db85dc0e20591df19e456b68f5f3"
+  },
   "source/docs/QL_AUDIO_JOYSTICK_SPEED.md": {
     "bytes": 4754,
     "sha256": "9a5695776d15e26248c8c2688762b18bc3ad7ffe451db1d4761aa5d44e188368"
@@ -179,25 +219,41 @@
     "bytes": 1723,
     "sha256": "ba66d97f53b9f68957a72c8c030c5ec07ed656981e7fb91a32ea233538408d9b"
   },
+  "source/docs/QL_CPU_NEXT.md": {
+    "bytes": 4822,
+    "sha256": "04e0a3ba2d4ffdd9ebef358f21455fee993d7e478b5956a3c546b8081f2ff491"
+  },
   "source/docs/QL_CPU_PERFORMANCE.md": {
     "bytes": 2313,
     "sha256": "3608e4aec11e6b0f55c65645e94ad7be9cb8c87ca38a90dd3674914dc7f08f9a"
   },
   "source/docs/QL_PUBLIC_BUILD.md": {
-    "bytes": 3887,
-    "sha256": "d6554c5ba72823dd63ff6287bb53d99c14512246f96b311b5138733cdc58755e"
+    "bytes": 4275,
+    "sha256": "5d7c97bd67e02f62f6b81e8a43d89d94cfd87f64b542f64e42b5969047245524"
   },
   "source/docs/QL_PUBLIC_GUIDE.md": {
-    "bytes": 20827,
-    "sha256": "711eab849403a592e1b41062c3a77aae0d77e28bcdf362b5e291e8cd026638d2"
+    "bytes": 23204,
+    "sha256": "2e8fa84beabd14de1798fb7c6b1406bbe7249ad8e6b81b1b850da6c4c4bcc76c"
+  },
+  "source/docs/QL_QSOUND.md": {
+    "bytes": 5623,
+    "sha256": "f399c3db1502dd7e42fd0d64811091482eafe0c611af93ebe67547fe6269dcf6"
   },
   "source/docs/QL_QUICKSTART.md": {
-    "bytes": 6259,
-    "sha256": "6970bc4dd87f0ca448b6c155664e9762442a461b3e0ce631402cc8795b38be7e"
+    "bytes": 6711,
+    "sha256": "0e0aab0a5a00fc28c64b1efff36b89eae9739519cca56654075b29f5d6ca0b44"
   },
   "source/docs/QL_STORAGE_START_HERE.md": {
     "bytes": 6784,
     "sha256": "bba749e75e84317873d701f225673b86229fc6766bc618899af0d8e671992757"
+  },
+  "source/docs/QL_TILE_DISPLAY.md": {
+    "bytes": 4785,
+    "sha256": "7672677436f8f8e16b027ed98e72a579b50d6bbe2fb23f4d3d92ff392d9de736"
+  },
+  "source/docs/QL_WRITE_SPANS.md": {
+    "bytes": 4148,
+    "sha256": "a733695279f6fb39a716e74651d60b2a0bbfa242b93c8d6d40a5a8f267135a82"
   },
   "source/docs/runtime-extension.md": {
     "bytes": 4467,
@@ -248,8 +304,8 @@
     "sha256": "bedac0e5e8b586e1dd8b6c76b7e27290178a389313a1bf94b6f4aee03e7c7a94"
   },
   "source/ql/audio.inc": {
-    "bytes": 2057,
-    "sha256": "e2e7a8f5c6ae71cb65bdfb17137eabdaa589768083ef8d8c3b8fdf55ae863fac"
+    "bytes": 3456,
+    "sha256": "72fffb5a5d7b55c3ddb03d86417a38bf79b2e573d92a6f2ea9706014458a2c25"
   },
   "source/ql/audio_periods.inc": {
     "bytes": 1291,
@@ -260,28 +316,32 @@
     "sha256": "2bd37c7b2fbbd10e19f876b4903dbe53e54fbfb155f20533d676ee68ab0ae1a4"
   },
   "source/ql/client.asm": {
-    "bytes": 6132,
-    "sha256": "b75d7ec17593004142555afd9001117fb949d1d217f4a3e80144fc0915c4ca8f"
+    "bytes": 6151,
+    "sha256": "d064d8c38cf42774cc26340d809ed1caeb8d6b0bbef067d025d61e3c7b4d0c82"
   },
   "source/ql/dirty_copy.inc": {
     "bytes": 2171,
     "sha256": "fdf2c5797242bb63a06ae3912ed25e8aafd3046954e97c0f904ca7a3a4f19d0c"
   },
   "source/ql/experimental/ajtaji_bridge.inc": {
-    "bytes": 3153,
-    "sha256": "f26e766a24634e736f2bb1d1245d8304e9ca41b86c904706b05b157a70fb3c73"
+    "bytes": 3682,
+    "sha256": "48154e52b7eab91fae2c68b2deddd641058b9c4c1b17fc5077a10750c27931e9"
   },
   "source/ql/experimental/ajtaji_client.c": {
-    "bytes": 776,
-    "sha256": "0677a8f1fdfa3c45bee04cc886b189f1682b08a4f4fa529cb9024423981da32a"
+    "bytes": 1270,
+    "sha256": "afa32e2809448f5129e14eaf606f529f4be1f0ae4060f3f1be077bbe04f6c236"
   },
   "source/ql/experimental/ajtaji_compat.h": {
-    "bytes": 828,
-    "sha256": "1800c3ebcaa0b854643eef4257f99d1b07fa340fdc1bdecfa35537ee3d7b42d6"
+    "bytes": 1345,
+    "sha256": "4be83b77d7cd8d63ea34e544a620eb8b6dacc45ffbecf59d2c7969b4c95ff6bf"
   },
   "source/ql/experimental/ajtaji_service.h": {
-    "bytes": 521,
-    "sha256": "7745df1c8e5d38ff994f683f51a742849fa4554b3c061351cfc67e0a2b2e2446"
+    "bytes": 657,
+    "sha256": "024c7781b67c709536e0346c3fbd914fd8e5e7f572c8201c55f08cd124ac6e2a"
+  },
+  "source/ql/experimental/ajtaji_video.inc": {
+    "bytes": 3830,
+    "sha256": "1cbd960e78222f7947c9a71c0ed19fb8bcb9f8fc4069e78e2c59d7c72de76d3f"
   },
   "source/ql/experimental/benchmark_directory.c": {
     "bytes": 1404,
@@ -303,6 +363,10 @@
     "bytes": 4967,
     "sha256": "4230f758fa3adad958fce6df426a373c5a90acdfd886d383c92a49547b45361a"
   },
+  "source/ql/experimental/test_brucelee_sound.c": {
+    "bytes": 2993,
+    "sha256": "e9669bae2a3d33984366e372daa3b5a494a602960a82315610c9f646f8b68c52"
+  },
   "source/ql/experimental/test_chess.c": {
     "bytes": 2381,
     "sha256": "1738810d9de9258dfb4e5802c24e4870c0e4a4d1000a0708732f02cb6c9d58b7"
@@ -311,9 +375,17 @@
     "bytes": 1904,
     "sha256": "6eef8da58c99a015e6731d358842d0f096b27dc1bbee8218190db4a1b491d993"
   },
+  "source/ql/experimental/test_rgb9_delta.c": {
+    "bytes": 4634,
+    "sha256": "e800b94d63324c9980810ad1cbb65c5711b2d225ac8c3788f04f09ca31ccd19f"
+  },
   "source/ql/experimental/test_sound.c": {
     "bytes": 1573,
     "sha256": "62121cc4515ce99f5e32f7807a685b04ca7950f3a9eadaa2ca1133dbdaaa2083"
+  },
+  "source/ql/experimental/test_write_spans.c": {
+    "bytes": 4381,
+    "sha256": "568b350b56623540e1f1a74dc88e83ac0e618fd86a1b73b61c6c69a5b41d185c"
   },
   "source/ql/experimental/trace_quelite.c": {
     "bytes": 1765,
@@ -337,7 +409,7 @@
   },
   "source/ql/joystick.inc": {
     "bytes": 1277,
-    "sha256": "3fcd8e22f6c7fe337b58f39b7c8419e7957a0c9a3b414e1bdb90b56bbeabd38c"
+    "sha256": "d555724877520a1468b7ce99c78dcd3080f363ecfaec70e75d4d54d4fd80f27b"
   },
   "source/ql/media.inc": {
     "bytes": 12274,
@@ -348,40 +420,56 @@
     "sha256": "6b9688ac6aeef628c0a8f477b662007ceb80a8451493010179c153d3968db264"
   },
   "source/ql/module_display.inc": {
-    "bytes": 2566,
-    "sha256": "40b78912ec3b31f73cf86212b1872933e9c2bcbe080c2b153c4c903fab0c5c0b"
+    "bytes": 2468,
+    "sha256": "4748a8a5712ac40ba7f0b1bc84c6d32beadc22f6a26ffc5347d4973846398a5a"
   },
   "source/ql/protocol.h": {
-    "bytes": 1516,
-    "sha256": "5fbb94b4479f04be70ca9b4d90149ca1f5af9c56d51f9b760c8a0241f2491792"
+    "bytes": 2131,
+    "sha256": "efa20d2e6af2e401b842b4f0df4b681c6341c946d26f18696bb9ab5080cf436b"
   },
   "source/ql/push_display.inc": {
     "bytes": 449,
     "sha256": "ce7625ccd5de465c5fdafd8bac975ec4c6b046f72866c3cd1dffce1dec415f33"
   },
   "source/ql/ql_emulator.c": {
-    "bytes": 21432,
-    "sha256": "4da9f7cc623afe8457d7b8b43abadbb64a9d555815c9b47e23d82863908db028"
+    "bytes": 25172,
+    "sha256": "d82e53d260dc08bb582f376cf78de01b8ca75521e154ef772a08e8484e0d1a69"
+  },
+  "source/ql/qsound.inc": {
+    "bytes": 2089,
+    "sha256": "7682fa6318a4066c8f595fb918e04a0e4a25053473214d5d28079dfeffa2233c"
   },
   "source/ql/README.md": {
     "bytes": 5664,
     "sha256": "0774ee5ecd718e0a4ae147a3517167c7ccf3d3814167e21150c22893a8a45ef9"
   },
+  "source/ql/rgb9_delta.inc": {
+    "bytes": 2745,
+    "sha256": "6f2cfb9fb90e8575b107dd04075e1d4fe7555cb7a2358673f842af88740a439e"
+  },
+  "source/ql/spans_client.inc": {
+    "bytes": 2594,
+    "sha256": "c80b2133bb32708081c7236110e5034c399cae45ba58b63b7e7b870a56f86c37"
+  },
+  "source/ql/spans_display.inc": {
+    "bytes": 580,
+    "sha256": "29abdf0888257bced18d7de42ce7bd38eb787cde6f9540f1321e7f162c97170c"
+  },
   "source/ql/test_audio.js": {
-    "bytes": 2746,
-    "sha256": "ea2e5911721767fab7d08af8c944560747929857b3d742d4cfef5cc077638eb9"
+    "bytes": 3938,
+    "sha256": "5471c0eb92872c8fafe543760b93002ff04ad386aee68daa9a5e6a0d1e8e781b"
   },
   "source/ql/test_boot.c": {
     "bytes": 10695,
     "sha256": "684dcd77962012db8279898270ba99f15ac1b22978770ba5ea58369850b510d7"
   },
   "source/ql/test_cartridge.js": {
-    "bytes": 11716,
-    "sha256": "53585e3fb2295428f3bbc5a229a0e2c9430f5ae69447313ef86a79ab3f627da6"
+    "bytes": 11928,
+    "sha256": "fe38cffb015be2c4c6b4c04d05d55a07ef4c1afa9cfb371e144659557595d589"
   },
   "source/ql/test_joystick.js": {
-    "bytes": 3503,
-    "sha256": "65f4155283899f007b45313338f4f17e1776564aba36f123369fed3f980cd738"
+    "bytes": 3536,
+    "sha256": "7e97afc736b449c9c2e0c1d6ef340947a75d2fd5cc60122f3091365f1eb5beb4"
   },
   "source/ql/test_keyboard.js": {
     "bytes": 2131,
@@ -395,25 +483,37 @@
     "bytes": 3904,
     "sha256": "47444899ae11735e8e36f1abe127d272cfae1e0bb87d1b9c5f2927580fc41001"
   },
+  "source/ql/test_qsound.c": {
+    "bytes": 1684,
+    "sha256": "5ff372cb02035a87299b3bac19955d3951bd8e13c958784c1258c60afeefceff"
+  },
+  "source/ql/test_rgb9_delta.js": {
+    "bytes": 3596,
+    "sha256": "31911821c8d3a8f7f7f0c8defd2c7a9c8e1173fb48ddef1b9903046cd3c6c2b7"
+  },
   "source/ql/test_storage_auto.js": {
     "bytes": 3705,
     "sha256": "fb79420fe7db60746cf1fc34ef8b6d05fea09cb303a41ffc408c88331d7804ae"
   },
   "source/ql/test_unified_views.js": {
-    "bytes": 5392,
-    "sha256": "a0d986e6cb9e5c9f51ca32d47dd214e1591a3bdaa8002c5321d978ea469c1211"
+    "bytes": 6126,
+    "sha256": "bebc4fe98adc8249fb0ecf0d564309244e42a678a213d8626b4115318b3ed8ca"
   },
   "source/ql/test_views.js": {
-    "bytes": 4748,
-    "sha256": "207e336d017d31de47ef0410c4b908cfdb2c1db4b8b35e9d4842e28bbc2338fe"
+    "bytes": 5487,
+    "sha256": "da39a615fb7c28b6c5a9af9352043c4cb2e8f4fb8ab0632c1543972ceb928bab"
+  },
+  "source/ql/test_write_spans.js": {
+    "bytes": 3731,
+    "sha256": "10cca84f027f379636e3f801b130ba1145649080e593b6130c531c438b1ae2c6"
   },
   "source/ql/view_display.inc": {
-    "bytes": 7373,
-    "sha256": "02332717533c144b88839d0d078d6e32857ca5b6a889291d7963ae3c0c890a5b"
+    "bytes": 8581,
+    "sha256": "4b27aae6fc42efd20d7977f8fc2207f57c7623369e1535b60c7096c7e74845a4"
   },
   "source/README.md": {
-    "bytes": 249,
-    "sha256": "4b23417b9113179b1a220e4736e6abcc94a457fcf7c5207ceef250857c2467fb"
+    "bytes": 184,
+    "sha256": "9f6c28e32a06c7a9887eedeadd5d5e5b56e9da5748136d5bd42fe488274fd81c"
   },
   "source/runtime/arm_runner/Cargo.lock": {
     "bytes": 5377,
@@ -424,8 +524,8 @@
     "sha256": "b9cef6bd40b2ec8af57e4b66407b2d86bbadd4a3a1247e70bd0a7b31d0a37c69"
   },
   "source/runtime/arm_runner/src/main.rs": {
-    "bytes": 17381,
-    "sha256": "7122ebba86875afcd7320ff9aa9d54c8a394f6b1e8f2a2fb50bf25cd72bb3a46"
+    "bytes": 18037,
+    "sha256": "1d73d3362fc83b08896a092ac55afbd62fa804462c95ea4e25aecafc5615f033"
   },
   "source/runtime/boards/LICENSE": {
     "bytes": 1094,
@@ -446,6 +546,286 @@
   "source/runtime/bootstrap/picocart_client.asm": {
     "bytes": 9957,
     "sha256": "96561b2bd080ccbc5245e3667cce773d0f031ab6fd1a436b390b2712990da9db"
+  },
+  "source/runtime/clock300/ACCELERATOR-LICENSE": {
+    "bytes": 1094,
+    "sha256": "4baf58744c066e5b38d4d6f0ed365945329b45ee8b2d31c34b012318a5b56c25"
+  },
+  "source/runtime/clock300/build/ajtaji-core-arm.c": {
+    "bytes": 316192,
+    "sha256": "1d1a9c120728bb7708b77de81cb514974a146a885cbefa58219083fa86b28cec"
+  },
+  "source/runtime/clock300/build/ajtaji_state.h": {
+    "bytes": 745,
+    "sha256": "38368b1981581e3337a664b7201cc84b6748ac647e1615130d0a05cd09be168a"
+  },
+  "source/runtime/clock300/firmware/accelerator_format.h": {
+    "bytes": 1671,
+    "sha256": "a4c718712db6d4b8480260b7b5ffcb49effbd2bb39c5838ad146030dbea4f266"
+  },
+  "source/runtime/clock300/firmware/accelerator_v2.h": {
+    "bytes": 1111,
+    "sha256": "fb8d531966878a8955955857537e62b10f1e501cb10f5716afc7cdec6d783cc1"
+  },
+  "source/runtime/clock300/firmware/arena_memory.inc": {
+    "bytes": 5065,
+    "sha256": "ec202ee39e1ee4d0a1b269cdda1586449736466390d91b3933887cb6f8acbb14"
+  },
+  "source/runtime/clock300/firmware/boards/picocart.h": {
+    "bytes": 1536,
+    "sha256": "ad4757c5236a477d4467430a869381039862760dcb6c4f61e4b65c5c715c8c1f"
+  },
+  "source/runtime/clock300/firmware/bringup/CMakeLists.txt": {
+    "bytes": 471,
+    "sha256": "337ea84a2a3d67b48d20d11df7acdea3f6a95821090c3040646f40dc5f094c11"
+  },
+  "source/runtime/clock300/firmware/bringup/main.c": {
+    "bytes": 4856,
+    "sha256": "3bdca6777443fb469ed2bd78494fcff338863d56b671edca103708ed11c11bb4"
+  },
+  "source/runtime/clock300/firmware/bringup/pico_sdk_import.cmake": {
+    "bytes": 6143,
+    "sha256": "e6194a1eaee7ecbf801e5b961c6565390224e03e23f1717f7fc17445d4967370"
+  },
+  "source/runtime/clock300/firmware/coprocessor.c": {
+    "bytes": 8619,
+    "sha256": "e6ef2efc84a7e81d07969500ae9e23b6aa84a02e3d9bf1cb30334a16509ad428"
+  },
+  "source/runtime/clock300/firmware/coprocessor.h": {
+    "bytes": 1213,
+    "sha256": "8fdf542a3c62684aad544e876a1de6683bdfa8fda07263c02ec92605fdd0eb2e"
+  },
+  "source/runtime/clock300/firmware/LICENSE": {
+    "bytes": 1094,
+    "sha256": "4baf58744c066e5b38d4d6f0ed365945329b45ee8b2d31c34b012318a5b56c25"
+  },
+  "source/runtime/clock300/firmware/module_abi.h": {
+    "bytes": 766,
+    "sha256": "80ef42bec6eaca086aa924ac9cca0f8151c429e9cb532bd531e373db1465a56c"
+  },
+  "source/runtime/clock300/firmware/module_v2_format.h": {
+    "bytes": 981,
+    "sha256": "86227784c2e224edefe5e01632bc6a0a0badcc40a55289c0e2250239896d73fc"
+  },
+  "source/runtime/clock300/firmware/romemu/algorithm_store.c": {
+    "bytes": 1413,
+    "sha256": "c8b259c47987883863308c9493710e7678b0dbb2363059da4d1218be3a840f4f"
+  },
+  "source/runtime/clock300/firmware/romemu/bin2h.py": {
+    "bytes": 486,
+    "sha256": "c21764a2e3cb7f8329c8be99f3c678ab03b4f20c0224fcc1c6cecb68277d1824"
+  },
+  "source/runtime/clock300/firmware/romemu/CMakeLists.txt": {
+    "bytes": 7464,
+    "sha256": "4829723d35649ad3557d81f31933eaabacf1ebbf832c4ea8e4abfc563d84db13"
+  },
+  "source/runtime/clock300/firmware/romemu/compiled_frame.inc": {
+    "bytes": 3481,
+    "sha256": "4ae184a23c0179345801e65a3d0281df2fc4c4ac919938399b1f3cdc074976a4"
+  },
+  "source/runtime/clock300/firmware/romemu/config.c": {
+    "bytes": 4629,
+    "sha256": "bc8c1468c8e758ab5fe2ecfcfbd0a61db26c683c0324e5433f581921dafbaa4a"
+  },
+  "source/runtime/clock300/firmware/romemu/config.h": {
+    "bytes": 604,
+    "sha256": "97ab5a62b644a38518821ed5015b309f3e36169fcda70c486a7909f6752576ca"
+  },
+  "source/runtime/clock300/firmware/romemu/coprocessor_cart.c": {
+    "bytes": 10267,
+    "sha256": "269d1c6bcba10445f149a201372fd7568fc205644cf2432fa55745d119e135eb"
+  },
+  "source/runtime/clock300/firmware/romemu/coprocessor_cart.h": {
+    "bytes": 492,
+    "sha256": "7691d8d6e3ea6c980df54f8b578e47fa9b49d6e522005d194535b789b3ec1dcf"
+  },
+  "source/runtime/clock300/firmware/romemu/filesystem.c": {
+    "bytes": 200,
+    "sha256": "1557fc58aa84e20e1ff3c6a8f8a20210041212d39ef8dd257f115a5b9bc69280"
+  },
+  "source/runtime/clock300/firmware/romemu/filesystem.h": {
+    "bytes": 200,
+    "sha256": "012ae65c1a07add222c6bb44d5c986894c9bd23e83b00a51e91d8337985950b1"
+  },
+  "source/runtime/clock300/firmware/romemu/flashdisk.c": {
+    "bytes": 10643,
+    "sha256": "266e0df9da0acf64930e36a69d11bb3a82bf10817e759879fac9448396f9c9b5"
+  },
+  "source/runtime/clock300/firmware/romemu/flashdisk.h": {
+    "bytes": 1307,
+    "sha256": "fe8ce997fb97a1c87dbfa6bb61ea5ce308c693daf2b97bc7d78afdbc1c80c43f"
+  },
+  "source/runtime/clock300/firmware/romemu/general_presenter.inc": {
+    "bytes": 5125,
+    "sha256": "363ec06edd17f391d9e251418948c59b888a89a7b64f625b8ea3767a752bf544"
+  },
+  "source/runtime/clock300/firmware/romemu/icon/appledouble_root.bin": {
+    "bytes": 4096,
+    "sha256": "f4fc23c03c57b23e5fca6f9e91a56a3a098d05b22039c519120de2d3e7033165"
+  },
+  "source/runtime/clock300/firmware/romemu/icon/make_icns.py": {
+    "bytes": 1118,
+    "sha256": "60fcbb26d640dafae7cb97a3a2efe01e2a16d1140506e95de86f37293726e6a7"
+  },
+  "source/runtime/clock300/firmware/romemu/icon/picocart.svg": {
+    "bytes": 2856,
+    "sha256": "fcb056f429f2d4b2616b799c87c2d1cacd5e684bb3543d571eabbd61362cc5c4"
+  },
+  "source/runtime/clock300/firmware/romemu/icon/picocart_1024.png": {
+    "bytes": 56274,
+    "sha256": "e74bfc265cb33a58cfec987775a0fc99683939bc0d00c115cbe2abab05d8df3d"
+  },
+  "source/runtime/clock300/firmware/romemu/icon/VolumeIcon.icns": {
+    "bytes": 27164,
+    "sha256": "851ea76ac24dfb3eddc990ef33d666bf9b23791bf615ae8d40367837a34adcd4"
+  },
+  "source/runtime/clock300/firmware/romemu/icon.c": {
+    "bytes": 4152,
+    "sha256": "52ca374faed6585f98a352e4c8fbc3c3500144a6216970900814678461ff233d"
+  },
+  "source/runtime/clock300/firmware/romemu/icon.h": {
+    "bytes": 152,
+    "sha256": "afee455a4554fb00b72ddcc018f282f9eb5d28d756a2b66c9589451ad5ced69c"
+  },
+  "source/runtime/clock300/firmware/romemu/LICENSE": {
+    "bytes": 1092,
+    "sha256": "3d604d212f3c025cdcdd878d99499f53ba13f98bda45a0a1e56a559fcde6344c"
+  },
+  "source/runtime/clock300/firmware/romemu/loader.c": {
+    "bytes": 8845,
+    "sha256": "c2058a0da7a9d5bfb2d39cff2e70c4fa89b40cec9ee594d3acf451422a45719a"
+  },
+  "source/runtime/clock300/firmware/romemu/loader.h": {
+    "bytes": 1070,
+    "sha256": "b288d01f67aad070daa1a9bf4b5228dd8abeaebc0171e6ff07b9a644b3b9a62a"
+  },
+  "source/runtime/clock300/firmware/romemu/main.c": {
+    "bytes": 14093,
+    "sha256": "c05f5a038a71ca0b7c8b713d10035a655b575aede5bcda81f575c1ba9cc17843"
+  },
+  "source/runtime/clock300/firmware/romemu/menu/menu.asm": {
+    "bytes": 10809,
+    "sha256": "abfc66626b369ef84a75c087f9f59b48daec84f1e64541d3da430d4ff8314792"
+  },
+  "source/runtime/clock300/firmware/romemu/menu/menu.bin": {
+    "bytes": 637,
+    "sha256": "e107a34ec5d94447d4833120dc39bb998a58ee3038c43c401cd01ff3cfdc5f28"
+  },
+  "source/runtime/clock300/firmware/romemu/mkimage.py": {
+    "bytes": 2464,
+    "sha256": "5f58460ef4355abe90a10ae491fa17be77b571400ba8dd126c5e2ef360912586"
+  },
+  "source/runtime/clock300/firmware/romemu/module_push.h": {
+    "bytes": 127,
+    "sha256": "0682d556b06acc0943269a00599e87efe4a5b7226f3300f6ff2901698326ae17"
+  },
+  "source/runtime/clock300/firmware/romemu/module_push.inc": {
+    "bytes": 2987,
+    "sha256": "689f0d940f649b6e2cb966e53046e185e299354eeca5398697f29963d8d5d475"
+  },
+  "source/runtime/clock300/firmware/romemu/pico_sdk_import.cmake": {
+    "bytes": 6143,
+    "sha256": "e6194a1eaee7ecbf801e5b961c6565390224e03e23f1717f7fc17445d4967370"
+  },
+  "source/runtime/clock300/firmware/romemu/picocart_bus_stock.inc": {
+    "bytes": 2038,
+    "sha256": "e2e85c5162983dd8de196910ca714c78815de0c5b0cf615945192679ed9cc467"
+  },
+  "source/runtime/clock300/firmware/romemu/picocart_bus_strobed.inc": {
+    "bytes": 2255,
+    "sha256": "d07863b609964f5916583f67788fba156fb514ff5d4151bd56e369a31f543d26"
+  },
+  "source/runtime/clock300/firmware/romemu/picocart_clock_profiles.h": {
+    "bytes": 1927,
+    "sha256": "e6df725bd0b148a135e180520944b6db32c7450f0157321d44bc5e9c28d91f71"
+  },
+  "source/runtime/clock300/firmware/romemu/picocart_overclock.h": {
+    "bytes": 104,
+    "sha256": "ecfd5e49c7692033b0181fb8c0fe122ea21e13c60cddbfd0f7726597123bbd75"
+  },
+  "source/runtime/clock300/firmware/romemu/storage.c": {
+    "bytes": 6836,
+    "sha256": "e13095c18db1336b76676c40df90ded21b1595ca9111010be96273159a57fea6"
+  },
+  "source/runtime/clock300/firmware/romemu/storage.h": {
+    "bytes": 115,
+    "sha256": "6f5852c4dd9de16805fcd2dfab8c217b6c66623aeb6cf75e33e3c1e4f4af0c27"
+  },
+  "source/runtime/clock300/firmware/romemu/tusb_config.h": {
+    "bytes": 726,
+    "sha256": "521bcd28c580ec1fdb9e35ec06b8b2ec27123628520af7b71302e0eb82f11213"
+  },
+  "source/runtime/clock300/firmware/romemu/usb_descriptors.c": {
+    "bytes": 2979,
+    "sha256": "bfbe5393124a8c34d83b6eff923984b836e9878867b45138ebe831c834100369"
+  },
+  "source/runtime/clock300/firmware/runtime_limits.h": {
+    "bytes": 280,
+    "sha256": "6c33debeae4c326acdf2edce625e7fd0f02406a55b7325bbdd6eb703141f0072"
+  },
+  "source/runtime/clock300/firmware/tests/menu_dck.py": {
+    "bytes": 1383,
+    "sha256": "f8e48eeaa1a5634c42a04d1dd29bdf87fc8cd64a96aeef4ba5852dcfb33a3632"
+  },
+  "source/runtime/clock300/firmware/tests/ramtest.py": {
+    "bytes": 2963,
+    "sha256": "8b1c5976cbe8bea9f7a2131b947cfc302963f60fa372b5280ea07621bbc41041"
+  },
+  "source/runtime/clock300/include/accelerator_ext.h": {
+    "bytes": 3946,
+    "sha256": "16461745cebb8b18d47372ce33dbca409ee44f9ccb0c9f4db6da12210ee0de5b"
+  },
+  "source/runtime/clock300/include/accelerator_io.h": {
+    "bytes": 1969,
+    "sha256": "6fd2dbf651918f703b452ddfbf7ad62a60b4e8f33d9f9418863d4c6d7a751f63"
+  },
+  "source/runtime/clock300/include/accelerator_v2.h": {
+    "bytes": 1111,
+    "sha256": "fb8d531966878a8955955857537e62b10f1e501cb10f5716afc7cdec6d783cc1"
+  },
+  "source/runtime/clock300/include/presenter_mailbox.h": {
+    "bytes": 1163,
+    "sha256": "b49fae8190ede8a00a92e02e374787273e2b8316c81b2ee0406ecdeaadeac7bb"
+  },
+  "source/runtime/clock300/ql/experimental/ajtaji_bridge.inc": {
+    "bytes": 3682,
+    "sha256": "48154e52b7eab91fae2c68b2deddd641058b9c4c1b17fc5077a10750c27931e9"
+  },
+  "source/runtime/clock300/ql/experimental/ajtaji_compat.h": {
+    "bytes": 1345,
+    "sha256": "4be83b77d7cd8d63ea34e544a620eb8b6dacc45ffbecf59d2c7969b4c95ff6bf"
+  },
+  "source/runtime/clock300/ql/experimental/ajtaji_service.h": {
+    "bytes": 657,
+    "sha256": "024c7781b67c709536e0346c3fbd914fd8e5e7f572c8201c55f08cd124ac6e2a"
+  },
+  "source/runtime/clock300/ql/experimental/ajtaji_video.inc": {
+    "bytes": 3830,
+    "sha256": "1cbd960e78222f7947c9a71c0ed19fb8bcb9f8fc4069e78e2c59d7c72de76d3f"
+  },
+  "source/runtime/clock300/README.md": {
+    "bytes": 314,
+    "sha256": "e83ac2c353f2e58da13262e4e87f37ffdc53ea2bc447fe1dfe01221e74d76968"
+  },
+  "source/runtime/clock300/video/module_presenter_client.inc": {
+    "bytes": 594,
+    "sha256": "b2b86bf8b57e17dddf2bfd3aec7c81e155ad893d8e6fe0bfdda06cf9575448f4"
+  },
+  "source/runtime/clock300/video/presenter_client.inc": {
+    "bytes": 485,
+    "sha256": "6529acd290e0e43a094b5584e183fb56347f9ee8729bd587d6d30b53ee3b002f"
+  },
+  "source/runtime/clock300/video/push_presenter.c": {
+    "bytes": 3946,
+    "sha256": "ef1c6cbcde599488bd043714ff7c91c5d1cc667793c6be660242bd719c716ed5"
+  },
+  "source/runtime/clock300/video/push_presenter.h": {
+    "bytes": 1659,
+    "sha256": "84ce374663f76c2acedaa0f87a489cc53a9e9949fd60748fe083a64ab06e7391"
+  },
+  "source/runtime/clock300/video/test_push_presenter.c": {
+    "bytes": 4286,
+    "sha256": "d124f9605ee1f2759d8c0ff901ef702b73eb2c1c5260e59c6bb6fb45efa130af"
   },
   "source/runtime/FATFS-LICENSE.txt": {
     "bytes": 649,
@@ -647,6 +1027,18 @@
     "bytes": 8280,
     "sha256": "271608d6c1e6385457a85e679ab6a3d74988ce4ca095414a4a610d125ab90b15"
   },
+  "source/runtime/tests/benchmark_brucelee_cpu.py": {
+    "bytes": 2820,
+    "sha256": "32a581d0fce902a1bd81d25b35e6ad51e885bd0150549266896ef52cc5f15bda"
+  },
+  "source/runtime/tests/benchmark_cpu_compilers.py": {
+    "bytes": 1504,
+    "sha256": "81bd8a10d2bae3a00383b1a37671ccecf6ec961f69fe9c831656a8ae2f3b0654"
+  },
+  "source/runtime/tests/benchmark_ql_animation.py": {
+    "bytes": 3268,
+    "sha256": "bd4813d4564acb42332f35c7f6a4db5cd2f1dad574938cb13349e65c5f84e172"
+  },
   "source/runtime/tests/benchmark_ql_boot.py": {
     "bytes": 2290,
     "sha256": "518ecf57a3cb7be8d49437b794d20c67c22f918be17e0e1ed481e2a9fe082113"
@@ -658,6 +1050,14 @@
   "source/runtime/tests/benchmark_ql_mode7.py": {
     "bytes": 1203,
     "sha256": "ee4bca94fdd892dd8633bd1fdc2681bf2c82e02df741c0a61985ca8ae92ef22a"
+  },
+  "source/runtime/tests/benchmark_ql_tiles.py": {
+    "bytes": 3487,
+    "sha256": "74925143afab3d2c1bdf7776954f2c1277df2d4d755b43499b7feb828325d4fc"
+  },
+  "source/runtime/tests/benchmark_write_spans.py": {
+    "bytes": 3731,
+    "sha256": "883514491bf534bc0acf979194e03bef1db2e794910f29b40e60ea25b20a189b"
   },
   "source/runtime/tests/fixtures/v2.1/fire-v2.apc": {
     "bytes": 14800,
@@ -1579,6 +1979,10 @@
     "bytes": 784,
     "sha256": "bc79376052881c74d330df1a0fe4389716fe4d43fb7aaa55e9cff5ecb71bcd94"
   },
+  "source/tools/build_cpu_compiler_runtime.sh": {
+    "bytes": 1488,
+    "sha256": "1de1969a8f3e260d9fcfd6f6de6f6b2bdc639253c9ec5d1ff4f5719d7a543325"
+  },
   "source/tools/build_cpu_fast_runtime.sh": {
     "bytes": 800,
     "sha256": "40ac967825051d6dd39fb79cc56fe549fd460cb439263fbb48d4090b2a5aa456"
@@ -1623,6 +2027,18 @@
     "bytes": 3551,
     "sha256": "df62800f67728d84aaef77bc0a4196b2635ad2cf3de3371a31f66432bb89bc1c"
   },
+  "source/tools/build_ql_spans.sh": {
+    "bytes": 3869,
+    "sha256": "82f76ba16736298054c605baca6a8eaa0ecaeb379dcd46e36d352a3bfe4d0b78"
+  },
+  "source/tools/build_ql_spans_firmware.sh": {
+    "bytes": 778,
+    "sha256": "b0324d0f0794a9c3f7108a95266604c92d9b1b054cb5db0bd780434d9f7bece6"
+  },
+  "source/tools/build_ql_spans_portable.sh": {
+    "bytes": 1355,
+    "sha256": "5f957ea026e5898f689e0496da37c7f93d1a906335942ba3bce14774b37939e5"
+  },
   "source/tools/build_ql_storage.sh": {
     "bytes": 3821,
     "sha256": "eca0b10de8d5856fcae94defe042b82758fb4b3036e025ea47dcc86fbf68dae9"
@@ -1651,6 +2067,10 @@
     "bytes": 868,
     "sha256": "03e605e8a6891abd14976a21c468cbebb26e64999b839af8fbbdc49ed2fe57e6"
   },
+  "source/tools/check_ql_publication.py": {
+    "bytes": 4336,
+    "sha256": "692272cbb77ba0ca8ece669d59bd0402e4cd9344095bd63ba9ae2fbd9c935460"
+  },
   "source/tools/check_reproduction.py": {
     "bytes": 980,
     "sha256": "ada7948df859a318d59059d3e4defe4ef4e62931151717be76f0d87a72ef34f1"
@@ -1664,8 +2084,12 @@
     "sha256": "1449c0a56d44e9641b544e865cdadc6d15e0afb8da9b80b1eb01da55a1f50d2f"
   },
   "source/tools/generate_ajtaji_c.py": {
-    "bytes": 8509,
-    "sha256": "0d1399a0bf22482c7230b21841e416e87ec19241704120895f58763cf3fab0e5"
+    "bytes": 9470,
+    "sha256": "097ce9e55e74b5d781d3ce664451693bbc89497a6a7e4498a7012188089c3fb9"
+  },
+  "source/tools/inspect_brucelee_sound.py": {
+    "bytes": 2818,
+    "sha256": "b4a63338dce68bf1443ee55eb29535994145ab119801da6eb5704bde85ded8bc"
   },
   "source/tools/make_public_ql_cartridge.py": {
     "bytes": 1177,
@@ -1739,9 +2163,17 @@
     "bytes": 4628,
     "sha256": "d0d6e71a1812928406a818203e73ecad4f662be31c57f80bcdc46e1941c5f5b8"
   },
+  "source/tools/prepare_cpu_compiler_candidate.py": {
+    "bytes": 1077,
+    "sha256": "d32dff58d65b2689885a5f76dcb540e1576cc86bfcd8b9ce2db0db66ddaa4d65"
+  },
   "source/tools/publish_ql.py": {
     "bytes": 9958,
     "sha256": "9182012e3d9b48af9b35d3b5ee0ad694cced9624e9940c63bc8edac0fe7939e9"
+  },
+  "source/tools/publish_ql_update.py": {
+    "bytes": 12081,
+    "sha256": "7db23772097e324582844c2569bdf217fbc38bd6458182c104d520eeb4ef3d6c"
   },
   "source/tools/rebuild_bootstrap.py": {
     "bytes": 1113,
@@ -1750,6 +2182,10 @@
   "source/tools/rebuild_bootstrap.sh": {
     "bytes": 128,
     "sha256": "6d4501779e3616cdef7f117252a5759bede94ca2ed943df6b0fc6968251fba7f"
+  },
+  "source/tools/rebuild_cpu_core_variant.py": {
+    "bytes": 1844,
+    "sha256": "76ae71ef5836ae5cc9aca31a484bb9c663b02249ffe3c6b6e64023e88bdb9973"
   },
   "source/tools/record_toolchain.py": {
     "bytes": 835,
@@ -1871,13 +2307,17 @@
     "bytes": 1116,
     "sha256": "d3738671bf7115a5668c4c1edac1cd3c944f1cf1a623119c9fbf671b8a952b5e"
   },
+  "source/tools/test_write_spans.sh": {
+    "bytes": 421,
+    "sha256": "cc76345959cba79a8190d735ec886d6538deb183ad01b67dbde812fea4089608"
+  },
   "source/tools/vendor_release_inputs.py": {
     "bytes": 3086,
     "sha256": "891597c2dfafa589360d797629de62751db06106e54c14fe640f73fd330b1f7c"
   },
   "source/tools/verify_ql_boot.py": {
-    "bytes": 3075,
-    "sha256": "af08e50f455a015ce272a9c827637125b0c746784f00bd434ff6885c8819b04f"
+    "bytes": 3261,
+    "sha256": "b3c34b4b9b9124e2227816668d15eb216c16f1adc594474f8ad22bdaec6e4c5b"
   },
   "source/video/module_presenter_client.inc": {
     "bytes": 563,

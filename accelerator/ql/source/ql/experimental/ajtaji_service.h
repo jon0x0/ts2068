@@ -11,5 +11,8 @@ typedef struct {
  void (*irq)(M68kCpu*,int);
  void (*step)(M68kCpu*);
  unsigned (*run)(M68kCpu*,unsigned,unsigned);
+ int (*video_spans)(M68kCpu*,const aj_video_request*);
+ int (*video_ack)(M68kCpu*,unsigned);
+ void (*video_mark)(M68kCpu*,unsigned);
 } aj_service;
 extern const aj_service ajtaji_service;

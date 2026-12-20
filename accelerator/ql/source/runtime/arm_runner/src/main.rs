@@ -66,12 +66,23 @@ fn run()->Result<(),String>{
  Ok(())
 }
 fn read_ram(emu:&mut Emulator,address:u32,size:usize)->Vec<u8>{(0..size).map(|i|emu.bus.read8(address+i as u32,0)).collect()}
+fn upload_address(emu:&mut Emulator,sym:&BTreeMap<String,u32>)->Result<u32,String>{
+ if !sym.contains_key("pc_upload_workspace"){return Ok(sym["upload"]);}
+ // Clock-profile/video firmware shares staging storage. Its upload symbol
+ // is a pointer initialized by the real BEGIN command, not a byte array.
+ emu.load_image(sym["command"],&[1]);emu.load_image(sym["state"],&[1]);
+ call(emu,sym,"cp_poll",&[],20_000_000)?;
+ let address=emu.peek(sym["upload"]);
+ if !(0x20000000..0x20080000).contains(&address){return Err("invalid shared upload workspace".into());}
+ Ok(address)
+}
 /* Binary integration worker: executes the actual mapped-memory protocol and
  * relocated application, then returns the DOCK image to the real Z80 machine.
  * This does not model the physical bus-serving core or contention. */
 fn mailbox(mut emu:Emulator,sym:BTreeMap<String,u32>,file:&str)->Result<(),String>{
  let bytes=fs::read(file).map_err(|e|e.to_string())?;
- emu.load_image(sym["upload"],&bytes);emu.poke(sym["uploaded"],bytes.len() as u32);
+ let upload=upload_address(&mut emu,&sym)?;
+ emu.load_image(upload,&bytes);emu.poke(sym["uploaded"],bytes.len() as u32);
  emu.load_image(sym["command"],&[2]);emu.load_image(sym["state"],&[1]);
  call(&mut emu,&sym,"cp_poll",&[],20_000_000)?;
  if emu.bus.read8(sym["state"],0)!=0{return Err("mailbox module activation failed".into());}
@@ -94,7 +105,8 @@ fn activate(emu:&mut Emulator,sym:&BTreeMap<String,u32>,root:&str,quality:u32)->
  let file=if quality==3{"terrain-detail-v2.apc"}else if quality==1{"pattern-v2.apc"}else{"terrain-v2.apc"};
  let module_path=env::var("PICOCART_CYCLE_MODULE").unwrap_or_else(|_|format!("{root}/build/{file}"));
  let bytes=fs::read(module_path).map_err(|e|e.to_string())?;
- emu.load_image(sym["upload"],&bytes);emu.poke(sym["uploaded"],bytes.len() as u32);
+ let upload=upload_address(emu,sym)?;
+ emu.load_image(upload,&bytes);emu.poke(sym["uploaded"],bytes.len() as u32);
  emu.load_image(sym["command"],&[2]);emu.load_image(sym["state"],&[1]);
  call(emu,sym,"cp_poll",&[],20_000_000)?;
  if emu.bus.read8(sym["state"],0)!=0{return Err(format!("module activation error {}",emu.bus.read8(sym["error"],0)));} Ok(())

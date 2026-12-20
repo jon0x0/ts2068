@@ -25,3 +25,13 @@ enum { QL_RGB9=18 };
 
 /* Optional module-owned compiler: BEGIN uses byte4 renderer, bytes6..7 SP. */
 enum {QL_MODULE_BEGIN=19,QL_MODULE_NEXT=20,QL_MODULE_COMMIT=21};
+/* RGB9_DELTA: top/fit, first row, destination page, force. Q9D1 header:
+ * byte4 count, byte5 next row, byte6 done; from byte64, count packets of
+ * destination-row byte + 512 GGGRRRBB pixels. At most 23 packets per reply. */
+enum {QL_RGB9_DELTA=29};
+/* RGB9_TILES: top/fit, LE16 tile cursor, page, force. Q9T1 header:
+ * byte4 count, LE16 next cursor5, done7. From byte64, count packets:
+ * output row, column/run byte, 128*run RGB bytes. Column is bits0..1;
+ * run-1 is bits2..3. Adjacent tiles share a packet. Up to 94 packets. */
+enum {QL_RGB9_TILES=30};
+enum {QL_RGB9_SPANS=31,QL_RGB9_SPAN_ACK=32};

@@ -3,11 +3,7 @@
 #include "accelerator_io.h"
 #include "../video/push_presenter.h"
 static const acx_module_push_v1 *mp_api;
-#ifdef QL_STORAGE
-static uint8_t mp_previous[12288],mp_code[2048];
-#else
-static uint8_t mp_previous[12288],mp_code[4096];
-#endif
+static uint8_t mp_previous[12288];
 static pp_plane mp_planes[2];
 static pp_frame mp_frame;
 static pp_cursor mp_cursor;

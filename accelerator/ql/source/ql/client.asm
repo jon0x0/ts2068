@@ -1,5 +1,6 @@
 ; HOME-resident ABI-2 QL client. ROM bytes arrive from six DOCK pages.
 VIDEO_MODE equ 2
+WRITE_SPANS equ 0
 org 0c000h
 start:
     di

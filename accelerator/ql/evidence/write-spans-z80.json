@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "full": {
+    "bytes": 98304,
+    "tstates": 1820755
+  },
+  "sparse": {
+    "bytes": 808,
+    "tstates": 124919
+  },
+  "quiet": {
+    "bytes": 0,
+    "tstates": 108345
+  }
+}

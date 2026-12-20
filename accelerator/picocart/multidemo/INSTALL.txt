@@ -1,9 +1,9 @@
 What's on your PicoCart? Jumpstart your PicoCart content, a multi-demo.
-Archive date: 17 December 2026 (America/Denver)
-Archive: PicoCart-Multi-Demo-2026-12-17.zip
-Content: 38 files, 13 root DCK cartridges, 1,424,651 bytes extracted.
+Archive date: 19 December 2026 (America/Denver)
+Archive: PicoCart-Multi-Demo-2026-12-19.zip
+Content: 38 files, 13 root DCK cartridges, 1,426,503 bytes extracted.
 
-Source: Curated update of the 2026-12-16 PICOCART snapshot, adding the published Fireplace Sim 256 pair.
+Source: Curated previous multi-demo compilation with the December 19 QL cartridge pair.
 Windows System Volume Information and $RECYCLE.BIN are excluded. PicoCart's
 hidden icon/metadata files and the original README.TXT are retained.
 
@@ -45,3 +45,9 @@ Both offered firmware profiles are experimental. No PicoVideo update is included
 
 Content files keep their existing authorship and licensing. The snapshot
 does not relicense the included software.
+
+December 19 QL update: replace both QL2068.DCK and QL2068.APC together.
+Mode 9 is preferred when detected; Mode 7/native display are fallbacks.
+The right joystick socket is CTL1 by default; both shifts + J swaps sockets.
+All other content and the shared firmware downloads remain unchanged.
+The separate write-tracked candidate is not the pair in this compilation.

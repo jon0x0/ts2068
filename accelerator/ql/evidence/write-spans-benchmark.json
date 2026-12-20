@@ -1,0 +1,97 @@
+{
+  "baseline": {
+    "0": {
+      "raw_decode_cycles": 12444911,
+      "cpu_update_arm_cycles": 5436,
+      "full": {
+        "arm_cycles": 9516649,
+        "pixel_bytes": 98304,
+        "commands": 9,
+        "screen_sha256": "0c99a9e66b2aaafcdb4d8097cd73147165b5a27eca31800bb643f8c6dd9b1dd9"
+      },
+      "quiet": {
+        "arm_cycles": 1260248,
+        "pixel_bytes": 512,
+        "commands": 1,
+        "screen_sha256": "0c99a9e66b2aaafcdb4d8097cd73147165b5a27eca31800bb643f8c6dd9b1dd9"
+      },
+      "narrow_animation": {
+        "arm_cycles": 1334547,
+        "pixel_bytes": 2560,
+        "commands": 1,
+        "screen_sha256": "1a91b9c1604507df4cfbc38414185b241b7431295abb9d8698571c034abdd103"
+      }
+    },
+    "8": {
+      "raw_decode_cycles": 12839159,
+      "cpu_update_arm_cycles": 5436,
+      "full": {
+        "arm_cycles": 10124357,
+        "pixel_bytes": 98304,
+        "commands": 9,
+        "screen_sha256": "4d60ed68cd785185aee0040d797208543aaf30a2bfb27354cd3803a345a20ab6"
+      },
+      "quiet": {
+        "arm_cycles": 1263262,
+        "pixel_bytes": 512,
+        "commands": 1,
+        "screen_sha256": "4d60ed68cd785185aee0040d797208543aaf30a2bfb27354cd3803a345a20ab6"
+      },
+      "narrow_animation": {
+        "arm_cycles": 1370845,
+        "pixel_bytes": 2560,
+        "commands": 1,
+        "screen_sha256": "ab1e4782f31fbc50044fab3809e3953d425ed1be96485f1b38fb2199af298ab2"
+      }
+    }
+  },
+  "candidate": {
+    "0": {
+      "raw_decode_cycles": 12433055,
+      "cpu_update_arm_cycles": 6074,
+      "full": {
+        "arm_cycles": 10587715,
+        "pixel_bytes": 98304,
+        "commands": 10,
+        "screen_sha256": "0c99a9e66b2aaafcdb4d8097cd73147165b5a27eca31800bb643f8c6dd9b1dd9"
+      },
+      "quiet": {
+        "arm_cycles": 918493,
+        "pixel_bytes": 0,
+        "commands": 2,
+        "screen_sha256": "0c99a9e66b2aaafcdb4d8097cd73147165b5a27eca31800bb643f8c6dd9b1dd9"
+      },
+      "narrow_animation": {
+        "arm_cycles": 963838,
+        "pixel_bytes": 128,
+        "commands": 2,
+        "screen_sha256": "1a91b9c1604507df4cfbc38414185b241b7431295abb9d8698571c034abdd103"
+      },
+      "raw_decode_cost_reduction_percent": 0.09526785687740125
+    },
+    "8": {
+      "raw_decode_cycles": 12839207,
+      "cpu_update_arm_cycles": 6074,
+      "full": {
+        "arm_cycles": 11341530,
+        "pixel_bytes": 98304,
+        "commands": 10,
+        "screen_sha256": "4d60ed68cd785185aee0040d797208543aaf30a2bfb27354cd3803a345a20ab6"
+      },
+      "quiet": {
+        "arm_cycles": 918493,
+        "pixel_bytes": 0,
+        "commands": 2,
+        "screen_sha256": "4d60ed68cd785185aee0040d797208543aaf30a2bfb27354cd3803a345a20ab6"
+      },
+      "narrow_animation": {
+        "arm_cycles": 995018,
+        "pixel_bytes": 128,
+        "commands": 2,
+        "screen_sha256": "ab1e4782f31fbc50044fab3809e3953d425ed1be96485f1b38fb2199af298ab2"
+      },
+      "raw_decode_cost_reduction_percent": -0.00037385626270314276
+    }
+  },
+  "method": "Same new 300MHz write-tracking firmware model and fixed guest instruction counts; all 512x192 output pixels must agree. Narrow scene updates modify sixteen source rows within one 128-pixel column. Excludes physical bus waits and flash/cache timing; not game FPS."
+}

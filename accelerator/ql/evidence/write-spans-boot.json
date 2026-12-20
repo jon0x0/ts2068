@@ -1,0 +1,66 @@
+{
+  "frames": 100,
+  "exchanges": 9491,
+  "mode": 6,
+  "timing": {
+    "guest_seconds": 17.763803733333333,
+    "modeled_serial_seconds": 21.412549318548756,
+    "clock_equivalent_ratio": 0.8295977965568689,
+    "method": "68000 guest clocks / 7.5MHz versus modeled ARM/150MHz + Z80/3.528MHz; excludes physical bus waits and 68008 bus timing",
+    "arm_cycles": "1819924192",
+    "z80_tstates": 32738857
+  },
+  "display": {
+    "screen_bytes_written": 33864,
+    "full_copy_bytes": 1368576
+  },
+  "profile": {
+    "arm": {
+      "startup": 3657864,
+      "input": 320980,
+      "cpu": 1340125677,
+      "display": 475819671
+    },
+    "z80": {
+      "startup": 2056169,
+      "input": 598730,
+      "cpu": 1401444,
+      "display": 28682514
+    },
+    "commands": {
+      "0:-": 1076,
+      "12:-": 2692170,
+      "13:1": 1866,
+      "3:-": 166227739,
+      "13:2": 2109831,
+      "13:3": 76249,
+      "13:9": 262570,
+      "13:4": 1338256557,
+      "28:-": 7504,
+      "13:32": 196376,
+      "13:19": 299052017,
+      "26:-": 1219455,
+      "27:-": 96534,
+      "13:20": 8505428,
+      "13:21": 1218820
+    },
+    "push_tstates": 831619,
+    "push_pages": 173,
+    "push_code_bytes": 112331,
+    "presentations": 99
+  },
+  "views": true,
+  "module_push": true,
+  "auto_profile": "modern",
+  "mode9_pixel_writes": 1474816,
+  "mode9_page_flips": 17,
+  "tested_artifacts": {
+    "build/ql-spans/app/QL2068.DCK": "0b59d33ebdb146ae4c556397a8e4128ddb5adc2026e32801e5da3593b4366b25",
+    "build/ql-spans/app/QL2068.APC": "c6adfb65d44fcfbed78076fb89cdefd3fd6807d4208f57ca27bdd9e0f579417d",
+    "build/ql-spans/firmware/romemu.elf": "e4b69fef00b5736198a58b39a89e94992b6b0c048d4aaf2e9a02e6e68e1ade1c",
+    "build/ql-spans/app/client.bin": "2f8fdc47449413355e117deda1981be6c08a007e1038fee4a8fb96702c1934ee"
+  },
+  "mode9_printed_four_verified": true,
+  "printed_four_verified": true,
+  "test": "Real Z80 client + relocated ARM module + firmware: F2 then PRINT 2+2"
+}

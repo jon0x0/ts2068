@@ -1,9 +1,15 @@
 # Build the current QL2068 package
 
-This source snapshot is the 16 December 2026 storage/SmartFit/AY/joystick build.
+This source snapshot is the 19 December 2026 storage/SmartFit/QSound/cached-display build.
 Start with the [published guide](../README.md). Other documents retain historical
 experiments; their older firmware, memory and feature descriptions are not the
 current release specification.
+
+The standard build retains existing firmware compatibility. The optional
+tracked-span cartridge requires the accompanying 300 MHz candidate firmware.
+Its exact clock-profile source is included under `runtime/clock300/`; see
+[the candidate notes](docs/QL_WRITE_SPANS.md) and `tools/build_ql_spans_portable.sh`.
+The candidate was tested in models and has not been flashed.
 
 ## Tools and external inputs
 

@@ -9,7 +9,9 @@ import ast,re,sys,argparse
 r=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(r/'third_party/ajtaji68k/tools'))
 import gen_m68k as g
-p=argparse.ArgumentParser();p.add_argument('--arm',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--arm',action='store_true')
+p.add_argument('--global-instruction-budget',action='store_true',help='Retain the original per-instruction state-memory counter for comparison')
+a=p.parse_args()
 original_bind=g.m68k_ops.bind
 def bind(module):
     if a.arm:module.IW=32
@@ -112,33 +114,30 @@ for line in source.splitlines():
 head='''/* Generated from ajtaji's MIT core; see third_party/ajtaji68k/LICENSE. */
 #include "ajtaji_compat.h"
 static M68kCpu *active;
+static uintptr_t AjRamBase;
+static inline __attribute__((always_inline)) void AjPokeA(uintptr_t,uint8_t);
+static inline __attribute__((always_inline)) void AjPokeU(uintptr_t,uint16_t);
 #define AjInstructionCount (active->core.AjInstructionCount)
 #define AjInstructionLimit (active->core.AjInstructionLimit)
 #ifdef QL_68008_BUS
 static inline __attribute__((always_inline)) intptr_t AjPeekA(uintptr_t);
-static inline __attribute__((always_inline)) void AjPokeA(uintptr_t,uint8_t);
-#define PeekA(a) AjPeekA((uintptr_t)(a))
+ #define PeekA(a) AjPeekA((uintptr_t)(a))
 #define PeekB(a) ((intptr_t)(int8_t)AjPeekA((uintptr_t)(a)))
-#define PokeA(a,v) AjPokeA((uintptr_t)(a),(uint8_t)(v))
 #else
 #define PeekA(a) ((intptr_t)*(uint8_t*)(uintptr_t)(a))
 #define PeekB(a) ((intptr_t)*(int8_t*)(uintptr_t)(a))
-#define PokeA(a,v) (*(uint8_t*)(uintptr_t)(a)=(uint8_t)(v))
+
 #endif
 #ifdef QL_68008_BUS
-static uintptr_t AjRomBase,AjRamBase;
+static uintptr_t AjRomBase;
 static inline __attribute__((always_inline)) intptr_t AjPeekU(uintptr_t);
-static inline __attribute__((always_inline)) void AjPokeU(uintptr_t,uint16_t);
-#define PeekU(a) AjPeekU((uintptr_t)(a))
+ #define PeekU(a) AjPeekU((uintptr_t)(a))
 #else
 #define PeekU(a) ((intptr_t)*(uint16_t*)(uintptr_t)(a))
 #endif
 #define PeekW(a) ((intptr_t)(int16_t)PeekU(a))
-#ifdef QL_68008_BUS
+#define PokeA(a,v) AjPokeA((uintptr_t)(a),(uint8_t)(v))
 #define PokeU(a,v) AjPokeU((uintptr_t)(a),(uint16_t)(v))
-#else
-#define PokeU(a,v) (*(uint16_t*)(uintptr_t)(a)=(uint16_t)(v))
-#endif
 #define Bool(a) (!!(a))
 #define Abs(a) ((a)<0?-(a):(a))
 static intptr_t M68kHookRd8(intptr_t a);
@@ -149,6 +148,18 @@ static void M68kResetHook(void);
 '''
 # Prototypes must precede bodies but follow declarations/macros (types only).
 text=head+'\n'.join(prototypes)+'\n'+'\n'.join(out)+'\n#include "ajtaji_bridge.inc"\n'
+# The instruction budget belongs to one non-reentrant run chunk. The bridge
+# resets its count before calling M68kRun. A local countdown avoids state-memory
+# traffic and a live count/limit comparison at every dispatch. Publish the
+# consumed count before returning to the service caller.
+if not a.global_instruction_budget:
+    signature='static intptr_t M68kRun(intptr_t n) {'
+    dispatch='if(AjInstructionCount>=AjInstructionLimit) goto ll_m68krun_done; AjInstructionCount++;'
+    finish='ll_m68krun_done:;'
+    assert text.count(signature)==text.count(finish)==1 and text.count(dispatch)>0
+    text=text.replace(signature,signature+'\nconst uint32_t instruction_limit=AjInstructionLimit;\nuint32_t instructions_left=instruction_limit;')
+    text=text.replace(dispatch,'if(!instructions_left) goto ll_m68krun_done; instructions_left--;')
+    text=text.replace(finish,finish+'\nAjInstructionCount=instruction_limit-instructions_left;')
 (r/'build/ajtaji_state.h').write_text('#pragma once\n#include <stdint.h>\ntypedef struct {\n'+'\n'.join(state_fields)+'\nuint32_t AjInstructionCount,AjInstructionLimit;\n} AjState;\n')
 path=r/('build/ajtaji-core-arm.c' if a.arm else 'build/ajtaji-core-native.c');path.write_text(text)
 print(path.name,len(text),'bytes')
