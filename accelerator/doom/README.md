@@ -8,6 +8,11 @@ MegaBank is required. This is dedicated firmware rather than a DCK/APC service.
 
 ## Downloads
 
+**Before flashing: this DOOM firmware replaces the PicoCart firmware and its
+filesystem. Back up all files on the PICOCART drive first.** Returning to
+normal PicoCart use requires reflashing regular firmware and restoring your
+backed-up files.
+
 - [252 MHz DOOM UF2 — lower-clock starting point](downloads/picocart-doom-252mhz-experimental.uf2)
 - [300 MHz DOOM UF2 — faster experimental profile](downloads/picocart-doom-300mhz-experimental.uf2)
 - [Both firmware profiles, source and instructions](downloads/PicoCart-DOOM-v0.1.zip)
