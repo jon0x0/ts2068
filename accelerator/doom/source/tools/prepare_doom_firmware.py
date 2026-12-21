@@ -1,5 +1,6 @@
 """Generate the bounded single-core/display adaptation; preserve upstream files."""
 from pathlib import Path
+import re
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'third_party/rp2040-doom/src'
 OUT=ROOT/'build/doom/generated'
@@ -15,6 +16,10 @@ def write_generated(path,text):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
+    symbols=(ROOT/'build/doom/doom-client.sym').read_text()
+    addresses={name:int(re.search(r'(?m)^'+name+r'\s+EQU\s+0?([0-9A-F]+)H',symbols)[1],16)
+               for name in ['push_saved_sp','push_return']}
+    write_generated(OUT/'client_addresses.h',''.join('#define DOOM_'+name.upper()+' 0x%xu\n'%value for name,value in addresses.items()))
     render=(SOURCE/'pd_render.cpp').read_text()
     render=replace_once(render,'#define USE_CORE1_FOR_FLATS 1','#define USE_CORE1_FOR_FLATS 0')
     render=replace_once(render,'#define USE_CORE1_FOR_REGULAR 1','#define USE_CORE1_FOR_REGULAR 0')

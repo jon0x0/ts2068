@@ -1,6 +1,6 @@
 # DOOM on the Timex Sinclair 2068 + PicoCart
 
-First experimental release, 20 December 2026. The DOOM engine runs on PicoCart's
+Experimental v0.2, 20 December 2026. The DOOM engine runs on PicoCart's
 RP2354B; the Timex handles keyboard/joystick input, AY output and the screen.
 The shareware episode and 55 harmonic sound effects fit in the cartridge's
 internal 2 MiB flash and SRAM. No external RAM, external flash, TSPico or
@@ -15,15 +15,25 @@ backed-up files.
 
 - [252 MHz DOOM UF2 — lower-clock starting point](downloads/picocart-doom-252mhz-experimental.uf2)
 - [300 MHz DOOM UF2 — faster experimental profile](downloads/picocart-doom-300mhz-experimental.uf2)
-- [Both firmware profiles, source and instructions](downloads/PicoCart-DOOM-v0.1.zip)
-- [Complete engine and PicoCart adaptation source](downloads/PicoCart-DOOM-Source-v0.1.zip)
+- [Both firmware profiles, source and instructions](downloads/PicoCart-DOOM-v0.2.zip)
+- [Complete engine and PicoCart adaptation source](downloads/PicoCart-DOOM-Source-v0.2.zip)
 - [Build instructions](BUILD.md)
 - [Checksums](SHA256SUMS.txt)
 
-Use 252 MHz first if 300 MHz is unstable on your board. Both builds are
-overclocks; a lower clock is an option, not a stability guarantee. The latest
-300 MHz build is user-confirmed running on hardware. The matching 252 MHz
-build has software validation. Hardware frame rates have not been measured.
+**Use 252 MHz as the starting point. The 300 MHz build has intermittent boot
+failures on the test cartridge and can require multiple attempts to start.**
+Both builds are overclocks; a lower clock is an option, not a stability
+guarantee. The ECM improvement is user-confirmed on the 300 MHz build. The
+matching 252 MHz build has software validation. Hardware FPS is unmeasured.
+
+## Changes in v0.2
+
+- Sierra Lite RGB error diffusion for standard ECM, with integer arithmetic,
+  cached colour-pair selection and three selectable settings.
+- Temporary mode, output resolution and source resolution labels.
+- PUSH transfers for ECM/ULA+ and memory-window PUSH for both Mode 9 sizes.
+- Exact per-page unchanged-band skipping for full Mode 9.
+- Guarded video-sync waits with fallback when no usable signal is detected.
 
 ## Install
 
@@ -43,11 +53,14 @@ rollback restores the cartridge filesystem after installing DOOM.
 - Caps Shift: run; Symbol Shift: strafe; 1–7: weapons; H: menu/back.
 - M: cycle all supported display modes.
 - V: cycle ULA+ horizontal resolutions, 256 → 128 → 64.
-- C: change standard ECM style: clean 256, clean 128, legacy halftone.
+- C: change standard ECM style: Sierra 256, Block 128, Bright 256.
 
 ULA+ starts at full resolution when detected. Its 128x192 and 64x192 block
 modes trade detail for speed; 64x192 sends only 6 KiB of attributes per frame.
-Standard ECM works without ULA+ and now starts with clean colour fitting.
+Standard ECM works without ULA+ and now starts with Sierra Lite colour mapping.
+The setting label disappears three seconds after the last mode/style change.
+SRC identifies the rendered resolution; full Mode 9 shows 512x192 output
+and 256x192 source, while Fast uses a centred 256x96 output window.
 Mode 9 full looks best but is slow; Mode 9 Fast uses a smaller centred window.
 An ECM-capable display path is required; ULA+ and Mode 9 require matching
 PicoVideo capabilities.
@@ -56,6 +69,19 @@ AY sound effects use speech2ay harmonic synthesis at about 60 updates/second.
 One effect plays at a time. Music, saves, networking and normal cartridge USB
 storage are disabled. Quit restarts the game. This is an early playable port;
 display quality and speed still vary substantially by mode.
+
+## ECM performance estimates
+
+| Setting | Source | 252 MHz | 300 MHz |
+| --- | --- | ---: | ---: |
+| Sierra | 256x192 | 9.0 FPS | 10.2 FPS |
+| Block | 128x192 | 11.0 FPS | 12.3 FPS |
+| Bright | 256x192 | 8.9 FPS | 10.0 FPS |
+
+These add separate ARM and Z80 costs from a moving/firing E1M1 fixture,
+without render/transfer overlap credit. They are modeled estimates, not
+hardware frame rates or whole-game averages. Sierra preserves more shading
+at a speed cost versus the earlier clean ECM fit.
 
 ## Screenshots and technical notes
 

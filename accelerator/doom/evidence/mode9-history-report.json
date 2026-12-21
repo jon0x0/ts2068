@@ -1,0 +1,69 @@
+{
+  "scope": "Moving/firing E1M1 fixture; frames 3\u201316 after both pages warm; separate ARM/Z80 costs with modeled 50 Hz sync, not hardware FPS or whole-game average",
+  "rows": [
+    {
+      "mode": 2,
+      "frames": 16,
+      "warm_frames": 14,
+      "arm_before": 7645297,
+      "arm_after": 7590175,
+      "z80_before": 710640,
+      "z80_after": 660243,
+      "skipped_warm_bands": 30,
+      "screen_writes_reduction_percent": 8.93,
+      "pixels_identical": true,
+      "fps_252_before": 4.31,
+      "fps_252_after": 4.6,
+      "fps_300_before": 4.41,
+      "fps_300_after": 4.71
+    },
+    {
+      "mode": 5,
+      "frames": 16,
+      "warm_frames": 14,
+      "arm_before": 5904580,
+      "arm_after": 5931059,
+      "z80_before": 211573,
+      "z80_after": 211573,
+      "skipped_warm_bands": 0,
+      "screen_writes_reduction_percent": 0.0,
+      "pixels_identical": true,
+      "fps_252_before": 11.99,
+      "fps_252_after": 11.98,
+      "fps_300_before": 12.55,
+      "fps_300_after": 12.54
+    }
+  ],
+  "profiles": [
+    {
+      "target": "RP2354B PicoCart only",
+      "experimental": true,
+      "code_bytes": 237516,
+      "asset_offset": 262144,
+      "asset_bytes": 1800344,
+      "audio_bytes": 31900,
+      "flash_bytes": 2094388,
+      "internal_flash_remaining": 2764,
+      "external_assets_required": false,
+      "sound": "speech2ay harmonic3 SFX, one effect, 60 Hz AY IRQ",
+      "clock_mhz": 252,
+      "sha256": "bb8b02d95ac770b715507cff0292147e44989b70a09bb434c7e78c576360eeae"
+    },
+    {
+      "target": "RP2354B PicoCart only",
+      "experimental": true,
+      "code_bytes": 237516,
+      "asset_offset": 262144,
+      "asset_bytes": 1800344,
+      "audio_bytes": 31900,
+      "flash_bytes": 2094388,
+      "internal_flash_remaining": 2764,
+      "external_assets_required": false,
+      "sound": "speech2ay harmonic3 SFX, one effect, 60 Hz AY IRQ",
+      "clock_mhz": 300,
+      "sha256": "0778c65c509258c5a404faa0f5146238dfa5078bf168a4a80b932e537b85fc4f"
+    }
+  ],
+  "history_storage": "Reuses existing 16 KiB low DOCK buffer; 76 bytes of new metadata",
+  "validation": "Exact pixels on both pages, motion/fire, AY update gaps, page-latch timing and simulated frontend-reset invalidation"
+}

@@ -16,8 +16,8 @@ function(doom_picocart_adaptation)
     "${root}/build/doom/generated/i_system.c"
     "${root}/firmware/doom/input.c" "${root}/firmware/doom/bridge.c"
     "${root}/firmware/doom/timer.c"
-    "${root}/firmware/doom/sound.c" "${root}/modules/doom/display.c" "${root}/modules/doom/mode9_codegen.c" "${root}/modules/doom/block_modes.c"
-    "${root}/build/doom/generated/cart.S")
+    "${root}/firmware/doom/sound.c" "${root}/modules/doom/display.c" "${root}/modules/doom/overlay.c" "${root}/modules/doom/mode9_codegen.c" "${root}/modules/doom/block_modes.c"
+    "${root}/modules/doom/ecm_sierra.c" "${root}/build/doom/generated/cart.S")
   get_target_property(sources game INTERFACE_SOURCES)
   list(FILTER sources EXCLUDE REGEX "(^|/)(i_sound|i_oplmusic|d_loop)\\.c$")
   set_property(TARGET game PROPERTY INTERFACE_SOURCES "${sources}")
@@ -43,6 +43,10 @@ function(doom_picocart_adaptation)
   target_include_directories(doom_tiny PRIVATE "${root}/firmware/doom" "${root}/modules/doom"
     "${root}/third_party/rp2040-doom/src" "${root}/third_party/rp2040-doom/src/pico")
   target_link_libraries(doom_tiny PRIVATE hardware_adc)
+  # The fixed three-component diffusion loops need speed optimisation; the
+  # rest of the image remains size optimised to fit internal flash.
+  set_property(SOURCE "${root}/modules/doom/ecm_sierra.c" DIRECTORY "${PROJECT_SOURCE_DIR}/src"
+    APPEND PROPERTY COMPILE_OPTIONS "-O3")
   # SDK 2.2's exclusive-handler setter calls a helper compiled only when
   # shared handlers are enabled. Keep that implementation for the power alarm.
   foreach(irq_source irq.c irq_handler_chain.S)

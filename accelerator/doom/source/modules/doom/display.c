@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "display.h"
 #include <limits.h>
+#include <string.h>
 static unsigned difference(const uint8_t *a,const uint8_t *b){
  int r=(a[0]>>3)-(b[0]>>3),g=(a[1]>>3)-(b[1]>>3),v=(a[2]>>3)-(b[2]>>3);
  return (unsigned)(r*r+g*g+v*v);
@@ -13,6 +14,8 @@ static void unpack(unsigned c,uint8_t *p){
  p[2]=(uint8_t)(((b<<1)|(b?1:0))*255/7);
 }
 static void cache_colors(dd_display *d,const uint8_t rgb[768],const uint8_t colors[64][3]){
+ memset(d->cell_valid,0,sizeof d->cell_valid);
+ d->cell_kind=0;
  for(unsigned i=0;i<256;i++)for(unsigned j=0;j<64;j++)d->distance[i][j]=(uint16_t)difference(rgb+i*3,colors[j]);
  unsigned count=d->mode==DD_ECM?32:64;
  for(unsigned i=0;i<256;i++){
@@ -117,15 +120,26 @@ int dd_mode9_row(const dd_display *d,const uint8_t *p,unsigned w,unsigned h,unsi
 static unsigned closest(const dd_display *d,unsigned source,unsigned count){
  (void)count;return d->nearest[source];
 }
-int dd_ecm_fast(const dd_display *d,const uint8_t *p,unsigned w,unsigned h,unsigned stride,uint8_t *out){
+int dd_ecm_fast(dd_display *d,const uint8_t *p,unsigned w,unsigned h,unsigned stride,uint8_t *out){
  if(!d||!out||d->mode>DD_ECM_ULA||!valid(p,w,h,stride))return -1;
+ if(d->cell_kind!=0){memset(d->cell_valid,0,sizeof d->cell_valid);d->cell_kind=0;}
  unsigned banks=d->mode==DD_ECM?2:4;
  for(unsigned y=0;y<192;y++){
   const uint8_t *row=p+(((2*y+1)*h)/384)*stride;
   unsigned at=((y&192)<<5)|((y&7)<<8)|((y&56)<<2);
   for(unsigned cell=0;cell<32;cell++){
-   uint8_t s[8];unsigned same=1;
-   for(unsigned x=0;x<8;x++){s[x]=row[((2*(cell*8+x)+1)*w)/512];if(s[x]!=s[0])same=0;}
+   uint8_t s[8];unsigned same=1;uint32_t key0,key1;
+   if(w==256){
+    memcpy(s,row+cell*8,8);memcpy(&key0,s,4);memcpy(&key1,s+4,4);
+    same=key0==key1&&key0==(uint32_t)s[0]*0x01010101u;
+   }else{
+    for(unsigned x=0;x<8;x++){s[x]=row[((2*(cell*8+x)+1)*w)/512];if(s[x]!=s[0])same=0;}
+    memcpy(&key0,s,4);memcpy(&key1,s+4,4);
+   }
+   unsigned slot=(key0^(key0>>11)^key1^(key1>>17))&1023;
+   if(d->cell_valid[slot]&&d->cell_keys[slot][0]==key0&&d->cell_keys[slot][1]==key1){
+    unsigned value=d->cell_values[slot];out[at+cell]=(uint8_t)value;out[6144+at+cell]=(uint8_t)(value>>8);continue;
+   }
    unsigned a=closest(d,s[0],banks*16),attribute,bits;
    if(same){
     attribute=(a/16)*64+((a&15)<8?(a&7):((a&7)<<3));
@@ -145,6 +159,8 @@ int dd_ecm_fast(const dd_display *d,const uint8_t *p,unsigned w,unsigned h,unsig
     }
    }
    out[at+cell]=(uint8_t)bits;out[6144+at+cell]=(uint8_t)attribute;
+   d->cell_keys[slot][0]=key0;d->cell_keys[slot][1]=key1;
+   d->cell_values[slot]=(uint16_t)(bits|(attribute<<8));d->cell_valid[slot]=1;
   }
  }
  return 0;

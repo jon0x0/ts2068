@@ -1,0 +1,55 @@
+{
+  "scope": "Second E1M1 moving/firing frame; serial ARM/Z80 cost estimates, no overlap credit; not hardware FPS or whole-game average",
+  "rows": [
+    {
+      "style": "ECM Sierra",
+      "source_resolution": "256x192",
+      "arm_cycles_before": 25527748,
+      "arm_cycles_after": 19266412,
+      "z80_tstates": 120348,
+      "pixels_identical": true,
+      "fps_252_size_build": 7.38,
+      "fps_252_speed_build": 9.04,
+      "fps_300_size_build": 8.39,
+      "fps_300_speed_build": 10.17
+    },
+    {
+      "style": "ECM Block",
+      "source_resolution": "128x192",
+      "arm_cycles_before": 17376195,
+      "arm_cycles_after": 14252029,
+      "z80_tstates": 120248,
+      "pixels_identical": true,
+      "fps_252_size_build": 9.71,
+      "fps_252_speed_build": 11.03,
+      "fps_300_size_build": 10.87,
+      "fps_300_speed_build": 12.26
+    },
+    {
+      "style": "ECM Bright",
+      "source_resolution": "256x192",
+      "arm_cycles_before": 25444422,
+      "arm_cycles_after": 19275828,
+      "z80_tstates": 125103,
+      "pixels_identical": true,
+      "fps_252_size_build": 7.33,
+      "fps_252_speed_build": 8.93,
+      "fps_300_size_build": 8.31,
+      "fps_300_speed_build": 10.03
+    }
+  ],
+  "profile": {
+    "target": "RP2354B PicoCart only",
+    "experimental": true,
+    "code_bytes": 241104,
+    "asset_offset": 262144,
+    "asset_bytes": 1800344,
+    "audio_bytes": 31900,
+    "flash_bytes": 2094388,
+    "internal_flash_remaining": 2764,
+    "external_assets_required": false,
+    "sound": "speech2ay harmonic3 SFX, one effect, 60 Hz AY IRQ",
+    "clock_mhz": 300,
+    "sha256": "18d26b8fb6dace74b514ed9b006375d27fc10d3d0e5ec5ed1205ae4f1d6936ea"
+  }
+}

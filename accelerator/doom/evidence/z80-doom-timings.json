@@ -1,50 +1,98 @@
 [
   {
     "mode": 0,
+    "format": 2,
+    "window": false,
+    "simulatedSync": true,
     "frames": 2,
-    "tstates": 440650,
-    "steady_frame_tstates": 207083,
-    "interrupts": 7,
-    "df1Writes": 12288
+    "tstates": 274270,
+    "steady_frame_tstates": 120348,
+    "frame_deltas": [
+      120348
+    ],
+    "interrupts": 0,
+    "max_ay_gap_tstates": 34868,
+    "df1Writes": 12288,
+    "writes": 0
   },
   {
     "mode": 1,
+    "format": 2,
+    "window": false,
+    "simulatedSync": true,
     "frames": 2,
-    "tstates": 448034,
-    "steady_frame_tstates": 205730,
-    "interrupts": 7,
-    "df1Writes": 12288
+    "tstates": 272114,
+    "steady_frame_tstates": 115878,
+    "frame_deltas": [
+      115878
+    ],
+    "interrupts": 0,
+    "max_ay_gap_tstates": 32948,
+    "df1Writes": 12288,
+    "writes": 0
   },
   {
     "mode": 4,
+    "format": 2,
+    "window": false,
+    "simulatedSync": true,
     "frames": 2,
-    "tstates": 448034,
-    "steady_frame_tstates": 205730,
-    "interrupts": 7,
-    "df1Writes": 12288
+    "tstates": 268784,
+    "steady_frame_tstates": 113848,
+    "frame_deltas": [
+      113848
+    ],
+    "interrupts": 0,
+    "max_ay_gap_tstates": 33048,
+    "df1Writes": 12288,
+    "writes": 0
   },
   {
     "mode": 3,
+    "format": 2,
+    "window": false,
+    "simulatedSync": true,
     "frames": 2,
-    "tstates": 375182,
-    "steady_frame_tstates": 104111,
-    "interrupts": 6,
-    "df1Writes": 6144
+    "tstates": 288045,
+    "steady_frame_tstates": 57482,
+    "frame_deltas": [
+      57482
+    ],
+    "interrupts": 2,
+    "max_ay_gap_tstates": 80016,
+    "df1Writes": 6144,
+    "writes": 0
   },
   {
     "mode": 5,
+    "format": 1,
+    "window": true,
+    "simulatedSync": true,
     "frames": 2,
-    "tstates": 3172241,
-    "steady_frame_tstates": 424371,
-    "interrupts": 53,
-    "df1Writes": 0
+    "tstates": 2823963,
+    "steady_frame_tstates": 213090,
+    "frame_deltas": [
+      213090
+    ],
+    "interrupts": 42,
+    "max_ay_gap_tstates": 58820,
+    "df1Writes": 0,
+    "writes": 245760
   },
   {
     "mode": 2,
+    "format": 1,
+    "window": true,
+    "simulatedSync": true,
     "frames": 2,
-    "tstates": 2640120,
-    "steady_frame_tstates": 1308501,
-    "interrupts": 42,
-    "df1Writes": 0
+    "tstates": 1552483,
+    "steady_frame_tstates": 705659,
+    "frame_deltas": [
+      705659
+    ],
+    "interrupts": 2,
+    "max_ay_gap_tstates": 58802,
+    "df1Writes": 0,
+    "writes": 196608
   }
 ]

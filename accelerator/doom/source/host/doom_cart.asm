@@ -17,6 +17,8 @@ boot:
 client:
     incbin "build/doom/doom-client.bin"
 client_end:
+    ; Keep the bootstrap intact while 8800..AFFF hosts generated PUSH packets.
+    defs 08800h-$,0
     defs 0b000h-$,0
     defs 0c000h-$,0
 end

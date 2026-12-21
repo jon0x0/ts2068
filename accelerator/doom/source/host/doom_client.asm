@@ -1,5 +1,6 @@
-; Dedicated DOOM bridge. All executing code and stack stay in HOME C000+.
-; DOCK 0000..3FFF is an immutable RP packet; B100 is its acknowledgement.
+; Dedicated DOOM bridge. Control code and the real stack stay in HOME C000+.
+; Published data/code is immutable until B104 ACK; PUSH code runs at DOCK 8800
+; and restores the HOME stack before returning from temporary video-stack use.
 org 0c000h
 start:
     di
@@ -33,6 +34,29 @@ start:
     inc a
 detected:
     ld (maximum_mode),a
+    xor a
+    ld (0b115h),a
+    ld a,(maximum_mode)
+    cp 2
+    jr nz,window_probe_done
+    ld bc,0bf3bh
+    ld a,052h
+    out (c),a
+    ld b,0ffh
+    in a,(c)
+    cp 7
+    jr nc,window_probe_done
+    ld b,0bfh
+    ld a,053h
+    out (c),a
+    ld b,0ffh
+    in a,(c)
+    and 07fh
+    jr nz,window_probe_done
+    ld a,1
+    ld (0b115h),a
+window_probe_done:
+    ld a,(maximum_mode)
     or a
     jr z,default_selected
     ld a,1 ; start in usable full-resolution ULA+, rather than slow Mode 9
@@ -45,6 +69,8 @@ default_selected:
     ld (0b112h),a
     xor a
     ld (0b113h),a
+    inc a
+    ld (0b117h),a ; frontend supports the temporary video-setting label
     ld a,05ah
     ld (0b10bh),a
     ; Native joystick ports, matching the existing accelerator clients.
@@ -72,6 +98,9 @@ wait_packet:
     ld a,(0b109h)
     or a
     call z,configure
+    ld a,(0b114h)
+    cp 2
+    jp z,draw_push
     ld a,(packet_mode)
     cp 3
     jr z,attributes_only
@@ -90,6 +119,9 @@ draw_mode9:
     ld a,(0b109h)
     or a
     call z,configure
+    ld a,(0b114h)
+    or a
+    jp nz,draw_mode9_push
     ld a,(packet_mode)
     cp 5
     jr z,run_mode9_code
@@ -110,6 +142,7 @@ draw_mode9:
 run_mode9_code:
     ; Code runs from immutable DOCK 0000 while the stack/ISR stay HOME.
     call 0000h
+mode9_after_code:
     xor a
     out (0feh),a
     ld a,(0b10ah)
@@ -131,16 +164,139 @@ run_mode9_code:
     ld (hidden_page),a
     ; Register 50 latches at a video frame boundary. Leave a full 50 Hz frame
     ; before the next packet can write the page which used to be visible.
+    call wait_page_flip
+acknowledge:
+    xor a
+    ld (0b104h),a
+    jp wait_packet
+draw_mode9_push:
+    ; Select the 16 KiB segment containing this eight-row packet.
+    ld a,(0b109h)
+    ld b,a
+    ld a,(packet_mode)
+    cp 5
+    ld a,b
+    jr nz,push_segment
+    add a,6 ; the fast window starts at physical row 48
+push_segment:
+    srl a
+    srl a
+    inc a
+    ld e,a
+    ld a,052h
+    call video_register
+    ld e,0
+    ld a,053h
+    call video_register
+draw_push:
+    di
+    ld (push_saved_sp),sp
+    ld a,030h ; writes below 4000 must target HOME; code stays DOCK 8800
+    out (0f4h),a
+    jp 08800h
+push_return:
+    ; Generated code restored SP before reaching this HOME trampoline.
+    ld a,033h
+    out (0f4h),a
+    ld e,0
+    ld a,052h
+    call video_register
+    ; ULA IRQ pulses can occur while PUSH uses the video stack. Catch up from
+    ; the ARM's stable 60 Hz mailbox after every bounded eight-row packet.
+    call audio_service
+    ei
+    ld a,(packet_mode)
+    cp 2
+    jp z,mode9_after_code
+    cp 5
+    jp z,mode9_after_code
+    jp acknowledge
+    jp mode9_after_code
+push_saved_sp: dw 0
+; Port 20 bit 7 is the active-low video sync signal, as in the media player.
+; Wait for high then low so requests made during sync wait for the next edge.
+; Cache a failed probe and retain the fixed hold on boards without this signal.
+wait_page_flip:
+    ld a,(sync_state)
+    or a
+    jr z,page_latch_fixed
+    ld de,2048
+page_sync_high:
+    in a,(020h)
+    and 080h
+    jr nz,page_sync_begin
+    dec de
+    ld a,d
+    or e
+    jr nz,page_sync_high
+    jr page_sync_failed
+page_sync_begin:
+    xor a
+    ld (sync_seen_low),a
+    ld de,2048
+page_sync_low:
+    ld a,(sync_seen_low)
+    or a
+    jr nz,page_sync_ok
+    in a,(020h)
+    and 080h
+    jr z,page_sync_ok
+    dec de
+    ld a,d
+    or e
+    jr nz,page_sync_low
+page_sync_failed:
+    xor a
+    ld (sync_state),a
+page_latch_fixed:
     ld bc,4096
 page_latch_wait:
     dec bc
     ld a,b
     or c
     jr nz,page_latch_wait
-acknowledge:
+    ret
+page_sync_ok:
+    ld a,(sync_state)
+    cp 255
+    jr nz,page_sync_validated
+    ; Validate a whole period once. Reject a floating/rapidly toggling input,
+    ; not just stuck-high/low signals, before trusting it for page ownership.
+    ld de,2048
+page_period_high:
+    in a,(020h)
+    and 080h
+    jr nz,page_period_begin
+    dec de
+    ld a,d
+    or e
+    jr nz,page_period_high
+    jr page_sync_failed
+page_period_begin:
     xor a
-    ld (0b104h),a
-    jp wait_packet
+    ld (sync_seen_low),a
+page_period_low:
+    ld a,(sync_seen_low)
+    or a
+    jr nz,page_period_done
+    in a,(020h)
+    and 080h
+    jr z,page_period_done
+    dec de
+    ld a,d
+    or e
+    jr nz,page_period_low
+    jr page_sync_failed
+page_period_done:
+    ld a,d
+    cp 6 ; fewer than ~512 polls is too fast for 50/60 Hz video
+    jr nc,page_sync_failed
+page_sync_validated:
+    ld a,1
+    ld (sync_state),a
+    ret
+sync_state: db 255
+sync_seen_low: db 0
 copy_plane:
     ld bc,01800h
 copy_plane_block:
@@ -179,6 +335,7 @@ copy_plane_block:
     jp pe,copy_plane_block
     ret
 configure:
+    ; A window packet always disables its capture window before ACK.
     ld a,(packet_mode)
     cp 2
     jp z,configure_mode9
@@ -243,6 +400,7 @@ mode9_full_setup:
     ld (configured_mode),a
 mode9_write_page:
     ld a,(hidden_page)
+    ld (0b116h),a
     ld e,a
     ld a,81
     jp video_register
@@ -443,7 +601,7 @@ no_seven:
     set 0,d
 no_run:
     ld (shift_row),a
-    ; C cycles standard ECM style: clean, two-bit blocks, legacy halftone.
+    ; C cycles standard ECM style: colour, two-pixel blocks, brighter colour.
     and 8
     ld e,a
     ld a,(contrast_latch)
@@ -514,10 +672,22 @@ audio_init:
     ei
     ret
 audio_irq:
+    call audio_service
+    ei
+    reti
+audio_service:
     push af
     push bc
     push de
     push hl
+    ; An IRQ can cover the short active-low sync pulse. Latch it before the
+    ; AY copy so the page wait can still observe that frame boundary.
+    in a,(020h)
+    and 080h
+    jr nz,audio_sync_sampled
+    ld a,1
+    ld (sync_seen_low),a
+audio_sync_sampled:
     ld a,(0b120h)
     bit 0,a
     jr nz,audio_irq_done
@@ -550,8 +720,7 @@ audio_irq_done:
     pop de
     pop bc
     pop af
-    ei
-    reti
+    ret
 audio_expected: db 0
 audio_buffer: defs 11,0
 maximum_mode: db 0

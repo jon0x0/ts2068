@@ -1,0 +1,30 @@
+{
+  "scene": "Native E1M1 frame 1; playfield rows 32\u2013159, excluding label and status bar",
+  "styles": [
+    {
+      "style": "Before: standard ECM",
+      "black_percent": 73.65,
+      "white_percent": 9.94
+    },
+    {
+      "style": "ECM SIERRA: 256x192",
+      "black_percent": 54.79,
+      "white_percent": 31.72
+    },
+    {
+      "style": "ECM BLOCK: 128x192",
+      "black_percent": 52.2,
+      "white_percent": 31.99
+    },
+    {
+      "style": "ECM BRIGHT: 256x192",
+      "black_percent": 38.18,
+      "white_percent": 38.33
+    }
+  ],
+  "checks": [
+    "All three ECM styles executed through actual Z80",
+    "ULA+ and Mode 9 images unchanged",
+    "Sanitizer tests: natural midtone mean, black/white, static-frame repeatability, half-width pixels, OSD bounds/timeout"
+  ]
+}

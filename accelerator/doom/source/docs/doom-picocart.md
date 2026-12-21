@@ -2,10 +2,11 @@
 
 Self-contained RP2354B PicoCart firmware, using internal flash and SRAM. The
 compressed DOOM 1.9 shareware episode and 55 harmonic AY sound effects are
-embedded. No external flash/RAM, TSPico or MegaBank is required. The previous
-300 MHz build, including the block modes and render/transfer overlap, is running
-on the physical cartridge and has been accepted for this first experimental
-release. The 252 MHz build has software validation; no hardware FPS claim is made.
+embedded. No external flash/RAM, TSPico or MegaBank is required. The v0.2 Sierra
+ECM improvement is user-confirmed on the physical 300 MHz cartridge. Startup at
+300 MHz is intermittent and sometimes requires multiple attempts; use 252 MHz
+as the starting point. The matching 252 MHz build has software validation;
+neither clock has measured hardware FPS or a stability guarantee.
 
 ## Installation and build
 
@@ -47,7 +48,7 @@ Startup selects full-resolution ULA+ when available, otherwise standard ECM.
 M cycles the following list, skipping unavailable capabilities. V cycles only
 the three ULA+ resolutions: 256 -> 128 -> 64 -> 256, for quick comparison.
 
-| M cycle | ID | Logical picture | Display / palette | Per-frame transfer |
+| M cycle | ID | Logical picture | Display / palette | Per-frame screen bytes |
 | --- | ---: | --- | --- | --- |
 | ULA+ full | 1 | 256x192 | Two colours per 8x1 cell, 64 global slots | 12 KiB |
 | ULA+ two-bit blocks | 4 | 128x192 | Four two-pixel positions, two colours per cell | 12 KiB |
@@ -69,29 +70,29 @@ both orientations of the nearest endpoint banks, reducing work compared with
 full ULA+. It trades horizontal detail and some colour-fit accuracy for speed.
 Full ULA+ retains its existing cached endpoint fit.
 
-Full-screen Mode 9 is primarily limited by Z80 pixel-port traffic. Coarser
+Full-screen Mode 9 is primarily limited by Z80 presentation traffic. Coarser
 logical pixels stretched to the same full framebuffer would still require all
 98,304 writes. The fast option instead reduces visible area to one quarter.
 Both pages are cleared on entry, giving a one-time delay; subsequent updates
 write only the centred window. Full-screen output remains available for detail.
 
-All Mode 9 updates are bounded generated Z80 code packets executed from immutable
-DOCK 0000. Frequent colours are cached in registers; the HOME interrupt handler
+The v0.1 pixel-port path uses bounded Z80 code packets in immutable DOCK 0000;
+the optimized PUSH path uses DOCK 8800. Frequent colours are cached in registers; the HOME interrupt handler
 preserves them. Full mode has 24 eight-row packets; the small window has 12.
 Page flips occur only after the complete page/window is ready.
 
 ## Standard ECM styles
 
-C cycles three genuinely different styles in standard ECM:
+C cycles three styles in standard ECM:
 
-- Clean 256x192 colour fit (default): actual ink/paper endpoints, no halftone.
-- Clean 128x192 two-bit blocks: coarser, with less colour-fitting work.
-- Legacy halftone: the previous ordered-dither and contour renderer.
+- Sierra 256x192 (default): RGB error diffusion using legal ink/paper pairs.
+- Block 128x192: the same mapper with two-pixel horizontal units.
+- Bright 256x192: Sierra with an additional hue-preserving shadow lift.
 
-The clean styles retain sharper shapes and avoid the checkerboard texture, at
-the cost of shadow gradations that the native palette cannot directly represent.
-Neutral RGB332 source greys are corrected before fitting, reducing false yellow
-colouration. The hue-preserving shadow lift remains in all modes.
+Error diffusion preserves midtones that the earlier clean fit lost to black.
+Neutral RGB332 source greys are corrected before fitting to reduce false yellow
+colouration. The three-second label identifies each style and resolution.
+Historical clean/halftone timings below describe earlier builds.
 
 ## Gameplay and audio
 
@@ -128,7 +129,7 @@ unchanged during the wait. It then acknowledges and checks output can advance.
 This verifies ownership, not hardware frame rate.
 
 
-Measured steady-state fixture costs (cold palette/bitmap/page setup excluded):
+Published v0.1 steady-state fixture costs (cold palette/bitmap/page setup excluded):
 
 | Mode | ARM cycles for second frame | Z80 cycles for second frame |
 | --- | ---: | ---: |
@@ -176,3 +177,148 @@ The filesystem-backed WAD reader and portable-engine adapter remain in
 `modules/doom`. The portable engine exceeds current module code/RAM limits.
 Extending APC limits remains a separate route; this dedicated firmware does not
 change the general-purpose runtime ABI or provide a DOOM APC.
+
+## Optimized local candidates
+
+`build/doom/picocart-doom-252mhz-optimized.uf2` and the matching 300 MHz file
+contain the following optimizations. These are local hardware-test candidates;
+the posted v0.1 release remains a separate build.
+
+- Exact colour-fit caching for repeated full-width and 128-pixel ECM cells,
+  with complete key checks and invalidation on palette/fitter changes.
+- A native-width sampling shortcut that preserves the original pixels.
+- Generated PUSH transfers for standard ECM and every ULA+ resolution.
+  Full screens use four 3 KiB bands; attribute-only mode uses two.
+- Memory-window PUSH for both Mode 9 sizes, with pixel-port fallback.
+- Visible-sample-only colour-cache training for Mode 9 Fast.
+- A guarded video-sync wait in place of the unconditional 30 ms page hold.
+  It validates a complete 50/60 Hz period before trusting the signal and
+  caches the fixed-delay fallback for absent, stuck or implausibly fast input.
+  The AY service latches short sync pulses that occur during an interrupt.
+
+Generated packets execute in DOCK 8800..AFFF, preserving the reset bootstrap
+at 8000..87FF. Interrupts are masked while SP addresses the screen/window.
+Generated code restores the HOME stack before its return trampoline disables
+window capture and services the stable AY mailbox. Normal IM2 updates continue
+between packets. Controls are polled at packet boundaries. Code remains
+immutable until ACK while the next frame renders into private buffers.
+
+HOST B114 selects raw/port output (0), Mode 9 window PUSH (1), or native ECM
+PUSH (2). B115 advertises the memory-window capability. Each code packet fits
+the existing 10 KiB code slot, and no additional framebuffer is allocated.
+The colour-fit cache consumes 11,268 bytes beyond v0.1; BSS is 364,692 bytes.
+This reduces game-zone memory and needs physical playtesting across levels.
+Both images still fit the cartridge's internal 2 MiB flash and SRAM.
+
+Estimated FPS in the warmed E1M1 fixture:
+
+| Mode | Logical resolution | 252 MHz | 300 MHz |
+| --- | --- | ---: | ---: |
+| Standard ECM clean | 256x192 | 13.7 | 15.1 |
+| ULA+ full | 256x192 | 11.8 | 13.1 |
+| ULA+ two-pixel blocks | 128x192 | 15.7 | 17.1 |
+| ULA+ four-pixel blocks | 64x192 | 20.2 | 22.6 |
+| Mode 9 Fast | 128x96, centred window | 11.3 | 11.9 |
+| Mode 9 full | 256x192, doubled columns | 4.3 | 4.4 |
+
+These estimates add separate ARM and Z80 costs without credit for render/transfer
+overlap. Mode 9 uses modeled 50 Hz sync. Without a valid sync signal, fixed-delay
+fallback estimates at 300 MHz are about 9.1 FPS for Fast and 4.0 FPS for full.
+They are not physical hardware rates or whole-game averages. Scene complexity,
+flash/bus timing and the physical display affect actual results.
+
+All six native output images compare byte-for-byte against v0.1. Validation
+executes actual ARM-generated code on the Z80 and covers stack restoration,
+50/60 Hz sync, stuck/rapid signal fallback, capability fallback, bounded AY
+update gaps, reset-bootstrap preservation, no-key door input and withheld-ACK
+ownership for full ECM, attributes and Mode 9. See
+`build/doom/optimized-report.json` for exact costs and artifact checksums.
+
+### Mode 9 unchanged-band candidate
+
+The local history candidate compares the bottom 32 logical rows against the
+previous contents of each full Mode 9 video page. Identical eight-row bands
+need no screen writes. Elsewhere, repeated solid-colour bands can also be
+skipped. Comparisons are exact, with no hashes or visual approximation.
+The first band always draws so the frontend can acknowledge its target page.
+Mode changes and frontend restarts invalidate the history.
+
+History reuses the existing 16 KiB low DOCK buffer, with 76 bytes of metadata;
+no additional framebuffer is allocated. The first two frames populate both
+pages. Mode 9 Fast keeps its existing transfer path: the prototype saved writes
+there but display-sync timing absorbed the saving and comparisons added CPU cost.
+
+In the moving/firing E1M1 fixture, full Mode 9 skipped 8.9% of screen writes
+over warmed frames 3–16. Estimated serial ARM/Z80 FPS rose from 4.31 to 4.60
+at 252 MHz and 4.41 to 4.71 at 300 MHz. These are modeled 50 Hz figures,
+not hardware measurements; the gain depends on the scene. Exact page output,
+frontend restart invalidation, AY servicing and stack restoration are checked
+by `tools/test_doom_history.py`; results are in
+`build/doom/mode9-history-report.json`. Local candidates use the filename
+`picocart-doom-{252,300}mhz-history.uf2`; published v0.1 is unchanged.
+
+### Temporary setting labels
+
+The label candidate shows a white-on-black label at startup and after a video
+mode, rendered resolution or active ECM style changes. It disappears three
+seconds after the last setting change; normal movement does not keep it open.
+Text scales with the sampling units so it remains readable in 64-column ULA+
+and Mode 9 Fast. `SRC` identifies the rendered source resolution.
+
+| Label | Display output | Source |
+| --- | --- | --- |
+| ECM SIERRA | 256x192 | 256x192 |
+| ECM BLOCK | 256x192 | 128x192 |
+| ECM BRIGHT | 256x192 | 256x192 |
+| ECM ULA+ | 256x192 | 256x192, 128x192 or 64x192 |
+| MODE 9 | 512x192 | 256x192 |
+| MODE 9 FAST | centred 256x96 window | 128x96 |
+
+HOST B117 advertises label support from the frontend. The renderer overlays
+only the private source frame; existing transfer ownership, Mode 9 history
+comparison and generated PUSH paths remain in use.
+
+### Standard ECM Sierra Lite colour candidate
+
+The default ECM mapper selects one legal ink/paper pair for each 8x1 cell,
+then applies Sierra Lite RGB error diffusion inside that constraint. The
+error travels across cell boundaries, retaining natural midtones rather than
+clipping them to black. This replaces the old hue-only ordered halftone.
+The kernel sends half the error right, a quarter down-left and a quarter down;
+fixed-point rounding remainder goes down to conserve error. See the
+[reference implementation's kernel](https://pkg.go.dev/github.com/makeworld-the-better-one/dither#SierraLite).
+
+The implementation uses integer arithmetic, a single 1,548-byte stack row,
+precomputed mixture-fit costs, and a 512-entry exact source-cell pair cache.
+Existing converter storage holds both the lookup tables and cache, with no
+additional framebuffer or persistent RAM allocation. Diffusion always runs,
+even on a cache hit, so incoming error is respected. Each frame starts with
+zero error, giving identical output for a static source.
+
+`C` cycles Sierra at 256x192, Sierra at 128x192 in two-pixel blocks, and a
+brighter 256x192 variant. Bright uses a hue-preserving shadow lift. The source
+RGB colours remain natural; the experimental blue/cyan neutral ramp was
+replaced by this mapper before installation. Actual native/Z80 previews and
+checks are generated by `tools/test_doom_ecm_colour.py`.
+
+The diffusion translation unit uses `-O3`; the rest of the firmware remains
+size optimised. The final build reproduces every pixel from the first Sierra
+implementation while reducing full-width ARM frame cost from 25.53 to 19.27
+million cycles in the two-frame E1M1 fixture. Modeled serial rates are:
+
+| Sierra setting | 252 MHz estimate | 300 MHz estimate |
+| --- | ---: | ---: |
+| 256x192 | 9.04 FPS | 10.17 FPS |
+| 128x192 blocks | 11.03 FPS | 12.26 FPS |
+| Bright 256x192 | 8.93 FPS | 10.03 FPS |
+
+These are separate ARM/Z80 costs, with no render/transfer overlap credit,
+not hardware FPS or whole-game averages. Sierra preserves tones at a speed
+cost versus the previous clean colour fit (about 15.1 FPS modeled at 300 MHz).
+Both 252 and 300 MHz Sierra profiles are packaged for v0.2, as
+`build/doom/picocart-doom-{252,300}mhz-sierra.uf2`. The 300 MHz colours are
+user-confirmed; intermittent startup remains an open hardware issue.
+See `build/doom/ecm-colour/sierra-speed-report.json` for
+the 300 MHz checksum, costs and pixel-equivalence checks; release metadata
+contains checksums for both clock profiles. The user reports improved ECM
+visibility on the physical monitor.
