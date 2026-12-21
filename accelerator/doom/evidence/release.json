@@ -1,0 +1,21 @@
+{
+  "release": "PicoCart DOOM v0.1",
+  "hardware_fps_measured": false,
+  "profiles": [
+    {
+      "clock_mhz": 252,
+      "uf2_bytes": 4189184,
+      "flash_bytes": 2094388,
+      "sha256": "9437b1c7c54df96dbe0fe9729edb5ffedd07bb6538374c5687b20cdcd47d1723",
+      "hardware_user_confirmed": false
+    },
+    {
+      "clock_mhz": 300,
+      "uf2_bytes": 4189184,
+      "flash_bytes": 2094388,
+      "sha256": "59d80c8b9f58b67c99c3e7842369181a9ca6c499e6483a53930ea8f2399682ae",
+      "hardware_user_confirmed": true
+    }
+  ],
+  "checks": "Native M33 six display modes, gameplay, no-key first door, AY audio; Z80 transfer/controls/interrupts; immutable packet ownership; UF2 reconstruction and asset equality"
+}

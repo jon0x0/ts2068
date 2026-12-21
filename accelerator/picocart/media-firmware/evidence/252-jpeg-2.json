@@ -1,0 +1,11 @@
+{
+  "mode": 2,
+  "jpeg_bytes": 29619,
+  "chunks": 9,
+  "decode_cycles": 32524650,
+  "convert_cycles": 47201693,
+  "clock_hz": 150000000,
+  "decode_cpu_model_ms": 216.831,
+  "convert_cpu_model_ms": 314.67795333333333,
+  "hardware_measured": false
+}

@@ -1,0 +1,6 @@
+NATIVE_INPUT_OK menu confirm, held-key transition, fire, use and run
+NATIVE_AY_OK real pistol trigger, 31 harmonic frames, 60 Hz stepping and final mute
+native engine initialized; starting E1M1
+native frame 1: tic=3 x=69220872 y=-236690194 angle=1010827264 ammo=50 cycles=14527562
+native frame 2: tic=6 x=69285384 y=-236060715 angle=926941184 ammo=50 cycles=22897746
+NATIVE_DOOM_OK mode=3 frames=2 packets=2 cycles=22897746

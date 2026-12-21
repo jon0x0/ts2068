@@ -1,0 +1,22 @@
+{
+  "hardware_tested": false,
+  "clock_hz": 150000000,
+  "stack_limit": 4096,
+  "frames": [
+    {
+      "frame": 0,
+      "stage_cycles": 83937,
+      "decode_fit_cycles": 16676355,
+      "publish_cycles": 948534,
+      "decode_fit_ms": 111.1757
+    },
+    {
+      "frame": 1,
+      "stage_cycles": 53717,
+      "decode_fit_cycles": 15546971,
+      "publish_cycles": 899055,
+      "decode_fit_ms": 103.64647333333333
+    }
+  ],
+  "checks": "Actual ARM firmware activation, relocation, chunk input, TinyH264 decode, ECM fit and native frame equality"
+}

@@ -1,3 +1,22 @@
+## Clock choice: 252 or 300 MHz
+
+Start with the **252 MHz UF2**, especially if the 300 MHz build has been
+unstable on your PicoCart. Both contain the same JPEG/H264 services and bus
+fixes. Both are overclock profiles; the lower clock is an alternative rather
+than a guarantee of stability on every board. Keep the 300 MHz build available
+for boards that run it reliably. MENU opens the cartridge menu at the selected
+clock; it does not select a slower speed.
+
+The new 252 MHz shared build passed image-layout/SRAM checks and actual ARM
+firmware tests with JPEG in all three modes and H264 in ECM and Mode 9.
+It has not received new physical hardware qualification. The original 300 MHz
+physical boot/storage checks remain specific to that build. Functional-model
+timings are not hardware frame rates. The 150 MHz recovery download remains
+available through BOOTSEL.
+
+These are regular shared media firmware images, distinct from dedicated DOOM
+firmware, which replaces normal cartridge storage.
+
 # H264 video acceleration — release v0.5
 
 One loadable `PicoCart Video Services.dck/.apc` pair plays every converted video.
@@ -69,7 +88,7 @@ deliberately restricted decoder, not an arbitrary H264-file player.
 
 These are estimates from the earlier matched 24-frame / four-second segment,
 **not physical playback measurements**. 150 MHz is the stock-clock comparison;
-the published fast media UF2 currently defaults to 300 MHz. Only the ARM part
+the 300 MHz performance UF2 is available alongside a 252 MHz alternative. Only the ARM part
 is scaled for overclocking: `fps = 1000 / (fixed_Z80_ms + ARM_ms_at150 * 150 / MHz)`.
 The fixed portion includes compressed-input transfers and Z80 presentation;
 the ARM portion includes decoding/fitting and compilation/publication. Initial
@@ -102,8 +121,8 @@ Pico Video picture transfers 98,304 bytes per frame; its Z80 drawing cost remain
 even when the PicoCart decoder is overclocked. A 300 MHz PicoCart does not
 increase the TS2068's 3.528 MHz clock.
 
-The new default firmware uses 300 MHz / 1.20 V and the strobe-qualified server,
-including MENU-held boots. 150 MHz recovery is provided. The default build has
+The 300 MHz performance firmware uses 300 MHz / 1.20 V and the strobe-qualified server,
+including MENU-held boots. 150 MHz recovery is provided. The 300 MHz build has
 verified physical boot/clock and USB writes; original H264 playback was user-
 confirmed, while latest profile-specific sustained fps still needs measurement.
 Both H264 Pico Video and JPEG decode/convert/PUSH cache passed actual ARM tests on

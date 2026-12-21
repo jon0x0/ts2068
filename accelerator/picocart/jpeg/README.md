@@ -1,3 +1,22 @@
+## Clock choice: 252 or 300 MHz
+
+Start with the **252 MHz UF2**, especially if the 300 MHz build has been
+unstable on your PicoCart. Both contain the same JPEG/H264 services and bus
+fixes. Both are overclock profiles; the lower clock is an alternative rather
+than a guarantee of stability on every board. Keep the 300 MHz build available
+for boards that run it reliably. MENU opens the cartridge menu at the selected
+clock; it does not select a slower speed.
+
+The new 252 MHz shared build passed image-layout/SRAM checks and actual ARM
+firmware tests with JPEG in all three modes and H264 in ECM and Mode 9.
+It has not received new physical hardware qualification. The original 300 MHz
+physical boot/storage checks remain specific to that build. Functional-model
+timings are not hardware frame rates. The 150 MHz recovery download remains
+available through BOOTSEL.
+
+These are regular shared media firmware images, distinct from dedicated DOOM
+firmware, which replaces normal cartridge storage.
+
 # JPEG acceleration v0.6
 
 JPEG decoding, fit-to-screen scaling and image conversion run on a loadable

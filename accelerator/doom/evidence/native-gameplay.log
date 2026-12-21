@@ -1,0 +1,20 @@
+NATIVE_INPUT_OK menu confirm, held-key transition, fire, use and run
+NATIVE_AY_OK real pistol trigger, 31 harmonic frames, 60 Hz stepping and final mute
+native engine initialized; starting E1M1
+native frame 1: tic=3 x=69220872 y=-236690194 angle=1010827264 ammo=50 cycles=10201275
+native frame 2: tic=6 x=69285384 y=-236060715 angle=926941184 ammo=50 cycles=18747222
+native frame 3: tic=9 x=69448781 y=-235190555 angle=801112064 ammo=50 cycles=27310276
+native frame 4: tic=12 x=69757348 y=-234169161 angle=675282944 ammo=50 cycles=35989495
+native frame 5: tic=15 x=70239213 y=-233075745 angle=549453824 ammo=50 cycles=44430697
+native frame 6: tic=18 x=70906796 y=-231980516 angle=423624704 ammo=50 cycles=52373424
+native frame 7: tic=21 x=71758900 y=-230945242 angle=297795584 ammo=49 cycles=60511656
+native frame 8: tic=24 x=72782626 y=-230023331 angle=171966464 ammo=49 cycles=68205067
+native frame 9: tic=27 x=73955216 y=-229259648 angle=46137344 ammo=49 cycles=75726525
+native frame 10: tic=30 x=75245858 y=-228690210 angle=4215275520 ammo=49 cycles=83058772
+native frame 11: tic=33 x=76617496 y=-228341853 angle=4089446400 ammo=48 cycles=89919792
+native frame 12: tic=36 x=78028659 y=-228232008 angle=3963617280 ammo=48 cycles=96638716
+native frame 13: tic=39 x=79435297 y=-228368596 angle=3837788160 ammo=48 cycles=103008595
+native frame 14: tic=42 x=80792581 y=-228750133 angle=3711959040 ammo=48 cycles=109084867
+native frame 15: tic=45 x=82056658 y=-229366061 angle=3586129920 ammo=48 cycles=115058382
+native frame 16: tic=48 x=83186316 y=-230197309 angle=3460300800 ammo=47 cycles=120882656
+NATIVE_DOOM_OK mode=2 frames=16 packets=384 cycles=120882656

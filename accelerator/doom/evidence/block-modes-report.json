@@ -1,0 +1,54 @@
+{
+  "scope": "CPU and Z80 measured separately; not hardware FPS; pipeline gain not included in CPU timing",
+  "modes": [
+    {
+      "mode": 1,
+      "name": "ULA+ 256x192",
+      "arm_two_frames": 34611167,
+      "arm_second_frame": 14859519,
+      "z80_steady_frame": 205730
+    },
+    {
+      "mode": 4,
+      "name": "ULA+ 128x192",
+      "arm_two_frames": 24917803,
+      "arm_second_frame": 9969514,
+      "z80_steady_frame": 205730
+    },
+    {
+      "mode": 3,
+      "name": "ULA+ 64x192",
+      "arm_two_frames": 22897746,
+      "arm_second_frame": 8370184,
+      "z80_steady_frame": 104111
+    },
+    {
+      "mode": 5,
+      "name": "Mode 9 fast window",
+      "arm_two_frames": 16836558,
+      "arm_second_frame": 7583470,
+      "z80_steady_frame": 424371
+    },
+    {
+      "mode": 2,
+      "name": "Mode 9 full",
+      "arm_two_frames": 18747222,
+      "arm_second_frame": 8545947,
+      "z80_steady_frame": 1308501
+    },
+    {
+      "mode": 0,
+      "name": "Standard clean",
+      "arm_two_frames": 26028352,
+      "arm_second_frame": 11710496,
+      "z80_steady_frame": 207083
+    }
+  ],
+  "ula64_palette_unique": 25,
+  "ula64_attribute_bytes": 6144,
+  "mode9_fast_pixel_writes": 24576,
+  "mode9_full_pixel_writes": 98304,
+  "pipeline_immutable_until_ack": true,
+  "flash_bytes": 2094388,
+  "sha256": "59d80c8b9f58b67c99c3e7842369181a9ca6c499e6483a53930ea8f2399682ae"
+}

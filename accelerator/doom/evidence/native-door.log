@@ -1,0 +1,5 @@
+NATIVE_INPUT_OK menu confirm, held-key transition, fire, use and run
+NATIVE_AY_OK real pistol trigger, 31 harmonic frames, 60 Hz stepping and final mute
+NATIVE_DOOR_OK first E1M1 door opens without keys, Space tap survives 0 extra polls and releases
+NATIVE_DOOR_OK first E1M1 door opens without keys, Space tap survives 1 extra polls and releases
+NATIVE_DOOR_OK first E1M1 door opens without keys, Space tap survives 4 extra polls and releases

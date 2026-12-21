@@ -1,4 +1,23 @@
-# Shared media firmware v0.3 — 300 MHz default
+# Shared media firmware v0.3 — 252 and 300 MHz
+
+## Clock choice: 252 or 300 MHz
+
+Start with the **252 MHz UF2**, especially if the 300 MHz build has been
+unstable on your PicoCart. Both contain the same JPEG/H264 services and bus
+fixes. Both are overclock profiles; the lower clock is an alternative rather
+than a guarantee of stability on every board. Keep the 300 MHz build available
+for boards that run it reliably. MENU opens the cartridge menu at the selected
+clock; it does not select a slower speed.
+
+The new 252 MHz shared build passed image-layout/SRAM checks and actual ARM
+firmware tests with JPEG in all three modes and H264 in ECM and Mode 9.
+It has not received new physical hardware qualification. The original 300 MHz
+physical boot/storage checks remain specific to that build. Functional-model
+timings are not hardware frame rates. The 150 MHz recovery download remains
+available through BOOTSEL.
+
+These are regular shared media firmware images, distinct from dedicated DOOM
+firmware, which replaces normal cartridge storage.
 
 This is the common PicoCart runtime for the current H264 and JPEG applications.
 Install one UF2, then choose either matching DCK/APC service pair. There is no
@@ -19,7 +38,8 @@ integration is future work; the cartridge-selection requirement remains today.
 
 | Profile | Core | Flash | Server | MENU held at boot |
 |---|---|---|---|---|
-| Default 300 MHz | 1.20 V | Divider 6 / 50 MHz | Strobed | Still 300 MHz; shows cartridge menu |
+| 252 MHz alternative | 1.20 V | Divider 4 / 63 MHz | Strobed | Still 252 MHz; shows cartridge menu |
+| 300 MHz performance | 1.20 V | Divider 6 / 50 MHz | Strobed | Still 300 MHz; shows cartridge menu |
 | Recovery 150 MHz | 1.10 V | Divider 2 / 75 MHz | Original | Stock clock |
 
 The 300 MHz build contains the successful H264 bus timing changes: strobe-
@@ -28,7 +48,7 @@ resume for MegaBank coexistence, bulk packet command 29, raw publication format
 3, ABI-2 loadable modules and the existing 208 KiB module RAM limit.
 PLL/setup failure retains safe stock-clock fallback; MENU no longer requests it.
 
-Enter RP2350 BOOTSEL and copy the default UF2 to the boot volume, not the normal
+Enter RP2350 BOOTSEL and copy the chosen 252 or 300 MHz UF2 to the boot volume, not the normal
 PICOCART file drive. The firmware writes only below 0x10080000. The installed
 update preserved the 1.5 MiB storage/config region byte-for-byte. The board then
 reported 300 MHz / 1200 mV / strobed; USB file writes/readbacks succeeded.

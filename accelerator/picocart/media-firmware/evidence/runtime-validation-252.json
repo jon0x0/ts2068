@@ -1,0 +1,11 @@
+{
+  "default_mhz": 252,
+  "core_mv": 1200,
+  "flash_mhz": 63.0,
+  "menu_selects_slow_clock": false,
+  "shared_jpeg_h264_runtime": true,
+  "firmware_bytes": 265944,
+  "sha256": "4752191c22f3194fe09448ef80eb611f1503e27f45e47a08df47429a87c5667d",
+  "firmware_only_below": "0x10080000",
+  "hardware_tested": false
+}

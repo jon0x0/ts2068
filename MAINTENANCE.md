@@ -335,3 +335,29 @@ remain separate from the included ARM/Z80 and native-software checks.
 tools/build_picocart_multidemo.py owns the dated snapshot builder. The source
 article and guide, direct downloads, general source archive and nested/global
 manifests must be updated together. scripts/build_site.py owns the hub card.
+
+## PicoCart DOOM v0.1 and 252 MHz media firmware
+
+DOOM is published at accelerator/doom, with 252 and 300 MHz dedicated UF2s,
+complete engine/adaptation source, build guide and modeled display comparisons.
+Development remains in megabank. tools/publish_doom.py stages it;
+tools/check_doom_publication.py validates scoped links, ZIPs and hashes.
+Both images embed the shareware episode and harmonic AY effects, occupy almost
+all 2 MiB internal flash and replace normal cartridge firmware/storage. They
+are not DCK/APC services. Back up and restore ordinary cartridge files separately.
+The latest 300 MHz build is user-confirmed on hardware; the 252 MHz build has
+native M33/Z80/gameplay/AY/door/pipeline validation. No hardware FPS is claimed.
+
+The shared JPEG/H264 media v0.3 release now also offers a matching 252 MHz UF2,
+retaining the exact existing 300 MHz and 150 MHz recovery images. Both app ZIPs,
+the converter and firmware guide expose both clocks. Recommend trying 252 MHz
+when 300 MHz is unstable, without claiming universal stability. The new 252 MHz
+build passed SRAM/layout checks and actual ARM firmware tests with JPEG in all
+three modes and H264 ECM/Mode 9. MENU does not lower the selected clock.
+tools/build_picocart_fast_default.sh accepts 252 or 300; retain both profiles
+when regenerating media pages and downloads. tools/publish_clock_downloads.py
+records this migration from the December 19 publication. Avoid overwriting the
+clock-choice notice with the original 300-only publication generator.
+Corresponding source docs/evidence are on the PicoCart media branch and in the
+source archive. Keep firmware-only media writes below 0x10080000 distinct from
+DOOM's whole-flash image, and never publish personal cartridge backups.

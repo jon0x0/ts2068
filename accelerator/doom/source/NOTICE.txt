@@ -1,0 +1,4 @@
+PicoCart DOOM adaptation: Jon Becker, 2026; GPL-2.0-or-later.
+Engine and contributors: see third_party/rp2040-doom/AUTHORS and COPYING.md.
+DOOM shareware game data copyright id Software; game data is separate from GPL engine source.
+RP2354B PicoCart hardware and bus code retain their upstream notices.
