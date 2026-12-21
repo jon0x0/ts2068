@@ -2,11 +2,13 @@
 
 Self-contained RP2354B PicoCart firmware, using internal flash and SRAM. The
 compressed DOOM 1.9 shareware episode and 55 harmonic AY sound effects are
-embedded. No external flash/RAM, TSPico or MegaBank is required. The v0.2 Sierra
-ECM improvement is user-confirmed on the physical 300 MHz cartridge. Startup at
-300 MHz is intermittent and sometimes requires multiple attempts; use 252 MHz
-as the starting point. The matching 252 MHz build has software validation;
-neither clock has measured hardware FPS or a stability guarantee.
+embedded. No external flash/RAM, TSPico or MegaBank is required. v0.3 adds
+verified boot-copy recovery and stricter power qualification. Earlier 300 MHz
+builds had intermittent startup; repeated cold-start reliability with v0.3
+remains unconfirmed. Start with 252 MHz. The retained Sierra ECM improvement
+is user-confirmed on the physical 300 MHz cartridge. The matching 252 MHz
+build has software validation; neither clock has measured hardware FPS or a
+stability guarantee.
 
 ## Installation and build
 
@@ -322,3 +324,33 @@ See `build/doom/ecm-colour/sierra-speed-report.json` for
 the 300 MHz checksum, costs and pixel-equivalence checks; release metadata
 contains checksums for both clock profiles. The user reports improved ECM
 visibility on the physical monitor.
+
+### v0.3 boot recovery
+
+The user reports intermittent 300 MHz startup in earlier builds. v0.3 adds
+two targeted changes, packaged for both 252 and 300 MHz:
+
+- ROM first copies a 53-byte loader into HOME DF00 and verifies two modulo-256
+  sums before executing it. That loader copies the frontend from DOCK 8100
+  to HOME C000 and verifies it before entering C000. Each stage retries a bad
+  copy automatically. A red border indicates a retry; success restores black.
+- The cartridge buffer requires ten consecutive ADC samples above the existing
+  power-on threshold. Previously, samples in the hysteresis band did not reset
+  the startup counter, allowing scattered good readings to accumulate.
+
+The longer copy/verification loop executes from Timex RAM. A clean startup
+uses 2,098 ROM reads versus at least 3,933 in the previous ROM-resident LDIR
+copy alone, about 47% fewer. Total verified startup is 103,933 Z80 T-states
+(about 29 ms at 3.528 MHz). The 16 KiB cart, PUSH slot and final client addresses
+are preserved; DF00 is temporary bootstrap storage below the HOME stack.
+
+Fault injection corrupts every loader/frontend byte individually, multiple
+consecutive copies, and opposing errors which cancel the first sum. Successful
+recovery always produces the exact frontend. Persistent corruption stays in
+the retry loader. All six Z80 video paths, AY, input and stack checks pass.
+Power qualification, threshold boundaries and brownout behaviour pass sanitizer
+tests. These checks do not reproduce physical propagation, initial cartridge
+header detection or CPU overclock instability; repeated hardware cold starts
+are still required. Clock, voltage, and running cartridge kernels are unchanged.
+The 300 MHz v0.3 image has been installed for hardware testing. Repeated
+cold-start reliability is not yet confirmed; 252 MHz remains the starting point.

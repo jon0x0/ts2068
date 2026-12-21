@@ -3,6 +3,7 @@
  * packets; the Z80 acknowledges each one before its bytes can be reused. */
 #include "bridge.h"
 #include "display.h"
+#include "power.h"
 #include "../../build/doom/generated/client_addresses.h"
 #include <string.h>
 #include "pico/stdlib.h"
@@ -128,12 +129,11 @@ void doom_bus_prepare(void){
 static void power_alarm(unsigned alarm){
  /* Same dock voltage thresholds as the stock firmware. Debounce turn-on and
   * disconnect the data buffer immediately when TS2068 power disappears. */
- static unsigned good,on;
+ static doom_power_state power;
  doom_input_sample();
  doom_sound_tick(time_us_32());
  unsigned sample=adc_read(); /* 2:1 divider, 3.3 V ADC reference. */
- if(sample<2482){good=on=0;gpio_put(32,1);}
- else if(sample>2730&&!on&&++good>=10){on=1;gpio_put(32,0);}
+ gpio_put(32,!doom_power_sample(&power,sample));
  hardware_alarm_set_target(alarm,delayed_by_us(get_absolute_time(),1000));
 }
 void doom_bus_poll(void){

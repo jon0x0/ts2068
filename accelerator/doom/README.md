@@ -1,6 +1,6 @@
 # DOOM on the Timex Sinclair 2068 + PicoCart
 
-Experimental v0.2, 20 December 2026. The DOOM engine runs on PicoCart's
+Experimental v0.3, 21 December 2026. The DOOM engine runs on PicoCart's
 RP2354B; the Timex handles keyboard/joystick input, AY output and the screen.
 The shareware episode and 55 harmonic sound effects fit in the cartridge's
 internal 2 MiB flash and SRAM. No external RAM, external flash, TSPico or
@@ -15,18 +15,27 @@ backed-up files.
 
 - [252 MHz DOOM UF2 — lower-clock starting point](downloads/picocart-doom-252mhz-experimental.uf2)
 - [300 MHz DOOM UF2 — faster experimental profile](downloads/picocart-doom-300mhz-experimental.uf2)
-- [Both firmware profiles, source and instructions](downloads/PicoCart-DOOM-v0.2.zip)
-- [Complete engine and PicoCart adaptation source](downloads/PicoCart-DOOM-Source-v0.2.zip)
+- [Both firmware profiles, source and instructions](downloads/PicoCart-DOOM-v0.3.zip)
+- [Complete engine and PicoCart adaptation source](downloads/PicoCart-DOOM-Source-v0.3.zip)
 - [Build instructions](BUILD.md)
 - [Checksums](SHA256SUMS.txt)
 
-**Use 252 MHz as the starting point. The 300 MHz build has intermittent boot
-failures on the test cartridge and can require multiple attempts to start.**
+**Use 252 MHz as the starting point. Earlier 300 MHz builds had intermittent
+boot failures. v0.3 adds boot recovery; repeated physical cold starts are still
+needed to establish whether the issue is resolved.**
 Both builds are overclocks; a lower clock is an option, not a stability
 guarantee. The ECM improvement is user-confirmed on the 300 MHz build. The
 matching 252 MHz build has software validation. Hardware FPS is unmeasured.
 
-## Changes in v0.2
+## Changes in v0.3
+
+- A small verified loader runs from Timex RAM, verifies the frontend before
+  executing it, and retries corrupted copies automatically.
+- About 47% fewer cartridge reads during a clean startup than the old copy
+  loop alone. A red border indicates a copy retry.
+- Ten consecutive power-good samples are required before connecting the bus.
+
+## Retained from v0.2
 
 - Sierra Lite RGB error diffusion for standard ECM, with integer arithmetic,
   cached colour-pair selection and three selectable settings.
@@ -70,18 +79,27 @@ One effect plays at a time. Music, saves, networking and normal cartridge USB
 storage are disabled. Quit restarts the game. This is an early playable port;
 display quality and speed still vary substantially by mode.
 
-## ECM performance estimates
+## Video modes, resolutions and estimated frame rates
 
-| Setting | Source | 252 MHz | 300 MHz |
-| --- | --- | ---: | ---: |
-| Sierra | 256x192 | 9.0 FPS | 10.2 FPS |
-| Block | 128x192 | 11.0 FPS | 12.3 FPS |
-| Bright | 256x192 | 8.9 FPS | 10.0 FPS |
+| Mode | Output resolution | Rendered resolution | Colours | 252 MHz FPS | 300 MHz FPS |
+| --- | --- | --- | ---: | ---: | ---: |
+| ECM Sierra | 256x192 | 256x192 | 15 | 9.0 | 10.2 |
+| ECM Block | 256x192 | 128x192 | 15 | 11.0 | 12.3 |
+| ECM Bright | 256x192 | 256x192 | 15 | 8.9 | 10.0 |
+| ULA+ full | 256x192 | 256x192 | 64 | 11.7 | 12.9 |
+| ULA+ two-pixel units | 256x192 | 128x192 | 64 | 15.5 | 16.8 |
+| ULA+ four-pixel units | 256x192 | 64x192 | 25 | 20.1 | 22.5 |
+| Mode 9 Fast | 256x96 window | 128x96 | 256 | 12.0 | 12.5 |
+| Mode 9 full | 512x192 | 256x192 | 256 | 4.6 | 4.7 |
 
-These add separate ARM and Z80 costs from a moving/firing E1M1 fixture,
-without render/transfer overlap credit. They are modeled estimates, not
-hardware frame rates or whole-game averages. Sierra preserves more shading
-at a speed cost versus the earlier clean ECM fit.
+These add separate ARM and Z80 costs from E1M1 fixtures without render/transfer
+overlap credit. They are scene-dependent modeled estimates, not measured
+hardware frame rates or whole-game averages. Full Mode 9 uses warmed page
+history. The Fast window is centred within a 512x192 framebuffer.
+ECM and ULA+ retain two colours per 8x1 cell. Four-pixel ULA+ currently uses
+25 distinct colours from 32 palette slots. Sierra preserves more shading
+at a speed cost versus the earlier clean ECM fit. ULA+ and Mode 9 require
+corresponding video support.
 
 ## Screenshots and technical notes
 

@@ -13,6 +13,9 @@ if [ ! -f build/doom/generated/ay_assets.h ]; then
  exit 1
 fi
 "$pasmo" host/doom_client.asm build/doom/doom-client.bin build/doom/doom-client.sym
+python3 tools/prepare_doom_bootstrap.py
+"$pasmo" host/doom_loader.asm build/doom/doom-loader.bin build/doom/doom-loader.sym
+python3 tools/prepare_doom_bootstrap.py --loader
 "$pasmo" host/doom_cart.asm build/doom/doom-cart.bin build/doom/doom-cart.sym
 python3 tools/prepare_doom_firmware.py
 "$cmake" -S third_party/rp2040-doom -B build/doom/picocart \

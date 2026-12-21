@@ -19,6 +19,20 @@ CMAKE=cmake PASMO=pasmo bash tools/build_doom_firmware.sh 252
 CMAKE=cmake PASMO=pasmo bash tools/build_doom_firmware.sh 300
 ```
 
+Optional boot-recovery checks use a C compiler with sanitizers and Node.js.
+The Z80 harness additionally expects josef-jelinek/TSRun at revision
+3cfca24b184ebe6106f8e88f9edd94a660dfc68d in third_party/TSRun:
+
+```sh
+git clone https://github.com/josef-jelinek/TSRun.git third_party/TSRun
+git -C third_party/TSRun checkout 3cfca24b184ebe6106f8e88f9edd94a660dfc68d
+node tests/test_doom_bootstrap.cjs
+bash tools/test_doom_power.sh
+```
+
+These inject modeled copy faults and check power-gate logic; physical
+cold-start qualification remains necessary.
+
 The precomputed shareware WHX asset, harmonic sound bank and generated sound
 header are included, so rebuilding does not require a WAD or audio encoder.
 To regenerate the sound bank, obtain the original DOOM 1.9 shareware DOOM1.WAD
