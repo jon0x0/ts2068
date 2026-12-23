@@ -4,32 +4,32 @@
     {
       "scene": "1-1",
       "sha256": "64fe76c223e49cca9b70e3c1fe0bb0fa08c18cddb0858a033cf6576c6fd317b7",
-      "arm_cycles": 10961961,
-      "wall_ms": 443
+      "arm_cycles": 10938385,
+      "wall_ms": 544
     },
     {
       "scene": "1-16",
       "sha256": "0bad5d96b3a72830735cd26464a6cca3fe5b54ad97959e9f7fe743d07bd8940b",
-      "arm_cycles": 12333959,
-      "wall_ms": 474
+      "arm_cycles": 12308460,
+      "wall_ms": 470
     },
     {
       "scene": "2-3",
       "sha256": "d8cd35a078b380da69571a91720c0bcb543cc6ee251aa3e4a179fd5f86cc3512",
-      "arm_cycles": 11795065,
-      "wall_ms": 463
+      "arm_cycles": 11773428,
+      "wall_ms": 446
     },
     {
       "scene": "3-20",
-      "sha256": "bf5418fc41bd6d506e6b298f4e3fab1c2faa694d978150656dbced52076c68e9",
-      "arm_cycles": 14195050,
-      "wall_ms": 543
+      "sha256": "36e113e879d82f213575fae4480656393c4d6da54120a8be5c4b76aed51fb7ff",
+      "arm_cycles": 14266673,
+      "wall_ms": 553
     },
     {
       "scene": "3-40",
       "sha256": "5d8fcaede586e16ab59021ec82de114c42bd216e2cb5fe1b91eca9f445b60871",
-      "arm_cycles": 12026948,
-      "wall_ms": 461
+      "arm_cycles": 12009630,
+      "wall_ms": 474
     }
   ]
 }

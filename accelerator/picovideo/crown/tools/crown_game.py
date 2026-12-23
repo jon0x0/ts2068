@@ -36,7 +36,7 @@ class CrownGame:
         for i in (16,17,18,19):self.inventory[i]=1
         self.inventory[24]=20;self.inventory[25]=5
         self.hp=20;self.max_hp=20;self.experience=0;self.character_level=1
-        self.level=1;self.room=1;self.direction=0;self.angle=48;self.pitch=0;self._stick_fraction=0
+        self.level=1;self.room=1;self.direction=0;self.angle=48;self.pitch=0
         self.opened=set();self.secrets={};self.passages=set();self.visited=set();self.states={};self._grid_key=None
         self.modal='';self.finished='';self.message='Find the Crown in the third level, then return to the world.'
         self.use_pending=False;self.swap_pending=None;self.attack=None;self.render_attack=None;self.projectile=None
@@ -184,7 +184,7 @@ class CrownGame:
         text=text.replace('\u2014','-').replace('\u2019',"'").upper()
         text='\n'.join(textwrap.wrap(text,47,max_lines=2,placeholder='...'))
         message=list(text.encode('ascii','replace')[:96].ljust(96,b'\0'))
-        return [self.px,self.pz,self.angle,(enemy['x']*256+128 if enemy else 0),
+        return [self.px,self.pz,int(self.angle),(enemy['x']*256+128 if enemy else 0),
                 (enemy['y']*256+128 if enemy else 0),self.enemy_art(),int(enemy is not None),
                 lx*256+128,ly*256+128,self.state['loot'][0],self.hp,self.max_hp,self.level,self.room,
                 self.record['theme'],self.level*100+self.room,self.epoch,
@@ -193,7 +193,7 @@ class CrownGame:
                 int(self.projectile is not None),int(self.projectile['x']) if self.projectile else 0,
                 int(self.projectile['y']) if self.projectile else 0,
                 int(self.projectile['dx']*256) if self.projectile else 0,int(self.projectile['dy']*256) if self.projectile else 0,
-                self.hit_flash,self.search_notice if self.search_notice_ticks else 0]+message+[self.pitch]
+                self.hit_flash,self.search_notice if self.search_notice_ticks else 0]+message+[self.pitch,int(self.angle*256)%16384]
 
     def move(self,dx,dy,discrete=False):
         nx=self.px+dx;nz=self.pz+dy;x=nx//256;y=nz//256
@@ -435,10 +435,8 @@ class CrownGame:
         if self.finished or self.modal or self.use_pending or self.swap_pending:return 128
         self.frame+=1
         self.enemy_animation=max(0,self.enemy_animation-1)
-        self._stick_fraction+=max(-1,min(1,stick_turn))*.35
-        gentle_turn=int(self._stick_fraction);self._stick_fraction-=gentle_turn
-        turn=2*(bool(keys&2)-bool(keys&1))+int(look)+gentle_turn
-        if turn:self.angle=(self.angle+turn)%64;self.direction=((self.angle+8)//16+1)%4
+        turn=2*(bool(keys&2)-bool(keys&1))+float(look)+max(-1,min(1,stick_turn))*.35
+        if turn:self.angle=(self.angle+turn)%64;self.direction=int(((self.angle+8)//16+1)%4)
         self.pitch=max(-24,min(24,self.pitch+int(pitch)))
         forward=max(-36,min(36,36*(bool(keys&4)-bool(keys&8))+20*max(-1,min(1,stick_walk))))
         if forward:
@@ -456,7 +454,7 @@ class CrownGame:
         if self.attack or self.projectile:raise ValueError('Finish the attack before saving.')
         names=('seed','frame','turns','hp','max_hp','experience','character_level','level','room','direction','angle','px','pz','inventory','finished')
         saved={name:getattr(self,name) for name in names}
-        saved.update(version=1,pitch=self.pitch,enemy_due=self.enemy_due,rng=self.rng.getstate(),opened=sorted(self.opened),passages=[list(key) for key in self.passages],
+        saved.update(version=1,angle=int(self.angle),view_angle=self.angle,pitch=self.pitch,enemy_due=self.enemy_due,rng=self.rng.getstate(),opened=sorted(self.opened),passages=[list(key) for key in self.passages],
             secrets=[[lv,rm,mask] for (lv,rm),mask in self.secrets.items()],
             visited=[list(key) for key in self.visited],states=[[lv,rm,value] for (lv,rm),value in self.states.items()])
         return saved
@@ -473,6 +471,9 @@ class CrownGame:
         inv=saved['inventory']
         if len(inv)!=26 or any(type(v) is not int or not 0<=v<=1000000 for v in inv):raise ValueError('Invalid inventory.')
         fresh.inventory=inv[:]
+        fine=saved.get('view_angle',fresh.angle)
+        if type(fine) not in (int,float) or not math.isfinite(fine) or not 0<=fine<64:raise ValueError('Invalid saved view angle.')
+        fresh.angle=fine
         fresh.pitch=saved.get('pitch',0)
         if type(fresh.pitch) is not int or not -24<=fresh.pitch<=24:raise ValueError('Invalid saved view tilt.')
         states={(lv,rm):value for lv,rm,value in saved['states']}

@@ -1,4 +1,4 @@
-# The Crown 3D — browser release 1.3
+# The Crown 3D — browser release 1.3.1
 
 A complete three-level quest using the archived 120-room Crown map, original
 items and creature statistics, new animated art and the PicoVideo C renderer.
@@ -25,6 +25,8 @@ drag changes heading in the matching scenery direction; vertical drag adjusts
 the view horizon within a small range. This never walks and has no inertia or
 held turning: only new finger displacement changes the view. Mouse dragging
 also works. Sensitivity is low and scales with the displayed picture size.
+Heading keeps fractional input and interpolates the renderer's direction
+vectors, so small drags do not wait for a whole original 64-step turn.
 
 The left D-pad acts as a separate analogue joystick: push up/down to walk,
 left/right to turn, or diagonally for both. Its wide 30% dead zone and reduced

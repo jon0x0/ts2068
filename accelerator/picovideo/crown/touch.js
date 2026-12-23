@@ -9,7 +9,7 @@ class CrownTouch {
   const d=this.drag;if(!d||d.id!==id)return;
   this.look-=(x-d.x)/d.scale;this.pitch+=(y-d.y)*d.vertical;d.x=x;d.y=y;
  }
- consumeLook(){const look=Math.trunc(this.look),pitch=Math.trunc(this.pitch);this.look-=look;this.pitch-=pitch;return {look,pitch}}
+ consumeLook(){const look=this.look,pitch=Math.trunc(this.pitch);this.look=0;this.pitch-=pitch;return {look,pitch}}
  beginPad(id,x,y,radius){if(this.pad)return false;this.pad={id,x,y,radius,turn:0,walk:0};return true}
  movePad(id,x,y){
   const p=this.pad;if(!p||p.id!==id)return;
