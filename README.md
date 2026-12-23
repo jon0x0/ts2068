@@ -58,6 +58,12 @@ confirmation of this updated application remains pending.
 
 ## Accelerators
 
+The Crown 3D now has a [self-contained browser player](https://jon0x0.github.io/ts2068/accelerator/picovideo/crown/)
+and [release/source/validation page](accelerator/picovideo/). It runs the full
+120-room quest with animated creatures, original controls and sounds, local
+saves, and optional actual Cortex-M33 PicoVideo graphics instruction emulation.
+The physical cartridge port and paired-board acceptance remain separate work.
+
 | Project | Description | Links |
 | --- | --- | --- |
 | DOOM | Dedicated PicoCart firmware with the shareware episode and harmonic AY effects in internal flash/RAM. ECM, ULA+ and Mode 9; 252 and 300 MHz builds. | [Project and downloads](accelerator/doom/) · [Source](accelerator/doom/source/) |

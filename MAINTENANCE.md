@@ -1,5 +1,22 @@
 # Maintaining the TS2068 hub
 
+## The Crown 3D / PicoVideo
+
+Browser release 1.0 is at `accelerator/picovideo/crown/`; its parent contains
+browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
+remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
+and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with
+`tools/stage_crown_pages.py`, then run `tools/check_crown_pages.py`.
+The source ZIP includes the exact Goship picoem dependency snapshot.
+
+The browser runs the full local game coordinator with either resident C/WASM
+or actual Cortex-M33 graphics instruction emulation. It does not boot the
+paired hardware UF2s or execute the original TS2068 cartridge. Preserve that
+scope statement; the physical cartridge port and board acceptance remain
+separate. The original cartridge player stays at its existing URL. The hub
+card belongs to `scripts/build_site.py`. Never publish runtime checkpoints,
+personal browser saves or an entire development build directory.
+
 ## PicoCart video converter
 
 The experimental TAP-controlled v0.3 converter is at

@@ -1,0 +1,111 @@
+# The Crown 3D — browser release 1.0
+
+A complete three-level quest using the archived 120-room Crown map, original
+items and creature statistics, new animated art and the PicoVideo C renderer.
+Original game: ©1983 Games To Learn By, Inc.; written by Brian Walker.
+
+Open `index.html` through a static HTTP server, for example:
+
+```
+python -m http.server 8780 --directory build/crown-web
+```
+
+Visit `http://localhost:8780/`. The published player is at
+`https://jon0x0.github.io/ts2068/accelerator/picovideo/crown/`.
+Everything is served from that folder. There is no Python/PNG backend, CDN,
+account, API key, telemetry or external game service. Each browser owns its
+quest. A local HTTP server is needed for worker/WASM loading; `file://` does
+not work. The initial uncompressed runtime download is about 15 MB, normally
+smaller over compressed HTTP. The browser caches the static runtime files.
+
+## Playing
+
+The animated title from the previous cartridge conversion leads into the
+entry room. Recover the Crown on level three and return to the world.
+
+| Command | Action |
+|---|---|
+| Arrow left/right | Turn; a half-turn takes 16 simulation ticks |
+| Arrow up/down | Walk forward/backward |
+| Q/Z/O/P | Move north/south/west/east and face that direction |
+| A / F | Slash with sword / fire bow |
+| Space | Open an ordinary room door, then walk through |
+| S / G / D | Search / grab nearby treasure / drink potion |
+| U then K/J/F/T | Key / jumping ring / flame scroll / teleport gem |
+| I / H / W | Inventory / help / wait; navigation returns to play |
+| Y / N | Answer equipment and replay prompts |
+| Escape | Pause / continue |
+
+Enemies act once every 90 game ticks, regardless of command repeat. Arrival
+gives the player a full response interval. Walls block melee in both directions;
+surviving monsters cannot overlap arrival positions. Damage flashes red and
+the bottom message identifies attacks from behind or either side. The inset
+map retains a creature marker. Pausing, help, inventory and hidden tabs stop
+the simulation. Fast firmware mode targets 30 simulation/render updates per
+second; slow devices and instruction emulation slow the simulation rather
+than applying a backlog of unseen monster attacks.
+
+Save game stores a named checkpoint in this browser's local storage. A separate
+30-second recovery checkpoint never replaces it. Resume saved prefers the
+named checkpoint. Export/import moves a JSON checkpoint between devices or
+between the local host viewer and the browser. Finish a sword/bow attack before
+saving; invalid imports report an error without replacing the current quest.
+New quest leaves the named save available. Private browsing or clearing site
+data can remove browser saves, so export important progress.
+
+## PicoVideo execution modes
+
+**Resident firmware — fast:** the same row-sliced C renderer, resident graphics
+resource allocator, double-buffered presentation, palette and RGB888 scanout
+are compiled to WebAssembly. This is the default for ordinary play.
+
+**RP2350 ARM instructions:** the established Goship picoem Cortex-M33 core,
+compiled to WebAssembly, executes `picovideo-arm.elf`. The ELF links the same
+renderer and actual resident graphics C sources. Assets reside in modeled
+read-only flash; game graphics use the normal 192 KiB arena (128,000 bytes
+allocated to the two 320x200 surfaces). The ARM fixture runs eight 25-row module
+slices, retires the prior frame, and calls the actual 640x480 scanout at the
+logical pixel positions. The page displays modeled cycles, not hardware FPS.
+Instruction execution is substantially slower than fast mode.
+
+Game rules run locally in pinned Pyodide 0.27.7 in the same worker, using the
+exact Python coordinator used by the host preview. They are not Z80 cartridge
+code. This does not boot the paired production UF2s or emulate simultaneous
+cores, GPIO, HSTX/DMA, USB, HDMI electrical timing or the TS2068/PicoCart bus.
+The ELF is an emulator fixture, not a flashable firmware release. A physical
+cartridge/paired-board port and physical acceptance remain separate work.
+
+## Rebuilding and verification
+
+Run under Linux/WSL with Python 3, ARM GCC, Emscripten 3.1.74, and Rust with
+the `wasm32-unknown-unknown` target. Install Pillow for asset/capture checks
+(`python3 -m pip install Pillow`). Set `EMSDK` to your Emscripten SDK.
+`tools/build_crown_arm_wasm.sh` uses the existing workspace Rust installation
+and copies the established Goship picoem source into `build/crown-picoem`.
+The source archive includes that exact dependency snapshot and license files.
+
+```
+python3 tools/fetch_crown_web_vendor.py
+bash tools/build_crown_arm_wasm.sh
+python3 tools/build_crown_web.py
+python3 tests/test_crown_game.py
+python3 tests/test_viewer_encoding.py
+node tests/test_crown_audio.js
+python3 tools/make_crown_web_fixtures.py
+node tests/test_crown_web.js
+python3 tools/play_crown_quest.py 42 1 2 3 4 5 6 7 8 9
+```
+
+The renderer sanitizer also checks all 100 creature poses, the six sword poses,
+scenery, overlays and buffer boundaries. The pixel-parity test compares native
+C, resident WebAssembly and actual M33 instruction output byte-for-byte. The
+command-driven acceptance bot uses a map-aware route planner but actual game
+commands, live combat, unmodified dice, finite health/potions and real keys,
+searches, loot and equipment. Ten seeds completed the Crown-and-return quest.
+This establishes playable completion, not human difficulty or board timing.
+All-room reachability is covered separately by `tools/audit_crown_routes.py`.
+
+The title-inspired green dragon has an ochre underside, orange eyes and purple
+spines, with four grounded poses. Its source and actual saved generation prompt
+are `assets/crown/monsters/dragon-title-v2.png` and its adjacent prompt file.
+The original bronze design remains archived in `reptiles.png`.

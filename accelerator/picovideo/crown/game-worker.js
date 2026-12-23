@@ -1,0 +1,48 @@
+/* Complete local game rules plus PicoVideo resident C or M33 instruction core. */
+importScripts('vendor/pyodide/pyodide.js','picovideo.js','arm.js');
+let python,game,fast,arm,json,mode='fast';
+const checked=async url=>{const r=await fetch(url);if(!r.ok)throw Error(`Missing game file: ${url}`);return r.text()};
+async function boot(){
+ postMessage({type:'loading',text:'Preparing the dungeon…'});
+ const [py,renderer,source,data,roster]=await Promise.all([
+  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo(),checked('tools/crown_game.py'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json')]);
+ python=py;fast=renderer;
+ for(const path of ['/game/tools','/game/assets/crown/monsters'])python.FS.mkdirTree(path);
+ python.FS.writeFile('/game/tools/crown_game.py',source);python.FS.writeFile('/game/assets/crown/game-data.json',data);python.FS.writeFile('/game/assets/crown/monsters/roster.json',roster);
+ python.runPython("import sys,json\nsys.path.insert(0,'/game/tools')\nfrom crown_game import CrownGame\ngame=CrownGame()\n");
+ game=python.globals.get('game');json=python.globals.get('json');if(fast._crown_init())throw Error('PicoVideo failed to initialize');
+ postMessage({type:'ready'});
+}
+function jsonUI(){const value=game.ui();try{return JSON.parse(json.dumps(value))}finally{value.destroy()}}
+async function frame(keys=0,commands=''){
+ game.tick(keys,commands);
+ const g=game.render_grid(),s=game.render_state();let grid,state;
+ try{grid=new Uint8Array(g.toJs());state=new Int32Array(s.toJs())}finally{g.destroy();s.destroy()}
+ let pixels,cycles=0;
+ if(mode==='arm'){
+  pixels=await arm.frame(grid,state);cycles=arm.cycles;
+ }else{
+  fast.HEAPU8.set(grid,fast._crown_grid());fast.HEAP32.set(state,fast._crown_state()>>>2);
+  const result=fast._crown_frame();if(result)throw Error(`PicoVideo frame failed (${result})`);
+  pixels=new Uint8ClampedArray(fast.HEAPU8.buffer,fast._crown_pixels(),320*200*4).slice();
+ }
+ postMessage({type:'frame',pixels,state:jsonUI(),mode,cycles},[pixels.buffer]);
+}
+const ready=boot().catch(error=>{postMessage({type:'error',message:String(error)});throw error});
+let queue=Promise.resolve();
+onmessage=({data})=>{
+ queue=queue.then(async()=>{
+  await ready;
+  if(data.type==='frame')await frame(data.keys,data.commands);
+  else if(data.type==='save'){
+   const saved=game.snapshot();try{postMessage({type:'save',json:json.dumps(saved),auto:data.auto,export:data.export})}finally{saved.destroy()}
+  }else if(data.type==='load'){
+   const saved=json.loads(data.json);try{game.restore(saved)}finally{saved.destroy()}
+   await frame();
+  }else if(data.type==='new'){game.reset();await frame()}
+  else if(data.type==='mode'){
+   if(data.mode==='arm'&&!arm){postMessage({type:'loading',text:'Starting RP2350 instruction emulation…'});arm=new CrownArm();await arm.init()}
+   mode=data.mode;await frame();
+  }
+ }).catch(error=>postMessage({type:'error',operation:data.type,auto:data.auto,message:String(error)}));
+};

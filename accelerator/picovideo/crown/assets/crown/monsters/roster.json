@@ -1,0 +1,257 @@
+[
+  {
+    "name": "giant ant",
+    "sheet": "creatures-ant-v2.png",
+    "row": 0,
+    "rows": 3,
+    "id": 0,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "goblin",
+    "sheet": "creatures-amiga-v1.png",
+    "row": 1,
+    "rows": 3,
+    "id": 1,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "skeleton",
+    "sheet": "creatures-amiga-v1.png",
+    "row": 2,
+    "rows": 3,
+    "id": 2,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "giant beetle",
+    "sheet": "monsters/vermin.png",
+    "row": 0,
+    "rows": 3,
+    "id": 3,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "giant rat",
+    "sheet": "monsters/vermin.png",
+    "row": 1,
+    "rows": 3,
+    "id": 4,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "wild dog",
+    "sheet": "monsters/vermin.png",
+    "row": 2,
+    "rows": 3,
+    "id": 5,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "madman",
+    "sheet": "monsters/castle-folk.png",
+    "row": 0,
+    "rows": 3,
+    "id": 6,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "elf",
+    "sheet": "monsters/castle-folk.png",
+    "row": 1,
+    "rows": 3,
+    "id": 7,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "pigman",
+    "sheet": "monsters/castle-folk.png",
+    "row": 2,
+    "rows": 3,
+    "id": 8,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "thief",
+    "sheet": "monsters/beast-folk.png",
+    "row": 0,
+    "rows": 3,
+    "id": 9,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "dogman",
+    "sheet": "monsters/beast-folk.png",
+    "row": 1,
+    "rows": 3,
+    "id": 10,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "bear man",
+    "sheet": "monsters/beast-folk.png",
+    "row": 2,
+    "rows": 3,
+    "id": 11,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "giant centipede",
+    "sheet": "monsters/crawlers.png",
+    "row": 0,
+    "rows": 3,
+    "id": 12,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "wild bat",
+    "sheet": "monsters/crawlers.png",
+    "row": 1,
+    "rows": 3,
+    "id": 13,
+    "scale": 256,
+    "elevation": 96
+  },
+  {
+    "name": "giant toad",
+    "sheet": "monsters/crawlers.png",
+    "row": 2,
+    "rows": 3,
+    "id": 14,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "floating head",
+    "sheet": "monsters/undead.png",
+    "row": 0,
+    "rows": 3,
+    "id": 15,
+    "scale": 256,
+    "elevation": 96
+  },
+  {
+    "name": "ghoul",
+    "sheet": "monsters/undead.png",
+    "row": 1,
+    "rows": 3,
+    "id": 16,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "oozing slime",
+    "sheet": "monsters/undead.png",
+    "row": 2,
+    "rows": 3,
+    "id": 17,
+    "scale": 256,
+    "elevation": 0
+  },
+  {
+    "name": "lizard man",
+    "sheet": "monsters/reptiles.png",
+    "row": 0,
+    "rows": 3,
+    "id": 18,
+    "scale": 256,
+    "elevation": 0,
+    "bands": [
+      0,
+      450,
+      810,
+      1254
+    ]
+  },
+  {
+    "name": "giant lizard",
+    "sheet": "monsters/reptiles.png",
+    "row": 1,
+    "rows": 3,
+    "id": 19,
+    "scale": 256,
+    "elevation": 0,
+    "bands": [
+      0,
+      450,
+      810,
+      1254
+    ]
+  },
+  {
+    "name": "dragon",
+    "sheet": "monsters/dragon-title-v2.png",
+    "row": 0,
+    "rows": 1,
+    "id": 20,
+    "scale": 320,
+    "elevation": 0
+  },
+  {
+    "name": "caveman",
+    "sheet": "monsters/spiders.png",
+    "row": 0,
+    "rows": 3,
+    "id": 21,
+    "scale": 256,
+    "elevation": 0,
+    "bands": [
+      0,
+      480,
+      850,
+      1254
+    ]
+  },
+  {
+    "name": "huge spider",
+    "sheet": "monsters/spiders.png",
+    "row": 1,
+    "rows": 3,
+    "id": 22,
+    "scale": 256,
+    "elevation": 0,
+    "bands": [
+      0,
+      480,
+      850,
+      1254
+    ]
+  },
+  {
+    "name": "large spider",
+    "sheet": "monsters/spiders.png",
+    "row": 2,
+    "rows": 3,
+    "id": 23,
+    "scale": 256,
+    "elevation": 0,
+    "bands": [
+      0,
+      480,
+      850,
+      1254
+    ]
+  },
+  {
+    "name": "giant tick",
+    "sheet": "monsters/tick.png",
+    "row": 0,
+    "rows": 1,
+    "id": 24,
+    "scale": 256,
+    "elevation": 0
+  }
+]

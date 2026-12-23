@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "frames": [
+    {
+      "scene": "1-1",
+      "sha256": "64fe76c223e49cca9b70e3c1fe0bb0fa08c18cddb0858a033cf6576c6fd317b7",
+      "arm_cycles": 10792501,
+      "wall_ms": 607
+    },
+    {
+      "scene": "1-16",
+      "sha256": "9702ff50bfabbb3dfb60fc9905ae8d16d43ce170268219ede1b84dce3e560412",
+      "arm_cycles": 12270048,
+      "wall_ms": 708
+    },
+    {
+      "scene": "2-3",
+      "sha256": "d8cd35a078b380da69571a91720c0bcb543cc6ee251aa3e4a179fd5f86cc3512",
+      "arm_cycles": 11589585,
+      "wall_ms": 614
+    },
+    {
+      "scene": "3-20",
+      "sha256": "3f3aef0de0dbba4629a3b6f931851e3e03009f9c72902633f30f4c63be7664f9",
+      "arm_cycles": 14381781,
+      "wall_ms": 634
+    },
+    {
+      "scene": "3-40",
+      "sha256": "5d8fcaede586e16ab59021ec82de114c42bd216e2cb5fe1b91eca9f445b60871",
+      "arm_cycles": 11825580,
+      "wall_ms": 725
+    }
+  ]
+}
