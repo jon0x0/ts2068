@@ -1,4 +1,4 @@
-# The Crown 3D — browser release 1.0
+# The Crown 3D — browser release 1.1
 
 A complete three-level quest using the archived 120-room Crown map, original
 items and creature statistics, new animated art and the PicoVideo C renderer.
@@ -96,7 +96,7 @@ node tests/test_crown_web.js
 python3 tools/play_crown_quest.py 42 1 2 3 4 5 6 7 8 9
 ```
 
-The renderer sanitizer also checks all 100 creature poses, the six sword poses,
+The renderer sanitizer also checks all 102 creature poses, the six sword poses,
 scenery, overlays and buffer boundaries. The pixel-parity test compares native
 C, resident WebAssembly and actual M33 instruction output byte-for-byte. The
 command-driven acceptance bot uses a map-aware route planner but actual game
@@ -106,6 +106,11 @@ This establishes playable completion, not human difficulty or board timing.
 All-room reachability is covered separately by `tools/audit_crown_routes.py`.
 
 The title-inspired green dragon has an ochre underside, orange eyes and purple
-spines, with four grounded poses. Its source and actual saved generation prompt
+spines, with six grounded poses including two fire-breath frames. Its source and actual saved generation prompt
 are `assets/crown/monsters/dragon-title-v2.png` and its adjacent prompt file.
 The original bronze design remains archived in `reptiles.png`.
+
+Version 1.1 adds a short flame jet and a larger plume in the dragon's attack
+sequence. All 102 creature poses pass the native raster checks; the flame's
+bright yellow/orange/red colours are reserved in the dragon's INDEX4 palette.
+Damage rules are unchanged by these additional visual frames.

@@ -2,7 +2,7 @@
 
 ## The Crown 3D / PicoVideo
 
-Browser release 1.0 is at `accelerator/picovideo/crown/`; its parent contains
+Browser release 1.1 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
 and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with
@@ -16,6 +16,11 @@ scope statement; the physical cartridge port and board acceptance remain
 separate. The original cartridge player stays at its existing URL. The hub
 card belongs to `scripts/build_site.py`. Never publish runtime checkpoints,
 personal browser saves or an entire development build directory.
+
+Version 1.1 adds two title-inspired dragon fire-breath poses. The roster has
+102 poses, with variable per-species frame counts; update the compiler,
+ground anchors, renderer checksums and both web binaries together. Keep
+the bright fire colours reserved in the shared dragon INDEX4 palette.
 
 ## PicoCart video converter
 

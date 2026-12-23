@@ -171,6 +171,12 @@ class CrownGame:
         name=self.creature(self.enemy['kind'])['name'].lower().replace('gt ','giant ')
         return MONSTER_ART[name]
 
+    def enemy_pose(self):
+        age=self.enemy_animation
+        if age and self.enemy_art()==20:
+            return 2 if age>20 else 3 if age>16 else 4 if age>11 else 5 if age>5 else 4
+        return 2 if age>18 else 3 if age>10 else 0 if age else (self.frame//18)%2
+
     def render_state(self):
         enemy=self.enemy;lx,ly=self.safe_point(*self.record['loot'])
         text=("GAME OVER. Y: NEW GAME  N: END" if self.finished=='dead' else
@@ -183,7 +189,7 @@ class CrownGame:
                 lx*256+128,ly*256+128,self.state['loot'][0],self.hp,self.max_hp,self.level,self.room,
                 self.record['theme'],self.level*100+self.room,self.epoch,
                 self.attack['age'] if self.attack else 0,int(self.attack['bow']) if self.attack else 0,
-                2 if self.enemy_animation>18 else 3 if self.enemy_animation>10 else 0 if self.enemy_animation else (self.frame//18)%2,
+                self.enemy_pose(),
                 int(self.projectile is not None),int(self.projectile['x']) if self.projectile else 0,
                 int(self.projectile['y']) if self.projectile else 0,
                 int(self.projectile['dx']*256) if self.projectile else 0,int(self.projectile['dy']*256) if self.projectile else 0,
