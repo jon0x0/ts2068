@@ -2,7 +2,7 @@
 
 ## The Crown 3D / PicoVideo
 
-Browser release 1.1 is at `accelerator/picovideo/crown/`; its parent contains
+Browser release 1.2 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
 and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with
@@ -21,6 +21,13 @@ Version 1.1 adds two title-inspired dragon fire-breath poses. The roster has
 102 poses, with variable per-species frame counts; update the compiler,
 ground anchors, renderer checksums and both web binaries together. Keep
 the bright fire colours reserved in the shared dragon INDEX4 palette.
+
+Version 1.2 adds pointer drag navigation, second-finger buttons and a full-screen
+player that includes action/item buttons and touch-operable inventory/help.
+The Fullscreen API has a full-window CSS fallback. Keep pointer sources
+independent of keyboard state, and clear captured input on release/cancel,
+lost capture, blur, pause and display-mode changes. Run test_crown_touch.js
+alongside the existing game/audio checks when changing these controls.
 
 ## PicoCart video converter
 

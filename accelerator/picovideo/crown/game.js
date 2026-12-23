@@ -1,12 +1,13 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.1');
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.2'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
  let mode='fast',failures=0;
+ function clearMotion(){keys=pressed=0;touch.clear();$('drag-guide').hidden=true}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
-  if(!started)return;paused=value;keys=pressed=0;commands='';$('pause-panel').hidden=!value;
+  if(!started)return;paused=value;clearMotion();commands='';$('pause-panel').hidden=!value;
   $('pause-reason').textContent=reason;$('pause').textContent=value?'Continue':'Pause';
   if(!value)canvas.focus();
  }
@@ -33,6 +34,7 @@
    const title=document.createElement('strong');title.textContent=s.modal==='inventory'?`Inventory · ${s.experience} XP` : s.modal==='help'?'Crown keyboard commands':'Waiting. Press any key to continue.';sheet.append(title);
    const ul=document.createElement('ul'),items=s.modal==='inventory'?s.inventory.map(i=>i.description):s.modal==='help'?s.help.map(i=>`${i[0]}: ${i[1]}`):[];
    for(const text of items){const li=document.createElement('li');li.textContent=text;ul.append(li)}sheet.append(ul);
+   const close=document.createElement('button');close.textContent='Return to game';close.onclick=()=>command('~');sheet.append(close);
   }
  }
  worker.onmessage=({data})=>{
@@ -45,7 +47,7 @@
   if(data.type==='frame'){
    state=data.state;mode=data.mode;ctx.putImageData(new ImageData(data.pixels,320,200),0,0);renderUI(state);
    window.CrownAudio.consume(state,started&&!paused);
-   if(started)status(mode==='arm'?`RP2350 instruction emulation · ${Math.round(data.cycles).toLocaleString()} modeled cycles/frame`:`${state.visited} rooms explored · ${state.experience} XP · Space opens doors`);
+   status(!started?'Ready. Enter the dungeon to begin.':mode==='arm'?`RP2350 instruction emulation · ${Math.round(data.cycles).toLocaleString()} modeled cycles/frame`:`${state.visited} rooms explored · ${state.experience} XP · Drag to turn / walk`);
    failures=0;
   }else if(data.type==='save'){
    try{
@@ -67,7 +69,7 @@
   pump();
   if(ready&&started&&!paused&&!busy&&time-last>=1000/30){
    if(time-lastAuto>30000&&!state?.finished&&!state?.modal){lastAuto=time;operation({type:'save',auto:true})}
-   else{last=time;busy=true;worker.postMessage({type:'frame',keys:keys|pressed,commands});pressed=0;commands=''}
+   else{last=time;busy=true;worker.postMessage({type:'frame',keys:keys|pressed|touch.bits,commands});pressed=0;commands=''}
   }
   requestAnimationFrame(loop);
  }
@@ -86,24 +88,63 @@
  };
  $('restart').onclick=()=>{if(!started||confirm('Start a new quest? Your browser save will remain available.')){begin();operation({type:'new'})}};
  $('sound').textContent=window.CrownAudio.muted()?'Sound: off':'Sound: on';$('sound').onclick=()=>{$('sound').textContent=window.CrownAudio.toggle()?'Sound: off':'Sound: on'};
- $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('screen').requestFullscreen()}catch{status('Full screen is unavailable in this browser.')}};
- $('engine').onchange=()=>{keys=pressed=0;commands='';operation({type:'mode',mode:$('engine').value});status('Switching graphics execution…')};
+ function syncFullscreen(){
+  const full=document.fullscreenElement===$('player')||$('player').classList.contains('immersive');
+  $('player').classList.toggle('is-full',full);document.body.classList.toggle('game-full',full);
+  $('fullscreen').textContent=full?'Exit full screen':'Full screen';$('fullscreen').setAttribute('aria-pressed',String(full));clearMotion();
+ }
+ async function exitFullscreen(){
+  if(document.fullscreenElement)await document.exitFullscreen();
+  $('player').classList.remove('immersive');syncFullscreen();
+ }
+ $('fullscreen').onclick=async()=>{
+  clearMotion();
+  if($('player').classList.contains('is-full')){await exitFullscreen();return}
+  try{
+   if(!$('player').requestFullscreen)throw Error('Use full-window mode');
+   await $('player').requestFullscreen();
+  }catch{$('player').classList.add('immersive')}
+  syncFullscreen();canvas.focus();
+ };
+ document.addEventListener('fullscreenchange',syncFullscreen);
+ $('engine').onchange=()=>{clearMotion();commands='';operation({type:'mode',mode:$('engine').value});status('Switching graphics execution…')};
  document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>command(b.dataset.command));
  document.querySelectorAll('[data-held]').forEach(b=>{
-  b.onpointerdown=e=>{if(!started||paused)return;b.setPointerCapture(e.pointerId);keys|=+b.dataset.held;pressed|=+b.dataset.held;window.CrownAudio.unlock()};
-  b.onpointerup=b.onpointercancel=()=>{keys&=~+b.dataset.held};
+  b.onpointerdown=e=>{if(!started||paused)return;e.preventDefault();b.setPointerCapture(e.pointerId);touch.hold(e.pointerId,+b.dataset.held);pressed|=+b.dataset.held;window.CrownAudio.unlock()};
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>touch.end(e.pointerId);
  });
+ canvas.addEventListener('pointerdown',e=>{
+  if(!started||paused||e.button!==0)return;
+  const rect=canvas.getBoundingClientRect();
+  if(!touch.begin(e.pointerId,e.clientX,e.clientY,Math.min(rect.width,rect.height)))return;
+  e.preventDefault();canvas.setPointerCapture(e.pointerId);canvas.focus();window.CrownAudio.unlock();
+  const box=$('screen').getBoundingClientRect(),guide=$('drag-guide');guide.hidden=false;
+  guide.style.left=(e.clientX-box.left)+'px';guide.style.top=(e.clientY-box.top)+'px';$('drag-knob').style.transform='translate(0,0)';
+ });
+ canvas.addEventListener('pointermove',e=>{
+  if(touch.drag?.id!==e.pointerId)return;e.preventDefault();touch.move(e.pointerId,e.clientX,e.clientY);
+  const d=touch.drag,dx=e.clientX-d.x,dy=e.clientY-d.y,length=Math.hypot(dx,dy),scale=length>32?32/length:1;
+  $('drag-knob').style.transform=`translate(${dx*scale}px,${dy*scale}px)`;
+ });
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
+  const wasDrag=touch.drag?.id===e.pointerId;touch.end(e.pointerId);if(wasDrag)$('drag-guide').hidden=true;
+ });
+ canvas.addEventListener('contextmenu',e=>e.preventDefault());
  addEventListener('keydown',e=>{
   if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='Escape'){
+   if($('player').classList.contains('immersive')){e.preventDefault();exitFullscreen();return}
+   if(document.fullscreenElement)return;
+   e.preventDefault();if(!e.repeat)pause(!paused);return;
+  }
   if(!started){if(ready&&e.key==='Enter'){e.preventDefault();begin()}return}
-  if(e.key==='Escape'){e.preventDefault();if(!e.repeat)pause(!paused);return}
   if(paused)return;
   if(bits[e.key]){e.preventDefault();keys|=bits[e.key];pressed|=bits[e.key];window.CrownAudio.unlock()}
   else if(e.key.length===1){e.preventDefault();if(!e.repeat||'qzop'.includes(e.key.toLowerCase()))command(e.key.toLowerCase())}
   else if(e.key==='Enter'){e.preventDefault();command('~')}
  });
  addEventListener('keyup',e=>{if(bits[e.key]){e.preventDefault();keys&=~bits[e.key]}});
- addEventListener('blur',()=>{keys=pressed=0});
+ addEventListener('blur',clearMotion);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true,'Paused while this tab is hidden.')});
  requestAnimationFrame(loop);
 })();

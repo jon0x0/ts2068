@@ -1,4 +1,4 @@
-# The Crown 3D — browser release 1.1
+# The Crown 3D — browser release 1.2
 
 A complete three-level quest using the archived 120-room Crown map, original
 items and creature statistics, new animated art and the PicoVideo C renderer.
@@ -17,6 +17,24 @@ account, API key, telemetry or external game service. Each browser owns its
 quest. A local HTTP server is needed for worker/WASM loading; `file://` does
 not work. The initial uncompressed runtime download is about 15 MB, normally
 smaller over compressed HTTP. The browser caches the static runtime files.
+
+## Touchscreen and full screen
+
+Drag directly on the dungeon view: left/right turns and up/down walks. A
+diagonal drag combines turning and walking. Keep the finger displaced to
+continue; return it to the starting circle or lift it to stop. A small dead
+zone filters finger jitter. A second finger can use the action buttons or
+hold a movement button while the first finger steers. Mouse dragging also
+works. Keyboard and touch input remain independent.
+
+Full screen expands the entire player, including movement, action, key/item
+choices, Save/Resume, Pause, Sound and Exit full screen buttons. Inventory
+and Help have a Return to game button. The view keeps its 8:5 proportions.
+Safe-area padding accommodates phone notches. Where the browser does not
+expose the Fullscreen API, the button expands the game to fill the browser
+window instead. The exit button works in both modes; Escape also exits the
+full-window fallback. Lifting/cancelling a finger, losing capture, pausing,
+switching modes or leaving the window clears held touch controls.
 
 ## Playing
 
@@ -91,6 +109,7 @@ python3 tools/build_crown_web.py
 python3 tests/test_crown_game.py
 python3 tests/test_viewer_encoding.py
 node tests/test_crown_audio.js
+node tests/test_crown_touch.js
 python3 tools/make_crown_web_fixtures.py
 node tests/test_crown_web.js
 python3 tools/play_crown_quest.py 42 1 2 3 4 5 6 7 8 9
