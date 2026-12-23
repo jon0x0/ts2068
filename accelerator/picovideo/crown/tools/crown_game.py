@@ -36,7 +36,7 @@ class CrownGame:
         for i in (16,17,18,19):self.inventory[i]=1
         self.inventory[24]=20;self.inventory[25]=5
         self.hp=20;self.max_hp=20;self.experience=0;self.character_level=1
-        self.level=1;self.room=1;self.direction=0;self.angle=48
+        self.level=1;self.room=1;self.direction=0;self.angle=48;self.pitch=0;self._stick_fraction=0
         self.opened=set();self.secrets={};self.passages=set();self.visited=set();self.states={};self._grid_key=None
         self.modal='';self.finished='';self.message='Find the Crown in the third level, then return to the world.'
         self.use_pending=False;self.swap_pending=None;self.attack=None;self.render_attack=None;self.projectile=None
@@ -193,7 +193,7 @@ class CrownGame:
                 int(self.projectile is not None),int(self.projectile['x']) if self.projectile else 0,
                 int(self.projectile['y']) if self.projectile else 0,
                 int(self.projectile['dx']*256) if self.projectile else 0,int(self.projectile['dy']*256) if self.projectile else 0,
-                self.hit_flash,self.search_notice if self.search_notice_ticks else 0]+message
+                self.hit_flash,self.search_notice if self.search_notice_ticks else 0]+message+[self.pitch]
 
     def move(self,dx,dy,discrete=False):
         nx=self.px+dx;nz=self.pz+dy;x=nx//256;y=nz//256
@@ -424,21 +424,25 @@ class CrownGame:
         elif key=='h':self.modal='help'
         elif key=='w':self.modal='wait';self.message='Waiting. Press any key except W to continue.'
 
-    def tick(self,keys=0,commands=''):
+    def tick(self,keys=0,commands='',look=0,pitch=0,stick_turn=0,stick_walk=0):
         self.hit_flash=max(0,self.hit_flash-1);self.search_notice_ticks=max(0,self.search_notice_ticks-1)
         self.render_attack=None
         for key in commands[:16]:self.command(key)
         # Navigation also resumes play, just like a Crown movement command.
         # In particular, arrow controls must not get trapped in Wait/Help/Use.
-        if keys&15 and not self.finished and not self.swap_pending:
+        if (keys&15 or look or pitch or stick_turn or stick_walk) and not self.finished and not self.swap_pending:
             self.modal='';self.use_pending=False
         if self.finished or self.modal or self.use_pending or self.swap_pending:return 128
         self.frame+=1
         self.enemy_animation=max(0,self.enemy_animation-1)
-        if keys&3:self.angle=(self.angle+2*(bool(keys&2)-bool(keys&1)))%64;self.direction=((self.angle+8)//16+1)%4
-        forward=bool(keys&4)-bool(keys&8)
+        self._stick_fraction+=max(-1,min(1,stick_turn))*.35
+        gentle_turn=int(self._stick_fraction);self._stick_fraction-=gentle_turn
+        turn=2*(bool(keys&2)-bool(keys&1))+int(look)+gentle_turn
+        if turn:self.angle=(self.angle+turn)%64;self.direction=((self.angle+8)//16+1)%4
+        self.pitch=max(-24,min(24,self.pitch+int(pitch)))
+        forward=max(-36,min(36,36*(bool(keys&4)-bool(keys&8))+20*max(-1,min(1,stick_walk))))
         if forward:
-            angle=self.angle*math.tau/64;self.move(round(math.cos(angle)*36*forward),round(math.sin(angle)*36*forward))
+            angle=self.angle*math.tau/64;self.move(round(math.cos(angle)*forward),round(math.sin(angle)*forward))
         if self.attack:
             self.attack['age']+=1;age=self.attack['age'];bow=self.attack['bow']
             if age==(19 if bow else 10):self.attack_hit(bow)
@@ -452,7 +456,7 @@ class CrownGame:
         if self.attack or self.projectile:raise ValueError('Finish the attack before saving.')
         names=('seed','frame','turns','hp','max_hp','experience','character_level','level','room','direction','angle','px','pz','inventory','finished')
         saved={name:getattr(self,name) for name in names}
-        saved.update(version=1,enemy_due=self.enemy_due,rng=self.rng.getstate(),opened=sorted(self.opened),passages=[list(key) for key in self.passages],
+        saved.update(version=1,pitch=self.pitch,enemy_due=self.enemy_due,rng=self.rng.getstate(),opened=sorted(self.opened),passages=[list(key) for key in self.passages],
             secrets=[[lv,rm,mask] for (lv,rm),mask in self.secrets.items()],
             visited=[list(key) for key in self.visited],states=[[lv,rm,value] for (lv,rm),value in self.states.items()])
         return saved
@@ -469,6 +473,8 @@ class CrownGame:
         inv=saved['inventory']
         if len(inv)!=26 or any(type(v) is not int or not 0<=v<=1000000 for v in inv):raise ValueError('Invalid inventory.')
         fresh.inventory=inv[:]
+        fresh.pitch=saved.get('pitch',0)
+        if type(fresh.pitch) is not int or not -24<=fresh.pitch<=24:raise ValueError('Invalid saved view tilt.')
         states={(lv,rm):value for lv,rm,value in saved['states']}
         if set(states)!=set(fresh.rooms):raise ValueError('Incomplete saved dungeon.')
         for value in states.values():

@@ -1,18 +1,27 @@
-/* Pointer input stays independent of keyboard state and supports multi-touch. */
+/* Direct view dragging and an independent low-gain movement joystick. */
 class CrownTouch {
- constructor(){this.drag=null;this.held=new Map()}
- begin(id,x,y,size){
+ constructor(){this.drag=null;this.pad=null;this.held=new Map();this.look=0;this.pitch=0}
+ begin(id,x,y,width){
   if(this.drag)return false;
-  this.drag={id,x,y,bits:0,dead:Math.max(10,Math.min(20,size*.035))};return true;
+  this.drag={id,x,y,scale:Math.max(24,width*.10),vertical:160/width};return true;
  }
  move(id,x,y){
   const d=this.drag;if(!d||d.id!==id)return;
-  const dx=x-d.x,dy=y-d.y;
-  d.bits=(dx < -d.dead?1:dx>d.dead?2:0)|(dy < -d.dead?4:dy>d.dead?8:0);
+  this.look-=(x-d.x)/d.scale;this.pitch+=(y-d.y)*d.vertical;d.x=x;d.y=y;
+ }
+ consumeLook(){const look=Math.trunc(this.look),pitch=Math.trunc(this.pitch);this.look-=look;this.pitch-=pitch;return {look,pitch}}
+ beginPad(id,x,y,radius){if(this.pad)return false;this.pad={id,x,y,radius,turn:0,walk:0};return true}
+ movePad(id,x,y){
+  const p=this.pad;if(!p||p.id!==id)return;
+  const dx=x-p.x,dy=y-p.y,length=Math.hypot(dx,dy),dead=p.radius*.30;
+  const gain=length<=dead?0:(Math.min(length,p.radius)-dead)/(p.radius-dead);
+  p.turn=length?dx/length*gain:0;p.walk=length?-dy/length*gain:0;
  }
  hold(id,bits){this.held.set(id,bits)}
- end(id){if(this.drag?.id===id)this.drag=null;this.held.delete(id)}
- clear(){this.drag=null;this.held.clear()}
- get bits(){let bits=this.drag?.bits||0;for(const held of this.held.values())bits|=held;return bits}
+ end(id){if(this.drag?.id===id)this.drag=null;if(this.pad?.id===id)this.pad=null;this.held.delete(id)}
+ clear(){this.drag=null;this.pad=null;this.held.clear();this.look=this.pitch=0}
+ get turn(){return this.pad?.turn||0}
+ get walk(){return this.pad?.walk||0}
+ get bits(){let bits=0;for(const held of this.held.values())bits|=held;return bits}
 }
 if(typeof module!=='undefined')module.exports=CrownTouch;

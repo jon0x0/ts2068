@@ -1,11 +1,11 @@
 /* Complete local game rules plus PicoVideo resident C or M33 instruction core. */
-importScripts('vendor/pyodide/pyodide.js','picovideo.js?v=1.1','arm.js?v=1.1');
+importScripts('vendor/pyodide/pyodide.js','picovideo.js?v=1.3','arm.js?v=1.3');
 let python,game,fast,arm,json,mode='fast';
 const checked=async url=>{const r=await fetch(url);if(!r.ok)throw Error(`Missing game file: ${url}`);return r.text()};
 async function boot(){
  postMessage({type:'loading',text:'Preparing the dungeon…'});
  const [py,renderer,source,data,roster]=await Promise.all([
-  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo({locateFile:path=>path+'?v=1.1'}),checked('tools/crown_game.py?v=1.1'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json?v=1.1')]);
+  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo({locateFile:path=>path+'?v=1.3'}),checked('tools/crown_game.py?v=1.3'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json?v=1.1')]);
  python=py;fast=renderer;
  for(const path of ['/game/tools','/game/assets/crown/monsters'])python.FS.mkdirTree(path);
  python.FS.writeFile('/game/tools/crown_game.py',source);python.FS.writeFile('/game/assets/crown/game-data.json',data);python.FS.writeFile('/game/assets/crown/monsters/roster.json',roster);
@@ -14,8 +14,8 @@ async function boot(){
  postMessage({type:'ready'});
 }
 function jsonUI(){const value=game.ui();try{return JSON.parse(json.dumps(value))}finally{value.destroy()}}
-async function frame(keys=0,commands=''){
- game.tick(keys,commands);
+async function frame(keys=0,commands='',look=0,pitch=0,stickTurn=0,stickWalk=0){
+ game.tick(keys,commands,look,pitch,stickTurn,stickWalk);
  const g=game.render_grid(),s=game.render_state();let grid,state;
  try{grid=new Uint8Array(g.toJs());state=new Int32Array(s.toJs())}finally{g.destroy();s.destroy()}
  let pixels,cycles=0;
@@ -33,7 +33,7 @@ let queue=Promise.resolve();
 onmessage=({data})=>{
  queue=queue.then(async()=>{
   await ready;
-  if(data.type==='frame')await frame(data.keys,data.commands);
+  if(data.type==='frame')await frame(data.keys,data.commands,data.look,data.pitch,data.stickTurn,data.stickWalk);
   else if(data.type==='save'){
    const saved=game.snapshot();try{postMessage({type:'save',json:json.dumps(saved),auto:data.auto,export:data.export})}finally{saved.destroy()}
   }else if(data.type==='load'){

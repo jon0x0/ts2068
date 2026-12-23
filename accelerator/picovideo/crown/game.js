@@ -1,10 +1,10 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.2'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.3'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
  let mode='fast',failures=0;
- function clearMotion(){keys=pressed=0;touch.clear();$('drag-guide').hidden=true}
+ function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
   if(!started)return;paused=value;clearMotion();commands='';$('pause-panel').hidden=!value;
@@ -47,7 +47,7 @@
   if(data.type==='frame'){
    state=data.state;mode=data.mode;ctx.putImageData(new ImageData(data.pixels,320,200),0,0);renderUI(state);
    window.CrownAudio.consume(state,started&&!paused);
-   status(!started?'Ready. Enter the dungeon to begin.':mode==='arm'?`RP2350 instruction emulation · ${Math.round(data.cycles).toLocaleString()} modeled cycles/frame`:`${state.visited} rooms explored · ${state.experience} XP · Drag to turn / walk`);
+   status(!started?'Ready. Enter the dungeon to begin.':mode==='arm'?`RP2350 instruction emulation · ${Math.round(data.cycles).toLocaleString()} modeled cycles/frame`:`${state.visited} rooms explored · ${state.experience} XP · Drag the view; D-pad moves`);
    failures=0;
   }else if(data.type==='save'){
    try{
@@ -69,7 +69,7 @@
   pump();
   if(ready&&started&&!paused&&!busy&&time-last>=1000/30){
    if(time-lastAuto>30000&&!state?.finished&&!state?.modal){lastAuto=time;operation({type:'save',auto:true})}
-   else{last=time;busy=true;worker.postMessage({type:'frame',keys:keys|pressed|touch.bits,commands});pressed=0;commands=''}
+   else{const view=touch.consumeLook();last=time;busy=true;worker.postMessage({type:'frame',keys:keys|pressed|touch.bits,commands,...view,stickTurn:touch.turn,stickWalk:touch.walk});pressed=0;commands=''}
   }
   requestAnimationFrame(loop);
  }
@@ -107,27 +107,43 @@
   syncFullscreen();canvas.focus();
  };
  document.addEventListener('fullscreenchange',syncFullscreen);
+ let padEnabled=true;try{padEnabled=localStorage.getItem('crown-dpad-off')!=='1'}catch{}
+ function showPad(){
+  $('dpad').hidden=!padEnabled;$('player').classList.toggle('pad-off',!padEnabled);$('dpad-toggle').textContent=padEnabled?'D-pad: on':'D-pad: off';
+  $('dpad-toggle').setAttribute('aria-pressed',String(padEnabled));
+ }
+ $('dpad-toggle').onclick=()=>{padEnabled=!padEnabled;clearMotion();showPad();try{localStorage.setItem('crown-dpad-off',padEnabled?'0':'1')}catch{}};showPad();
  $('engine').onchange=()=>{clearMotion();commands='';operation({type:'mode',mode:$('engine').value});status('Switching graphics execution…')};
  document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>command(b.dataset.command));
  document.querySelectorAll('[data-held]').forEach(b=>{
-  b.onpointerdown=e=>{if(!started||paused)return;e.preventDefault();b.setPointerCapture(e.pointerId);touch.hold(e.pointerId,+b.dataset.held);pressed|=+b.dataset.held;window.CrownAudio.unlock()};
-  b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>touch.end(e.pointerId);
+  b.onclick=e=>{if(e.detail===0&&started&&!paused)pressed|=+b.dataset.held};
+ });
+ const pad=$('dpad');
+ function movePad(e){
+  touch.movePad(e.pointerId,e.clientX,e.clientY);const p=touch.pad;if(!p)return;
+  $('pad-knob').style.transform=`translate(${p.turn*26}px,${-p.walk*26}px)`;
+ }
+ pad.addEventListener('pointerdown',e=>{
+  if(!padEnabled||!started||paused||e.button!==0)return;e.preventDefault();e.stopPropagation();
+  const r=pad.getBoundingClientRect();
+  if(!touch.beginPad(e.pointerId,r.left+r.width/2,r.top+r.height/2,r.width*.43))return;
+  pad.setPointerCapture(e.pointerId);window.CrownAudio.unlock();movePad(e);
+ },true);
+ pad.addEventListener('pointermove',e=>{if(touch.pad?.id===e.pointerId){e.preventDefault();movePad(e)}});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(event,e=>{
+  if(touch.pad?.id===e.pointerId){touch.end(e.pointerId);$('pad-knob').style.transform='translate(0,0)'}
  });
  canvas.addEventListener('pointerdown',e=>{
   if(!started||paused||e.button!==0)return;
   const rect=canvas.getBoundingClientRect();
-  if(!touch.begin(e.pointerId,e.clientX,e.clientY,Math.min(rect.width,rect.height)))return;
+  if(!touch.begin(e.pointerId,e.clientX,e.clientY,Math.min(rect.width,rect.height*1.6)))return;
   e.preventDefault();canvas.setPointerCapture(e.pointerId);canvas.focus();window.CrownAudio.unlock();
-  const box=$('screen').getBoundingClientRect(),guide=$('drag-guide');guide.hidden=false;
-  guide.style.left=(e.clientX-box.left)+'px';guide.style.top=(e.clientY-box.top)+'px';$('drag-knob').style.transform='translate(0,0)';
  });
  canvas.addEventListener('pointermove',e=>{
   if(touch.drag?.id!==e.pointerId)return;e.preventDefault();touch.move(e.pointerId,e.clientX,e.clientY);
-  const d=touch.drag,dx=e.clientX-d.x,dy=e.clientY-d.y,length=Math.hypot(dx,dy),scale=length>32?32/length:1;
-  $('drag-knob').style.transform=`translate(${dx*scale}px,${dy*scale}px)`;
  });
  for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
-  const wasDrag=touch.drag?.id===e.pointerId;touch.end(e.pointerId);if(wasDrag)$('drag-guide').hidden=true;
+  touch.end(e.pointerId);
  });
  canvas.addEventListener('contextmenu',e=>e.preventDefault());
  addEventListener('keydown',e=>{

@@ -2,7 +2,7 @@
 
 ## The Crown 3D / PicoVideo
 
-Browser release 1.2 is at `accelerator/picovideo/crown/`; its parent contains
+Browser release 1.3 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
 and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with
@@ -28,6 +28,13 @@ The Fullscreen API has a full-window CSS fallback. Keep pointer sources
 independent of keyboard state, and clear captured input on release/cancel,
 lost capture, blur, pause and display-mode changes. Run test_crown_touch.js
 alongside the existing game/audio checks when changing these controls.
+
+Version 1.3 replaces held screen steering with direct same-direction scenery
+dragging, adds a low-gain analogue D-pad on the left with a persistent on/off
+toggle, and places action buttons on the right in full screen. The C scene
+state now has 124 integers, including the view tilt at index 123; update both
+rendering builds together. Existing saves default to a level horizon. The
+sword/gauntlet source is sword-intro-v3.png, based on the title hero.
 
 ## PicoCart video converter
 

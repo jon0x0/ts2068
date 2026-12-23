@@ -1,4 +1,4 @@
-# The Crown 3D — browser release 1.2
+# The Crown 3D — browser release 1.3
 
 A complete three-level quest using the archived 120-room Crown map, original
 items and creature statistics, new animated art and the PicoVideo C renderer.
@@ -20,15 +20,23 @@ smaller over compressed HTTP. The browser caches the static runtime files.
 
 ## Touchscreen and full screen
 
-Drag directly on the dungeon view: left/right turns and up/down walks. A
-diagonal drag combines turning and walking. Keep the finger displaced to
-continue; return it to the starting circle or lift it to stop. A small dead
-zone filters finger jitter. A second finger can use the action buttons or
-hold a movement button while the first finger steers. Mouse dragging also
-works. Keyboard and touch input remain independent.
+Drag directly on the view to pull the scenery with your finger. Horizontal
+drag changes heading in the matching scenery direction; vertical drag adjusts
+the view horizon within a small range. This never walks and has no inertia or
+held turning: only new finger displacement changes the view. Mouse dragging
+also works. Sensitivity is low and scales with the displayed picture size.
+
+The left D-pad acts as a separate analogue joystick: push up/down to walk,
+left/right to turn, or diagonally for both. Its wide 30% dead zone and reduced
+movement/turning rates make small adjustments gentle. A second finger can
+drag the view or use action buttons while holding the joystick. D-pad on/off
+is saved as a browser preference. Turning it off clears held input immediately.
+Keyboard and touch input remain independent.
 
 Full screen expands the entire player, including movement, action, key/item
-choices, Save/Resume, Pause, Sound and Exit full screen buttons. Inventory
+choices, Save/Resume, Pause, Sound and Exit full screen buttons. Action buttons
+are on the right and the D-pad is on the left; the portrait layout keeps them
+at the lower right/left. Disabling the D-pad gives that space back to the view. Inventory
 and Help have a Return to game button. The view keeps its 8:5 proportions.
 Safe-area padding accommodates phone notches. Where the browser does not
 expose the Fullscreen API, the button expands the game to fill the browser
@@ -128,6 +136,11 @@ The title-inspired green dragon has an ochre underside, orange eyes and purple
 spines, with six grounded poses including two fire-breath frames. Its source and actual saved generation prompt
 are `assets/crown/monsters/dragon-title-v2.png` and its adjacent prompt file.
 The original bronze design remains archived in `reptiles.png`.
+
+Version 1.3 matches the player's sword and steel gauntlet to the intro knight,
+using `assets/crown/sword-intro-v3.png` and its saved prompt. The six attack
+poses and original sword damage rules remain. View tilt is included in new
+saves; older snapshots load with a level horizon.
 
 Version 1.1 adds a short flame jet and a larger plume in the dragon's attack
 sequence. All 102 creature poses pass the native raster checks; the flame's
