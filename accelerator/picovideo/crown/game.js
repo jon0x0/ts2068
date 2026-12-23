@@ -132,6 +132,7 @@
  canvas.addEventListener('contextmenu',e=>e.preventDefault());
  addEventListener('keydown',e=>{
   if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='Escape'){
    if($('player').classList.contains('immersive')){e.preventDefault();exitFullscreen();return}
    if(document.fullscreenElement)return;
