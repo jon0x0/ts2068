@@ -26,6 +26,30 @@ Hybrid modes render a reduced dungeon/creature view, then draw the sword, arrows
 
 Changing profile rebuilds video resources and resets the scene-link baseline while retaining the game coordinator and quest. Profile selection currently uses the fixture configuration entry point on the video CPU; it is not a new PVA1 command. The physical PicoCart port will need an explicit profile-control message or negotiated setup. Existing scene packets remain 127 words.
 
+## Exactly where the RGB888 reduction comes from
+
+This particular gain is a software scanline-preparation optimization at the same resolution and colours. It is not itself a new display mode. The measured prototype is crown_refresh_fast in host/crown_runtime.c; the physical adapter still calls the generic pv_render_line_rgb888. It is not enabled on boards yet.
+
+For the same 320×200 INDEX8 scene displayed inside 640×480, the M33 model reports **5,203,330 → 2,075,883 cycles per complete HDMI refresh**, a **60.1% reduction** (about 2.51× faster). This is separate from the cost of drawing the game frame.
+
+The generic path first fills all 640 output pixels with the border colour. For a picture row, it then overwrites all 640, using the X-map to fetch an indexed pixel, reading three RGB palette components, and combining them into a 32-bit output word. At 2× scaling, neighbouring pixels repeat the same source index and colour work.
+
+The prototype builds a 256-entry packed 32-bit RGB lookup once per refresh. On 320-wide rows it processes 320 source pixels, looks each colour up once, and writes two adjacent copies. The 160/128-wide cases use four/five copies. Picture rows skip the redundant border fill; true border rows are cleared normally. Noninteger scale factors retain their X-map but still benefit from the packed palette and removed clear.
+
+```c
+// Conceptual old inner loop, 640 iterations:
+rgb = palette[source[xmap[x]]];
+out[x] = (rgb.r << 16) | (rgb.g << 8) | rgb.b;
+
+// New 320-wide specialization, 320 iterations:
+packed = packed_palette[source[x]];
+out[2*x] = out[2*x+1] = packed;
+```
+
+Both measurements keep the same repeated-vertical-row copies. Eliminating those copies by reusing DMA row pointers is a further optimization, not part of the 60.1% result. Likewise, the proposed RGB332 frame cache is a separate custom-mode design.
+
+A separate verification build compares **all 50,688,000 output pixels** across 165 native scene/profile cases with the generic RGB888 routine; every pixel matches. The exhaustive comparison is compiled out of the timed M33 build. See [scanout verification](https://jon0x0.github.io/ts2068/accelerator/picovideo/evidence/scanout-verification.json). Compiler/library and physical-timing limits below still apply.
+
 ## HDMI refresh is a separate recurring cost
 
 The existing board adapter expands a logical row to a 640-pixel HDMI line, then copies repeated lines into a ring. This work recurs at **60 display refreshes/s**, even if the game updates at 10 fps. Core 1 currently services the TS2068 bus; the foreground renderer and video servicing compete on core 0. HSTX/DMA transmits video but does not perform arbitrary palette lookups or raycasting.
