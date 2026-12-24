@@ -1,4 +1,18 @@
-# The Crown 3D — browser release 2.2
+# The Crown 3D — browser release 2.3
+
+Release 2.3 improves standard ECM colour fitting. The native ECM preset now
+uses balanced 128×192 ordered dithering to preserve greys, shadow depth and
+muted colour mixtures. A 256×192 Sierra Lite option provides fuller error
+diffusion. Both obey the original two-colours-per-8×1-strip / shared BRIGHT
+restriction; the extra perceived shades are spatial mixtures, not extra DAC
+colours. Old flat/fast modes remain selectable for maximum speed. The frame
+and PUSH-transfer budgets are benchmarked separately for the new modes.
+Nineteen profiles now produce 576 hardware configurations / 1728 reserve cases.
+`review_crown_ecm_colour.py` compares identical source frames and verifies
+lower weighted RGB error after 4×4 spatial averaging; that is a shading metric,
+not a claim of more physical palette colours.
+
+Preset changes return keyboard focus to the dungeon, so Space opens doors immediately after selecting a play preset.
 
 Release 2.2 adds four presets: regular full-detail browser play; compiled
 dual-hardware simulation with a 240×150, 256-colour hybrid; PicoCart + ULA+;

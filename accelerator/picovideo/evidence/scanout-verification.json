@@ -1,7 +1,7 @@
 {
   "passed": true,
   "physical_tested": false,
-  "cases": 255,
-  "pixels_compared": 78336000,
+  "cases": 285,
+  "pixels_compared": 87552000,
   "scope": "exhaustive native RGB888 optimized/generic scanline equality; verification excluded from benchmark builds"
 }

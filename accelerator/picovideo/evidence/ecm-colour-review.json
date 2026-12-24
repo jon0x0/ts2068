@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "scope": "RGB332 source, identical source frame; weighted RGB error after 4x4 area averaging; not an extra-colours claim",
+  "reduction_percent": 95.39852397048246,
+  "scenes": [
+    {
+      "scene": "1-1",
+      "flat_error": 3127.5281901041667,
+      "dither_error": 121.28561197916666
+    },
+    {
+      "scene": "1-16",
+      "flat_error": 2137.3322591145834,
+      "dither_error": 125.37932942708333
+    },
+    {
+      "scene": "stress-close-dragon-0",
+      "flat_error": 2923.518522135417,
+      "dither_error": 130.12135416666666
+    }
+  ]
+}

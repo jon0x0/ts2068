@@ -1,7 +1,7 @@
 /* Shared browser/offline model. Native transfer allowances are explicit
  * assumptions, not measured Crown bus timings or copied DOOM render costs. */
 (function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.CrownPerformance=factory()})(typeof self!=='undefined'?self:this,function(){
- function valid(architecture,video){return Number.isInteger(video)&&video>=0&&video<=16&&(architecture==='dual'||(architecture==='cart-ecm'&&(video===12||video===13))||(architecture==='cart-ula'&&video>=14&&video<=16))}
+ function valid(architecture,video){return Number.isInteger(video)&&video>=0&&video<=18&&(architecture==='dual'||(architecture==='cart-ecm'&&(video===12||video===13||video===17||video===18))||(architecture==='cart-ula'&&video>=14&&video<=16))}
  function project(config,settings,drawCycles,refreshCycles){
   const {architecture,video,mhz,reserve}=settings;
   if(!valid(architecture,video)||!(drawCycles>0)||!(mhz>0)||reserve<0||reserve>=100)throw Error('Invalid hardware configuration');

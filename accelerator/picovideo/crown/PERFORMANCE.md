@@ -8,23 +8,25 @@ For moving-camera comparisons and renderable native ECM/ECM_ULA+ profiles, use [
 
 | Profile | Two colour pages | Entry draw, ms at 300 MHz | Worst tested draw, ms at 300 MHz |
 |---|---:|---:|---:|
-| 320x200 INDEX8 | 128,000 B | 22.18 | 41.69 |
-| 256x192 INDEX8 | 98,304 B | 21.40 | 39.03 |
-| 240x150 INDEX8 | 72,000 B | 16.53 | 29.96 |
-| 160x100 INDEX8 | 32,000 B | 9.20 | 17.26 |
-| 320x200 INDEX4 | 64,000 B | 25.63 | 45.30 |
-| 256x192 INDEX4 | 49,152 B | 21.33 | 39.10 |
-| 160x100 INDEX4 | 16,000 B | 9.42 | 17.55 |
-| Hybrid 160x100 world / 320x200 overlays | 128,000 B | 12.38 | 27.79 |
-| 128x96 INDEX8 | 24,576 B | 7.86 | 15.27 |
-| 128x96 INDEX4 | 12,288 B | 8.11 | 15.59 |
-| Hybrid 128x96 world / 320x200 overlays | 128,000 B | 11.26 | 26.32 |
-| Hybrid 240x150 world / 320x200 overlays | 128,000 B | 18.62 | 35.71 |
-| ECM 256x192 | 24,576 B | 31.79 | 48.46 |
-| ECM 128x192 | 24,576 B | 21.06 | 36.26 |
-| ECM ULA+ 256x192 | 24,576 B | 38.64 | 56.22 |
-| ECM ULA+ 128x192 | 24,576 B | 24.66 | 40.22 |
-| ECM ULA+ 64x192 | 12,288 B | 25.94 | 40.60 |
+| 320x200 INDEX8 | 128,000 B | 22.10 | 40.81 |
+| 256x192 INDEX8 | 98,304 B | 21.16 | 38.04 |
+| 240x150 INDEX8 | 72,000 B | 16.36 | 29.22 |
+| 160x100 INDEX8 | 32,000 B | 9.12 | 16.81 |
+| 320x200 INDEX4 | 64,000 B | 25.56 | 44.43 |
+| 256x192 INDEX4 | 49,152 B | 21.28 | 38.29 |
+| 160x100 INDEX4 | 16,000 B | 9.41 | 17.17 |
+| Hybrid 160x100 world / 320x200 overlays | 128,000 B | 12.34 | 27.01 |
+| 128x96 INDEX8 | 24,576 B | 7.80 | 14.85 |
+| 128x96 INDEX4 | 12,288 B | 8.10 | 15.23 |
+| Hybrid 128x96 world / 320x200 overlays | 128,000 B | 11.23 | 25.54 |
+| Hybrid 240x150 world / 320x200 overlays | 128,000 B | 18.56 | 34.90 |
+| ECM 256x192 | 24,576 B | 31.72 | 47.63 |
+| ECM 128x192 | 24,576 B | 21.01 | 35.47 |
+| ECM ULA+ 256x192 | 24,576 B | 38.57 | 55.61 |
+| ECM ULA+ 128x192 | 24,576 B | 24.61 | 39.43 |
+| ECM ULA+ 64x192 | 12,288 B | 26.11 | 40.04 |
+| ECM dither 256x192 | 24,576 B | 83.38 | 99.40 |
+| ECM dither 128x192 | 24,576 B | 41.20 | 55.80 |
 
 INDEX4 means **16 colours on the complete bitmap**, not 256 colours selected independently per pixel. This test uses a shared 16-colour palette and packs high nibble first. The source sprites were already INDEX4, expanded into palette banks in the INDEX8 framebuffer. Changing the target to INDEX4 saves RAM but adds remapping/packing and can lose detail. It does not halve raycasting or lighting work.
 
@@ -36,7 +38,7 @@ Changing profile rebuilds video resources and resets the scene-link baseline whi
 
 This particular gain is a software scanline-preparation optimization at the same resolution and colours. It is not itself a new display mode. The measured crown_refresh_fast wrapper calls the shared pv_render_line_rgb888_lut routine. The firmware adapter now uses it with PV_SCANOUT_FAST=ON.
 
-For the same 320×200 INDEX8 scene displayed inside 640×480, the M33 model reports **5,203,061 → 2,392,744 cycles per complete HDMI refresh**, a **54.0% reduction** (about 2.17× faster). This is separate from the cost of drawing the game frame.
+For the same 320×200 INDEX8 scene displayed inside 640×480, the M33 model reports **5,332,897 → 2,265,174 cycles per complete HDMI refresh**, a **57.5% reduction** (about 2.35× faster). This is separate from the cost of drawing the game frame.
 
 The generic path first fills all 640 output pixels with the border colour. For a picture row, it then overwrites all 640, using the X-map to fetch an indexed pixel, reading three RGB palette components, and combining them into a 32-bit output word. At 2× scaling, neighbouring pixels repeat the same source index and colour work.
 
@@ -54,7 +56,7 @@ out[2*x] = out[2*x+1] = packed;
 
 Both measurements keep the same repeated-vertical-row copies. Eliminating those copies by reusing DMA row pointers is a further optimization, not part of this measured result. Likewise, the proposed RGB332 frame cache is a separate custom-mode design.
 
-A separate verification build compares **all 78,336,000 output pixels** across 255 native scene/profile cases with the generic RGB888 routine; every pixel matches. The exhaustive comparison is compiled out of the timed M33 build. See [scanout verification](https://jon0x0.github.io/ts2068/accelerator/picovideo/evidence/scanout-verification.json). Compiler/library and physical-timing limits below still apply.
+A separate verification build compares **all 87,552,000 output pixels** across 285 native scene/profile cases with the generic RGB888 routine; every pixel matches. The exhaustive comparison is compiled out of the timed M33 build. See [scanout verification](https://jon0x0.github.io/ts2068/accelerator/picovideo/evidence/scanout-verification.json). Compiler/library and physical-timing limits below still apply.
 
 ## HDMI refresh is a separate recurring cost
 
@@ -68,23 +70,25 @@ Three paths were executed on the M33 model:
 
 | Profile | Current RGB888 cycles / display refresh | RGB565 cycles | Optimized RGB888 cycles |
 |---|---:|---:|---:|
-| 320x200 INDEX8 | 5,203,061 | 3,030,397 | 2,392,744 |
-| 256x192 INDEX8 | 5,048,477 | 2,936,837 | 3,456,696 |
-| 240x150 INDEX8 | 4,236,911 | 2,445,647 | 2,994,444 |
-| 160x100 INDEX8 | 3,270,761 | 1,860,897 | 1,564,344 |
-| 320x200 INDEX4 | 5,331,059 | 3,543,795 | 2,585,942 |
-| 256x192 INDEX4 | 5,171,355 | 3,429,699 | 3,580,726 |
-| 160x100 INDEX4 | 3,334,759 | 2,117,595 | 1,612,942 |
-| Hybrid 160x100 world / 320x200 overlays | 5,203,061 | 3,030,397 | 2,392,744 |
-| 128x96 INDEX8 | 3,193,469 | 1,814,117 | 1,478,712 |
-| 128x96 INDEX4 | 3,254,907 | 2,060,547 | 1,516,150 |
-| Hybrid 128x96 world / 320x200 overlays | 5,203,061 | 3,030,397 | 2,392,744 |
-| Hybrid 240x150 world / 320x200 overlays | 5,203,061 | 3,030,397 | 2,392,744 |
-| ECM 256x192 | 3,615,852 | 1,385,244 | 1,622,986 |
-| ECM 128x192 | 3,615,852 | 1,385,244 | 1,622,986 |
-| ECM ULA+ 256x192 | 3,615,852 | 1,385,244 | 1,622,986 |
-| ECM ULA+ 128x192 | 3,615,852 | 1,385,244 | 1,622,986 |
-| ECM ULA+ 64x192 | 3,811,500 | 1,348,380 | 1,646,794 |
+| 320x200 INDEX8 | 5,332,897 | 2,903,558 | 2,265,174 |
+| 256x192 INDEX8 | 5,173,209 | 2,815,110 | 3,457,310 |
+| 240x150 INDEX8 | 4,334,847 | 2,350,758 | 2,994,974 |
+| 160x100 INDEX8 | 3,336,797 | 1,797,958 | 1,548,774 |
+| 320x200 INDEX4 | 5,588,693 | 3,672,554 | 2,522,170 |
+| 256x192 INDEX4 | 5,418,773 | 3,553,346 | 3,581,146 |
+| 160x100 INDEX4 | 3,464,693 | 2,182,454 | 1,613,270 |
+| Hybrid 160x100 world / 320x200 overlays | 5,332,897 | 2,903,558 | 2,265,174 |
+| 128x96 INDEX8 | 3,256,953 | 1,753,734 | 1,466,846 |
+| 128x96 INDEX4 | 3,379,733 | 2,122,850 | 1,516,474 |
+| Hybrid 128x96 world / 320x200 overlays | 5,332,897 | 2,903,558 | 2,265,174 |
+| Hybrid 240x150 world / 320x200 overlays | 5,332,897 | 2,903,558 | 2,265,174 |
+| ECM 256x192 | 3,617,196 | 1,343,291 | 1,580,748 |
+| ECM 128x192 | 3,617,196 | 1,343,291 | 1,580,748 |
+| ECM ULA+ 256x192 | 3,617,196 | 1,343,291 | 1,580,748 |
+| ECM ULA+ 128x192 | 3,617,196 | 1,343,291 | 1,580,748 |
+| ECM ULA+ 64x192 | 3,911,340 | 1,300,283 | 1,598,604 |
+| ECM dither 256x192 | 3,617,196 | 1,343,291 | 1,580,748 |
+| ECM dither 128x192 | 3,617,196 | 1,343,291 | 1,580,748 |
 
 The browser RGBA readback is measured separately and is **not** charged as if it were hardware HDMI. The refresh probes include all 480 active output lines, including the 80-line letterbox and repeated-row copies. They exclude HDMI islands/audio generation, interrupt latency, bus contention, XIP cache stalls and electrical behaviour. The fixture uses -O2/newlib; the board uses -O3 and SDK/ROM memory routines. Their timings must not be treated as identical. A tiny rolling sample checksum is included. Model totals that exceed the CPU budget flag a performance risk; they do not establish how an unmeasured board behaves.
 
@@ -98,23 +102,25 @@ The reserve is an assumption, not a measurement. Values below are capped at the 
 
 | Profile | Current RGB888 252 / 300 MHz | RGB565 252 / 300 MHz | Optimized RGB888 252 / 300 MHz |
 |---|---:|---:|---:|
-| 320x200 INDEX8 | 0.0 / 0.0 | 3.6 / 7.1 | 6.7 / 10.1 |
-| 256x192 INDEX8 | 0.0 / 0.0 | 4.3 / 8.0 | 1.7 / 5.3 |
-| 240x150 INDEX8 | 0.0 / 1.8 | 8.9 / 13.7 | 5.2 / 10.0 |
-| 160x100 INDEX8 | 5.9 / 14.2 | 22.2 / 30+ | 25.7 / 30+ |
-| 320x200 INDEX4 | 0.0 / 0.0 | 1.0 / 4.2 | 5.3 / 8.5 |
-| 256x192 INDEX4 | 0.0 / 0.0 | 1.8 / 5.5 | 1.0 / 4.7 |
-| 160x100 INDEX4 | 5.1 / 13.3 | 18.9 / 27.1 | 24.7 / 30+ |
-| Hybrid 160x100 world / 320x200 overlays | 0.0 / 0.0 | 5.4 / 10.6 | 10.0 / 15.2 |
-| 128x96 INDEX8 | 7.7 / 17.1 | 25.7 / 30+ | 30+ / 30+ |
-| 128x96 INDEX4 | 6.7 / 16.0 | 22.1 / 30+ | 29.0 / 30+ |
-| Hybrid 128x96 world / 320x200 overlays | 0.0 / 0.0 | 5.7 / 11.2 | 10.5 / 16.0 |
-| Hybrid 240x150 world / 320x200 overlays | 0.0 / 0.0 | 4.2 / 8.2 | 7.8 / 11.8 |
-| ECM 256x192 | 0.7 / 3.6 | 9.9 / 12.9 | 8.9 / 11.9 |
-| ECM 128x192 | 0.9 / 4.9 | 13.2 / 17.2 | 11.9 / 15.9 |
-| ECM ULA+ 256x192 | 0.6 / 3.1 | 8.5 / 11.1 | 7.7 / 10.2 |
-| ECM ULA+ 128x192 | 0.8 / 4.4 | 11.9 / 15.5 | 10.7 / 14.3 |
-| ECM ULA+ 64x192 | 0.0 / 3.4 | 12.0 / 15.5 | 10.5 / 14.1 |
+| 320x200 INDEX8 | 0.0 / 0.0 | 4.3 / 7.8 | 7.4 / 11.0 |
+| 256x192 INDEX8 | 0.0 / 0.0 | 5.1 / 8.9 | 1.7 / 5.5 |
+| 240x150 INDEX8 | 0.0 / 1.1 | 9.8 / 14.7 | 5.4 / 10.3 |
+| 160x100 INDEX8 | 5.3 / 13.8 | 23.6 / 30+ | 26.6 / 30+ |
+| 320x200 INDEX4 | 0.0 / 0.0 | 0.5 / 3.7 | 5.7 / 8.9 |
+| 256x192 INDEX4 | 0.0 / 0.0 | 1.2 / 4.9 | 1.0 / 4.8 |
+| 160x100 INDEX4 | 3.7 / 12.1 | 18.6 / 27.0 | 25.2 / 30+ |
+| Hybrid 160x100 world / 320x200 overlays | 0.0 / 0.0 | 6.5 / 11.8 | 11.2 / 16.5 |
+| 128x96 INDEX8 | 7.0 / 16.7 | 27.3 / 30+ | 30+ / 30+ |
+| 128x96 INDEX4 | 5.3 / 14.7 | 21.8 / 30+ | 29.7 / 30+ |
+| Hybrid 128x96 world / 320x200 overlays | 0.0 / 0.0 | 6.9 / 12.5 | 11.9 / 17.5 |
+| Hybrid 240x150 world / 320x200 overlays | 0.0 / 0.0 | 5.0 / 9.1 | 8.7 / 12.8 |
+| ECM 256x192 | 0.7 / 3.7 | 10.2 / 13.3 | 9.2 / 12.3 |
+| ECM 128x192 | 0.9 / 5.0 | 13.7 / 17.8 | 12.4 / 16.5 |
+| ECM ULA+ 256x192 | 0.6 / 3.2 | 8.8 / 11.4 | 7.9 / 10.5 |
+| ECM ULA+ 128x192 | 0.8 / 4.5 | 12.4 / 16.0 | 11.2 / 14.8 |
+| ECM ULA+ 64x192 | 0.0 / 2.9 | 12.4 / 16.0 | 10.9 / 14.5 |
+| ECM dither 256x192 | 0.3 / 1.8 | 4.9 / 6.4 | 4.4 / 5.9 |
+| ECM dither 128x192 | 0.6 / 3.2 | 8.7 / 11.3 | 7.9 / 10.5 |
 
 The machine-readable report also contains 150 MHz budgets, individual scene costs, hashes and browser readback cycles.
 

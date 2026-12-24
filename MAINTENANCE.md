@@ -2,6 +2,18 @@
 
 ## The Crown 3D / PicoVideo
 
+Browser 2.3 also returns focus to the canvas after selecting a preset. Keep
+Space routed to door opening when switching back to play; retain native
+keyboard activation for buttons while the game is paused.
+
+Browser 2.3 adds ECM colour-mixture fitting: profile 17 (256x192 Sierra Lite)
+and profile 18 (128x192 balanced ordered dithering). The native ECM preset uses
+18; old 12/13 flat/fast modes remain available. Do not claim extra physical
+colours: these are native legal 8x1 pairs and spatial mixtures. Run colour
+review, all 19 mode/renderer references, moving/PUSH cycles and preset tests.
+The colour quality regression compares identical source frames with 4x4
+averaged weighted RGB error. There are 576 targets / 1728 reserve scenarios.
+
 Browser 2.2 adds four one-click play/architecture presets. Default browser and
 all hardware simulations use the actual C renderer compiled O3/LTO to WASM.
 ARM interpretation remains verification-only. Hardware pacing retains 30 Hz
@@ -28,7 +40,7 @@ not just bitmap bytes. Source lives in modules/crown-native; scanout is shared
 in firmware/graphics/pv_ecm.c. Regenerate with make_crown_moving_fixtures.py,
 test_crown_moving.js and report_crown_configurations.py. No board FPS is claimed.
 
-Browser release 2.2 is at `accelerator/picovideo/crown/`; its parent contains
+Browser release 2.3 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
 and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with

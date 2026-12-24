@@ -85,6 +85,16 @@
       "mode": 16,
       "frames": 15,
       "exact": true
+    },
+    {
+      "mode": 17,
+      "frames": 15,
+      "exact": true
+    },
+    {
+      "mode": 18,
+      "frames": 15,
+      "exact": true
     }
   ],
   "geometry_views": 30720
