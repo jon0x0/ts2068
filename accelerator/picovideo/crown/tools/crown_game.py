@@ -151,11 +151,19 @@ class CrownGame:
         render_key=(*self._grid_key,mask)
         if getattr(self,'_render_grid_key',None)==render_key:return self._render_grid_value
         nb,eb,sb,wb=self.record['bounds'];out=[]
+        waterside=any('~' in row for row in cells)
         for y in range(32):
             for x in range(32):
                 char=cells[y][x] if y<22 else '#'
+                if char=='#' and waterside and any(0<=xx<32 and 0<=yy<22 and cells[yy][xx]=='~'
+                        for xx,yy in ((x-1,y),(x+1,y),(x,y-1),(x,y+1))):
+                    # Original map strokes beside blue paper are shoreline/dock
+                    # edges. Keep rules collision intact, but do not extrude them.
+                    char='B'
                 if not(wb<=x<=eb and nb<=y<=sb):
-                    char='#'
+                    char='.' if waterside else '#'
+                    if y<22 and cells[y][x]=='~':char='~'
+                    elif y<22 and cells[y][x]=='#' and waterside:char='B'
                     # Timber exit faces, placed outside the original playable bounds.
                     side=0 if y==nb-1 and wb<=x<=eb and cells[nb][x] not in '#T' else \
                          1 if x==eb+1 and nb<=y<=sb and cells[y][eb] not in '#T' else \
@@ -187,7 +195,7 @@ class CrownGame:
         return [self.px,self.pz,int(self.angle),(enemy['x']*256+128 if enemy else 0),
                 (enemy['y']*256+128 if enemy else 0),self.enemy_art(),int(enemy is not None),
                 lx*256+128,ly*256+128,self.state['loot'][0],self.hp,self.max_hp,self.level,self.room,
-                self.record['theme'],self.level*100+self.room,self.epoch,
+                (3 if any(word in self.record['name'].lower() for word in ('bridge','dock')) else self.record['theme']),self.level*100+self.room,self.epoch,
                 self.attack['age'] if self.attack else 0,int(self.attack['bow']) if self.attack else 0,
                 self.enemy_pose(),
                 int(self.projectile is not None),int(self.projectile['x']) if self.projectile else 0,

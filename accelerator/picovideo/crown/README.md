@@ -1,6 +1,11 @@
-# The Crown 3D — browser release 1.4.5
+# The Crown 3D — browser release 1.5
 
-Release 1.4.5 restores a travelling reflection across the original Crown
+Release 1.5 renders the original beach, lake and bridge water at ground level,
+with animated ripples, open sky and timber dock/bridge floors. Shoreline map
+strokes retain original game collision without becoming full-height walls;
+water outside the bridge's walking bounds remains visible. The first browser
+frame also initializes the requested room before drawing.
+Release 1.4.5 restored a travelling reflection across the original Crown
 lettering, ending with a sparkle on the red 3D badge before each repeat.
 The browser SVG overlay follows the 1.6-second title cycle without moving or
 regenerating the source artwork; reduced-motion mode retains the still title.
