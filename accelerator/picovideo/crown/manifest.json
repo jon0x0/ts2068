@@ -7,10 +7,10 @@
   ],
   "files": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "FAST-MODE.md": "e1d653cfe91754e5e333cf3eabdc571fd4105c8c517cb53fb4229980c399b0c2",
+    "FAST-MODE.md": "ab2ba5b643725cea18d42bc9fc8fe75f7d3f373f98bc351a0049abd4ee890ad3",
     "LICENSE": "b6ac3b38c97bcc48acc047ab69e6657f796a3b502f8b9de55aa4c41543d352a7",
     "NOTICE.md": "bac9a6350215d2f5be3961ff1145df3ad2e2b6be6a62dd7ce7d222d96dd62aec",
-    "PERFORMANCE.md": "31b327f7f0b3c401d5db40c6915552087e0701761e81e1e0ea39fc8597335b1f",
+    "PERFORMANCE.md": "bdec36b298d05da8b98588ee127796cec64544976dc8d56df45ab304ae793fd7",
     "README.md": "296278c69c96c269939e27f3cc342aecb9fc85a1d6c6a8a8ff6c11d1c077a559",
     "arm.js": "bfdb95bf9b4791161a097083a68d9f6ca3aacfa90506f24f35b9e99194b9ec79",
     "assets/crown/game-data.json": "23c7ffeb7530bee82d819254c5759801fc2ef4ab84e5541210b6d4009e4a8992",

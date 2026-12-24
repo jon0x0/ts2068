@@ -78,7 +78,7 @@ The machine-readable report also contains 150 MHz budgets, individual scene cost
 
 ## Practical route to more than 10 fps
 
-1. Start with **128×96 INDEX8** for maximum margin, or a hybrid for readable overlays. Keep 256 colours unless RAM, rather than CPU time, is the binding constraint. Compare 160×100 and 240×150 after measuring the board.
+1. Prefer **240×150 or 320×200 detail with sharp 320×200 overlays** for normal play. Keep 128×96 as an optional low-end/reference mode. First combine colour-preserving scanout optimization with background/sprite caching; keep 256 colours unless RAM is the binding constraint.
 2. Test the existing **RGB565 scanout build**, and/or move the checked packed-palette RGB888 specialization into the real video adapter with row-deadline tests. Scanout optimization provides more benefit here than nibble packing.
 3. Consider DMA pointer reuse for identical lines, instead of copying all repeated rows. This needs correct line-buffer lifetime, render-ahead and frame-retirement ownership; its additional benefit has not been measured here.
 4. For a custom hardware-friendly mode, evaluate fixed **RGB332** output or pre-expanded RGB565 rows feeding HSTX/DMA. RGB332 gives 256 fixed colours without arbitrary palette lookup; pre-expansion trades RAM for fewer refresh-time computations. Neither path is implemented or benchmarked here. A banked 4-bit scheme needs explicit bank metadata/overlays and will not automatically be faster than INDEX8.

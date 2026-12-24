@@ -1,6 +1,6 @@
 # A custom Crown hybrid mode and general optimization plan
 
-The best next target is a **custom layered renderer with a DMA-ready output cache**. The dungeon, creatures, weapon and HUD do not need to share one rendering resolution. HDMI only needs a valid final pixel stream. The fastest practical candidate below keeps the current artwork and animation geometry, but trades the arbitrary palette for fixed RGB332 colour precision. The existing RGB888 hybrid remains the colour-preserving option.
+The preferred playing target is **240×150 or full 320×200 world detail with sharp 320×200 weapons/UI**. Keep 128×96 as an optional low-end/reference mode; it is not the preferred playing experience. First pursue background/sprite caching and the colour-preserving scanout optimization. A **custom layered renderer with a DMA-ready output cache** is the maximum-throughput candidate. The dungeon, creatures, weapon and HUD do not need to share one rendering resolution. HDMI only needs a valid final pixel stream. The fastest practical candidate below keeps the current artwork and animation geometry, but trades the arbitrary palette for fixed RGB332 colour precision. The existing RGB888 hybrid remains the colour-preserving option.
 
 This is a concrete, tested **packing/DMA-layout prototype**, not an installed hardware mode or a measured board frame rate. The 11 playable resolution/colour options are separate and already work in both browser backends. The proposed mode is defined in `firmware/graphics/pv_crown_dma_mode.h`; `tests/test_crown_dma_mode.c` checks it against the existing HDMI command-list builder.
 
@@ -10,12 +10,18 @@ Currently the CPU repeatedly reads indexed pixels, looks up RGB colours, expands
 
 The proposed mode pays conversion/scaling **once when a new game frame is composed**. DMA then reads the completed cache, and HSTX performs TMDS encoding. Repeated vertical lines point to the same immutable memory. The foreground CPU no longer repaints/copies the picture at 60 Hz. It still handles frame ownership, HDMI/audio command work, input and the link; this does not make the entire video system CPU-free.
 
+## Preferred colour-preserving hybrid
+
+Use the existing two 320×200 INDEX8 pages (128,000 bytes), add a cached 240×150 world background (36,000 bytes), and keep weapons, text, map and treasure at 320×200. Those main buffers total 164,000 bytes inside the existing 196,608-byte arena, leaving 32,608 bytes for depth/masks/scratch and required allocation overhead. This is a proposed allocation, not an implemented background cache. Invalidate it on camera/geometry changes; update animated water/creatures separately. Combine it with the checked RGB888 lookup/repeat scanout optimization. It preserves the current palette and detailed artwork. The measured full-320×200 budget already reaches about 12.5 fps at projected 300 MHz with optimized scanout, before stationary-background and sprite-decoding improvements. Test this quality-preserving path before reducing the view to 128×96.
+
+The DMA-cache design below is independent of the world's rendering resolution: the final cache always contains the composed 320×200 image, doubled horizontally. Its storage proof therefore applies to a sharper world too; rendering that sharper world costs more CPU. Do not combine the optional background allocation above with the DMA pool budget without accounting for both.
+
 ## Proposed mode
 
 | Component | Specification |
 |---|---|
 | Physical HDMI timing | Existing 640×480p60 timing/blanking |
-| Dungeon view | Initially 128×96; 160×100 quality option |
+| Dungeon view | Prefer 240×150 or 320×200; retain 128×96/160×100 low-end options |
 | Creatures | Low-resolution world initially; independently adjustable later |
 | Sword, arrows, map, messages, treasure | Sharp 320×200 composition coordinates |
 | Output cache | 640×200 RGB332; each composition pixel stored twice horizontally |
