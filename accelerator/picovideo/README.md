@@ -1,5 +1,14 @@
 # The Crown 3D — browser release 2.0
 
+The FPS display pairs measured **Browser actual** with **Hardware estimate**.
+ARM execution emulates individual instructions and browser RGBA readback, so
+its wall-clock speed can be substantially below the projected board rate.
+For smoother play, choose the fast execution backend with the same video and
+renderer settings. This runs the same C graphics code as WebAssembly; the
+hardware estimate remains based on separate M33 cycle benchmarks, 60 Hz scanout
+and the selected CPU reserve. Selecting MHz changes the estimate, not browser
+execution speed. Hardware estimates are not measured board frame rates.
+
 Release 2.0 adds three dungeon-renderer algorithms, a 240×150 world / sharp
 320×200 overlay hybrid, a live browser FPS counter, and projected hardware FPS
 for each renderer/profile using 150/252/300 MHz and a selectable scanout budget.

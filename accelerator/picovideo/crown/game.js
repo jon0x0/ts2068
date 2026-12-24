@@ -6,13 +6,13 @@
  let mode='fast',failures=0,inspecting=false,projectionMHz=252;
  let fpsTimes=[],fpsKey='',benchmarks=null;
  const rendererNames=['Grid raycaster','BSP sectors only','Sector 2.5D fast'];
- function resetFPS(){fpsTimes=[];$('fps-live').textContent='Browser FPS: measuring…'}
+ function resetFPS(){fpsTimes=[];$('fps-live').textContent='Browser actual: measuring…'}
  function countFPS(data){
   const key=data.mode+'/'+data.video+'/'+data.renderer;
   if(key!==fpsKey){fpsKey=key;resetFPS()}
   if(!started||paused)return;
   const now=performance.now();fpsTimes.push(now);while(fpsTimes.length>2&&fpsTimes[0]<now-2500)fpsTimes.shift();
-  if(fpsTimes.length>1&&now-fpsTimes[0]>=500){const fps=(fpsTimes.length-1)*1000/(now-fpsTimes[0]);$('fps-live').textContent=`Browser FPS: ${fps.toFixed(1)}${data.drawCycles?' · modeled draw '+(data.drawCycles/(projectionMHz*1000)).toFixed(1)+' ms':''}`}
+  if(fpsTimes.length>1&&now-fpsTimes[0]>=500){const fps=(fpsTimes.length-1)*1000/(now-fpsTimes[0]);$('fps-live').textContent=`Browser actual: ${fps.toFixed(1)} fps`}
  }
  function benchmarkTable(){
   const body=$('bench-rows');if(!benchmarks)return;
@@ -21,7 +21,7 @@
    const rows=benchmarks.records.filter(r=>r.video===video&&r.renderer===renderer);if(!rows.length)continue;
    const cold=Math.max(...rows.map(r=>r.samples[0].drawCycles)),warm=Math.max(...rows.map(r=>r.samples[1].drawCycles));
    const reserve=Number($('reserve').value)/100,clock=projectionMHz*1e6,scanout=refresh?refresh[$('scanout').value]:0,available=Math.max(0,clock*(1-reserve)-scanout*60),budget=available/cold,warmBudget=available/warm,drawFps=Math.min(30,clock/cold);
-   if(renderer===Number($('renderer').value))$('fps-projection').textContent=`Projected hardware: ${budget>=30?'30+':budget.toFixed(1)}–${warmBudget>=30?'30+':warmBudget.toFixed(1)} fps at ${projectionMHz} MHz, ${reserve*100}% reserve (model)`;
+   if(renderer===Number($('renderer').value))$('fps-projection').textContent=`Hardware estimate: ${budget>=30?'30+':budget.toFixed(1)}–${warmBudget>=30?'30+':warmBudget.toFixed(1)} fps · ${projectionMHz} MHz · ${reserve*100}% reserve`;
    const tr=document.createElement('tr');
    for(const value of [rendererNames[renderer],(cold/(projectionMHz*1000)).toFixed(1),(warm/(projectionMHz*1000)).toFixed(1),drawFps.toFixed(1),budget>=30?'30+':budget.toFixed(1)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr);
   }
@@ -81,6 +81,9 @@
   busy=false;
   if(data.type==='frame'){
    state=data.state;mode=data.mode;$('video').value=String(data.video);$('renderer').value=String(data.renderer);ctx.putImageData(new ImageData(data.pixels,320,200),0,0);renderUI(state);countFPS(data);
+   $('fps-explanation').textContent=(mode==='arm'||mode==='split-arm')?
+    'ARM instructions are emulated, including browser image readback. Browser FPS can be much lower than the hardware estimate. For smoother play choose the fast execution mode with the same graphics settings. Hardware FPS is a cycle-budget projection, not a board measurement.':
+    'Fast mode runs the same C graphics code as WebAssembly for smoother browser play. Browser FPS is measured here; hardware FPS is a separate cycle-budget projection, not a board measurement. The selected MHz changes the projection, not browser speed.';
    window.CrownAudio.consume(state,started&&!paused);
    status(!started?'Ready. Enter the dungeon to begin.':data.link?
     `Split link · ${data.link.wireBytes} B/frame · ${data.link.linkMs.toFixed(2)} ms at assumed 100 kB/s${data.drawCycles?' · video draw '+(data.drawCycles/(projectionMHz*1000)).toFixed(1)+` ms at projected ${projectionMHz} MHz`:''}`:
