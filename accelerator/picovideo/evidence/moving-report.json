@@ -1,0 +1,5975 @@
+{
+  "passed": true,
+  "elfSha256": "535977b487992885550f9bd4e532a2d622c3616b3a9f00d036a07926cbc2a655",
+  "scope": "Native/WASM/M33 exact pixels; eight moving frames per scene after excluded warm-up; short walking-and-turning loop inside an open tile; entry, dock and close-dragon scenes; not a complete gameplay worst-case bound",
+  "measuredFrames": 1224,
+  "records": [
+    {
+      "video": 0,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 6051907,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6003556,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5912433,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5986328,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6167419,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6141067,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6004178,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5986165,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 0,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6535030,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6506236,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6372548,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6291485,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6373202,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6411364,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6430048,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6471767,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 0,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 11694494,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 10828101,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9587575,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8308514,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6746302,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6154655,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6517672,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7079746,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 5812852,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5774378,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5691238,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5749768,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5897983,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5875940,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5769621,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5757021,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6204084,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6173859,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6072099,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6011401,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6086740,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6114852,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6122185,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6157807,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 11012012,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 10140455,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8965638,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7829356,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6515852,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5977982,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6246281,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6638851,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4333622,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4306104,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4259784,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4298517,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4407533,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4391882,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4312103,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4305632,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4668776,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4660420,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4584416,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4532001,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4590359,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4602186,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4613667,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4636796,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8378520,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7700557,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6777658,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5922594,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4914648,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4495572,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4687052,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4989685,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2125262,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2117704,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2094853,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2116637,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2157362,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2152138,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2123048,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2115971,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2341323,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2335758,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2298192,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2280911,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2310180,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2314969,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2315077,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2324050,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4677782,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4210475,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3620744,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3085509,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2552094,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2283755,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2358317,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2460871,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7014103,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6965752,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6874629,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6948524,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7129615,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7103263,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6966374,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6948361,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7497226,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7468432,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7334744,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7253681,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7335398,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7373560,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7392244,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7433963,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 12656690,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 11790297,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 10549771,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9270710,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7708498,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7116851,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7479868,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8041942,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 5,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 5715120,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5676646,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5593506,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5652036,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5800251,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5778208,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5671889,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5659289,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 5,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6106352,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6076127,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5974367,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5913669,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5989008,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6017120,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6024453,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6060075,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 5,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 10914280,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 10042723,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8867906,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7731624,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6418120,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5880250,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6148549,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6541119,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 6,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2093558,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2086000,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2063149,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2084933,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2125658,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2120434,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2091344,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2084267,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 6,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2309619,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2304054,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2266488,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2249207,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2278476,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2283265,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2283373,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2292346,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 6,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4646078,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4178771,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3589040,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3053805,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2520390,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2252051,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2326613,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2429167,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 3024673,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3016923,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2994264,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3015856,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3056773,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3051357,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3022459,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3015190,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 3221830,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3216073,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3178699,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3161226,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3190687,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3195284,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3195584,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3204365,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 7856483,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6857627,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5697111,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4736643,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3918725,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3428217,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3467441,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3507372,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 1733219,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1724811,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1703507,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1716910,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1750453,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1758163,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1724051,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1721436,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 1909305,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1900019,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1873566,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1857338,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1883135,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1891623,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1887329,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1895154,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4119542,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3650230,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3081222,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2594673,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2130725,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1883650,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1935697,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2008062,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 9,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 1708927,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1700519,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1679215,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1692618,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1726161,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1733871,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1699759,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1697144,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 9,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 1885013,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1875727,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1849274,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1833046,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1858843,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1867331,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1863037,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1870862,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 9,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4095250,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3625938,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3056930,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2570381,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2106433,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1859358,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1911405,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1983770,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 10,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2695098,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2686498,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2665386,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2678597,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2712332,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2719850,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2685930,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2683123,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 10,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2852133,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2842655,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2816394,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2799974,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2825963,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2834259,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2830157,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2837790,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 10,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 7451659,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6449441,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5290150,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4359386,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3594610,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3108558,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3128049,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3127015,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 11,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4929762,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4902148,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4855924,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4894561,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5003673,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4987926,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4908243,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4901676,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 11,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 5255506,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5247054,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5171146,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5118635,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5177089,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5188820,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5200397,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5223430,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 11,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 10111766,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9162556,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7950365,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6883617,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5734890,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5209593,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5383915,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5653947,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7953715,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7931721,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7825320,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7947704,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8058585,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8030549,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7927295,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7867027,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7630849,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7644055,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7469353,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7448873,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7578359,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7590132,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7562903,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7575054,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 13332024,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 12701030,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 11286652,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9975055,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8577764,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8029463,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8314939,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8704407,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4590710,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4578061,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4540237,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4596367,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4657616,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4644502,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4617151,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4564016,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4782471,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4764555,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4702710,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4680666,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4719496,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4749069,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4732076,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4749710,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 9489513,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8580804,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7375417,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6360053,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5381636,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4878119,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5018354,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5129079,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 9035961,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9026336,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8901017,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9074510,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9157981,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9123798,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9021641,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8921339,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 8111442,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8158611,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7925266,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7937728,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8110738,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8109083,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8053479,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8046497,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 14567958,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 14136694,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 12521735,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 11062861,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9600482,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9042513,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9341055,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9727826,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4654578,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4649331,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4603479,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4682301,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4733174,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4717368,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4699049,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4629112,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4801071,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4786299,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4717448,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4704460,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4739490,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4768907,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4746290,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4767630,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 9598149,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8704012,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7467027,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6432863,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5438722,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4929011,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5085566,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5192527,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4216054,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4208189,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4190303,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4203009,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4236475,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4239600,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4211147,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4202615,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4420225,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4414998,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4391588,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4373395,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4388226,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4404771,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4405380,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4409087,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8812351,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7842461,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6717658,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5826905,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5083561,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4617858,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4635903,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4638243,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 0,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 6089673,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6037095,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5940098,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6018828,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6208926,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6181645,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6036990,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6018522,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 0,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6242578,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6211972,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6053088,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5957242,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6031475,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6068077,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6092821,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6151009,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 0,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 11732260,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 10861640,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9615240,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8341014,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6787809,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6195233,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6550484,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7112103,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 5843201,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5800956,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5713492,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5775567,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5931303,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5908607,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5796338,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5783007,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 5970141,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5938190,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5816228,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5744055,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5813262,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5840307,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5852489,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5900918,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 11042361,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 10167033,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8987892,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7855155,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6549172,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6010649,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6272998,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6664837,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4362314,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4331021,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4280853,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4323194,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4438828,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4422608,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4336728,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4329837,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4449172,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4439364,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4344646,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4281336,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4333882,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4344485,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4360939,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4395909,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8407212,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7725474,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6798727,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5947271,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4945943,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4526298,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4711677,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5013890,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2144643,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2134484,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2108936,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2132881,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2178294,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2172674,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2139310,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2131959,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2194943,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2188463,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2138454,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2113699,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2139248,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2143193,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2146592,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2163442,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4697163,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4227255,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3634827,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3101753,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2573026,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2304291,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2374579,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2476859,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7051869,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6999291,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6902294,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6981024,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7171122,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7143841,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6999186,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6980718,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7204774,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7174168,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7015284,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6919438,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6993671,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7030273,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7055017,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7113205,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 12694456,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 11823836,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 10577436,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9303210,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7750005,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7157429,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7512680,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8074299,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 5,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 5745469,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5703224,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5615760,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5677835,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5833571,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5810875,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5698606,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5685275,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 5,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 5872409,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5840458,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5718496,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5646323,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5715530,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5742575,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5754757,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5803186,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 5,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 10944629,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 10069301,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8890160,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7757423,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6451440,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5912917,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6175266,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6567105,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 6,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2112939,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2102780,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2077232,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2101177,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2146590,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2140970,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2107606,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2100255,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 6,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2163239,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2156759,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2106750,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2081995,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2107544,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2111489,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2114888,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2131738,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 6,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4665459,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4195551,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3603123,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3070049,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2541322,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2272587,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2342875,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2445155,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 3044054,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3033703,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3008347,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3032100,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3077705,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3071893,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3038721,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3031178,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 3075450,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3068778,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3018961,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2994014,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3019755,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3023508,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3027099,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3043757,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 7875864,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6874407,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5711194,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4752887,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3939657,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3448753,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3483703,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3523360,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 1748380,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1738041,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1714652,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1729853,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1767068,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1774784,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1737179,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1734535,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 1792288,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1782038,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1745625,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1723708,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1746120,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1754304,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1752457,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1766614,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4134703,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3663460,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3092367,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2607616,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2147340,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1900271,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1948825,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2021161,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 9,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 1724088,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1713749,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1690360,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1705561,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1742776,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1750492,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1712887,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1710243,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 9,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 1767996,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1757746,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1721333,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1699416,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1721828,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1730012,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1728165,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1742322,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 9,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4110411,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3639168,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3068075,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2583324,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2123048,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1875979,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1924533,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 1996869,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 10,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2710259,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2699728,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2676531,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2691540,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2728947,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2736471,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2699058,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2696222,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 10,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2735116,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2724674,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2688453,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2666344,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2688948,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2696940,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2695285,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2709250,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 10,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 7466820,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6462671,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5301295,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4372329,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3611225,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3125179,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3141177,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3140114,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 11,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4958454,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4927065,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4876993,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4919238,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5034968,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5018652,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4932868,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4925881,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 11,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 5035902,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5025998,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4931376,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4867970,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4920612,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4931119,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4947669,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4982543,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 11,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 10140458,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9187473,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7971434,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6908294,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5766185,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5240319,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5408540,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5678152,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7984064,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7958299,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7847574,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7973503,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8091905,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8063216,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7954012,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7893013,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7396906,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7408386,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7213482,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7181527,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7304881,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7315587,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7293207,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7318165,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 13362373,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 12727608,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 11308906,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 10000854,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8611084,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8062130,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8341656,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8730393,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4605871,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4591291,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4551382,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4609310,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4674231,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4661123,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4630279,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4577115,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4665454,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4646574,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4574769,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4547036,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4582481,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4611750,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4597204,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4621170,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 9504674,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8594034,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7386562,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6372996,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5398251,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4894740,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5031482,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5142178,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 9066310,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9052914,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8923271,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9100309,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9191301,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9156465,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9048358,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8947325,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7877499,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7922942,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7669395,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7670382,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7837260,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7834538,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7783783,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7789608,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 14598307,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 14163272,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 12543989,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 11088660,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9633802,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9075180,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9367772,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9753812,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4669739,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4662561,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4614624,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4695244,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4749789,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4733989,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4712177,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4642211,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4684054,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4668318,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4589507,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4570830,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4602475,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4631588,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4611418,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4639090,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 9613310,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8717242,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7478172,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6445806,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5455337,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4945632,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5098694,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5205626,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4223529,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4215050,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4195870,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4209646,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4244877,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4247842,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4217594,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4209201,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4361717,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4355959,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4327661,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4306432,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4319777,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4336093,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4337782,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4344769,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8819826,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7849322,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6723225,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5833542,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5091963,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4626100,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4642350,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4644829,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 0,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 5669880,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5659323,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5643839,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5669779,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5727241,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5730529,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5695497,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5669551,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 0,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4620703,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4611067,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4490665,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4414990,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4448566,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4462439,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4461039,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4515853,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 0,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 7738824,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7322519,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6944438,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6377353,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5774343,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5525240,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5644822,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5763648,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 5382872,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5370290,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5347238,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5370244,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5425683,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5425292,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5390221,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5373154,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4568167,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4559694,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4463589,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4402749,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4432560,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4443249,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4440103,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4484485,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 7360263,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6934677,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6563451,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6064485,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5554430,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5321273,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5398239,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5473160,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4053329,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4045379,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4032495,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4049692,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4092749,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4093529,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4063646,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4051072,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 3464456,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3463383,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3385671,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3337159,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3360091,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3366581,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3365071,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3399605,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 5606269,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5275326,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4991873,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4614845,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4223232,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4033880,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4093532,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4147499,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2023449,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2021096,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2013612,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2022226,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2043034,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2044980,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2029977,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2021159,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 1787648,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1787683,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1745441,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1724752,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1739138,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1741915,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1736882,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1753416,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 3053713,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2825048,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2640915,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2413061,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2193802,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2070300,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2091849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2099768,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 6632076,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6621519,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6606035,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6631975,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6689437,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6692725,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6657693,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6631747,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 5582899,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5573263,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5452861,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5377186,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5410762,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5424635,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5423235,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5478049,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8701020,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8284715,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7906634,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7339549,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6736539,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6487436,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6607018,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6725844,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 5,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 5285140,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5272558,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5249506,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5272512,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5327951,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5327560,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5292489,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5275422,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 5,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4470435,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4461962,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4365857,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4305017,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4334828,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4345517,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4342371,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4386753,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 5,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 7262531,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6836945,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6465719,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5966753,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5456698,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5223541,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5300507,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5375428,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 6,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 1991745,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1989392,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1981908,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1990522,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2011330,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2013276,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1998273,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1989455,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 6,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 1755944,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1755979,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1713737,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1693048,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1707434,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1710211,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1705178,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1721712,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 6,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 3022009,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2793344,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2609211,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2381357,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2162098,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2038596,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2060145,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2068064,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2766802,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2764065,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2756773,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2765195,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2786419,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2787949,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2773138,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2764128,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2508610,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2508453,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2466403,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2445522,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2460100,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2462685,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2457844,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2474186,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4827796,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4334881,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3971232,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3575229,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3227144,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3001517,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2998125,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2960685,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 1653269,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1646608,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1641235,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1648377,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1665045,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1667958,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1655542,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1650007,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 1482778,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1480992,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1452948,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1435500,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1447274,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1451584,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1447273,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1457726,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 2634650,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2402383,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2224612,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2012857,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1819938,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1709090,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1716530,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1720670,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 9,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 1628977,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1622316,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1616943,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1624085,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1640753,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1643666,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1631250,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1625715,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 9,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 1458486,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1456700,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1428656,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1411208,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1422982,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1427292,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1422981,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1433434,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 9,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 2610358,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2378091,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2200320,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1988565,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1795646,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1684798,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1692238,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1696378,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 10,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2456161,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2449148,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2443967,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2450917,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2467969,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2470498,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2458274,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2452547,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 10,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2264293,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2262315,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2234463,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2216823,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2228789,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2232907,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2228788,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2239049,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 10,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4507521,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4008998,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3646880,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3261890,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2932210,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2711934,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2698351,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2647966,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 11,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4399322,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4390988,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4378200,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4395301,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4438806,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4439138,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4409351,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4396681,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 11,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 3787656,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3786852,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3711794,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3665731,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3689903,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3695750,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3692014,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3724799,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 11,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 6459683,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5994994,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5619296,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5157795,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4703434,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4470910,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4512250,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4541472,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7523735,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7527633,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7481320,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7568180,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7586285,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7579901,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7547895,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7483160,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 5994932,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6029890,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5860843,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5840221,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5924179,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5918529,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5880821,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5901732,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 9680275,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 9495252,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8884465,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8210184,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7616342,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7372754,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7466897,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7538716,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4419006,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4422446,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4412132,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4452906,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4469473,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4462394,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4472313,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4415037,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4057732,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4053973,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3993140,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3974711,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3993868,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4008613,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3988590,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4007102,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 6503856,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6072217,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5649101,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5183372,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4742478,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4508121,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4569619,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4550418,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 8605981,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8622248,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8557017,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8694986,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8685681,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8673150,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8642241,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8537472,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6475525,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6544446,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6316756,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6329076,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6456558,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6437480,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6371397,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6373175,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 10916209,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 10930916,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 10119548,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 9297990,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8639060,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8385804,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8493013,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8562135,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4482874,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4493716,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4475374,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4538840,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4545031,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4535260,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4554211,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4480133,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4076332,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4075717,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4007878,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3998505,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4013862,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4028451,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4002804,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4025022,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 6612492,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6195425,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5740711,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5256182,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4799564,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4559013,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4636831,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4613866,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4176914,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4173380,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4167961,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4175841,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4190728,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4195285,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4184237,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4174843,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4155184,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4153050,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4129605,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4116388,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4127303,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4134550,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4130943,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4135988,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 6155679,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5685895,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5328777,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4944609,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4605694,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4391436,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4387143,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4353086,
+          "geometryCacheHit": 0
+        }
+      ]
+    }
+  ]
+}

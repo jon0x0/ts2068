@@ -1,10 +1,10 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.0'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.1'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
  let mode='fast',failures=0,inspecting=false,projectionMHz=252;
- let fpsTimes=[],fpsKey='',benchmarks=null;
+ let fpsTimes=[],fpsKey='',benchmarks=null,movingBenchmarks=null;
  const rendererNames=['Grid raycaster','BSP sectors only','Sector 2.5D fast'];
  function resetFPS(){fpsTimes=[];$('fps-live').textContent='Browser actual: measuring…'}
  function countFPS(data){
@@ -15,18 +15,20 @@
   if(fpsTimes.length>1&&now-fpsTimes[0]>=500){const fps=(fpsTimes.length-1)*1000/(now-fpsTimes[0]);$('fps-live').textContent=`Browser actual: ${fps.toFixed(1)} fps`}
  }
  function benchmarkTable(){
-  const body=$('bench-rows');if(!benchmarks)return;
+  const body=$('bench-rows');if(!benchmarks||!movingBenchmarks)return;
   const video=Number($('video').value),refresh=benchmarks.refresh[video];body.replaceChildren();
   for(let renderer=0;renderer<3;renderer++){
    const rows=benchmarks.records.filter(r=>r.video===video&&r.renderer===renderer);if(!rows.length)continue;
    const cold=Math.max(...rows.map(r=>r.samples[0].drawCycles)),warm=Math.max(...rows.map(r=>r.samples[1].drawCycles));
-   const reserve=Number($('reserve').value)/100,clock=projectionMHz*1e6,scanout=refresh?refresh[$('scanout').value]:0,available=Math.max(0,clock*(1-reserve)-scanout*60),budget=available/cold,warmBudget=available/warm,drawFps=Math.min(30,clock/cold);
-   if(renderer===Number($('renderer').value))$('fps-projection').textContent=`Hardware estimate: ${budget>=30?'30+':budget.toFixed(1)}–${warmBudget>=30?'30+':warmBudget.toFixed(1)} fps · ${projectionMHz} MHz · ${reserve*100}% reserve`;
+   const motion=movingBenchmarks.records.filter(r=>r.video===video&&r.renderer===renderer).flatMap(r=>r.samples.map(s=>s.drawCycles));if(!motion.length)continue;
+   const moving=Math.max(...motion),reserve=Number($('reserve').value)/100,clock=projectionMHz*1e6,scanout=refresh?refresh[$('scanout').value]:0,available=Math.max(0,clock*(1-reserve)-scanout*60),budget=available/moving,warmBudget=available/warm;
+   const rate=n=>n>=30?'30+':Math.max(0,n).toFixed(1);
+   if(renderer===Number($('renderer').value))$('fps-projection').textContent=`Hardware estimate while moving: ${rate(budget)} fps · ${projectionMHz} MHz · ${reserve*100}% reserve`;
    const tr=document.createElement('tr');
-   for(const value of [rendererNames[renderer],(cold/(projectionMHz*1000)).toFixed(1),(warm/(projectionMHz*1000)).toFixed(1),drawFps.toFixed(1),budget>=30?'30+':budget.toFixed(1)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr);
+   for(const value of [rendererNames[renderer],(moving/(projectionMHz*1000)).toFixed(1),rate(budget),rate(warmBudget),(cold/(projectionMHz*1000)).toFixed(1)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr);
   }
  }
- fetch('renderer-benchmarks.json?v=2.0').then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(data=>{benchmarks=data;benchmarkTable()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
+ Promise.all(['renderer-benchmarks.json?v=2.1','moving-benchmarks.json?v=2.1'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving])=>{benchmarks=setup;movingBenchmarks=moving;benchmarkTable()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
  function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
@@ -126,6 +128,7 @@
  }
  $('candidate-balanced').onclick=()=>candidate(11,300);
  $('candidate-full').onclick=()=>candidate(0,300);
+ $('candidate-native').onclick=()=>candidate(15,300);
  $('pause').onclick=()=>pause(!paused);$('continue').onclick=()=>pause(false);
  $('save').onclick=()=>operation({type:'save'});$('export').onclick=()=>operation({type:'save',export:true});
  $('load').onclick=()=>{

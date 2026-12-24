@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "scope": "instruction-model estimates, no physical HDMI/DMA/XIP contention; refresh is 60 Hz; 10% clock reserve is an explicit assumption; fast scanout is a fixture prototype only",
+  "scope": "instruction-model estimates, no physical HDMI/DMA/XIP contention; refresh is 60 Hz; 10% clock reserve is an explicit assumption; shared graphics scanout kernels executed",
   "profiles": [
     {
       "mode": 0,
@@ -8,160 +8,161 @@
       "width": 320,
       "height": 200,
       "bpp": 8,
+      "arenaBytes": 128000,
       "doubleBufferBytes": 128000,
-      "entryDrawCycles": 6651691,
-      "worstDrawCycles": 12305877,
-      "refreshCycles": 5342247,
-      "refresh565Cycles": 2908349,
-      "fastRefreshCycles": 2276886,
+      "entryDrawCycles": 6655164,
+      "worstDrawCycles": 12506490,
+      "refreshCycles": 5203061,
+      "refresh565Cycles": 3030397,
+      "fastRefreshCycles": 2392744,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 82.03918,
+          "drawOnlyWorstMs": 83.3766,
           "generic": {
-            "refreshCpuPercent": 213.68988,
-            "remainingCyclesPer100ms": -18553482,
+            "refreshCpuPercent": 208.12243999999998,
+            "remainingCyclesPer100ms": -17718366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 116.33396,
-            "remainingCyclesPer100ms": -3950094,
+            "refreshCpuPercent": 121.21588000000001,
+            "remainingCyclesPer100ms": -4682382,
             "renderFpsCeiling": 0
           },
           "prototype": {
-            "refreshCpuPercent": 91.07544,
-            "remainingCyclesPer100ms": -161316,
+            "refreshCpuPercent": 95.70976,
+            "remainingCyclesPer100ms": -856464,
             "renderFpsCeiling": 0
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 48.83284523809524,
+          "drawOnlyWorstMs": 49.628928571428574,
           "generic": {
-            "refreshCpuPercent": 127.19635714285715,
-            "remainingCyclesPer100ms": -9373482,
+            "refreshCpuPercent": 123.88240476190475,
+            "remainingCyclesPer100ms": -8538366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 69.24640476190477,
-            "remainingCyclesPer100ms": 5229906,
-            "renderFpsCeiling": 4.249925462443676
+            "refreshCpuPercent": 72.15230952380952,
+            "remainingCyclesPer100ms": 4497618,
+            "renderFpsCeiling": 3.596227238817606
           },
           "prototype": {
-            "refreshCpuPercent": 54.211571428571425,
-            "remainingCyclesPer100ms": 9018684,
-            "renderFpsCeiling": 7.32876169654548
+            "refreshCpuPercent": 56.97009523809524,
+            "remainingCyclesPer100ms": 8323536,
+            "renderFpsCeiling": 6.655373330166977
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 41.01959,
+          "drawOnlyWorstMs": 41.6883,
           "generic": {
-            "refreshCpuPercent": 106.84494,
-            "remainingCyclesPer100ms": -5053482,
+            "refreshCpuPercent": 104.06121999999999,
+            "remainingCyclesPer100ms": -4218366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 58.16698,
-            "remainingCyclesPer100ms": 9549906,
-            "renderFpsCeiling": 7.760443241875406
+            "refreshCpuPercent": 60.607940000000006,
+            "remainingCyclesPer100ms": 8817618,
+            "renderFpsCeiling": 7.050433814763375
           },
           "prototype": {
-            "refreshCpuPercent": 45.53772,
-            "remainingCyclesPer100ms": 13338684,
-            "renderFpsCeiling": 10.839279475977209
+            "refreshCpuPercent": 47.85488,
+            "remainingCyclesPer100ms": 12643536,
+            "renderFpsCeiling": 10.109579906112746
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 6651691,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6655164,
+          "browserReadbackCycles": 5568268,
           "sha256": "9a0fe13a99a679ee81aaaaef2d28a52f2aa6df17d000e90ba26e47f79749d9d7"
         },
         {
           "name": "1-16",
-          "drawCycles": 6658778,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6657576,
+          "browserReadbackCycles": 5568268,
           "sha256": "8059dd5d305b2802e8dd87f2d84cff340c25b7ba95d3dc25b216b2c54dc41286"
         },
         {
           "name": "2-3",
-          "drawCycles": 6445372,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6442345,
+          "browserReadbackCycles": 5568268,
           "sha256": "d8cd35a078b380da69571a91720c0bcb543cc6ee251aa3e4a179fd5f86cc3512"
         },
         {
           "name": "3-20",
-          "drawCycles": 10455019,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 10548379,
+          "browserReadbackCycles": 5568268,
           "sha256": "ed65b0477dc5863ab8733fefcd322b718032f17abd76f46335c869f5f376824e"
         },
         {
           "name": "3-40",
-          "drawCycles": 6732151,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6723575,
+          "browserReadbackCycles": 5568268,
           "sha256": "5d8fcaede586e16ab59021ec82de114c42bd216e2cb5fe1b91eca9f445b60871"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 5699693,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5692703,
+          "browserReadbackCycles": 5568268,
           "sha256": "34a61e9791864f1930b079218d3416f48c975eb794413b155249cbee7e395f07"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 5724214,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5711660,
+          "browserReadbackCycles": 5568268,
           "sha256": "a9b4f1e75db53c75444d40a4d6e6c6e98170f3afe5d56295ac8354a191415aea"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 5976522,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5964901,
+          "browserReadbackCycles": 5568268,
           "sha256": "6992128dba438cca60a0fcb772128ddfdcde3609ffc59907ad57d58424023448"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 8826620,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 8865567,
+          "browserReadbackCycles": 5568268,
           "sha256": "95bc84cc8f9819fae98f0a172c39124a36d6f03684f7af8816355fdc04288946"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 5570355,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5577254,
+          "browserReadbackCycles": 5568268,
           "sha256": "c51d4b8ccb57b402ce2fbb602b0731f85673b756c2f62ed6a886ad228359dfcb"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 10541230,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 10736010,
+          "browserReadbackCycles": 5568268,
           "sha256": "8c9de69a689362ac98a09752504f7611f8b2332edbad2f596929c106bfb205bd"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 9814177,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 9943978,
+          "browserReadbackCycles": 5568268,
           "sha256": "fd01526088fea36d929cd87a1747461a8f35fb256b9afa0c62d4b108947487e3"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 8074568,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 8171770,
+          "browserReadbackCycles": 5568268,
           "sha256": "3795460f07d9e5421677fd6ff2982752f3a85403a7c7e97c4fea628b88ff4741"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 11166111,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 11375421,
+          "browserReadbackCycles": 5568268,
           "sha256": "049bf0f2a6be7a7ffd95bf482cf9978c2c78bb04cccca053b0ffc80f20d16565"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 12305877,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 12506490,
+          "browserReadbackCycles": 5568268,
           "sha256": "d0768f51daf4e2a8392e6ed57d14e584258e1f9684b8fd82928e597ad2311ffd"
         }
       ]
@@ -172,160 +173,161 @@
       "width": 256,
       "height": 192,
       "bpp": 8,
+      "arenaBytes": 98304,
       "doubleBufferBytes": 98304,
-      "entryDrawCycles": 6367552,
-      "worstDrawCycles": 11471739,
-      "refreshCycles": 5182879,
-      "refresh565Cycles": 2820053,
-      "fastRefreshCycles": 3592422,
+      "entryDrawCycles": 6418976,
+      "worstDrawCycles": 11708684,
+      "refreshCycles": 5048477,
+      "refresh565Cycles": 2936837,
+      "fastRefreshCycles": 3456696,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 76.47826,
+          "drawOnlyWorstMs": 78.05789333333334,
           "generic": {
-            "refreshCpuPercent": 207.31516000000002,
-            "remainingCyclesPer100ms": -17597274,
+            "refreshCpuPercent": 201.93908,
+            "remainingCyclesPer100ms": -16790862,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 112.80212,
-            "remainingCyclesPer100ms": -3420318,
+            "refreshCpuPercent": 117.47348,
+            "remainingCyclesPer100ms": -4121022,
             "renderFpsCeiling": 0
           },
           "prototype": {
-            "refreshCpuPercent": 143.69688,
-            "remainingCyclesPer100ms": -8054532,
+            "refreshCpuPercent": 138.26784,
+            "remainingCyclesPer100ms": -7240176,
             "renderFpsCeiling": 0
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 45.52277380952381,
+          "drawOnlyWorstMs": 46.463031746031746,
           "generic": {
-            "refreshCpuPercent": 123.40188095238096,
-            "remainingCyclesPer100ms": -8417274,
+            "refreshCpuPercent": 120.20183333333334,
+            "remainingCyclesPer100ms": -7610862,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 67.14411904761904,
-            "remainingCyclesPer100ms": 5759682,
-            "renderFpsCeiling": 5.020757532925043
+            "refreshCpuPercent": 69.92469047619048,
+            "remainingCyclesPer100ms": 5058978,
+            "renderFpsCeiling": 4.320705896580692
           },
           "prototype": {
-            "refreshCpuPercent": 85.53385714285714,
-            "remainingCyclesPer100ms": 1125468,
-            "renderFpsCeiling": 0.9810788059247164
+            "refreshCpuPercent": 82.30228571428572,
+            "remainingCyclesPer100ms": 1939824,
+            "renderFpsCeiling": 1.656739561849991
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 38.23913,
+          "drawOnlyWorstMs": 39.02894666666667,
           "generic": {
-            "refreshCpuPercent": 103.65758000000001,
-            "remainingCyclesPer100ms": -4097274,
+            "refreshCpuPercent": 100.96954,
+            "remainingCyclesPer100ms": -3290862,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 56.40106,
-            "remainingCyclesPer100ms": 10079682,
-            "renderFpsCeiling": 8.786533584838358
+            "refreshCpuPercent": 58.73674,
+            "remainingCyclesPer100ms": 9378978,
+            "renderFpsCeiling": 8.010275108628775
           },
           "prototype": {
-            "refreshCpuPercent": 71.84844,
-            "remainingCyclesPer100ms": 5445468,
-            "renderFpsCeiling": 4.746854857838032
+            "refreshCpuPercent": 69.13392,
+            "remainingCyclesPer100ms": 6259824,
+            "renderFpsCeiling": 5.346308773898074
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 6367552,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6418976,
+          "browserReadbackCycles": 5568268,
           "sha256": "40e8bb86d9339ca35786c19267809192972d0ecd607919dfaa2dd1934db07efd"
         },
         {
           "name": "1-16",
-          "drawCycles": 6319916,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6367030,
+          "browserReadbackCycles": 5568268,
           "sha256": "09a14c73de0248ae7498e7eb3e9543631af34dced7f271e1bbfdc6e741d70319"
         },
         {
           "name": "2-3",
-          "drawCycles": 6124062,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6169848,
+          "browserReadbackCycles": 5568268,
           "sha256": "eba0e98f5ca797afe0f6395028039aeb3679317c9998428c05ef30ac67dfbc73"
         },
         {
           "name": "3-20",
-          "drawCycles": 9790578,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 9931047,
+          "browserReadbackCycles": 5568268,
           "sha256": "575fe5f33561e93b8003c69046977d4537db01aff9336ff976ae7bb25f2c62e4"
         },
         {
           "name": "3-40",
-          "drawCycles": 6351867,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6393715,
+          "browserReadbackCycles": 5568268,
           "sha256": "ece0849fa1ee269a9d40d5ef6eca321a9cd6ceb84d1ef4f71ecb45fb274a1b83"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 5543464,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5583731,
+          "browserReadbackCycles": 5568268,
           "sha256": "5b9668220b00ed0a5de2851b80dae6a710b6fcbfc570f63ecf978c3c5bd0f541"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 5558831,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5593579,
+          "browserReadbackCycles": 5568268,
           "sha256": "4f90131c29999b5c98155040c78ff2f61f00cda15dc252b238fa8c92a28693f4"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 5800825,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5836462,
+          "browserReadbackCycles": 5568268,
           "sha256": "f2e7d57604b103ff20146af3092e6578e471e8a8b4164eb3ddf96ac00ca6110a"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 7907668,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7985370,
+          "browserReadbackCycles": 5568268,
           "sha256": "5a01028bb864dd8252cc584b607f4c62d0dcb137642981d96af817b02bbc6d1e"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 5410939,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5464519,
+          "browserReadbackCycles": 5568268,
           "sha256": "8276beb56210f04c63663ffb203ed9d63e3ff4e3edd29823a8c4311cf655b65f"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 10102074,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 10334899,
+          "browserReadbackCycles": 5568268,
           "sha256": "7d4f98712fb8a4eefbed9f2b3310a9974bd45a9c9413c748bf986e318675f7d5"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 9390584,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 9561953,
+          "browserReadbackCycles": 5568268,
           "sha256": "4bed2afea6c6ac1cc34c0cb74f5632634050d5392fda78a13fab98f4281b81a2"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 7723712,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7862949,
+          "browserReadbackCycles": 5568268,
           "sha256": "0afc250ee407991da128f166804e86d9cea48a955ba7bca9d14fe6b814a904c3"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 10524099,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 10767823,
+          "browserReadbackCycles": 5568268,
           "sha256": "b0f5db299177a7f15a63bd8f13c5fd3824acc1d9b762a2959f2ffd43144d2da7"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 11471739,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 11708684,
+          "browserReadbackCycles": 5568268,
           "sha256": "13113acd396ce4798f30b4532aed072fbb653f580889e36ec0e78546d2ef860a"
         }
       ]
@@ -336,160 +338,161 @@
       "width": 240,
       "height": 150,
       "bpp": 8,
+      "arenaBytes": 72000,
       "doubleBufferBytes": 72000,
-      "entryDrawCycles": 4920642,
-      "worstDrawCycles": 8810148,
-      "refreshCycles": 4346197,
-      "refresh565Cycles": 2356499,
-      "fastRefreshCycles": 3104886,
+      "entryDrawCycles": 4957871,
+      "worstDrawCycles": 8989349,
+      "refreshCycles": 4236911,
+      "refresh565Cycles": 2445647,
+      "fastRefreshCycles": 2994444,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 58.73432,
+          "drawOnlyWorstMs": 59.92899333333333,
           "generic": {
-            "refreshCpuPercent": 173.84788,
-            "remainingCyclesPer100ms": -12577182,
+            "refreshCpuPercent": 169.47644,
+            "remainingCyclesPer100ms": -11921466,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 94.25995999999999,
-            "remainingCyclesPer100ms": -638994,
+            "refreshCpuPercent": 97.82588,
+            "remainingCyclesPer100ms": -1173882,
             "renderFpsCeiling": 0
           },
           "prototype": {
-            "refreshCpuPercent": 124.19544,
-            "remainingCyclesPer100ms": -5129316,
+            "refreshCpuPercent": 119.77776,
+            "remainingCyclesPer100ms": -4466664,
             "renderFpsCeiling": 0
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 34.960904761904764,
+          "drawOnlyWorstMs": 35.672019841269844,
           "generic": {
-            "refreshCpuPercent": 103.48088095238094,
-            "remainingCyclesPer100ms": -3397182,
+            "refreshCpuPercent": 100.87883333333335,
+            "remainingCyclesPer100ms": -2741466,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 56.10711904761905,
-            "remainingCyclesPer100ms": 8541006,
-            "renderFpsCeiling": 9.694509104727866
+            "refreshCpuPercent": 58.22969047619048,
+            "remainingCyclesPer100ms": 8006118,
+            "renderFpsCeiling": 8.906226691165289
           },
           "prototype": {
-            "refreshCpuPercent": 73.92585714285714,
-            "remainingCyclesPer100ms": 4050684,
-            "renderFpsCeiling": 4.597747960647199
+            "refreshCpuPercent": 71.29628571428572,
+            "remainingCyclesPer100ms": 4713336,
+            "renderFpsCeiling": 5.24324508927176
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 29.36716,
+          "drawOnlyWorstMs": 29.964496666666665,
           "generic": {
-            "refreshCpuPercent": 86.92394,
-            "remainingCyclesPer100ms": 922818,
-            "renderFpsCeiling": 1.0474489191328
+            "refreshCpuPercent": 84.73822,
+            "remainingCyclesPer100ms": 1578534,
+            "renderFpsCeiling": 1.7560048007925824
           },
           "rgb565": {
-            "refreshCpuPercent": 47.129979999999996,
-            "remainingCyclesPer100ms": 12861006,
-            "renderFpsCeiling": 14.597945460167072
+            "refreshCpuPercent": 48.91294,
+            "remainingCyclesPer100ms": 12326118,
+            "renderFpsCeiling": 13.711913955059481
           },
           "prototype": {
-            "refreshCpuPercent": 62.09772,
-            "remainingCyclesPer100ms": 8370684,
-            "renderFpsCeiling": 9.501184316086404
+            "refreshCpuPercent": 59.88888,
+            "remainingCyclesPer100ms": 9033336,
+            "renderFpsCeiling": 10.048932353165952
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 4920642,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4957871,
+          "browserReadbackCycles": 5568268,
           "sha256": "035f06896018f60fd8d87c4e12f49ed99bb3f7e68f17f46e0f90ba015e59e76f"
         },
         {
           "name": "1-16",
-          "drawCycles": 4832044,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4864352,
+          "browserReadbackCycles": 5568268,
           "sha256": "e0056680cccabb99defe6cb959b6cc284352396ca559408c1496174ea982b9c5"
         },
         {
           "name": "2-3",
-          "drawCycles": 4619947,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4652596,
+          "browserReadbackCycles": 5568268,
           "sha256": "d9fee67a76ca07ade265b3c34787f07ca45b27784a4d047c5660fa4d60347aac"
         },
         {
           "name": "3-20",
-          "drawCycles": 7465312,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7574134,
+          "browserReadbackCycles": 5568268,
           "sha256": "4dc75433c64fb1fcc449b14bc18382e6c72123275d91f6f77c8c6af20f5aca32"
         },
         {
           "name": "3-40",
-          "drawCycles": 4788437,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4818532,
+          "browserReadbackCycles": 5568268,
           "sha256": "98b01a295c3f5f4d95c8e47c6a0c98b9b72a0209e9161aaee7febc328c300068"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 4224614,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4252594,
+          "browserReadbackCycles": 5568268,
           "sha256": "8d9dc985b3e08bcbc89d242b92868398258c4a1fbbffed42345a9308f58febe6"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 4181708,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4205023,
+          "browserReadbackCycles": 5568268,
           "sha256": "1b5e3ea2f7482484449e9c7879983e080a6c5b4aeb3875713467d874c0276dbf"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 4378348,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4402416,
+          "browserReadbackCycles": 5568268,
           "sha256": "f0340b8a93e0b8daf0bad6446995c54d068f945f507648c087ea423dfa1b7690"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 5936216,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5993483,
+          "browserReadbackCycles": 5568268,
           "sha256": "ef6c2eb1a5b7ce4d7b93288eec5fe6e5d9d8ca3363aa47eab579802dc6681f91"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 4100461,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4139729,
+          "browserReadbackCycles": 5568268,
           "sha256": "3b42b748dae3303b76cb09288d6b8a6c76c8ad6738e191175c0d1fad893454a0"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 7754102,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7932852,
+          "browserReadbackCycles": 5568268,
           "sha256": "7e6e82bc3d828764620ee040fdf28a979945bb26c21a1ba1ac408e183ebf7349"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 7158504,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7288425,
+          "browserReadbackCycles": 5568268,
           "sha256": "0e8df458689aa813a5ed30a93dfc1d79c30e338f9a80b880f58087c896709fc3"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 5852547,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5957952,
+          "browserReadbackCycles": 5568268,
           "sha256": "7e5054effefc28fc9dc33ceb7bf9b57c1eaa97ef34019ee30e46d0fe548db2ea"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 8000274,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 8184725,
+          "browserReadbackCycles": 5568268,
           "sha256": "b43caee16bb4836bb80f57c8afdb9347bb9ce69ffed2b9f054f6a05a6bce39a1"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 8810148,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 8989349,
+          "browserReadbackCycles": 5568268,
           "sha256": "ec31eb3722c2ed50900bf88be11f6a7c0129040ae4e1106fb1654a46fbd9070e"
         }
       ]
@@ -500,160 +503,161 @@
       "width": 160,
       "height": 100,
       "bpp": 8,
+      "arenaBytes": 32000,
       "doubleBufferBytes": 32000,
-      "entryDrawCycles": 2743807,
-      "worstDrawCycles": 5068781,
-      "refreshCycles": 3350147,
-      "refresh565Cycles": 1804649,
-      "fastRefreshCycles": 1564586,
+      "entryDrawCycles": 2760557,
+      "worstDrawCycles": 5177791,
+      "refreshCycles": 3270761,
+      "refresh565Cycles": 1860897,
+      "fastRefreshCycles": 1564344,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 33.791873333333335,
+          "drawOnlyWorstMs": 34.51860666666666,
           "generic": {
-            "refreshCpuPercent": 134.00588,
-            "remainingCyclesPer100ms": -6600882,
+            "refreshCpuPercent": 130.83043999999998,
+            "remainingCyclesPer100ms": -6124566,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 72.18596000000001,
-            "remainingCyclesPer100ms": 2672106,
-            "renderFpsCeiling": 5.271693529469906
+            "refreshCpuPercent": 74.43588,
+            "remainingCyclesPer100ms": 2334618,
+            "renderFpsCeiling": 4.508907369957575
           },
           "prototype": {
-            "refreshCpuPercent": 62.58344,
-            "remainingCyclesPer100ms": 4112484,
-            "renderFpsCeiling": 8.113359010775964
+            "refreshCpuPercent": 62.57376,
+            "remainingCyclesPer100ms": 4113936,
+            "renderFpsCeiling": 7.945349667454712
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 20.114210317460316,
+          "drawOnlyWorstMs": 20.546789682539682,
           "generic": {
-            "refreshCpuPercent": 79.76540476190476,
-            "remainingCyclesPer100ms": 2579118,
-            "renderFpsCeiling": 5.088241137267521
+            "refreshCpuPercent": 77.8752619047619,
+            "remainingCyclesPer100ms": 3055434,
+            "renderFpsCeiling": 5.901037720525992
           },
           "rgb565": {
-            "refreshCpuPercent": 42.96783333333333,
-            "remainingCyclesPer100ms": 11852106,
-            "renderFpsCeiling": 23.382556871168827
+            "refreshCpuPercent": 44.307071428571426,
+            "remainingCyclesPer100ms": 11514618,
+            "renderFpsCeiling": 22.2384758287849
           },
           "prototype": {
-            "refreshCpuPercent": 37.252047619047616,
-            "remainingCyclesPer100ms": 13292484,
-            "renderFpsCeiling": 26.224222352474886
+            "refreshCpuPercent": 37.24628571428571,
+            "remainingCyclesPer100ms": 13293936,
+            "renderFpsCeiling": 25.674918126282037
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 16.895936666666667,
+          "drawOnlyWorstMs": 17.25930333333333,
           "generic": {
-            "refreshCpuPercent": 67.00294,
-            "remainingCyclesPer100ms": 6899118,
-            "renderFpsCeiling": 13.611000356890543
+            "refreshCpuPercent": 65.41521999999999,
+            "remainingCyclesPer100ms": 7375434,
+            "renderFpsCeiling": 14.244364054091793
           },
           "rgb565": {
-            "refreshCpuPercent": 36.092980000000004,
-            "remainingCyclesPer100ms": 16172106,
-            "renderFpsCeiling": 31.90531609079185
+            "refreshCpuPercent": 37.21794,
+            "remainingCyclesPer100ms": 15834618,
+            "renderFpsCeiling": 30.5818021623507
           },
           "prototype": {
-            "refreshCpuPercent": 31.29172,
-            "remainingCyclesPer100ms": 17612484,
-            "renderFpsCeiling": 34.74698157209791
+            "refreshCpuPercent": 31.28688,
+            "remainingCyclesPer100ms": 17613936,
+            "renderFpsCeiling": 34.018244459847836
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 2743807,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2760557,
+          "browserReadbackCycles": 5568268,
           "sha256": "412baeb4695dbf8ff1729298ab09ba9c38181631de6d928757c004e2b2a112bb"
         },
         {
           "name": "1-16",
-          "drawCycles": 2571713,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2584252,
+          "browserReadbackCycles": 5568268,
           "sha256": "363cf7597a9318a2b1eea6a5e6731eda5eb2896a6443cdb8b85af592d6449f12"
         },
         {
           "name": "2-3",
-          "drawCycles": 2378982,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2392284,
+          "browserReadbackCycles": 5568268,
           "sha256": "1e11951dbe8b259ba76f7067f24ac580df1f58cfe631aad43b218297630baec8"
         },
         {
           "name": "3-20",
-          "drawCycles": 4190698,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4257565,
+          "browserReadbackCycles": 5568268,
           "sha256": "94c505ac93b326d474dde3ff540466e41fd4982c91c358f59ec255369db183b7"
         },
         {
           "name": "3-40",
-          "drawCycles": 2465003,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2477653,
+          "browserReadbackCycles": 5568268,
           "sha256": "f1af995e4fa49b537ad25b06c4b22073ab34e9ee92544a0d438094ae678c6b9b"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 2228476,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2237880,
+          "browserReadbackCycles": 5568268,
           "sha256": "2cb99ac5964c33df610e788a266f42a3d7c832df5462ede1b87ccd952e7cd6b9"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 2114643,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2120512,
+          "browserReadbackCycles": 5568268,
           "sha256": "4fc4775669b3b0a42b05cc756101fcfa27ef3ddc43aeaf038c12c3e02cf25ad6"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 2256599,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2263098,
+          "browserReadbackCycles": 5568268,
           "sha256": "70a25cc4a8eb367714442a0b6ce42951bdef5d39e0c800ad1289b2c51b049c4a"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 2930947,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2956147,
+          "browserReadbackCycles": 5568268,
           "sha256": "a3e0b714eaba2f79e5d0c9ec71c4f35d200a74db9aec52a7f52bdbb79078cbf0"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 2129433,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2146929,
+          "browserReadbackCycles": 5568268,
           "sha256": "18e55cf627262607511653f2198e04fb42dfb01fde34d13594e478b3089e85f9"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 4506779,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4616654,
+          "browserReadbackCycles": 5568268,
           "sha256": "98f6261fc22f08ef5dccf5ec5dcb9690de6a7d8593ed584983735d0be18dab56"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 4037226,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4113996,
+          "browserReadbackCycles": 5568268,
           "sha256": "e85c413ac9114321e100f57bfdd61bc99f8a461cdd56cc05819d54703ea63062"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 3166630,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3227048,
+          "browserReadbackCycles": 5568268,
           "sha256": "f0265ad9f2ebfebedb921da2848d1d685a405f2b44672bdf1099cdd7d2b72257"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 4514259,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4626327,
+          "browserReadbackCycles": 5568268,
           "sha256": "dab375071cc643b3325d2b887737fb97c858256b4b4afe5a0bd14ab386e2e0b0"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 5068781,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5177791,
+          "browserReadbackCycles": 5568268,
           "sha256": "8c0e28a1f0b4ace941d6737bf3f3bfe63aad33bfb544b7c5a365bb29639ca45f"
         }
       ]
@@ -664,160 +668,161 @@
       "width": 320,
       "height": 200,
       "bpp": 4,
+      "arenaBytes": 64000,
       "doubleBufferBytes": 64000,
-      "entryDrawCycles": 7685083,
-      "worstDrawCycles": 13392035,
-      "refreshCycles": 5342043,
-      "refresh565Cycles": 3549345,
-      "fastRefreshCycles": 2597882,
+      "entryDrawCycles": 7688710,
+      "worstDrawCycles": 13588557,
+      "refreshCycles": 5331059,
+      "refresh565Cycles": 3543795,
+      "fastRefreshCycles": 2585942,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 89.28023333333333,
+          "drawOnlyWorstMs": 90.59038,
           "generic": {
-            "refreshCpuPercent": 213.68171999999998,
-            "remainingCyclesPer100ms": -18552258,
+            "refreshCpuPercent": 213.24236000000002,
+            "remainingCyclesPer100ms": -18486354,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 141.97379999999998,
-            "remainingCyclesPer100ms": -7796070,
+            "refreshCpuPercent": 141.7518,
+            "remainingCyclesPer100ms": -7762770,
             "renderFpsCeiling": 0
           },
           "prototype": {
-            "refreshCpuPercent": 103.91528000000001,
-            "remainingCyclesPer100ms": -2087292,
+            "refreshCpuPercent": 103.43768,
+            "remainingCyclesPer100ms": -2015652,
             "renderFpsCeiling": 0
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 53.14299603174603,
+          "drawOnlyWorstMs": 53.922845238095235,
           "generic": {
-            "refreshCpuPercent": 127.19149999999999,
-            "remainingCyclesPer100ms": -9372258,
+            "refreshCpuPercent": 126.9299761904762,
+            "remainingCyclesPer100ms": -9306354,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 84.50821428571429,
-            "remainingCyclesPer100ms": 1383930,
-            "renderFpsCeiling": 1.0333978368485446
+            "refreshCpuPercent": 84.37607142857144,
+            "remainingCyclesPer100ms": 1417230,
+            "renderFpsCeiling": 1.042958424503794
           },
           "prototype": {
-            "refreshCpuPercent": 61.85433333333334,
-            "remainingCyclesPer100ms": 7092708,
-            "renderFpsCeiling": 5.29621375690849
+            "refreshCpuPercent": 61.57004761904762,
+            "remainingCyclesPer100ms": 7164348,
+            "renderFpsCeiling": 5.2723390717645735
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 44.640116666666664,
+          "drawOnlyWorstMs": 45.29519,
           "generic": {
-            "refreshCpuPercent": 106.84085999999999,
-            "remainingCyclesPer100ms": -5052258,
+            "refreshCpuPercent": 106.62118000000001,
+            "remainingCyclesPer100ms": -4986354,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 70.98689999999999,
-            "remainingCyclesPer100ms": 5703930,
-            "renderFpsCeiling": 4.259195857836393
+            "refreshCpuPercent": 70.8759,
+            "remainingCyclesPer100ms": 5737230,
+            "renderFpsCeiling": 4.222103936422388
           },
           "prototype": {
-            "refreshCpuPercent": 51.957640000000005,
-            "remainingCyclesPer100ms": 11412708,
-            "renderFpsCeiling": 8.522011777896338
+            "refreshCpuPercent": 51.71884,
+            "remainingCyclesPer100ms": 11484348,
+            "renderFpsCeiling": 8.451484583683168
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 7685083,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 7688710,
+          "browserReadbackCycles": 5696268,
           "sha256": "3ed48e545eaa53c953de1fccca0e042a74779903d8031f378c3caa6c3f186c20"
         },
         {
           "name": "1-16",
-          "drawCycles": 7744936,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 7739643,
+          "browserReadbackCycles": 5696268,
           "sha256": "43ea376f6bcb4f8bdb99a2f77a84d5482359784b35530c5758d6ef438f0adce4"
         },
         {
           "name": "2-3",
-          "drawCycles": 7531530,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 7524412,
+          "browserReadbackCycles": 5696268,
           "sha256": "80aa63901ca2018810b827aa576adfacd79eb584069e78a9f3e888a3779fbac4"
         },
         {
           "name": "3-20",
-          "drawCycles": 11541177,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 11630446,
+          "browserReadbackCycles": 5696268,
           "sha256": "9c1edb35510ad10a7217d8a93df2dacd82dc26f6071d1ddf38f97e6eccdcfb90"
         },
         {
           "name": "3-40",
-          "drawCycles": 7818309,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 7805642,
+          "browserReadbackCycles": 5696268,
           "sha256": "569976b463e70c55fdb2e49d80d6069c96be1c904b151082befc969ca5c8dcdd"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 6785851,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 6774770,
+          "browserReadbackCycles": 5696268,
           "sha256": "494f5eb677de7dff88b4f693b05f40c04cf0351b5c6c9ed61c993d3d1438ceef"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 6686407,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 6673856,
+          "browserReadbackCycles": 5696268,
           "sha256": "656d08ceccb24fc1fd326bb4d65f0083ded45a62858538dad651f2114acae434"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 7062680,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 7046968,
+          "browserReadbackCycles": 5696268,
           "sha256": "aab2e7b25bac112314d536ede53a34c806607c1dfcf0c7f82be59c562be11515"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 9912778,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 9947634,
+          "browserReadbackCycles": 5696268,
           "sha256": "065f645b12942cf9cc0d5ab620698378c742b2a23190b5740d667297a08c0020"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 6532548,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 6539450,
+          "browserReadbackCycles": 5696268,
           "sha256": "a030a673430bcdc4049230df50e3e2089ac428c1103d83085171ab9fdbc50172"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 11503423,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 11698206,
+          "browserReadbackCycles": 5696268,
           "sha256": "b7d01bb14eed06cf7ea3652da9951eba2dd0674add110a1458fcd61827061a6f"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 10776370,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 10906174,
+          "browserReadbackCycles": 5696268,
           "sha256": "78a384a891b87663d44276f71c826731a4ed25e9bc26299cb7fff64ce79dfca2"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 9036761,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 9133966,
+          "browserReadbackCycles": 5696268,
           "sha256": "f803df8edbf40d453b43db1ec24fd301d464a03252feb75d25a2dc96900d7d00"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 12252269,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 12457488,
+          "browserReadbackCycles": 5696268,
           "sha256": "d4a93f61b8a9cbc7c509d8666d2f803406a339a5bf5ef01c9850ee2ec75127d1"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 13392035,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 13588557,
+          "browserReadbackCycles": 5696268,
           "sha256": "a9b756c4b2ff8b2dc6e47ab8e4fcab442e1c9567e03c82b8fbb8ee7c9515db76"
         }
       ]
@@ -828,160 +833,161 @@
       "width": 256,
       "height": 192,
       "bpp": 4,
+      "arenaBytes": 49152,
       "doubleBufferBytes": 49152,
-      "entryDrawCycles": 6349390,
-      "worstDrawCycles": 11497969,
-      "refreshCycles": 5182683,
-      "refresh565Cycles": 3435409,
-      "fastRefreshCycles": 3716258,
+      "entryDrawCycles": 6399687,
+      "worstDrawCycles": 11730823,
+      "refreshCycles": 5171355,
+      "refresh565Cycles": 3429699,
+      "fastRefreshCycles": 3580726,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 76.65312666666667,
+          "drawOnlyWorstMs": 78.20548666666667,
           "generic": {
-            "refreshCpuPercent": 207.30732,
-            "remainingCyclesPer100ms": -17596098,
+            "refreshCpuPercent": 206.8542,
+            "remainingCyclesPer100ms": -17528130,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 137.41636,
-            "remainingCyclesPer100ms": -7112454,
+            "refreshCpuPercent": 137.18796,
+            "remainingCyclesPer100ms": -7078194,
             "renderFpsCeiling": 0
           },
           "prototype": {
-            "refreshCpuPercent": 148.65032,
-            "remainingCyclesPer100ms": -8797548,
+            "refreshCpuPercent": 143.22904,
+            "remainingCyclesPer100ms": -7984356,
             "renderFpsCeiling": 0
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 45.62686111111111,
+          "drawOnlyWorstMs": 46.55088492063492,
           "generic": {
-            "refreshCpuPercent": 123.39721428571428,
-            "remainingCyclesPer100ms": -8416098,
+            "refreshCpuPercent": 123.12749999999998,
+            "remainingCyclesPer100ms": -8348130,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 81.79545238095238,
-            "remainingCyclesPer100ms": 2067546,
-            "renderFpsCeiling": 1.7981836618275802
+            "refreshCpuPercent": 81.6595,
+            "remainingCyclesPer100ms": 2101806,
+            "renderFpsCeiling": 1.7916952629836798
           },
           "prototype": {
-            "refreshCpuPercent": 88.48233333333333,
-            "remainingCyclesPer100ms": 382452,
-            "renderFpsCeiling": 0.3326257011129531
+            "refreshCpuPercent": 85.25538095238096,
+            "remainingCyclesPer100ms": 1195644,
+            "renderFpsCeiling": 1.0192328364344088
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 38.32656333333333,
+          "drawOnlyWorstMs": 39.102743333333336,
           "generic": {
-            "refreshCpuPercent": 103.65366,
-            "remainingCyclesPer100ms": -4096098,
+            "refreshCpuPercent": 103.4271,
+            "remainingCyclesPer100ms": -4028130,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 68.70818,
-            "remainingCyclesPer100ms": 6387546,
-            "renderFpsCeiling": 5.555368952551533
+            "refreshCpuPercent": 68.59398,
+            "remainingCyclesPer100ms": 6421806,
+            "renderFpsCeiling": 5.474301334186015
           },
           "prototype": {
-            "refreshCpuPercent": 74.32516,
-            "remainingCyclesPer100ms": 4702452,
-            "renderFpsCeiling": 4.089810991836906
+            "refreshCpuPercent": 71.61452,
+            "remainingCyclesPer100ms": 5515644,
+            "renderFpsCeiling": 4.701838907636745
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 6349390,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 6399687,
+          "browserReadbackCycles": 5696268,
           "sha256": "5009e0ffab25f38e74265d953c6fa698455576f78e10e59658fd027a8a7b751c"
         },
         {
           "name": "1-16",
-          "drawCycles": 6346146,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 6389169,
+          "browserReadbackCycles": 5696268,
           "sha256": "e5d420594a6c3e111a6894b65c94b32bad1e98b161b18fb7b9b62fb1a1846770"
         },
         {
           "name": "2-3",
-          "drawCycles": 6150292,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 6191987,
+          "browserReadbackCycles": 5696268,
           "sha256": "2f62e5d7b8ad22d1120bb4ce6696fb67e0d61be6944af48e25dd9d5910e8c53c"
         },
         {
           "name": "3-20",
-          "drawCycles": 9816808,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 9953186,
+          "browserReadbackCycles": 5696268,
           "sha256": "2176107c8aba047c41359ace15d4363a9728afad85e46d2cb38760682601a255"
         },
         {
           "name": "3-40",
-          "drawCycles": 6378097,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 6415854,
+          "browserReadbackCycles": 5696268,
           "sha256": "4f880f23078b51bd476b9c2128e08693a2a005236e8fdb49c4e39643f5968985"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 5569694,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 5605870,
+          "browserReadbackCycles": 5696268,
           "sha256": "de5073afaefe5fc0f660dc3d8cec43a05f668df5722014e8797f94dac9f8df97"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 5461096,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 5495847,
+          "browserReadbackCycles": 5696268,
           "sha256": "f2876022a9054022d043c575c9de9c1b772c505e23d8bbe56684e13340b431e1"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 5827055,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 5858601,
+          "browserReadbackCycles": 5696268,
           "sha256": "799a63e1494a4d391464046b958ce45b25bdb63b6ea47b86807e93bb25eb9775"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 7933898,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 8007509,
+          "browserReadbackCycles": 5696268,
           "sha256": "4fe61b2ef8b88bd4b0f334a3af4eaaef8219935b3967e5d9fdb6e175fa00a699"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 5313204,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 5366787,
+          "browserReadbackCycles": 5696268,
           "sha256": "e142cd8d048f64a75b861b897995047d9ad7f97b674df18e06db1b4b45968c17"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 10004339,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 10237167,
+          "browserReadbackCycles": 5696268,
           "sha256": "494c8148d2a5550811430f2f9302f6ce03696855150287b0f4e419aed6ab3897"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 9292849,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 9464221,
+          "browserReadbackCycles": 5696268,
           "sha256": "a81d270724e7826a17b781bbad5a39c03efad82e53ec69ab8419e32f9039f281"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 7625977,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 7765217,
+          "browserReadbackCycles": 5696268,
           "sha256": "d23c7b65f24d3e5c991ae0b9c09e4b1a999ba0b2ce1b7209da35bd66a31a1ba8"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 10550329,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 10789962,
+          "browserReadbackCycles": 5696268,
           "sha256": "13be0f9ff6bd70d05c6c31620890ca12f84e2a36e4e86fd73d3c99b9156e466b"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 11497969,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 11730823,
+          "browserReadbackCycles": 5696268,
           "sha256": "d38b2cbe31e3041663644e96b0f5239338e9d927c57c9d1f162886b1c659e9de"
         }
       ]
@@ -992,160 +998,161 @@
       "width": 160,
       "height": 100,
       "bpp": 4,
+      "arenaBytes": 16000,
       "doubleBufferBytes": 16000,
-      "entryDrawCycles": 2812393,
-      "worstDrawCycles": 5161039,
-      "refreshCycles": 3350043,
-      "refresh565Cycles": 2125145,
-      "fastRefreshCycles": 1645082,
+      "entryDrawCycles": 2825944,
+      "worstDrawCycles": 5265958,
+      "refreshCycles": 3334759,
+      "refresh565Cycles": 2117595,
+      "fastRefreshCycles": 1612942,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 34.40692666666666,
+          "drawOnlyWorstMs": 35.106386666666666,
           "generic": {
-            "refreshCpuPercent": 134.00171999999998,
-            "remainingCyclesPer100ms": -6600258,
+            "refreshCpuPercent": 133.39036,
+            "remainingCyclesPer100ms": -6508554,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 85.0058,
-            "remainingCyclesPer100ms": 749130,
-            "renderFpsCeiling": 1.4515100544677146
+            "refreshCpuPercent": 84.7038,
+            "remainingCyclesPer100ms": 794430,
+            "renderFpsCeiling": 1.5086143869738422
           },
           "prototype": {
-            "refreshCpuPercent": 65.80328,
-            "remainingCyclesPer100ms": 3629508,
-            "renderFpsCeiling": 7.032514189487815
+            "refreshCpuPercent": 64.51768,
+            "remainingCyclesPer100ms": 3822348,
+            "renderFpsCeiling": 7.258599479904701
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 20.48031349206349,
+          "drawOnlyWorstMs": 20.89665873015873,
           "generic": {
-            "refreshCpuPercent": 79.76292857142857,
-            "remainingCyclesPer100ms": 2579742,
-            "renderFpsCeiling": 4.9984935203938585
+            "refreshCpuPercent": 79.39902380952381,
+            "remainingCyclesPer100ms": 2671446,
+            "renderFpsCeiling": 5.073048436770669
           },
           "rgb565": {
-            "refreshCpuPercent": 50.59869047619048,
-            "remainingCyclesPer100ms": 9929130,
-            "renderFpsCeiling": 19.23862617585335
+            "refreshCpuPercent": 50.418928571428566,
+            "remainingCyclesPer100ms": 9974430,
+            "renderFpsCeiling": 18.941339828384503
           },
           "prototype": {
-            "refreshCpuPercent": 39.168619047619046,
-            "remainingCyclesPer100ms": 12809508,
-            "renderFpsCeiling": 24.81963031087345
+            "refreshCpuPercent": 38.40338095238095,
+            "remainingCyclesPer100ms": 13002348,
+            "renderFpsCeiling": 24.691324921315363
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 17.20346333333333,
+          "drawOnlyWorstMs": 17.553193333333333,
           "generic": {
-            "refreshCpuPercent": 67.00085999999999,
-            "remainingCyclesPer100ms": 6899742,
-            "renderFpsCeiling": 13.368901106928275
+            "refreshCpuPercent": 66.69518,
+            "remainingCyclesPer100ms": 6991446,
+            "renderFpsCeiling": 13.27668393861098
           },
           "rgb565": {
-            "refreshCpuPercent": 42.5029,
-            "remainingCyclesPer100ms": 14249130,
-            "renderFpsCeiling": 27.609033762387767
+            "refreshCpuPercent": 42.3519,
+            "remainingCyclesPer100ms": 14294430,
+            "renderFpsCeiling": 27.144975330224813
           },
           "prototype": {
-            "refreshCpuPercent": 32.90164,
-            "remainingCyclesPer100ms": 17129508,
-            "renderFpsCeiling": 33.19003789740787
+            "refreshCpuPercent": 32.25884,
+            "remainingCyclesPer100ms": 17322348,
+            "renderFpsCeiling": 32.89496042315567
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 2812393,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2825944,
+          "browserReadbackCycles": 5696268,
           "sha256": "15a82f4baa5fa8562c89a2b113032eef772d3574c86ad8aab10a3a3dfb8577e1"
         },
         {
           "name": "1-16",
-          "drawCycles": 2663971,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2672419,
+          "browserReadbackCycles": 5696268,
           "sha256": "d046d3c2efd5c732b91e70abb7f54a16e48eec9d33504c6f5161173f7bbb8e5a"
         },
         {
           "name": "2-3",
-          "drawCycles": 2471240,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2480451,
+          "browserReadbackCycles": 5696268,
           "sha256": "5676caab4dbf45ef7db1a51ad3b2c3457c0152a5e7ab7c96da1091398877677f"
         },
         {
           "name": "3-20",
-          "drawCycles": 4282956,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 4345732,
+          "browserReadbackCycles": 5696268,
           "sha256": "ae7396f7082291546cf9eba23b71b3ba7457f0d862cc906268936190ae7597af"
         },
         {
           "name": "3-40",
-          "drawCycles": 2557261,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2565820,
+          "browserReadbackCycles": 5696268,
           "sha256": "0ab39008172e5239fa0e9d1f0b7ce5c5ad91be7d7c12fab98054d9df3c96007a"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 2320734,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2326047,
+          "browserReadbackCycles": 5696268,
           "sha256": "070b094f0ca4d95104f70e801de6f2cafafe3f8e6dd447496db163fbf649efab"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 2082936,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2088808,
+          "browserReadbackCycles": 5696268,
           "sha256": "1e00a3bfbea9e2af692f1791e6a9d2f62dd739abbbcad6df1c3482bdfd84d4f5"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 2348857,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2351265,
+          "browserReadbackCycles": 5696268,
           "sha256": "d859382dd66e8491e897768079bd671726fb5f9292637fffe4a497d6de372a9b"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 3023205,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 3044314,
+          "browserReadbackCycles": 5696268,
           "sha256": "06aba9804d0042c379847e05c1d31c3ddfedfaf0cd68a121226728ac273f40f2"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 2097726,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2115225,
+          "browserReadbackCycles": 5696268,
           "sha256": "bd8a085ba87e2e6a258a506fdb7f66bfbc0504951ad3edbaef2abbbc63f19b9f"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 4475072,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 4584950,
+          "browserReadbackCycles": 5696268,
           "sha256": "a7715a06cc58b95cff674077163e59bb4e41c2800aef37369e9cf333242168d1"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 4005519,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 4082292,
+          "browserReadbackCycles": 5696268,
           "sha256": "1d553eab2fa09e48e7db42067bb8f9398b529c1c54eb76fd9e1bc0a9511eccc2"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 3134923,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 3195344,
+          "browserReadbackCycles": 5696268,
           "sha256": "af3059d9f929690dafe47c07fc46bb40572bed4765eee32334e9c66172eee649"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 4606517,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 4714494,
+          "browserReadbackCycles": 5696268,
           "sha256": "8aa1b4e28788177e34c0dd200bc6b62977c251b97bf9b24e2d073d9b43d0b9f5"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 5161039,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 5265958,
+          "browserReadbackCycles": 5696268,
           "sha256": "d45a85647ccfb072b4adf4aa1ffc6ec1cecc81ae558c184c4b8a76af4b7fff1d"
         }
       ]
@@ -1156,160 +1163,161 @@
       "width": 320,
       "height": 200,
       "bpp": 8,
+      "arenaBytes": 128000,
       "doubleBufferBytes": 128000,
-      "entryDrawCycles": 3707153,
-      "worstDrawCycles": 8140792,
-      "refreshCycles": 5342247,
-      "refresh565Cycles": 2908349,
-      "fastRefreshCycles": 2276886,
+      "entryDrawCycles": 3713778,
+      "worstDrawCycles": 8337396,
+      "refreshCycles": 5203061,
+      "refresh565Cycles": 3030397,
+      "fastRefreshCycles": 2392744,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 54.271946666666665,
+          "drawOnlyWorstMs": 55.58264,
           "generic": {
-            "refreshCpuPercent": 213.68988,
-            "remainingCyclesPer100ms": -18553482,
+            "refreshCpuPercent": 208.12243999999998,
+            "remainingCyclesPer100ms": -17718366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 116.33396,
-            "remainingCyclesPer100ms": -3950094,
+            "refreshCpuPercent": 121.21588000000001,
+            "remainingCyclesPer100ms": -4682382,
             "renderFpsCeiling": 0
           },
           "prototype": {
-            "refreshCpuPercent": 91.07544,
-            "remainingCyclesPer100ms": -161316,
+            "refreshCpuPercent": 95.70976,
+            "remainingCyclesPer100ms": -856464,
             "renderFpsCeiling": 0
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 32.30473015873016,
+          "drawOnlyWorstMs": 33.08490476190476,
           "generic": {
-            "refreshCpuPercent": 127.19635714285715,
-            "remainingCyclesPer100ms": -9373482,
+            "refreshCpuPercent": 123.88240476190475,
+            "remainingCyclesPer100ms": -8538366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 69.24640476190477,
-            "remainingCyclesPer100ms": 5229906,
-            "renderFpsCeiling": 6.424320876887654
+            "refreshCpuPercent": 72.15230952380952,
+            "remainingCyclesPer100ms": 4497618,
+            "renderFpsCeiling": 5.394511667671777
           },
           "prototype": {
-            "refreshCpuPercent": 54.211571428571425,
-            "remainingCyclesPer100ms": 9018684,
-            "renderFpsCeiling": 11.078386476401805
+            "refreshCpuPercent": 56.97009523809524,
+            "remainingCyclesPer100ms": 8323536,
+            "renderFpsCeiling": 9.983376104481543
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 27.135973333333332,
+          "drawOnlyWorstMs": 27.79132,
           "generic": {
-            "refreshCpuPercent": 106.84494,
-            "remainingCyclesPer100ms": -5053482,
+            "refreshCpuPercent": 104.06121999999999,
+            "remainingCyclesPer100ms": -4218366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 58.16698,
-            "remainingCyclesPer100ms": 9549906,
-            "renderFpsCeiling": 11.730929865300576
+            "refreshCpuPercent": 60.607940000000006,
+            "remainingCyclesPer100ms": 8817618,
+            "renderFpsCeiling": 10.57598559550248
           },
           "prototype": {
-            "refreshCpuPercent": 45.53772,
-            "remainingCyclesPer100ms": 13338684,
-            "renderFpsCeiling": 16.384995464814725
+            "refreshCpuPercent": 47.85488,
+            "remainingCyclesPer100ms": 12643536,
+            "renderFpsCeiling": 15.164850032312247
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 3707153,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3713778,
+          "browserReadbackCycles": 5568268,
           "sha256": "fdc4caff3adf7887b4b2f90df378ada264dfd35066a87130afeede2c7e411b0d"
         },
         {
           "name": "1-16",
-          "drawCycles": 3456263,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3464759,
+          "browserReadbackCycles": 5568268,
           "sha256": "0556a54136f2a9139e9f4aa097259a634aa9d738356265acb1076b437086d4ee"
         },
         {
           "name": "2-3",
-          "drawCycles": 3274551,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3283431,
+          "browserReadbackCycles": 5568268,
           "sha256": "8bd83efe8d734b1ced13a9068515d2271403398cbcdca750bfe71e7f69972d11"
         },
         {
           "name": "3-20",
-          "drawCycles": 6675955,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6792454,
+          "browserReadbackCycles": 5568268,
           "sha256": "b2e1818255580cee17fb5f216ad3133bc29671c712bdc4325e87b51ef2e9240d"
         },
         {
           "name": "3-40",
-          "drawCycles": 3364726,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3373252,
+          "browserReadbackCycles": 5568268,
           "sha256": "5d630cfe9d85ca8356aaace4d56d9ecda3f9f637dc23cb0b96a1ed2b87013e86"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 3172058,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3170941,
+          "browserReadbackCycles": 5568268,
           "sha256": "34a61e9791864f1930b079218d3416f48c975eb794413b155249cbee7e395f07"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 3196579,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3189898,
+          "browserReadbackCycles": 5568268,
           "sha256": "a9b4f1e75db53c75444d40a4d6e6c6e98170f3afe5d56295ac8354a191415aea"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 3448887,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3443139,
+          "browserReadbackCycles": 5568268,
           "sha256": "6992128dba438cca60a0fcb772128ddfdcde3609ffc59907ad57d58424023448"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 3762929,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3783962,
+          "browserReadbackCycles": 5568268,
           "sha256": "e563540f5c65ca07dc6c1b110fb344dfe66a1fad87b7fb81696fbbc419ccfc86"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 2961082,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2974402,
+          "browserReadbackCycles": 5568268,
           "sha256": "f27cdfe6ace2add6d32811cddbc3b7a5b27d73ac2886c6c1be6333054ba25318"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 7597784,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7795163,
+          "browserReadbackCycles": 5568268,
           "sha256": "61c8142a1ee093338414ca60c004185811c95484c47be0a491c8ec3c2b47116a"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 6870731,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7003131,
+          "browserReadbackCycles": 5568268,
           "sha256": "9d74688b72f370439fe6f282cfa9ffa11de55444b735f40437b0e3b0802d107e"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 5131122,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5230923,
+          "browserReadbackCycles": 5568268,
           "sha256": "074e26710d5c6818e33d5f82f1e300e2ae41aa45f2a79ba4aa3b111398324dba"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 7605464,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7805028,
+          "browserReadbackCycles": 5568268,
           "sha256": "40bd6eed23248626376b4f479ae5a054dd28e83adac4d3769ae0eca2779d248f"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 8140792,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 8337396,
+          "browserReadbackCycles": 5568268,
           "sha256": "eaf9d4afd828b339d3ad8441a4c28e8b049744a4e6b853c2d21e74aa07b39515"
         }
       ]
@@ -1320,160 +1328,161 @@
       "width": 128,
       "height": 96,
       "bpp": 8,
+      "arenaBytes": 24576,
       "doubleBufferBytes": 24576,
-      "entryDrawCycles": 2346091,
-      "worstDrawCycles": 4481280,
-      "refreshCycles": 3270463,
-      "refresh565Cycles": 1760501,
-      "fastRefreshCycles": 1482822,
+      "entryDrawCycles": 2358499,
+      "worstDrawCycles": 4582320,
+      "refreshCycles": 3193469,
+      "refresh565Cycles": 1814117,
+      "fastRefreshCycles": 1478712,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 29.8752,
+          "drawOnlyWorstMs": 30.5488,
           "generic": {
-            "refreshCpuPercent": 130.81852,
-            "remainingCyclesPer100ms": -6122778,
+            "refreshCpuPercent": 127.73876,
+            "remainingCyclesPer100ms": -5660814,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 70.42004,
-            "remainingCyclesPer100ms": 2936994,
-            "renderFpsCeiling": 6.553917630676949
+            "refreshCpuPercent": 72.56468000000001,
+            "remainingCyclesPer100ms": 2615298,
+            "renderFpsCeiling": 5.707366574137119
           },
           "prototype": {
-            "refreshCpuPercent": 59.31288,
-            "remainingCyclesPer100ms": 4603068,
-            "renderFpsCeiling": 10.2717705655527
+            "refreshCpuPercent": 59.148480000000006,
+            "remainingCyclesPer100ms": 4627728,
+            "renderFpsCeiling": 10.099093908762374
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 17.782857142857143,
+          "drawOnlyWorstMs": 18.183809523809522,
           "generic": {
-            "refreshCpuPercent": 77.86816666666667,
-            "remainingCyclesPer100ms": 3057222,
-            "renderFpsCeiling": 6.822207047986289
+            "refreshCpuPercent": 76.03497619047619,
+            "remainingCyclesPer100ms": 3519186,
+            "renderFpsCeiling": 7.679921960928088
           },
           "rgb565": {
-            "refreshCpuPercent": 41.916690476190475,
-            "remainingCyclesPer100ms": 12116994,
-            "renderFpsCeiling": 27.03913613967438
+            "refreshCpuPercent": 43.193261904761904,
+            "remainingCyclesPer100ms": 11795298,
+            "renderFpsCeiling": 25.74088671240769
           },
           "prototype": {
-            "refreshCpuPercent": 35.305285714285716,
-            "remainingCyclesPer100ms": 13783068,
-            "renderFpsCeiling": 30.756989074550127
+            "refreshCpuPercent": 35.20742857142857,
+            "remainingCyclesPer100ms": 13807728,
+            "renderFpsCeiling": 30.132614047032945
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 14.9376,
+          "drawOnlyWorstMs": 15.2744,
           "generic": {
-            "refreshCpuPercent": 65.40926,
-            "remainingCyclesPer100ms": 7377222,
-            "renderFpsCeiling": 16.462309875749785
+            "refreshCpuPercent": 63.86938,
+            "remainingCyclesPer100ms": 7839186,
+            "renderFpsCeiling": 17.107460849526003
           },
           "rgb565": {
-            "refreshCpuPercent": 35.21002,
-            "remainingCyclesPer100ms": 16436994,
-            "renderFpsCeiling": 36.679238967437875
+            "refreshCpuPercent": 36.282340000000005,
+            "remainingCyclesPer100ms": 16115298,
+            "renderFpsCeiling": 35.1684256010056
           },
           "prototype": {
-            "refreshCpuPercent": 29.65644,
-            "remainingCyclesPer100ms": 18103068,
-            "renderFpsCeiling": 40.397091902313626
+            "refreshCpuPercent": 29.574240000000003,
+            "remainingCyclesPer100ms": 18127728,
+            "renderFpsCeiling": 39.56015293563086
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 2346091,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2358499,
+          "browserReadbackCycles": 5568268,
           "sha256": "dd4dd658e0ce3800625a1f77b379532e6c657b940fe6ca8038c8dfeaa172d5d5"
         },
         {
           "name": "1-16",
-          "drawCycles": 2148511,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2157658,
+          "browserReadbackCycles": 5568268,
           "sha256": "87aca2aa8fadd20fb5065a5a567d8b507afd6afde2496e0af7064c4606be3d1d"
         },
         {
           "name": "2-3",
-          "drawCycles": 1978748,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 1988299,
+          "browserReadbackCycles": 5568268,
           "sha256": "c5b12584e925a0b1d17a989cd1413b204bcbec626b5171d3755b1d6b8ce1b81a"
         },
         {
           "name": "3-20",
-          "drawCycles": 3670713,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3731600,
+          "browserReadbackCycles": 5568268,
           "sha256": "a5a7e99d0e39d8ed9379ce2bbaa995efe2d5580c626b68efa4528ed4c75906ef"
         },
         {
           "name": "3-40",
-          "drawCycles": 2052044,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2061583,
+          "browserReadbackCycles": 5568268,
           "sha256": "bc69f4d2af0e743c861b88a8dcd1744b9b5408b50efb4311f1e39ea81ad28129"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 1864897,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 1870992,
+          "browserReadbackCycles": 5568268,
           "sha256": "987736e9055c0903bc571405535f98cee7c5fa294f258e138352981f34786077"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 1744724,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 1747417,
+          "browserReadbackCycles": 5568268,
           "sha256": "5e06e060c7ab1005093900543e8c53a0b1493736d71c89a1e7d319eb3a319d11"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 1882837,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 1886065,
+          "browserReadbackCycles": 5568268,
           "sha256": "b6678b8ca5e7c4b78a376e8c9c52d5e8b2c60e017f0739deaa75303f05d582b3"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 2380812,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2399609,
+          "browserReadbackCycles": 5568268,
           "sha256": "d8cbef4e1b001982f85d17d62f50265baaf7a613a3168d430ae0c43f619da134"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 1768625,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 1781770,
+          "browserReadbackCycles": 5568268,
           "sha256": "ee57e27b03527df58bc33fb9946503af848a74872d45321befd6e5468bb81d48"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 4027332,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4128139,
+          "browserReadbackCycles": 5568268,
           "sha256": "e1606b075500c814217b89429d2d47b67c9250a28b38f09a3f4322b6cd6ecef6"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 3558479,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3627568,
+          "browserReadbackCycles": 5568268,
           "sha256": "1190510334060d02ac63a4b0747f9525f053ccdcb1d602a86ac785eb633cfa48"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 2723530,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2777145,
+          "browserReadbackCycles": 5568268,
           "sha256": "0c1bba9eea8058bf621597477711899e7776a1fabadd4bcbd81af39f9c20e534"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 3989423,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4092566,
+          "browserReadbackCycles": 5568268,
           "sha256": "71eef03cf8c97a1133468954d13abf11e4e02cf7fe71b7809b8ec1e01bf33f82"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 4481280,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4582320,
+          "browserReadbackCycles": 5568268,
           "sha256": "6610bd9a5fabfca47fe8152a2406caa820314bf18b2d6e11bd692d6cb1e9cd60"
         }
       ]
@@ -1484,160 +1493,161 @@
       "width": 128,
       "height": 96,
       "bpp": 4,
+      "arenaBytes": 12288,
       "doubleBufferBytes": 12288,
-      "entryDrawCycles": 2424409,
-      "worstDrawCycles": 4580950,
-      "refreshCycles": 3270363,
-      "refresh565Cycles": 2068177,
-      "fastRefreshCycles": 1544738,
+      "entryDrawCycles": 2433386,
+      "worstDrawCycles": 4677899,
+      "refreshCycles": 3254907,
+      "refresh565Cycles": 2060547,
+      "fastRefreshCycles": 1516150,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 30.539666666666665,
+          "drawOnlyWorstMs": 31.185993333333332,
           "generic": {
-            "refreshCpuPercent": 130.81452,
-            "remainingCyclesPer100ms": -6122178,
+            "refreshCpuPercent": 130.19628,
+            "remainingCyclesPer100ms": -6029442,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 82.72708,
-            "remainingCyclesPer100ms": 1090938,
-            "renderFpsCeiling": 2.3814667263340574
+            "refreshCpuPercent": 82.42188,
+            "remainingCyclesPer100ms": 1136718,
+            "renderFpsCeiling": 2.429975508235642
           },
           "prototype": {
-            "refreshCpuPercent": 61.789519999999996,
-            "remainingCyclesPer100ms": 4231572,
-            "renderFpsCeiling": 9.237324135823355
+            "refreshCpuPercent": 60.646,
+            "remainingCyclesPer100ms": 4403100,
+            "renderFpsCeiling": 9.412558928698546
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 18.178373015873017,
+          "drawOnlyWorstMs": 18.56309126984127,
           "generic": {
-            "refreshCpuPercent": 77.86578571428572,
-            "remainingCyclesPer100ms": 3057822,
-            "renderFpsCeiling": 6.675082679356902
+            "refreshCpuPercent": 77.49778571428571,
+            "remainingCyclesPer100ms": 3150558,
+            "renderFpsCeiling": 6.734985086253466
           },
           "rgb565": {
-            "refreshCpuPercent": 49.242309523809524,
-            "remainingCyclesPer100ms": 10270938,
-            "renderFpsCeiling": 22.420978181381592
+            "refreshCpuPercent": 49.06064285714285,
+            "remainingCyclesPer100ms": 10316718,
+            "renderFpsCeiling": 22.05417004514206
           },
           "prototype": {
-            "refreshCpuPercent": 36.77947619047619,
-            "remainingCyclesPer100ms": 13411572,
-            "renderFpsCeiling": 29.27683559087089
+            "refreshCpuPercent": 36.09880952380952,
+            "remainingCyclesPer100ms": 13583100,
+            "renderFpsCeiling": 29.036753465604964
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 15.269833333333333,
+          "drawOnlyWorstMs": 15.592996666666666,
           "generic": {
-            "refreshCpuPercent": 65.40726,
-            "remainingCyclesPer100ms": 7377822,
-            "renderFpsCeiling": 16.105441011143977
+            "refreshCpuPercent": 65.09814,
+            "remainingCyclesPer100ms": 7470558,
+            "renderFpsCeiling": 15.969900162444722
           },
           "rgb565": {
-            "refreshCpuPercent": 41.36354,
-            "remainingCyclesPer100ms": 14590938,
-            "renderFpsCeiling": 31.851336513168665
+            "refreshCpuPercent": 41.21094,
+            "remainingCyclesPer100ms": 14636718,
+            "renderFpsCeiling": 31.289085121333315
           },
           "prototype": {
-            "refreshCpuPercent": 30.894759999999998,
-            "remainingCyclesPer100ms": 17731572,
-            "renderFpsCeiling": 38.707193922657964
+            "refreshCpuPercent": 30.323,
+            "remainingCyclesPer100ms": 17903100,
+            "renderFpsCeiling": 38.271668541796224
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 2424409,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2433386,
+          "browserReadbackCycles": 5696268,
           "sha256": "e0fbda9630968ab6bb36537a4d7bb9a4cc1d3f2f96cd08fba6fa2cbb12f9fbc3"
         },
         {
           "name": "1-16",
-          "drawCycles": 2248181,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2253237,
+          "browserReadbackCycles": 5696268,
           "sha256": "cffbf8f8ebbcf05fbe4543380d7d412f3b97ba5955c859604c2865d5ff1c3276"
         },
         {
           "name": "2-3",
-          "drawCycles": 2078418,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2083878,
+          "browserReadbackCycles": 5696268,
           "sha256": "c34700e8f84526715aa9801067941224c9536cbb977e9f0c36f593cf3dd02454"
         },
         {
           "name": "3-20",
-          "drawCycles": 3770383,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 3827179,
+          "browserReadbackCycles": 5696268,
           "sha256": "06d945a8719cc4bdeea4bb8a71d7c8db92d6c8cd798dea615ebd2e1725acd968"
         },
         {
           "name": "3-40",
-          "drawCycles": 2151714,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2157162,
+          "browserReadbackCycles": 5696268,
           "sha256": "148553971594ee10670edfa46e05eb4694a7f7eb6727020b2fe6ae0d900e3582"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 1964567,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 1966571,
+          "browserReadbackCycles": 5696268,
           "sha256": "b2993617dbb76bd26c481076a101d27220b697ceb8fea40c9676fe20cd38ffd5"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 1720429,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 1723125,
+          "browserReadbackCycles": 5696268,
           "sha256": "d605441446d32ab39d0c99e88192831a5c939f8f296f2c8c410ac4e6132cf5f2"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 1982507,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 1981644,
+          "browserReadbackCycles": 5696268,
           "sha256": "6d2b84cc7ff4ed21567cb4a61048690c37ec414ce74e22bafc952e2e75915057"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 2480482,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2495188,
+          "browserReadbackCycles": 5696268,
           "sha256": "ca31ab262cbe706833bfe0ef38e4437b11c182fe118b415a18cea75021bfc0db"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 1744330,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 1757478,
+          "browserReadbackCycles": 5696268,
           "sha256": "036f9b721b97f6356b79a4ab93799f239b9f9f3e3d1f502d04abeb8532d6ab49"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 4003037,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 4103847,
+          "browserReadbackCycles": 5696268,
           "sha256": "97397722bd473ed0a2ee7ff0b4b45ab479b5166beef0a9b9881fdf9fd3c1cdea"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 3534184,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 3603276,
+          "browserReadbackCycles": 5696268,
           "sha256": "7dc67f79f691ac9f2fc7938a73f92dc0b63e581cc9842900817847d644e8f3fd"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 2699235,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 2752853,
+          "browserReadbackCycles": 5696268,
           "sha256": "8f02368a8f85a96f2f29c4ce094280f4cf25bc7e69fc0b24a73366d7c70d23de"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 4089093,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 4188145,
+          "browserReadbackCycles": 5696268,
           "sha256": "bdc9240a4ebf1f6666f97fcadcefb42e0d1468943a4a4bb5285e6309e5e96303"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 4580950,
-          "browserReadbackCycles": 5759451,
+          "drawCycles": 4677899,
+          "browserReadbackCycles": 5696268,
           "sha256": "4a0c61a916a990caab1ad50d78abbae5db05f7e03a3d3ca7a5206c6d7871e267"
         }
       ]
@@ -1648,160 +1658,161 @@
       "width": 320,
       "height": 200,
       "bpp": 8,
+      "arenaBytes": 128000,
       "doubleBufferBytes": 128000,
-      "entryDrawCycles": 3379143,
-      "worstDrawCycles": 7704872,
-      "refreshCycles": 5342247,
-      "refresh565Cycles": 2908349,
-      "fastRefreshCycles": 2276886,
+      "entryDrawCycles": 3378364,
+      "worstDrawCycles": 7895199,
+      "refreshCycles": 5203061,
+      "refresh565Cycles": 3030397,
+      "fastRefreshCycles": 2392744,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 51.365813333333335,
+          "drawOnlyWorstMs": 52.63466,
           "generic": {
-            "refreshCpuPercent": 213.68988,
-            "remainingCyclesPer100ms": -18553482,
+            "refreshCpuPercent": 208.12243999999998,
+            "remainingCyclesPer100ms": -17718366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 116.33396,
-            "remainingCyclesPer100ms": -3950094,
+            "refreshCpuPercent": 121.21588000000001,
+            "remainingCyclesPer100ms": -4682382,
             "renderFpsCeiling": 0
           },
           "prototype": {
-            "refreshCpuPercent": 91.07544,
-            "remainingCyclesPer100ms": -161316,
+            "refreshCpuPercent": 95.70976,
+            "remainingCyclesPer100ms": -856464,
             "renderFpsCeiling": 0
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 30.57488888888889,
+          "drawOnlyWorstMs": 31.330154761904762,
           "generic": {
-            "refreshCpuPercent": 127.19635714285715,
-            "remainingCyclesPer100ms": -9373482,
+            "refreshCpuPercent": 123.88240476190475,
+            "remainingCyclesPer100ms": -8538366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 69.24640476190477,
-            "remainingCyclesPer100ms": 5229906,
-            "renderFpsCeiling": 6.787790893865596
+            "refreshCpuPercent": 72.15230952380952,
+            "remainingCyclesPer100ms": 4497618,
+            "renderFpsCeiling": 5.696649318148916
           },
           "prototype": {
-            "refreshCpuPercent": 54.211571428571425,
-            "remainingCyclesPer100ms": 9018684,
-            "renderFpsCeiling": 11.705170442805539
+            "refreshCpuPercent": 56.97009523809524,
+            "remainingCyclesPer100ms": 8323536,
+            "renderFpsCeiling": 10.5425284403851
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 25.682906666666668,
+          "drawOnlyWorstMs": 26.31733,
           "generic": {
-            "refreshCpuPercent": 106.84494,
-            "remainingCyclesPer100ms": -5053482,
+            "refreshCpuPercent": 104.06121999999999,
+            "remainingCyclesPer100ms": -4218366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 58.16698,
-            "remainingCyclesPer100ms": 9549906,
-            "renderFpsCeiling": 12.394632902402531
+            "refreshCpuPercent": 60.607940000000006,
+            "remainingCyclesPer100ms": 8817618,
+            "renderFpsCeiling": 11.168329006019988
           },
           "prototype": {
-            "refreshCpuPercent": 45.53772,
-            "remainingCyclesPer100ms": 13338684,
-            "renderFpsCeiling": 17.312012451342476
+            "refreshCpuPercent": 47.85488,
+            "remainingCyclesPer100ms": 12643536,
+            "renderFpsCeiling": 16.014208128256172
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 3379143,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3378364,
+          "browserReadbackCycles": 5568268,
           "sha256": "b11c73c056b9fb2afcc887769ccbf244def9a31431159e4fa0f4fcd3a8103b34"
         },
         {
           "name": "1-16",
-          "drawCycles": 3097951,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3100486,
+          "browserReadbackCycles": 5568268,
           "sha256": "238c7119d0402f36dede5e74616fc2db8eaed219682efa379ab1b969793433bf"
         },
         {
           "name": "2-3",
-          "drawCycles": 2938277,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2940714,
+          "browserReadbackCycles": 5568268,
           "sha256": "6501bd457141e602a7315cf5a2270a96c31191f232dc8be8aaab32ab04c604ca"
         },
         {
           "name": "3-20",
-          "drawCycles": 6292441,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6402960,
+          "browserReadbackCycles": 5568268,
           "sha256": "47bbbc4bf3e2b272311ca5eee6b31e7a1e05418982ad1e2d0d590fc3fd880bcc"
         },
         {
           "name": "3-40",
-          "drawCycles": 3016856,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3019669,
+          "browserReadbackCycles": 5568268,
           "sha256": "9e06430f80910f0d38e569c75f3bd7c93cdd5e3cdcf99d65b8c0525359a5bf6e"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 2881498,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2873996,
+          "browserReadbackCycles": 5568268,
           "sha256": "34a61e9791864f1930b079218d3416f48c975eb794413b155249cbee7e395f07"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 2906019,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2892953,
+          "browserReadbackCycles": 5568268,
           "sha256": "a9b4f1e75db53c75444d40a4d6e6c6e98170f3afe5d56295ac8354a191415aea"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 3158327,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3146194,
+          "browserReadbackCycles": 5568268,
           "sha256": "6992128dba438cca60a0fcb772128ddfdcde3609ffc59907ad57d58424023448"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 3275597,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 3287615,
+          "browserReadbackCycles": 5568268,
           "sha256": "91f4a36289fec5aec5f5cfd32adc7a44ad3b15f35cb7ed1f6f35063e61822118"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 2663095,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 2669450,
+          "browserReadbackCycles": 5568268,
           "sha256": "e4c912fd1242c177877e37b74e22bac7dd997f6c92206e887b1d9b67be84275e"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 7270094,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7460069,
+          "browserReadbackCycles": 5568268,
           "sha256": "a38d827de509095c89ffa66220cc499f2cb8799a2ee559d934cde332ea8ad756"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 6543041,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6668037,
+          "browserReadbackCycles": 5568268,
           "sha256": "d94f7181912174582cc869da23fb5ba027a0d2f33c90aa2a9ddfbdae88f0d33c"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 4803432,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4895829,
+          "browserReadbackCycles": 5568268,
           "sha256": "9d89fb1e3c28484716821fc3619eaab9b408d60840503be4fa42294b30cb3c44"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 7232381,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7424683,
+          "browserReadbackCycles": 5568268,
           "sha256": "83a38520b6b548dbd1ca874cccefbfc3626caae40a031f89e6fec4df3d76a1c4"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 7704872,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7895199,
+          "browserReadbackCycles": 5568268,
           "sha256": "ddb81455f705cd4f2307e02cffb7cf832827c91213184c5c830262c2eafdd306"
         }
       ]
@@ -1812,161 +1823,987 @@
       "width": 320,
       "height": 200,
       "bpp": 8,
+      "arenaBytes": 128000,
       "doubleBufferBytes": 128000,
-      "entryDrawCycles": 5521995,
-      "worstDrawCycles": 10458404,
-      "refreshCycles": 5342247,
-      "refresh565Cycles": 2908349,
-      "fastRefreshCycles": 2276886,
+      "entryDrawCycles": 5585416,
+      "worstDrawCycles": 10713089,
+      "refreshCycles": 5203061,
+      "refresh565Cycles": 3030397,
+      "fastRefreshCycles": 2392744,
       "projections": [
         {
           "mhz": 150,
-          "drawOnlyWorstMs": 69.72269333333334,
+          "drawOnlyWorstMs": 71.42059333333333,
           "generic": {
-            "refreshCpuPercent": 213.68988,
-            "remainingCyclesPer100ms": -18553482,
+            "refreshCpuPercent": 208.12243999999998,
+            "remainingCyclesPer100ms": -17718366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 116.33396,
-            "remainingCyclesPer100ms": -3950094,
+            "refreshCpuPercent": 121.21588000000001,
+            "remainingCyclesPer100ms": -4682382,
             "renderFpsCeiling": 0
           },
           "prototype": {
-            "refreshCpuPercent": 91.07544,
-            "remainingCyclesPer100ms": -161316,
+            "refreshCpuPercent": 95.70976,
+            "remainingCyclesPer100ms": -856464,
             "renderFpsCeiling": 0
           }
         },
         {
           "mhz": 252,
-          "drawOnlyWorstMs": 41.501603174603176,
+          "drawOnlyWorstMs": 42.512257936507936,
           "generic": {
-            "refreshCpuPercent": 127.19635714285715,
-            "remainingCyclesPer100ms": -9373482,
+            "refreshCpuPercent": 123.88240476190475,
+            "remainingCyclesPer100ms": -8538366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 69.24640476190477,
-            "remainingCyclesPer100ms": 5229906,
-            "renderFpsCeiling": 5.000673142861951
+            "refreshCpuPercent": 72.15230952380952,
+            "remainingCyclesPer100ms": 4497618,
+            "renderFpsCeiling": 4.198245716058179
           },
           "prototype": {
-            "refreshCpuPercent": 54.211571428571425,
-            "remainingCyclesPer100ms": 9018684,
-            "renderFpsCeiling": 8.623384600556644
+            "refreshCpuPercent": 56.97009523809524,
+            "remainingCyclesPer100ms": 8323536,
+            "renderFpsCeiling": 7.7695014015098725
           }
         },
         {
           "mhz": 300,
-          "drawOnlyWorstMs": 34.86134666666667,
+          "drawOnlyWorstMs": 35.710296666666665,
           "generic": {
-            "refreshCpuPercent": 106.84494,
-            "remainingCyclesPer100ms": -5053482,
+            "refreshCpuPercent": 104.06121999999999,
+            "remainingCyclesPer100ms": -4218366,
             "renderFpsCeiling": 0
           },
           "rgb565": {
-            "refreshCpuPercent": 58.16698,
-            "remainingCyclesPer100ms": 9549906,
-            "renderFpsCeiling": 9.13132252301594
+            "refreshCpuPercent": 60.607940000000006,
+            "remainingCyclesPer100ms": 8817618,
+            "renderFpsCeiling": 8.230696113884614
           },
           "prototype": {
-            "refreshCpuPercent": 45.53772,
-            "remainingCyclesPer100ms": 13338684,
-            "renderFpsCeiling": 12.754033980710632
+            "refreshCpuPercent": 47.85488,
+            "remainingCyclesPer100ms": 12643536,
+            "renderFpsCeiling": 11.801951799336306
           }
         }
       ],
       "scenes": [
         {
           "name": "1-1",
-          "drawCycles": 5521995,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5585416,
+          "browserReadbackCycles": 5568268,
           "sha256": "70b784f21e4c300d380678cf119d3ef654c31bd2327d66c10cb393e9227790c0"
         },
         {
           "name": "1-16",
-          "drawCycles": 5389027,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5451082,
+          "browserReadbackCycles": 5568268,
           "sha256": "da3fb4183c12f1db871aaba89f3f793591172a5945b49db9cf04245c6e69b00e"
         },
         {
           "name": "2-3",
-          "drawCycles": 5182037,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5244189,
+          "browserReadbackCycles": 5568268,
           "sha256": "dc27a72f10bc54bb6193285c2792637cf34ae8182f9f0e15b2654aa13f91f1fd"
         },
         {
           "name": "3-20",
-          "drawCycles": 8824233,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 8989581,
+          "browserReadbackCycles": 5568268,
           "sha256": "b7b878f55fa766a1f6532c0cfcd8b28663bc5f4156b6d68f9dac9709b8602b5e"
         },
         {
           "name": "3-40",
-          "drawCycles": 5352868,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5412658,
+          "browserReadbackCycles": 5568268,
           "sha256": "57ee6b12a093aaea4a656ed6ca895cd9a4ea34aa64053afbd5af000dc5a430a4"
         },
         {
           "name": "treasure-4-10",
-          "drawCycles": 4811039,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4865514,
+          "browserReadbackCycles": 5568268,
           "sha256": "34a61e9791864f1930b079218d3416f48c975eb794413b155249cbee7e395f07"
         },
         {
           "name": "treasure-4-100",
-          "drawCycles": 4835560,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4884471,
+          "browserReadbackCycles": 5568268,
           "sha256": "a9b4f1e75db53c75444d40a4d6e6c6e98170f3afe5d56295ac8354a191415aea"
         },
         {
           "name": "treasure-15-100",
-          "drawCycles": 5087868,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 5137712,
+          "browserReadbackCycles": 5568268,
           "sha256": "6992128dba438cca60a0fcb772128ddfdcde3609ffc59907ad57d58424023448"
         },
         {
           "name": "stairs-down",
-          "drawCycles": 6466732,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 6553669,
+          "browserReadbackCycles": 5568268,
           "sha256": "b67963550d07dcbd37ca708db5ab7ea6bedcbd0a5cbe064ba1368369710dbcfc"
         },
         {
           "name": "stairs-up",
-          "drawCycles": 4630791,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 4699723,
+          "browserReadbackCycles": 5568268,
           "sha256": "0a39a3cb9e61199be1457424c3bb42840e991e403c940e99af278dd9840311ad"
         },
         {
           "name": "sword-contact-0",
-          "drawCycles": 9411826,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 9666002,
+          "browserReadbackCycles": 5568268,
           "sha256": "52daeb9773264960add5facc5d84ac49cde2fcbc659a101511ddb0da8c2c4a5b"
         },
         {
           "name": "sword-contact-1",
-          "drawCycles": 8684773,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 8873970,
+          "browserReadbackCycles": 5568268,
           "sha256": "7a392defcb02a48c56fa8658eaa42d6aa21815e7622b06d58f42851b639bc81d"
         },
         {
           "name": "sword-contact-2",
-          "drawCycles": 6945164,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 7101762,
+          "browserReadbackCycles": 5568268,
           "sha256": "e2b0b52f554954d44c2ca528e79aab1cdf1ff0ad1a2b22084eff3f88a4e9938c"
         },
         {
           "name": "stress-close-dragon-0",
-          "drawCycles": 9658098,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 9917971,
+          "browserReadbackCycles": 5568268,
           "sha256": "a09a9f2ffc04f9a4d6dd0ef8ec78cb75c46e98d8e57c8e19d050fc6558ac04d8"
         },
         {
           "name": "stress-close-dragon-1",
-          "drawCycles": 10458404,
-          "browserReadbackCycles": 5759651,
+          "drawCycles": 10713089,
+          "browserReadbackCycles": 5568268,
           "sha256": "512587d856a44717e5b191491779eb510811df264be3d2cd059d99ef36a88dc5"
+        }
+      ]
+    },
+    {
+      "mode": 12,
+      "name": "ECM 256x192",
+      "width": 256,
+      "height": 192,
+      "bpp": 1,
+      "arenaBytes": 120904,
+      "doubleBufferBytes": 24576,
+      "entryDrawCycles": 9537411,
+      "worstDrawCycles": 14537476,
+      "refreshCycles": 3615852,
+      "refresh565Cycles": 1385244,
+      "fastRefreshCycles": 1622986,
+      "projections": [
+        {
+          "mhz": 150,
+          "drawOnlyWorstMs": 96.91650666666666,
+          "generic": {
+            "refreshCpuPercent": 144.63408,
+            "remainingCyclesPer100ms": -8195112,
+            "renderFpsCeiling": 0
+          },
+          "rgb565": {
+            "refreshCpuPercent": 55.40976,
+            "remainingCyclesPer100ms": 5188536,
+            "renderFpsCeiling": 3.56907622753771
+          },
+          "prototype": {
+            "refreshCpuPercent": 64.91944,
+            "remainingCyclesPer100ms": 3762084,
+            "renderFpsCeiling": 2.5878522516563396
+          }
+        },
+        {
+          "mhz": 252,
+          "drawOnlyWorstMs": 57.68839682539682,
+          "generic": {
+            "refreshCpuPercent": 86.09171428571429,
+            "remainingCyclesPer100ms": 984888,
+            "renderFpsCeiling": 0.6774821158776118
+          },
+          "rgb565": {
+            "refreshCpuPercent": 32.982,
+            "remainingCyclesPer100ms": 14368536,
+            "renderFpsCeiling": 9.883790005912994
+          },
+          "prototype": {
+            "refreshCpuPercent": 38.64252380952381,
+            "remainingCyclesPer100ms": 12942084,
+            "renderFpsCeiling": 8.902566030031624
+          }
+        },
+        {
+          "mhz": 300,
+          "drawOnlyWorstMs": 48.45825333333333,
+          "generic": {
+            "refreshCpuPercent": 72.31704,
+            "remainingCyclesPer100ms": 5304888,
+            "renderFpsCeiling": 3.6491121292306863
+          },
+          "rgb565": {
+            "refreshCpuPercent": 27.70488,
+            "remainingCyclesPer100ms": 18688536,
+            "renderFpsCeiling": 12.855420019266068
+          },
+          "prototype": {
+            "refreshCpuPercent": 32.45972,
+            "remainingCyclesPer100ms": 17262084,
+            "renderFpsCeiling": 11.874196043384698
+          }
+        }
+      ],
+      "scenes": [
+        {
+          "name": "1-1",
+          "drawCycles": 9537411,
+          "browserReadbackCycles": 2101140,
+          "sha256": "3fd8f99eb7dc7a09c68454d7394aded2ae57de6d025dd3445ada06a509593c6e"
+        },
+        {
+          "name": "1-16",
+          "drawCycles": 9164340,
+          "browserReadbackCycles": 2101140,
+          "sha256": "656967ad586da673bd868396256001b16fac2fd1a7049a2e33d794feec9481b6"
+        },
+        {
+          "name": "2-3",
+          "drawCycles": 9902958,
+          "browserReadbackCycles": 2101140,
+          "sha256": "6ce2642ebd137810f3c11c4992609962c6b45319d1d64c1399d15bdd4571bc57"
+        },
+        {
+          "name": "3-20",
+          "drawCycles": 14134418,
+          "browserReadbackCycles": 2101140,
+          "sha256": "60f0810a519445a8c592c92eeb8977a74a496f297b87d797db8bac9f0e02ccc3"
+        },
+        {
+          "name": "3-40",
+          "drawCycles": 9604392,
+          "browserReadbackCycles": 2101140,
+          "sha256": "73b160fa1f36e0c1f2e0030262879c13873a0634e996c10107dced726f508367"
+        },
+        {
+          "name": "treasure-4-10",
+          "drawCycles": 8298684,
+          "browserReadbackCycles": 2101140,
+          "sha256": "121b0fa906157efdaa7903aaeaadfd94d5e43b5f21bf1a0473356cc7572ee419"
+        },
+        {
+          "name": "treasure-4-100",
+          "drawCycles": 7365725,
+          "browserReadbackCycles": 2101140,
+          "sha256": "2408e67050f8b26c7b72074969764c84b9545ef42e9b50f1ee8548787f59e5a5"
+        },
+        {
+          "name": "treasure-15-100",
+          "drawCycles": 9430220,
+          "browserReadbackCycles": 2101140,
+          "sha256": "99c6e50ea1b7f72357c018ebd38649ea5ba6d1c1468247a2ac6ed9b5e324087c"
+        },
+        {
+          "name": "stairs-down",
+          "drawCycles": 10729740,
+          "browserReadbackCycles": 2101140,
+          "sha256": "088943f5f98cbb747b10ebda602f14adda1fe1e28b7fe415bd522e8c932997fd"
+        },
+        {
+          "name": "stairs-up",
+          "drawCycles": 7349061,
+          "browserReadbackCycles": 2101140,
+          "sha256": "f7e71cb0dc9fe661c23ee80cc47cc4b6acfc97959f763d5fe6e523b1fe027254"
+        },
+        {
+          "name": "sword-contact-0",
+          "drawCycles": 12798311,
+          "browserReadbackCycles": 2101140,
+          "sha256": "db92d435de93243366869fce7bd101a564c7c9a0489c9ad45f9759d17e8053ad"
+        },
+        {
+          "name": "sword-contact-1",
+          "drawCycles": 11805679,
+          "browserReadbackCycles": 2101140,
+          "sha256": "977f45a15916ab48b07a62f1fa41058b69ced402ddbd1eec7e8c8729b0461d3d"
+        },
+        {
+          "name": "sword-contact-2",
+          "drawCycles": 10043108,
+          "browserReadbackCycles": 2101140,
+          "sha256": "61f5af2fe56f85eb0c6b8637457e71cdc014ee5de70f62fbf3e19a53bb883a9e"
+        },
+        {
+          "name": "stress-close-dragon-0",
+          "drawCycles": 14537476,
+          "browserReadbackCycles": 2101140,
+          "sha256": "686ccf3d7b427e922bd1dca7c308640b72d53b200d7e5fa9d2195b39f602fc1e"
+        },
+        {
+          "name": "stress-close-dragon-1",
+          "drawCycles": 13387281,
+          "browserReadbackCycles": 2101140,
+          "sha256": "dd9594a5bfa97bb6195d77c6f1284ee95baa991265e8b39f455cab5e1fa833fd"
+        }
+      ]
+    },
+    {
+      "mode": 13,
+      "name": "ECM 128x192",
+      "width": 128,
+      "height": 192,
+      "bpp": 1,
+      "arenaBytes": 120904,
+      "doubleBufferBytes": 24576,
+      "entryDrawCycles": 6317927,
+      "worstDrawCycles": 10877813,
+      "refreshCycles": 3615852,
+      "refresh565Cycles": 1385244,
+      "fastRefreshCycles": 1622986,
+      "projections": [
+        {
+          "mhz": 150,
+          "drawOnlyWorstMs": 72.51875333333334,
+          "generic": {
+            "refreshCpuPercent": 144.63408,
+            "remainingCyclesPer100ms": -8195112,
+            "renderFpsCeiling": 0
+          },
+          "rgb565": {
+            "refreshCpuPercent": 55.40976,
+            "remainingCyclesPer100ms": 5188536,
+            "renderFpsCeiling": 4.76983378920009
+          },
+          "prototype": {
+            "refreshCpuPercent": 64.91944,
+            "remainingCyclesPer100ms": 3762084,
+            "renderFpsCeiling": 3.4584929893536502
+          }
+        },
+        {
+          "mhz": 252,
+          "drawOnlyWorstMs": 43.1659246031746,
+          "generic": {
+            "refreshCpuPercent": 86.09171428571429,
+            "remainingCyclesPer100ms": 984888,
+            "renderFpsCeiling": 0.9054099385602602
+          },
+          "rgb565": {
+            "refreshCpuPercent": 32.982,
+            "remainingCyclesPer100ms": 14368536,
+            "renderFpsCeiling": 13.209030160750144
+          },
+          "prototype": {
+            "refreshCpuPercent": 38.64252380952381,
+            "remainingCyclesPer100ms": 12942084,
+            "renderFpsCeiling": 11.897689360903703
+          }
+        },
+        {
+          "mhz": 300,
+          "drawOnlyWorstMs": 36.25937666666667,
+          "generic": {
+            "refreshCpuPercent": 72.31704,
+            "remainingCyclesPer100ms": 5304888,
+            "renderFpsCeiling": 4.87679646634852
+          },
+          "rgb565": {
+            "refreshCpuPercent": 27.70488,
+            "remainingCyclesPer100ms": 18688536,
+            "renderFpsCeiling": 17.180416688538404
+          },
+          "prototype": {
+            "refreshCpuPercent": 32.45972,
+            "remainingCyclesPer100ms": 17262084,
+            "renderFpsCeiling": 15.869075888691965
+          }
+        }
+      ],
+      "scenes": [
+        {
+          "name": "1-1",
+          "drawCycles": 6317927,
+          "browserReadbackCycles": 2101140,
+          "sha256": "857027825714ba13110b6b3e3a3c325b213a56791a185a770382b41ca600a1fc"
+        },
+        {
+          "name": "1-16",
+          "drawCycles": 6438699,
+          "browserReadbackCycles": 2101140,
+          "sha256": "bae25f5580e99dd00cda53fb6b3ed69e417450f0202c87fd0d6ca79783d7f3bd"
+        },
+        {
+          "name": "2-3",
+          "drawCycles": 6539350,
+          "browserReadbackCycles": 2101140,
+          "sha256": "1bfb818310d0efce25027c47f1c405febb10b3913fa702f8f35ba741dfd996de"
+        },
+        {
+          "name": "3-20",
+          "drawCycles": 10149156,
+          "browserReadbackCycles": 2101140,
+          "sha256": "3bc59cc48d25e1684575e47310d2701ef8cb4cbd67df3aaa491de7b53bba8127"
+        },
+        {
+          "name": "3-40",
+          "drawCycles": 6444286,
+          "browserReadbackCycles": 2101140,
+          "sha256": "cdfc397c42e83694aa729bb51404296dcf4e7d974c51facdc2442b2e1b78d1ff"
+        },
+        {
+          "name": "treasure-4-10",
+          "drawCycles": 6002996,
+          "browserReadbackCycles": 2101140,
+          "sha256": "958b7d284978a6ab45652f129827e29b72e30c91bdec04525f37de431924e403"
+        },
+        {
+          "name": "treasure-4-100",
+          "drawCycles": 4760086,
+          "browserReadbackCycles": 2101140,
+          "sha256": "028bd6eaa2cdcf4888b7b2689150c659324985518d9c543d082022b1b93bd174"
+        },
+        {
+          "name": "treasure-15-100",
+          "drawCycles": 6625314,
+          "browserReadbackCycles": 2101140,
+          "sha256": "e2cf0abbfb40338f5e1e8572fddbdb165e3e139609ae5354ff3ef91f8400ce17"
+        },
+        {
+          "name": "stairs-down",
+          "drawCycles": 7068045,
+          "browserReadbackCycles": 2101140,
+          "sha256": "f30143201f8ff02610afbd5b621dc88c48e8eb4d705eb0eab3cd05665c4142e2"
+        },
+        {
+          "name": "stairs-up",
+          "drawCycles": 4472768,
+          "browserReadbackCycles": 2101140,
+          "sha256": "6a9c382e442e073fe027561355f87cb7c9ef97739cc478c3db8c564af27b7036"
+        },
+        {
+          "name": "sword-contact-0",
+          "drawCycles": 9324137,
+          "browserReadbackCycles": 2101140,
+          "sha256": "7c0861d1466684349d37a15bfe2a45d61ea8195ab10eda4dfaa53cc2004bf6b2"
+        },
+        {
+          "name": "sword-contact-1",
+          "drawCycles": 8480192,
+          "browserReadbackCycles": 2101140,
+          "sha256": "ea6c0463cfcb1bc296fc3925f1b4f66f8f7141d0de5f7d7a447aaa1ede6f557b"
+        },
+        {
+          "name": "sword-contact-2",
+          "drawCycles": 6752979,
+          "browserReadbackCycles": 2101140,
+          "sha256": "fc8dd2edd0fcaa90d8e16f4d7ca9c22eb3e7603b7b858bbc3e447d098eb6fede"
+        },
+        {
+          "name": "stress-close-dragon-0",
+          "drawCycles": 10877813,
+          "browserReadbackCycles": 2101140,
+          "sha256": "dc36c6d1531daab202343905f17fd536b4af8757a2aa502787ac8b19cd65c7d0"
+        },
+        {
+          "name": "stress-close-dragon-1",
+          "drawCycles": 9902408,
+          "browserReadbackCycles": 2101140,
+          "sha256": "30924d3ba45a089bc40c70772f1328ed82930f64dadc1482caabade161e42b49"
+        }
+      ]
+    },
+    {
+      "mode": 14,
+      "name": "ECM ULA+ 256x192",
+      "width": 256,
+      "height": 192,
+      "bpp": 1,
+      "arenaBytes": 120904,
+      "doubleBufferBytes": 24576,
+      "entryDrawCycles": 11591932,
+      "worstDrawCycles": 16866998,
+      "refreshCycles": 3615852,
+      "refresh565Cycles": 1385244,
+      "fastRefreshCycles": 1622986,
+      "projections": [
+        {
+          "mhz": 150,
+          "drawOnlyWorstMs": 112.44665333333333,
+          "generic": {
+            "refreshCpuPercent": 144.63408,
+            "remainingCyclesPer100ms": -8195112,
+            "renderFpsCeiling": 0
+          },
+          "rgb565": {
+            "refreshCpuPercent": 55.40976,
+            "remainingCyclesPer100ms": 5188536,
+            "renderFpsCeiling": 3.0761466859722164
+          },
+          "prototype": {
+            "refreshCpuPercent": 64.91944,
+            "remainingCyclesPer100ms": 3762084,
+            "renderFpsCeiling": 2.230440769602273
+          }
+        },
+        {
+          "mhz": 252,
+          "drawOnlyWorstMs": 66.93253174603174,
+          "generic": {
+            "refreshCpuPercent": 86.09171428571429,
+            "remainingCyclesPer100ms": 984888,
+            "renderFpsCeiling": 0.5839142211317034
+          },
+          "rgb565": {
+            "refreshCpuPercent": 32.982,
+            "remainingCyclesPer100ms": 14368536,
+            "renderFpsCeiling": 8.518727517487108
+          },
+          "prototype": {
+            "refreshCpuPercent": 38.64252380952381,
+            "remainingCyclesPer100ms": 12942084,
+            "renderFpsCeiling": 7.6730216011171635
+          }
+        },
+        {
+          "mhz": 300,
+          "drawOnlyWorstMs": 56.223326666666665,
+          "generic": {
+            "refreshCpuPercent": 72.31704,
+            "remainingCyclesPer100ms": 5304888,
+            "renderFpsCeiling": 3.1451287300798874
+          },
+          "rgb565": {
+            "refreshCpuPercent": 27.70488,
+            "remainingCyclesPer100ms": 18688536,
+            "renderFpsCeiling": 11.07994202643529
+          },
+          "prototype": {
+            "refreshCpuPercent": 32.45972,
+            "remainingCyclesPer100ms": 17262084,
+            "renderFpsCeiling": 10.234236110065348
+          }
+        }
+      ],
+      "scenes": [
+        {
+          "name": "1-1",
+          "drawCycles": 11591932,
+          "browserReadbackCycles": 2101140,
+          "sha256": "94124c4709a30553fe10d9937dab9e8fa2501d6e15577d76b8071efb846ef0ea"
+        },
+        {
+          "name": "1-16",
+          "drawCycles": 10598310,
+          "browserReadbackCycles": 2101140,
+          "sha256": "998e1aae9dc0ca222144e3302c65701ab614e181ae315a002504cd10f707a20e"
+        },
+        {
+          "name": "2-3",
+          "drawCycles": 12144500,
+          "browserReadbackCycles": 2101140,
+          "sha256": "04faf15d9dda21a28afb070163827f14b403d6fff11cf5aaf02fbded10f0850a"
+        },
+        {
+          "name": "3-20",
+          "drawCycles": 16823946,
+          "browserReadbackCycles": 2101140,
+          "sha256": "bcf2d280413216f40c4a32ca0765682acca0023b504fea9ec782ab6cb2452ba1"
+        },
+        {
+          "name": "3-40",
+          "drawCycles": 11396781,
+          "browserReadbackCycles": 2101140,
+          "sha256": "914c5b908d3f9448b0f09f183fed7454fa261711095f1b8cc00762d00fa4449a"
+        },
+        {
+          "name": "treasure-4-10",
+          "drawCycles": 10201539,
+          "browserReadbackCycles": 2101140,
+          "sha256": "02856ab4e9ce9c68eb9cbdc0b40dd972689d2c1ec12305de9809dd45d4ce5d03"
+        },
+        {
+          "name": "treasure-4-100",
+          "drawCycles": 8152531,
+          "browserReadbackCycles": 2101140,
+          "sha256": "d543eddca7751727543a49d58120e6dc637337774d1c37dc30d4cea3d7a1eddb"
+        },
+        {
+          "name": "treasure-15-100",
+          "drawCycles": 12066837,
+          "browserReadbackCycles": 2101140,
+          "sha256": "8857719997c4a51bebbd61d4d94385ef3c4c7992fe662710e620be24fd0d3d0e"
+        },
+        {
+          "name": "stairs-down",
+          "drawCycles": 12134574,
+          "browserReadbackCycles": 2101140,
+          "sha256": "c5188666f37584b0f4d050dd1ea0a40487d82c7fb317a5ca0c9d90cc2e042c9b"
+        },
+        {
+          "name": "stairs-up",
+          "drawCycles": 8228567,
+          "browserReadbackCycles": 2101140,
+          "sha256": "c7025358ee7c0d2bc94fb0d972518126a7925a3e45884505f0bc24b004e1ca28"
+        },
+        {
+          "name": "sword-contact-0",
+          "drawCycles": 14144719,
+          "browserReadbackCycles": 2101140,
+          "sha256": "cd790afdb73d1578ae80e664ac25850edaeca5f4253191b1c096ca898f2cd07a"
+        },
+        {
+          "name": "sword-contact-1",
+          "drawCycles": 12971395,
+          "browserReadbackCycles": 2101140,
+          "sha256": "55b2a4a41b0969aa3afd1085e82a8548896ec935d4809e24475fd6c2d0424be8"
+        },
+        {
+          "name": "sword-contact-2",
+          "drawCycles": 11156736,
+          "browserReadbackCycles": 2101140,
+          "sha256": "9845c3913dddd1b5fa1c6f3d9de1feb1690d685a4a31d7962cbf2ab091eac968"
+        },
+        {
+          "name": "stress-close-dragon-0",
+          "drawCycles": 16866998,
+          "browserReadbackCycles": 2101140,
+          "sha256": "be7d80b30382b4dd1fd21829a86a4a033550429b7a222204a109d80fbc5db323"
+        },
+        {
+          "name": "stress-close-dragon-1",
+          "drawCycles": 14115692,
+          "browserReadbackCycles": 2101140,
+          "sha256": "39dcc8aa5be976deba8ed07f23e2d558662c7593cab70e402cd374eb02ed3403"
+        }
+      ]
+    },
+    {
+      "mode": 15,
+      "name": "ECM ULA+ 128x192",
+      "width": 128,
+      "height": 192,
+      "bpp": 1,
+      "arenaBytes": 120904,
+      "doubleBufferBytes": 24576,
+      "entryDrawCycles": 7397075,
+      "worstDrawCycles": 12066423,
+      "refreshCycles": 3615852,
+      "refresh565Cycles": 1385244,
+      "fastRefreshCycles": 1622986,
+      "projections": [
+        {
+          "mhz": 150,
+          "drawOnlyWorstMs": 80.44282,
+          "generic": {
+            "refreshCpuPercent": 144.63408,
+            "remainingCyclesPer100ms": -8195112,
+            "renderFpsCeiling": 0
+          },
+          "rgb565": {
+            "refreshCpuPercent": 55.40976,
+            "remainingCyclesPer100ms": 5188536,
+            "renderFpsCeiling": 4.299978543765621
+          },
+          "prototype": {
+            "refreshCpuPercent": 64.91944,
+            "remainingCyclesPer100ms": 3762084,
+            "renderFpsCeiling": 3.117812130405175
+          }
+        },
+        {
+          "mhz": 252,
+          "drawOnlyWorstMs": 47.88263095238095,
+          "generic": {
+            "refreshCpuPercent": 86.09171428571429,
+            "remainingCyclesPer100ms": 984888,
+            "renderFpsCeiling": 0.8162220071350059
+          },
+          "rgb565": {
+            "refreshCpuPercent": 32.982,
+            "remainingCyclesPer100ms": 14368536,
+            "renderFpsCeiling": 11.907866979302813
+          },
+          "prototype": {
+            "refreshCpuPercent": 38.64252380952381,
+            "remainingCyclesPer100ms": 12942084,
+            "renderFpsCeiling": 10.725700565942368
+          }
+        },
+        {
+          "mhz": 300,
+          "drawOnlyWorstMs": 40.22141,
+          "generic": {
+            "refreshCpuPercent": 72.31704,
+            "remainingCyclesPer100ms": 5304888,
+            "renderFpsCeiling": 4.396404800328979
+          },
+          "rgb565": {
+            "refreshCpuPercent": 27.70488,
+            "remainingCyclesPer100ms": 18688536,
+            "renderFpsCeiling": 15.488049772496787
+          },
+          "prototype": {
+            "refreshCpuPercent": 32.45972,
+            "remainingCyclesPer100ms": 17262084,
+            "renderFpsCeiling": 14.30588335913634
+          }
+        }
+      ],
+      "scenes": [
+        {
+          "name": "1-1",
+          "drawCycles": 7397075,
+          "browserReadbackCycles": 2101140,
+          "sha256": "5e15fc0c03756ff11d201301d5fc848c5244aac1bd08763aab7ba9990d2ff378"
+        },
+        {
+          "name": "1-16",
+          "drawCycles": 7460632,
+          "browserReadbackCycles": 2101140,
+          "sha256": "e2fad2ec3a407e4f49e4a66af36714f6bdcb3165825f6930f287699dfe4d94ae"
+        },
+        {
+          "name": "2-3",
+          "drawCycles": 7626446,
+          "browserReadbackCycles": 2101140,
+          "sha256": "a5db7d9b89e2b62bcefdc6035d388a8410ca9deff9cc3f845cb2785d35e54d65"
+        },
+        {
+          "name": "3-20",
+          "drawCycles": 11437654,
+          "browserReadbackCycles": 2101140,
+          "sha256": "df797b3b710c42fd999730a37e8228245b3a23b1d1bd2709b3a3ff6196733d38"
+        },
+        {
+          "name": "3-40",
+          "drawCycles": 7516392,
+          "browserReadbackCycles": 2101140,
+          "sha256": "81587396cb41ee64cfd88a0a9a168373040af011fc6d03185ea9307775ec3352"
+        },
+        {
+          "name": "treasure-4-10",
+          "drawCycles": 7597092,
+          "browserReadbackCycles": 2101140,
+          "sha256": "31aa6132ea941698236e76d0b744232f93068a3f5db067c0f427de606192b650"
+        },
+        {
+          "name": "treasure-4-100",
+          "drawCycles": 4904914,
+          "browserReadbackCycles": 2101140,
+          "sha256": "cbd8612a42287ff178e597f0de539736688e2d448726db429e9ea7ad35f60846"
+        },
+        {
+          "name": "treasure-15-100",
+          "drawCycles": 8377932,
+          "browserReadbackCycles": 2101140,
+          "sha256": "bbd05c9f611097256012317308edaf62ef7427e879a437888538c49bb6949d4d"
+        },
+        {
+          "name": "stairs-down",
+          "drawCycles": 8074187,
+          "browserReadbackCycles": 2101140,
+          "sha256": "76766781a63f706c0d867b90b922a1f7e9d300c9c10ecf4312c49531c5388885"
+        },
+        {
+          "name": "stairs-up",
+          "drawCycles": 4525290,
+          "browserReadbackCycles": 2101140,
+          "sha256": "ca42dad15a75b28e06c7bc50887ea0ee355d2932018201a9527ce0c5e9dc9444"
+        },
+        {
+          "name": "sword-contact-0",
+          "drawCycles": 9451119,
+          "browserReadbackCycles": 2101140,
+          "sha256": "adb19fa9c7cd9bac6766d09442d5bec35e8fd89f25e39f26fb426a4ddbbc76e8"
+        },
+        {
+          "name": "sword-contact-1",
+          "drawCycles": 8572768,
+          "browserReadbackCycles": 2101140,
+          "sha256": "c29fae02948b7b46784cd71e8dd8713db8c503c7cec4428c5f0992c377e07973"
+        },
+        {
+          "name": "sword-contact-2",
+          "drawCycles": 6839119,
+          "browserReadbackCycles": 2101140,
+          "sha256": "bbb54465ee74155f1a2a2856a687b73aaf1e4aaa256326328be616082862a00d"
+        },
+        {
+          "name": "stress-close-dragon-0",
+          "drawCycles": 12066423,
+          "browserReadbackCycles": 2101140,
+          "sha256": "33260d05e1cfd03429d57c916bc8b654b45648c20f949596cb6a842614a1f02a"
+        },
+        {
+          "name": "stress-close-dragon-1",
+          "drawCycles": 9947076,
+          "browserReadbackCycles": 2101140,
+          "sha256": "453f092aef38f2139a58c7e2ff7d32431964f2658a0a912c36fbd97c58b82ee8"
+        }
+      ]
+    },
+    {
+      "mode": 16,
+      "name": "ECM ULA+ 64x192",
+      "width": 64,
+      "height": 192,
+      "bpp": 1,
+      "arenaBytes": 108616,
+      "doubleBufferBytes": 12288,
+      "entryDrawCycles": 7782793,
+      "worstDrawCycles": 12179209,
+      "refreshCycles": 3811500,
+      "refresh565Cycles": 1348380,
+      "fastRefreshCycles": 1646794,
+      "projections": [
+        {
+          "mhz": 150,
+          "drawOnlyWorstMs": 81.19472666666667,
+          "generic": {
+            "refreshCpuPercent": 152.46,
+            "remainingCyclesPer100ms": -9369000,
+            "renderFpsCeiling": 0
+          },
+          "rgb565": {
+            "refreshCpuPercent": 53.93520000000001,
+            "remainingCyclesPer100ms": 5409720,
+            "renderFpsCeiling": 4.441766292047373
+          },
+          "prototype": {
+            "refreshCpuPercent": 65.87176,
+            "remainingCyclesPer100ms": 3619236,
+            "renderFpsCeiling": 2.971651114616721
+          }
+        },
+        {
+          "mhz": 252,
+          "drawOnlyWorstMs": 48.330194444444444,
+          "generic": {
+            "refreshCpuPercent": 90.75,
+            "remainingCyclesPer100ms": -189000,
+            "renderFpsCeiling": 0
+          },
+          "rgb565": {
+            "refreshCpuPercent": 32.104285714285716,
+            "remainingCyclesPer100ms": 14589720,
+            "renderFpsCeiling": 11.979201604964658
+          },
+          "prototype": {
+            "refreshCpuPercent": 39.209380952380954,
+            "remainingCyclesPer100ms": 12799236,
+            "renderFpsCeiling": 10.509086427534005
+          }
+        },
+        {
+          "mhz": 300,
+          "drawOnlyWorstMs": 40.597363333333334,
+          "generic": {
+            "refreshCpuPercent": 76.23,
+            "remainingCyclesPer100ms": 4131000,
+            "renderFpsCeiling": 3.3918458908127778
+          },
+          "rgb565": {
+            "refreshCpuPercent": 26.967600000000004,
+            "remainingCyclesPer100ms": 18909720,
+            "renderFpsCeiling": 15.526229987513968
+          },
+          "prototype": {
+            "refreshCpuPercent": 32.93588,
+            "remainingCyclesPer100ms": 17119236,
+            "renderFpsCeiling": 14.056114810083315
+          }
+        }
+      ],
+      "scenes": [
+        {
+          "name": "1-1",
+          "drawCycles": 7782793,
+          "browserReadbackCycles": 2124948,
+          "sha256": "95dc91d5721533a4593721db7b672cfebb4c9a4d9d3b176e5771cd3f5f660d0a"
+        },
+        {
+          "name": "1-16",
+          "drawCycles": 7981855,
+          "browserReadbackCycles": 2124948,
+          "sha256": "16bdfa84617163e0c421372596d5e823bb6a4c41eda1c6f1b603d121a70dc81f"
+        },
+        {
+          "name": "2-3",
+          "drawCycles": 7819375,
+          "browserReadbackCycles": 2124948,
+          "sha256": "39d21693a1e1af7f7a797064ed57ac4d2ed56e010fb34958db3317f7a48327ca"
+        },
+        {
+          "name": "3-20",
+          "drawCycles": 11229489,
+          "browserReadbackCycles": 2124948,
+          "sha256": "250e3311296e8786a5183761c9fe55dc4d4816315c7b9b846b6ceedbf910135c"
+        },
+        {
+          "name": "3-40",
+          "drawCycles": 7890182,
+          "browserReadbackCycles": 2124948,
+          "sha256": "841fe1d846b9b567d3cc58229a09265cd0b17891b463871b5b4d1fcbee80b444"
+        },
+        {
+          "name": "treasure-4-10",
+          "drawCycles": 8205869,
+          "browserReadbackCycles": 2124948,
+          "sha256": "6dc6ca60687d19ccf3e214459e692dac01984374c28a67b6c7abd04d9ef1b62a"
+        },
+        {
+          "name": "treasure-4-100",
+          "drawCycles": 4374288,
+          "browserReadbackCycles": 2124948,
+          "sha256": "fe5a3b8d468d6c92246a2354b9649abf905358249fc98fdbb7952c465b579a8a"
+        },
+        {
+          "name": "treasure-15-100",
+          "drawCycles": 8470222,
+          "browserReadbackCycles": 2124948,
+          "sha256": "60a2e72ab094653f75a69551d39d30c94754861983c9301e1c57c439b285e3b8"
+        },
+        {
+          "name": "stairs-down",
+          "drawCycles": 8151640,
+          "browserReadbackCycles": 2124948,
+          "sha256": "45166f735898e6673693ce8bc395c0040ed71ecca10c07c2703c33486a32959c"
+        },
+        {
+          "name": "stairs-up",
+          "drawCycles": 4190023,
+          "browserReadbackCycles": 2124948,
+          "sha256": "edde795e381b4b0befe97bf16795eba34a2cdb26aff696ecc3fa5117929af1c4"
+        },
+        {
+          "name": "sword-contact-0",
+          "drawCycles": 8799129,
+          "browserReadbackCycles": 2124948,
+          "sha256": "0fc00d0f5217d4ee5421815d822b1550e5b104a4c73bb8f00303cd2ea394636a"
+        },
+        {
+          "name": "sword-contact-1",
+          "drawCycles": 8024678,
+          "browserReadbackCycles": 2124948,
+          "sha256": "14336bffd538cfad8ab124635b48d5c9043da85ac8299c59f722988fefea18a9"
+        },
+        {
+          "name": "sword-contact-2",
+          "drawCycles": 6325991,
+          "browserReadbackCycles": 2124948,
+          "sha256": "f40ee42082ebfc7bb9c8e29aca5a5c94acc973a27b63dbdd8c8217790858a352"
+        },
+        {
+          "name": "stress-close-dragon-0",
+          "drawCycles": 12179209,
+          "browserReadbackCycles": 2124948,
+          "sha256": "4602e9cba5b2119408537723af4f5f409a957456d517ecd9f7b09bdeac4f4850"
+        },
+        {
+          "name": "stress-close-dragon-1",
+          "drawCycles": 9238217,
+          "browserReadbackCycles": 2124948,
+          "sha256": "73160dfdcb48a82504504df67ec90c5f93b078cbee03feff6793548855fb220a"
         }
       ]
     }

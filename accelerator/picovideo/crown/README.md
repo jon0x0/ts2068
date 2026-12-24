@@ -1,9 +1,32 @@
-# The Crown 3D — browser release 2.0
+# The Crown 3D — browser release 2.1
 
-The [hardware configuration list](https://jon0x0.github.io/ts2068/accelerator/picovideo/crown/hardware-configurations.html) covers 324 benchmarked enhanced configurations plus 18 native ECM / ULA+ configurations
-awaiting Crown benchmarks, with selectable 10/20/30% reserve,
-cold/stationary projections and CSV/JSON downloads. Achieved board FPS stays
-empty until measured. Regenerate with `tools/report_crown_configurations.py`.
+Release 2.1 adds five renderable native Timex profiles: ECM 256×192 and
+128×192, ECM_ULA+ 256×192 and 128×192, and ECM_ULA+ 64×192. Reduced modes
+use the same original MIT-licensed cell-fitting routines as the DOOM port.
+The 64×192 mode has a fixed F0 bitmap and an attribute-only update payload.
+Native output is real interleaved bitmap/8×1 attributes, not a browser filter.
+Colour quantization and coarse horizontal blocks trade detail for speed.
+
+The [hardware configuration list](https://jon0x0.github.io/ts2068/accelerator/picovideo/crown/hardware-configurations.html)
+now contains 459 renderable configurations, or 1377 CPU-reserve scenarios.
+Moving-camera FPS is primary. Eight moving frames per scene follow a short
+walking-and-turning loop through entry, dock/water and close-dragon views,
+after excluded initialization. Position and fine heading change every frame;
+wall-cache hits are rejected. The estimate uses the slowest of those 24 frames,
+plus 60 Hz scanout and the selected CPU reserve. Stationary and initialization
+costs remain secondary. This is a sampled workload, not a full-game FPS bound.
+
+Rules remain on the PicoCart host model; rendering, conversion and scanout run
+on the PicoVideo CPU image. Native frames stay local: the projection does not
+send 12 KiB pixel frames back through the TS2068 bus. Hardware integration still
+requires resident packaging and native-frame ownership at the display boundary.
+No physical-board FPS is claimed. Native arena totals include fitting tables,
+cell cache, RGB332 source frame and two immutable bitmap/attribute output pages.
+
+Reproduce: make_crown_web_fixtures.py, make_crown_mode_fixtures.py,
+test_crown_sectors.py, make_crown_moving_fixtures.py, build_crown_web.py
+--compile-only; then test_crown_modes.js, test_crown_sectors.js and
+test_crown_moving.js. Regenerate reports and run build_crown_web.py before staging.
 
 The FPS display pairs measured **Browser actual** with **Hardware estimate**.
 ARM execution emulates individual instructions and browser RGBA readback, so

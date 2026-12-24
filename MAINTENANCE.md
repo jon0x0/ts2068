@@ -2,13 +2,19 @@
 
 ## The Crown 3D / PicoVideo
 
-The playable Crown page links hardware-configurations.html: 324 benchmarked enhanced plus 18 native ECM / ULA+ configurations,
-1026 reserve scenarios, and CSV/JSON.
-Build runs report_crown_configurations.py against exact ARM ELF-bound evidence.
-Keep achieved board FPS null until actual measurements exist.
+Browser 2.1 adds 17 renderable profiles, including native ECM/ECM_ULA+ full,
+128x192 two-pixel blocks and ULA+ 64x192 attribute-only blocks. Native frame
+payloads stay on PicoVideo; only compact scene deltas cross the Cart link.
+Hardware configuration data contains 459 configurations / 1377 reserve cases.
+Moving FPS is primary and comes from 1224 exact-image native/WASM/M33 frames.
+Keep setup/warm-up excluded, check every moving geometry-cache result is zero,
+and bind moving-report.json plus sector-report.json to the final ARM ELF hash.
+Native arena totals include DOOM MIT fitting tables/cache and RGB332 source,
+not just bitmap bytes. Source lives in modules/crown-native; scanout is shared
+in firmware/graphics/pv_ecm.c. Regenerate with make_crown_moving_fixtures.py,
+test_crown_moving.js and report_crown_configurations.py. No board FPS is claimed.
 
-
-Browser release 2.0 is at `accelerator/picovideo/crown/`; its parent contains
+Browser release 2.1 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
 and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with

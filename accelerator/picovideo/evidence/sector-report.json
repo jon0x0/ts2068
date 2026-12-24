@@ -1,55 +1,75 @@
 {
   "passed": true,
   "scope": "native/WASM/M33 exact pixels; cycle-model estimates, not board FPS; cold includes room preprocessing; stationary repeats identical state",
-  "elfSha256": "04704f5d0df99fb89572bc8fdf6d94dd0789c5d8c0f7ea78eec5f0eb848eda96",
+  "elfSha256": "535977b487992885550f9bd4e532a2d622c3616b3a9f00d036a07926cbc2a655",
   "refresh": {
     "0": {
-      "generic": 5342247,
-      "optimized": 2276886
+      "generic": 5203061,
+      "optimized": 2392744
     },
     "1": {
-      "generic": 5182879,
-      "optimized": 3592422
+      "generic": 5048477,
+      "optimized": 3456696
     },
     "2": {
-      "generic": 4346197,
-      "optimized": 3104886
+      "generic": 4236911,
+      "optimized": 2994444
     },
     "3": {
-      "generic": 3350147,
-      "optimized": 1564586
+      "generic": 3270761,
+      "optimized": 1564344
     },
     "4": {
-      "generic": 5342043,
-      "optimized": 2597882
+      "generic": 5331059,
+      "optimized": 2585942
     },
     "5": {
-      "generic": 5182683,
-      "optimized": 3716258
+      "generic": 5171355,
+      "optimized": 3580726
     },
     "6": {
-      "generic": 3350043,
-      "optimized": 1645082
+      "generic": 3334759,
+      "optimized": 1612942
     },
     "7": {
-      "generic": 5342247,
-      "optimized": 2276886
+      "generic": 5203061,
+      "optimized": 2392744
     },
     "8": {
-      "generic": 3270463,
-      "optimized": 1482822
+      "generic": 3193469,
+      "optimized": 1478712
     },
     "9": {
-      "generic": 3270363,
-      "optimized": 1544738
+      "generic": 3254907,
+      "optimized": 1516150
     },
     "10": {
-      "generic": 5342247,
-      "optimized": 2276886
+      "generic": 5203061,
+      "optimized": 2392744
     },
     "11": {
-      "generic": 5342247,
-      "optimized": 2276886
+      "generic": 5203061,
+      "optimized": 2392744
+    },
+    "12": {
+      "generic": 3615852,
+      "optimized": 1622986
+    },
+    "13": {
+      "generic": 3615852,
+      "optimized": 1622986
+    },
+    "14": {
+      "generic": 3615852,
+      "optimized": 1622986
+    },
+    "15": {
+      "generic": 3615852,
+      "optimized": 1622986
+    },
+    "16": {
+      "generic": 3811500,
+      "optimized": 1646794
     }
   },
   "records": [
@@ -59,14 +79,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 6651691,
+          "drawCycles": 6655164,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 5943882,
+          "drawCycles": 5953497,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -80,14 +100,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 7106004,
+          "drawCycles": 7097622,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 6380740,
+          "drawCycles": 6378150,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -101,14 +121,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 11847472,
+          "drawCycles": 12050559,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 11128758,
+          "drawCycles": 11337636,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -122,14 +142,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 6775119,
+          "drawCycles": 6782686,
           "sectors": 86,
           "ddaSteps": 1758,
           "skippedEmptyEvents": 1059,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 5974132,
+          "drawCycles": 5982402,
           "sectors": 86,
           "ddaSteps": 1758,
           "skippedEmptyEvents": 1059,
@@ -143,770 +163,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 6851949,
+          "drawCycles": 6852807,
           "sectors": 50,
           "ddaSteps": 895,
           "skippedEmptyEvents": 6282,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 6035866,
-          "sectors": 50,
-          "ddaSteps": 895,
-          "skippedEmptyEvents": 6282,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 0,
-      "renderer": 1,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 11969994,
-          "sectors": 86,
-          "ddaSteps": 1758,
-          "skippedEmptyEvents": 1059,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 11159008,
-          "sectors": 86,
-          "ddaSteps": 1758,
-          "skippedEmptyEvents": 1059,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 0,
-      "renderer": 2,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 6506207,
-          "sectors": 86,
-          "ddaSteps": 1758,
-          "skippedEmptyEvents": 1059,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 5416487,
-          "sectors": 86,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 0,
-      "renderer": 2,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 5287844,
-          "sectors": 50,
-          "ddaSteps": 895,
-          "skippedEmptyEvents": 6282,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 4264459,
-          "sectors": 50,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 0,
-      "renderer": 2,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 8525154,
-          "sectors": 86,
-          "ddaSteps": 1758,
-          "skippedEmptyEvents": 1059,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 7425435,
-          "sectors": 86,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 1,
-      "renderer": 0,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 6367552,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 5678037,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 1,
-      "renderer": 0,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 6747942,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 6041878,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 1,
-      "renderer": 0,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 11186260,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 10486746,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 1,
-      "renderer": 1,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 6483831,
-          "sectors": 86,
-          "ddaSteps": 1404,
-          "skippedEmptyEvents": 849,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 5702044,
-          "sectors": 86,
-          "ddaSteps": 1404,
-          "skippedEmptyEvents": 849,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 1,
-      "renderer": 1,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 6562732,
-          "sectors": 50,
-          "ddaSteps": 716,
-          "skippedEmptyEvents": 5028,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 5765849,
-          "sectors": 50,
-          "ddaSteps": 716,
-          "skippedEmptyEvents": 5028,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 1,
-      "renderer": 1,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 11302539,
-          "sectors": 86,
-          "ddaSteps": 1404,
-          "skippedEmptyEvents": 849,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 10510753,
-          "sectors": 86,
-          "ddaSteps": 1404,
-          "skippedEmptyEvents": 849,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 1,
-      "renderer": 2,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 6167643,
-          "sectors": 86,
-          "ddaSteps": 1404,
-          "skippedEmptyEvents": 849,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 5150334,
-          "sectors": 86,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 1,
-      "renderer": 2,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 5237822,
-          "sectors": 50,
-          "ddaSteps": 716,
-          "skippedEmptyEvents": 5028,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 4270294,
-          "sectors": 50,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 1,
-      "renderer": 2,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 8116819,
-          "sectors": 86,
-          "ddaSteps": 1404,
-          "skippedEmptyEvents": 849,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 7089511,
-          "sectors": 86,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 2,
-      "renderer": 0,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 4920642,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 4247627,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 2,
-      "renderer": 0,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 5243570,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 4554006,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 2,
-      "renderer": 0,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 8645935,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 7962921,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 2,
-      "renderer": 1,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 5035902,
-          "sectors": 86,
-          "ddaSteps": 1322,
-          "skippedEmptyEvents": 792,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 4270615,
-          "sectors": 86,
-          "ddaSteps": 1322,
-          "skippedEmptyEvents": 792,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 2,
-      "renderer": 1,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 5075626,
-          "sectors": 50,
-          "ddaSteps": 672,
-          "skippedEmptyEvents": 4714,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 4295243,
-          "sectors": 50,
-          "ddaSteps": 672,
-          "skippedEmptyEvents": 4714,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 2,
-      "renderer": 1,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 8761195,
-          "sectors": 86,
-          "ddaSteps": 1322,
-          "skippedEmptyEvents": 792,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 7985909,
-          "sectors": 86,
-          "ddaSteps": 1322,
-          "skippedEmptyEvents": 792,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 2,
-      "renderer": 2,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 4827222,
-          "sectors": 86,
-          "ddaSteps": 1322,
-          "skippedEmptyEvents": 792,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 3839990,
-          "sectors": 86,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 2,
-      "renderer": 2,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 4146538,
-          "sectors": 50,
-          "ddaSteps": 672,
-          "skippedEmptyEvents": 4714,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 3205562,
-          "sectors": 50,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 2,
-      "renderer": 2,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 6360975,
-          "sectors": 86,
-          "ddaSteps": 1322,
-          "skippedEmptyEvents": 792,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 5363744,
-          "sectors": 86,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 3,
-      "renderer": 0,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 2743807,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 2096492,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 3,
-      "renderer": 0,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 2957539,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 2293675,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 3,
-      "renderer": 0,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 5134220,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 4476906,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 3,
-      "renderer": 1,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 2851510,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 2111923,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 3,
-      "renderer": 1,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 2875878,
-          "sectors": 50,
-          "ddaSteps": 448,
-          "skippedEmptyEvents": 3143,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 2121195,
-          "sectors": 50,
-          "ddaSteps": 448,
-          "skippedEmptyEvents": 3143,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 3,
-      "renderer": 1,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 5241923,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 4492337,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 3,
-      "renderer": 2,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 2769831,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 1879263,
-          "sectors": 86,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 3,
-      "renderer": 2,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 2498060,
-          "sectors": 50,
-          "ddaSteps": 448,
-          "skippedEmptyEvents": 3143,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 1633395,
-          "sectors": 50,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 3,
-      "renderer": 2,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 3808619,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 2908052,
-          "sectors": 86,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 4,
-      "renderer": 0,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 7685083,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 6906075,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 4,
-      "renderer": 0,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 8138490,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 7342933,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 4,
-      "renderer": 0,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 12879958,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 12090951,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 4,
-      "renderer": 1,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 7807605,
-          "sectors": 86,
-          "ddaSteps": 1758,
-          "skippedEmptyEvents": 1059,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 6936325,
-          "sectors": 86,
-          "ddaSteps": 1758,
-          "skippedEmptyEvents": 1059,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 4,
-      "renderer": 1,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 7884435,
-          "sectors": 50,
-          "ddaSteps": 895,
-          "skippedEmptyEvents": 6282,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 6998059,
+          "drawCycles": 6042631,
           "sectors": 50,
           "ddaSteps": 895,
           "skippedEmptyEvents": 6282,
@@ -915,19 +179,19 @@
       ]
     },
     {
-      "video": 4,
+      "video": 0,
       "renderer": 1,
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 13002480,
+          "drawCycles": 12176822,
           "sectors": 86,
           "ddaSteps": 1758,
           "skippedEmptyEvents": 1059,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 12121201,
+          "drawCycles": 11366541,
           "sectors": 86,
           "ddaSteps": 1758,
           "skippedEmptyEvents": 1059,
@@ -936,19 +200,19 @@
       ]
     },
     {
-      "video": 4,
+      "video": 0,
       "renderer": 2,
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 7538693,
+          "drawCycles": 6465975,
           "sectors": 86,
           "ddaSteps": 1758,
           "skippedEmptyEvents": 1059,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 6378680,
+          "drawCycles": 5383061,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -957,19 +221,775 @@
       ]
     },
     {
-      "video": 4,
+      "video": 0,
       "renderer": 2,
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 6320330,
+          "drawCycles": 5253158,
           "sectors": 50,
           "ddaSteps": 895,
           "skippedEmptyEvents": 6282,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 5226652,
+          "drawCycles": 4237875,
+          "sectors": 50,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 0,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8407520,
+          "sectors": 86,
+          "ddaSteps": 1758,
+          "skippedEmptyEvents": 1059,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7314609,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 6418976,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 5733394,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6789732,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6087604,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 11425617,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 10730038,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 6539276,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5756336,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6611897,
+          "sectors": 50,
+          "ddaSteps": 716,
+          "skippedEmptyEvents": 5028,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5819065,
+          "sectors": 50,
+          "ddaSteps": 716,
+          "skippedEmptyEvents": 5028,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 11545917,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 10752980,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 6149288,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5135376,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 5218562,
+          "sectors": 50,
+          "ddaSteps": 716,
+          "skippedEmptyEvents": 5028,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4256518,
+          "sectors": 50,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 1,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8024402,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7000493,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4957871,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4287149,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 5272194,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4584926,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8827659,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8146940,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 5077198,
+          "sectors": 86,
+          "ddaSteps": 1322,
+          "skippedEmptyEvents": 792,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4309118,
+          "sectors": 86,
+          "ddaSteps": 1322,
+          "skippedEmptyEvents": 792,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 5111157,
+          "sectors": 50,
+          "ddaSteps": 672,
+          "skippedEmptyEvents": 4714,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4333185,
+          "sectors": 50,
+          "ddaSteps": 672,
+          "skippedEmptyEvents": 4714,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8946986,
+          "sectors": 86,
+          "ddaSteps": 1322,
+          "skippedEmptyEvents": 792,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8168909,
+          "sectors": 86,
+          "ddaSteps": 1322,
+          "skippedEmptyEvents": 792,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 4814371,
+          "sectors": 86,
+          "ddaSteps": 1322,
+          "skippedEmptyEvents": 792,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3828616,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 4131105,
+          "sectors": 50,
+          "ddaSteps": 672,
+          "skippedEmptyEvents": 4714,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3193863,
+          "sectors": 50,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 2,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 6290588,
+          "sectors": 86,
+          "ddaSteps": 1322,
+          "skippedEmptyEvents": 792,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5294836,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2760557,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2113039,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2968890,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 2304826,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 5246057,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4588542,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2872662,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2127786,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2891793,
+          "sectors": 50,
+          "ddaSteps": 448,
+          "skippedEmptyEvents": 3143,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2137025,
+          "sectors": 50,
+          "ddaSteps": 448,
+          "skippedEmptyEvents": 3143,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 5358162,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4603289,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2765948,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1872838,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 2485727,
+          "sectors": 50,
+          "ddaSteps": 448,
+          "skippedEmptyEvents": 3143,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1621757,
+          "sectors": 50,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 3,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 3766921,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2863814,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7688710,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 6915693,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 8129909,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7340346,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 13082846,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 12299832,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7814973,
+          "sectors": 86,
+          "ddaSteps": 1758,
+          "skippedEmptyEvents": 1059,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6944598,
+          "sectors": 86,
+          "ddaSteps": 1758,
+          "skippedEmptyEvents": 1059,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7885094,
+          "sectors": 50,
+          "ddaSteps": 895,
+          "skippedEmptyEvents": 6282,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7004827,
+          "sectors": 50,
+          "ddaSteps": 895,
+          "skippedEmptyEvents": 6282,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 13209109,
+          "sectors": 86,
+          "ddaSteps": 1758,
+          "skippedEmptyEvents": 1059,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 12328737,
+          "sectors": 86,
+          "ddaSteps": 1758,
+          "skippedEmptyEvents": 1059,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7498262,
+          "sectors": 86,
+          "ddaSteps": 1758,
+          "skippedEmptyEvents": 1059,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6345257,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 4,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6285445,
+          "sectors": 50,
+          "ddaSteps": 895,
+          "skippedEmptyEvents": 6282,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5200071,
           "sectors": 50,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -983,14 +1003,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 9557640,
+          "drawCycles": 9439807,
           "sectors": 86,
           "ddaSteps": 1758,
           "skippedEmptyEvents": 1059,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 8387628,
+          "drawCycles": 8276805,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1004,14 +1024,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 6349390,
+          "drawCycles": 6399687,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 5580302,
+          "drawCycles": 5635662,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1025,14 +1045,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 6729780,
+          "drawCycles": 6770443,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 5944143,
+          "drawCycles": 5989872,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1046,14 +1066,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 11168098,
+          "drawCycles": 11406328,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 10389011,
+          "drawCycles": 10632306,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1067,14 +1087,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 6465669,
+          "drawCycles": 6519987,
           "sectors": 86,
           "ddaSteps": 1404,
           "skippedEmptyEvents": 849,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 5604309,
+          "drawCycles": 5658604,
           "sectors": 86,
           "ddaSteps": 1404,
           "skippedEmptyEvents": 849,
@@ -1088,14 +1108,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 6544570,
+          "drawCycles": 6592608,
           "sectors": 50,
           "ddaSteps": 716,
           "skippedEmptyEvents": 5028,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 5668114,
+          "drawCycles": 5721333,
           "sectors": 50,
           "ddaSteps": 716,
           "skippedEmptyEvents": 5028,
@@ -1109,14 +1129,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 11284377,
+          "drawCycles": 11526628,
           "sectors": 86,
           "ddaSteps": 1404,
           "skippedEmptyEvents": 849,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 10413018,
+          "drawCycles": 10655248,
           "sectors": 86,
           "ddaSteps": 1404,
           "skippedEmptyEvents": 849,
@@ -1130,14 +1150,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 6149481,
+          "drawCycles": 6129999,
           "sectors": 86,
           "ddaSteps": 1404,
           "skippedEmptyEvents": 849,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 5052599,
+          "drawCycles": 5037644,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1151,14 +1171,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 5219660,
+          "drawCycles": 5199273,
           "sectors": 50,
           "ddaSteps": 716,
           "skippedEmptyEvents": 5028,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 4172559,
+          "drawCycles": 4158786,
           "sectors": 50,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1172,14 +1192,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 8098657,
+          "drawCycles": 8005113,
           "sectors": 86,
           "ddaSteps": 1404,
           "skippedEmptyEvents": 849,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 6991776,
+          "drawCycles": 6902761,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1193,14 +1213,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 2812393,
+          "drawCycles": 2825944,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 2064785,
+          "drawCycles": 2081335,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1214,14 +1234,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 3026125,
+          "drawCycles": 3034277,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 2261968,
+          "drawCycles": 2273122,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1235,14 +1255,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 5202806,
+          "drawCycles": 5311444,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 4445199,
+          "drawCycles": 4556838,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1256,14 +1276,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 2920096,
+          "drawCycles": 2938049,
           "sectors": 86,
           "ddaSteps": 882,
           "skippedEmptyEvents": 528,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 2080216,
+          "drawCycles": 2096082,
           "sectors": 86,
           "ddaSteps": 882,
           "skippedEmptyEvents": 528,
@@ -1277,203 +1297,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 2944464,
+          "drawCycles": 2957180,
           "sectors": 50,
           "ddaSteps": 448,
           "skippedEmptyEvents": 3143,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 2089488,
-          "sectors": 50,
-          "ddaSteps": 448,
-          "skippedEmptyEvents": 3143,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 6,
-      "renderer": 1,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 5310509,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 4460630,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 6,
-      "renderer": 2,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 2838417,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 1847556,
-          "sectors": 86,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 6,
-      "renderer": 2,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 2566646,
-          "sectors": 50,
-          "ddaSteps": 448,
-          "skippedEmptyEvents": 3143,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 1601688,
-          "sectors": 50,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 6,
-      "renderer": 2,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 3877205,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 2876345,
-          "sectors": 86,
-          "ddaSteps": 0,
-          "skippedEmptyEvents": 0,
-          "geometryCacheHit": 1
-        }
-      ]
-    },
-    {
-      "video": 7,
-      "renderer": 0,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 3707153,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 3000036,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 7,
-      "renderer": 0,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 3901891,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 3178225,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 7,
-      "renderer": 0,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 8285227,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        },
-        {
-          "drawCycles": 7568111,
-          "sectors": null,
-          "ddaSteps": null,
-          "skippedEmptyEvents": null,
-          "geometryCacheHit": null
-        }
-      ]
-    },
-    {
-      "video": 7,
-      "renderer": 1,
-      "name": "1-1",
-      "samples": [
-        {
-          "drawCycles": 3814856,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 3015467,
-          "sectors": 86,
-          "ddaSteps": 882,
-          "skippedEmptyEvents": 528,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 7,
-      "renderer": 1,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 3820230,
-          "sectors": 50,
-          "ddaSteps": 448,
-          "skippedEmptyEvents": 3143,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 3005745,
+          "drawCycles": 2105321,
           "sectors": 50,
           "ddaSteps": 448,
           "skippedEmptyEvents": 3143,
@@ -1482,19 +1313,19 @@
       ]
     },
     {
-      "video": 7,
+      "video": 6,
       "renderer": 1,
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 8392930,
+          "drawCycles": 5423549,
           "sectors": 86,
           "ddaSteps": 882,
           "skippedEmptyEvents": 528,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 7583542,
+          "drawCycles": 4571585,
           "sectors": 86,
           "ddaSteps": 882,
           "skippedEmptyEvents": 528,
@@ -1503,19 +1334,19 @@
       ]
     },
     {
-      "video": 7,
+      "video": 6,
       "renderer": 2,
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 3576517,
+          "drawCycles": 2831335,
           "sectors": 86,
           "ddaSteps": 882,
           "skippedEmptyEvents": 528,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 2626135,
+          "drawCycles": 1841134,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1524,19 +1355,208 @@
       ]
     },
     {
-      "video": 7,
+      "video": 6,
       "renderer": 2,
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 3282569,
+          "drawCycles": 2551114,
           "sectors": 50,
           "ddaSteps": 448,
           "skippedEmptyEvents": 3143,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 2358090,
+          "drawCycles": 1590053,
+          "sectors": 50,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 6,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 3832308,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2832110,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 3713778,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3012450,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 3903207,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 3185333,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8478568,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7767243,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 3825883,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3027197,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 3826110,
+          "sectors": 50,
+          "ddaSteps": 448,
+          "skippedEmptyEvents": 3143,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3017532,
+          "sectors": 50,
+          "ddaSteps": 448,
+          "skippedEmptyEvents": 3143,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8590673,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7781990,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 3562919,
+          "sectors": 86,
+          "ddaSteps": 882,
+          "skippedEmptyEvents": 528,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2615988,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 7,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 3260499,
+          "sectors": 50,
+          "ddaSteps": 448,
+          "skippedEmptyEvents": 3143,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 2342708,
           "sectors": 50,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1550,14 +1570,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 5684208,
+          "drawCycles": 5594814,
           "sectors": 86,
           "ddaSteps": 882,
           "skippedEmptyEvents": 528,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 4723827,
+          "drawCycles": 4637886,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1571,14 +1591,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 2346091,
+          "drawCycles": 2358499,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 1703736,
+          "drawCycles": 1715477,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1592,14 +1612,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 2529377,
+          "drawCycles": 2537800,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 1870473,
+          "drawCycles": 1878232,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1613,14 +1633,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 4604424,
+          "drawCycles": 4707800,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 3952070,
+          "drawCycles": 4054781,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1634,56 +1654,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 2450516,
+          "drawCycles": 2467469,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 1715889,
-          "sectors": 86,
-          "ddaSteps": 704,
-          "skippedEmptyEvents": 424,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 8,
-      "renderer": 1,
-      "name": "1-16",
-      "samples": [
-        {
-          "drawCycles": 2482279,
-          "sectors": 50,
-          "ddaSteps": 358,
-          "skippedEmptyEvents": 2514,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 1732556,
-          "sectors": 50,
-          "ddaSteps": 358,
-          "skippedEmptyEvents": 2514,
-          "geometryCacheHit": 0
-        }
-      ]
-    },
-    {
-      "video": 8,
-      "renderer": 1,
-      "name": "stress-close-dragon-0",
-      "samples": [
-        {
-          "drawCycles": 4708849,
-          "sectors": 86,
-          "ddaSteps": 704,
-          "skippedEmptyEvents": 424,
-          "geometryCacheHit": 0
-        },
-        {
-          "drawCycles": 3964223,
+          "drawCycles": 1727089,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
@@ -1693,18 +1671,60 @@
     },
     {
       "video": 8,
-      "renderer": 2,
-      "name": "1-1",
+      "renderer": 1,
+      "name": "1-16",
       "samples": [
         {
-          "drawCycles": 2390866,
+          "drawCycles": 2494328,
+          "sectors": 50,
+          "ddaSteps": 358,
+          "skippedEmptyEvents": 2514,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1744056,
+          "sectors": 50,
+          "ddaSteps": 358,
+          "skippedEmptyEvents": 2514,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 4816770,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 1533914,
+          "drawCycles": 4066393,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 8,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 2388467,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 1527888,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1718,14 +1738,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 2204839,
+          "drawCycles": 2192095,
           "sectors": 50,
           "ddaSteps": 358,
           "skippedEmptyEvents": 2514,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 1365396,
+          "drawCycles": 1352662,
           "sectors": 50,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1739,14 +1759,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 3388435,
+          "drawCycles": 3349432,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 2521484,
+          "drawCycles": 2478856,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1760,14 +1780,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 2424409,
+          "drawCycles": 2433386,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 1679441,
+          "drawCycles": 1691185,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1781,14 +1801,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 2607695,
+          "drawCycles": 2612687,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 1846178,
+          "drawCycles": 1853940,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1802,14 +1822,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 4682742,
+          "drawCycles": 4782687,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 3927775,
+          "drawCycles": 4030489,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1823,14 +1843,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 2528834,
+          "drawCycles": 2542356,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 1691594,
+          "drawCycles": 1702797,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
@@ -1844,14 +1864,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 2560597,
+          "drawCycles": 2569215,
           "sectors": 50,
           "ddaSteps": 358,
           "skippedEmptyEvents": 2514,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 1708261,
+          "drawCycles": 1719764,
           "sectors": 50,
           "ddaSteps": 358,
           "skippedEmptyEvents": 2514,
@@ -1865,14 +1885,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 4787167,
+          "drawCycles": 4891657,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 3939928,
+          "drawCycles": 4042101,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
@@ -1886,14 +1906,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 2469184,
+          "drawCycles": 2463354,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 1509619,
+          "drawCycles": 1503596,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1907,14 +1927,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 2283157,
+          "drawCycles": 2266982,
           "sectors": 50,
           "ddaSteps": 358,
           "skippedEmptyEvents": 2514,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 1341101,
+          "drawCycles": 1328370,
           "sectors": 50,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1928,14 +1948,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 3466753,
+          "drawCycles": 3424319,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 2497189,
+          "drawCycles": 2454564,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -1949,14 +1969,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 3379143,
+          "drawCycles": 3378364,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 2672346,
+          "drawCycles": 2677356,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1970,14 +1990,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 3543259,
+          "drawCycles": 3538614,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 2819913,
+          "drawCycles": 2821060,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -1991,14 +2011,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 7911824,
+          "drawCycles": 8097903,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 7195028,
+          "drawCycles": 7386898,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -2012,14 +2032,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 3483568,
+          "drawCycles": 3487334,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 2684499,
+          "drawCycles": 2688968,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
@@ -2033,14 +2053,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 3496161,
+          "drawCycles": 3495142,
           "sectors": 50,
           "ddaSteps": 358,
           "skippedEmptyEvents": 2514,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 2681996,
+          "drawCycles": 2686884,
           "sectors": 50,
           "ddaSteps": 358,
           "skippedEmptyEvents": 2514,
@@ -2054,14 +2074,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 8016249,
+          "drawCycles": 8206873,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 7207181,
+          "drawCycles": 7398510,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
@@ -2075,14 +2095,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 3264355,
+          "drawCycles": 3249185,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 2342949,
+          "drawCycles": 2330609,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -2096,14 +2116,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 3057136,
+          "drawCycles": 3031596,
           "sectors": 50,
           "ddaSteps": 358,
           "skippedEmptyEvents": 2514,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 2153239,
+          "drawCycles": 2134166,
           "sectors": 50,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -2117,14 +2137,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 5371112,
+          "drawCycles": 5280289,
           "sectors": 86,
           "ddaSteps": 704,
           "skippedEmptyEvents": 424,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 4439707,
+          "drawCycles": 4351716,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -2138,14 +2158,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 5521995,
+          "drawCycles": 5585416,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 4814078,
+          "drawCycles": 4883289,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -2159,14 +2179,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 5835455,
+          "drawCycles": 5890329,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 5110989,
+          "drawCycles": 5171656,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -2180,14 +2200,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 10338661,
+          "drawCycles": 10592310,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
           "geometryCacheHit": null
         },
         {
-          "drawCycles": 9620745,
+          "drawCycles": 9880186,
           "sectors": null,
           "ddaSteps": null,
           "skippedEmptyEvents": null,
@@ -2201,14 +2221,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 5637255,
+          "drawCycles": 5704743,
           "sectors": 86,
           "ddaSteps": 1322,
           "skippedEmptyEvents": 792,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 4837066,
+          "drawCycles": 4905258,
           "sectors": 86,
           "ddaSteps": 1322,
           "skippedEmptyEvents": 792,
@@ -2222,14 +2242,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 5667511,
+          "drawCycles": 5729292,
           "sectors": 50,
           "ddaSteps": 672,
           "skippedEmptyEvents": 4714,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 4852226,
+          "drawCycles": 4919915,
           "sectors": 50,
           "ddaSteps": 672,
           "skippedEmptyEvents": 4714,
@@ -2243,14 +2263,14 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 10453921,
+          "drawCycles": 10711637,
           "sectors": 86,
           "ddaSteps": 1322,
           "skippedEmptyEvents": 792,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 9643733,
+          "drawCycles": 9902155,
           "sectors": 86,
           "ddaSteps": 1322,
           "skippedEmptyEvents": 792,
@@ -2264,14 +2284,14 @@
       "name": "1-1",
       "samples": [
         {
-          "drawCycles": 5186329,
+          "drawCycles": 5191481,
           "sectors": 86,
           "ddaSteps": 1322,
           "skippedEmptyEvents": 792,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 4164183,
+          "drawCycles": 4174310,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -2285,14 +2305,14 @@
       "name": "1-16",
       "samples": [
         {
-          "drawCycles": 4486885,
+          "drawCycles": 4489670,
           "sectors": 50,
           "ddaSteps": 672,
           "skippedEmptyEvents": 4714,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 3510995,
+          "drawCycles": 3521012,
           "sectors": 50,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,
@@ -2306,14 +2326,959 @@
       "name": "stress-close-dragon-0",
       "samples": [
         {
-          "drawCycles": 7246899,
+          "drawCycles": 7175638,
           "sectors": 86,
           "ddaSteps": 1322,
           "skippedEmptyEvents": 792,
           "geometryCacheHit": 0
         },
         {
-          "drawCycles": 6214754,
+          "drawCycles": 6148470,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 9537411,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7640837,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 9164326,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7337806,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 14762570,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 12826871,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 9657711,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7663779,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 8986491,
+          "sectors": 50,
+          "ddaSteps": 716,
+          "skippedEmptyEvents": 5028,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7069267,
+          "sectors": 50,
+          "ddaSteps": 716,
+          "skippedEmptyEvents": 5028,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 14882870,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 12849813,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 9267723,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7042819,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7593156,
+          "sectors": 50,
+          "ddaSteps": 716,
+          "skippedEmptyEvents": 5028,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5506720,
+          "sectors": 50,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 12,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 11361355,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 9097326,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 6317927,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4524845,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6438685,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4677942,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 11102907,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9279201,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 6426897,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4536457,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6395213,
+          "sectors": 50,
+          "ddaSteps": 358,
+          "skippedEmptyEvents": 2514,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4543766,
+          "sectors": 50,
+          "ddaSteps": 358,
+          "skippedEmptyEvents": 2514,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 11211877,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 9290813,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 6276616,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4265977,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 5794538,
+          "sectors": 50,
+          "ddaSteps": 358,
+          "skippedEmptyEvents": 2514,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3853930,
+          "sectors": 50,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 13,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 8287290,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6246027,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 11591932,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8533463,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 10598296,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 7676302,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 17092092,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 13879516,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 11712232,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8556405,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 10420461,
+          "sectors": 50,
+          "ddaSteps": 716,
+          "skippedEmptyEvents": 5028,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7407763,
+          "sectors": 50,
+          "ddaSteps": 716,
+          "skippedEmptyEvents": 5028,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 17212392,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 13902458,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 11322244,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 7935445,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 9027126,
+          "sectors": 50,
+          "ddaSteps": 716,
+          "skippedEmptyEvents": 5028,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 5845216,
+          "sectors": 50,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 14,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 13690877,
+          "sectors": 86,
+          "ddaSteps": 1404,
+          "skippedEmptyEvents": 849,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 10149971,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7397075,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4577135,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7460618,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4690524,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 12291517,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 9356685,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7506045,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4588747,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7417146,
+          "sectors": 50,
+          "ddaSteps": 358,
+          "skippedEmptyEvents": 2514,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4556348,
+          "sectors": 50,
+          "ddaSteps": 358,
+          "skippedEmptyEvents": 2514,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 12400487,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 9368297,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7355764,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4318267,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 6816471,
+          "sectors": 50,
+          "ddaSteps": 358,
+          "skippedEmptyEvents": 2514,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 3866512,
+          "sectors": 50,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 15,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 9475900,
+          "sectors": 86,
+          "ddaSteps": 704,
+          "skippedEmptyEvents": 424,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6323511,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 0,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7782793,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4195903,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 0,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7981841,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 4390600,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 0,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 12404303,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        },
+        {
+          "drawCycles": 8736876,
+          "sectors": null,
+          "ddaSteps": null,
+          "skippedEmptyEvents": null,
+          "geometryCacheHit": null
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 1,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7886137,
+          "sectors": 86,
+          "ddaSteps": 355,
+          "skippedEmptyEvents": 211,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4201889,
+          "sectors": 86,
+          "ddaSteps": 355,
+          "skippedEmptyEvents": 211,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 1,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 8005457,
+          "sectors": 50,
+          "ddaSteps": 179,
+          "skippedEmptyEvents": 1258,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4323512,
+          "sectors": 50,
+          "ddaSteps": 179,
+          "skippedEmptyEvents": 1258,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 1,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 12507647,
+          "sectors": 86,
+          "ddaSteps": 355,
+          "skippedEmptyEvents": 211,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 8742862,
+          "sectors": 86,
+          "ddaSteps": 355,
+          "skippedEmptyEvents": 211,
+          "geometryCacheHit": 0
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 2,
+      "name": "1-1",
+      "samples": [
+        {
+          "drawCycles": 7857745,
+          "sectors": 86,
+          "ddaSteps": 355,
+          "skippedEmptyEvents": 211,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4108630,
+          "sectors": 86,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 2,
+      "name": "1-16",
+      "samples": [
+        {
+          "drawCycles": 7803240,
+          "sectors": 50,
+          "ddaSteps": 179,
+          "skippedEmptyEvents": 1258,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 4072216,
+          "sectors": 50,
+          "ddaSteps": 0,
+          "skippedEmptyEvents": 0,
+          "geometryCacheHit": 1
+        }
+      ]
+    },
+    {
+      "video": 16,
+      "renderer": 2,
+      "name": "stress-close-dragon-0",
+      "samples": [
+        {
+          "drawCycles": 9875050,
+          "sectors": 86,
+          "ddaSteps": 355,
+          "skippedEmptyEvents": 211,
+          "geometryCacheHit": 0
+        },
+        {
+          "drawCycles": 6045398,
           "sectors": 86,
           "ddaSteps": 0,
           "skippedEmptyEvents": 0,

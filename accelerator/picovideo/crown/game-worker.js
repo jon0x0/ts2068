@@ -1,11 +1,11 @@
 /* Complete local game rules plus PicoVideo resident C or M33 instruction core. */
-importScripts('vendor/pyodide/pyodide.js','picovideo.js?v=2.0','arm.js?v=2.0','split.js?v=2.0');
+importScripts('vendor/pyodide/pyodide.js','picovideo.js?v=2.1','arm.js?v=2.1','split.js?v=2.1');
 let python,game,fast,arm,json,mode='fast',split,video=0,renderer=0;
 const checked=async url=>{const r=await fetch(url);if(!r.ok)throw Error(`Missing game file: ${url}`);return r.text()};
 async function boot(){
  postMessage({type:'loading',text:'Preparing the dungeon…'});
  const [py,renderer,source,data,roster]=await Promise.all([
-  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo({locateFile:path=>path+'?v=2.0'}),checked('tools/crown_game.py?v=2.0'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json?v=1.1')]);
+  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo({locateFile:path=>path+'?v=2.1'}),checked('tools/crown_game.py?v=2.1'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json?v=1.1')]);
  python=py;fast=renderer;
  for(const path of ['/game/tools','/game/assets/crown/monsters'])python.FS.mkdirTree(path);
  python.FS.writeFile('/game/tools/crown_game.py',source);python.FS.writeFile('/game/assets/crown/game-data.json',data);python.FS.writeFile('/game/assets/crown/monsters/roster.json',roster);
@@ -59,7 +59,7 @@ onmessage=({data})=>{
    if((data.mode==='arm'||data.mode==='split-arm')&&!arm){postMessage({type:'loading',text:'Starting RP2350 instruction emulation…'});arm=new CrownArm();await arm.init();arm.check(await arm.call('crown_video_mode',video),'Video mode');arm.check(await arm.call('crown_renderer_mode',renderer),'Renderer')}
    split=null;mode=data.mode;await frame();
   }else if(data.type==='video'){
-   if(!Number.isInteger(data.video)||data.video<0||data.video>11)throw Error('Unknown video mode');
+   if(!Number.isInteger(data.video)||data.video<0||data.video>16)throw Error('Unknown video mode');
    const result=fast._crown_video_mode(data.video);if(result)throw Error('Video mode failed ('+result+')');
    if(arm)arm.check(await arm.call('crown_video_mode',data.video),'Video mode');
    video=data.video;split=null;await frame();
@@ -69,7 +69,7 @@ onmessage=({data})=>{
    if(arm)arm.check(await arm.call('crown_renderer_mode',data.renderer),'Renderer');
    renderer=data.renderer;split=null;await frame();
   }else if(data.type==='render-config'){
-   if(!Number.isInteger(data.video)||data.video<0||data.video>11||!Number.isInteger(data.renderer)||data.renderer<0||data.renderer>2)throw Error('Unknown render configuration');
+   if(!Number.isInteger(data.video)||data.video<0||data.video>16||!Number.isInteger(data.renderer)||data.renderer<0||data.renderer>2)throw Error('Unknown render configuration');
    if(fast._crown_video_mode(data.video)||fast._crown_renderer_mode(data.renderer))throw Error('Render configuration failed');
    if(arm){arm.check(await arm.call('crown_video_mode',data.video),'Video mode');arm.check(await arm.call('crown_renderer_mode',data.renderer),'Renderer')}
    video=data.video;renderer=data.renderer;split=null;await frame();
