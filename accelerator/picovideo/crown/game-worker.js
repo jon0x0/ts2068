@@ -1,11 +1,11 @@
 /* Complete local game rules plus PicoVideo resident C or M33 instruction core. */
-importScripts('vendor/pyodide/pyodide.js','picovideo.js?v=1.8','arm.js?v=1.8','split.js?v=1.8');
-let python,game,fast,arm,json,mode='fast',split;
+importScripts('vendor/pyodide/pyodide.js','picovideo.js?v=1.9','arm.js?v=1.9','split.js?v=1.9');
+let python,game,fast,arm,json,mode='fast',split,video=0;
 const checked=async url=>{const r=await fetch(url);if(!r.ok)throw Error(`Missing game file: ${url}`);return r.text()};
 async function boot(){
  postMessage({type:'loading',text:'Preparing the dungeon…'});
  const [py,renderer,source,data,roster]=await Promise.all([
-  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo({locateFile:path=>path+'?v=1.8'}),checked('tools/crown_game.py?v=1.8'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json?v=1.1')]);
+  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo({locateFile:path=>path+'?v=1.9'}),checked('tools/crown_game.py?v=1.9'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json?v=1.1')]);
  python=py;fast=renderer;
  for(const path of ['/game/tools','/game/assets/crown/monsters'])python.FS.mkdirTree(path);
  python.FS.writeFile('/game/tools/crown_game.py',source);python.FS.writeFile('/game/assets/crown/game-data.json',data);python.FS.writeFile('/game/assets/crown/monsters/roster.json',roster);
@@ -39,7 +39,7 @@ async function frame(keys=0,commands='',look=0,pitch=0,stickTurn=0,stickWalk=0){
   const result=fast._crown_frame();if(result)throw Error(`PicoVideo frame failed (${result})`);
   pixels=new Uint8ClampedArray(fast.HEAPU8.buffer,fast._crown_pixels(),320*200*4).slice();
  }
- postMessage({type:'frame',pixels,state:jsonUI(),mode,cycles,drawCycles,scanoutCycles,link},[pixels.buffer]);
+ postMessage({type:'frame',pixels,state:jsonUI(),mode,video,cycles,drawCycles,scanoutCycles,link},[pixels.buffer]);
 }
 const ready=boot().catch(error=>{postMessage({type:'error',message:String(error)});throw error});
 let queue=Promise.resolve();
@@ -56,8 +56,13 @@ onmessage=({data})=>{
   else if(data.type==='new'){game.reset();await frame()}
   else if(data.type==='mode'){
    if(!['fast','arm','split','split-arm'].includes(data.mode))throw Error('Unknown execution mode');
-   if((data.mode==='arm'||data.mode==='split-arm')&&!arm){postMessage({type:'loading',text:'Starting RP2350 instruction emulation…'});arm=new CrownArm();await arm.init()}
+   if((data.mode==='arm'||data.mode==='split-arm')&&!arm){postMessage({type:'loading',text:'Starting RP2350 instruction emulation…'});arm=new CrownArm();await arm.init();arm.check(await arm.call('crown_video_mode',video),'Video mode')}
    split=null;mode=data.mode;await frame();
+  }else if(data.type==='video'){
+   if(!Number.isInteger(data.video)||data.video<0||data.video>10)throw Error('Unknown video mode');
+   const result=fast._crown_video_mode(data.video);if(result)throw Error('Video mode failed ('+result+')');
+   if(arm)arm.check(await arm.call('crown_video_mode',data.video),'Video mode');
+   video=data.video;split=null;await frame();
   }
  }).catch(error=>postMessage({type:'error',operation:data.type,auto:data.auto,message:String(error)}));
 };

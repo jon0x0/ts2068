@@ -2,12 +2,23 @@
 
 ## The Crown 3D / PicoVideo
 
-Browser release 1.8 is at `accelerator/picovideo/crown/`; its parent contains
+Browser release 1.9 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
 and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with
 `tools/stage_crown_pages.py`, then run `tools/check_crown_pages.py`.
 The source ZIP includes the exact Goship picoem dependency snapshot.
+
+Version 1.9 adds 11 target video profiles (IDs 0–10), including 128x96 INDEX8/
+INDEX4 and 160x100 or 128x96 worlds with sharp 320x200 overlays. Selection uses
+the fixture configuration entry point and resets video/link resources, never
+the game coordinator. It is not yet a physical profile-negotiation message.
+Run make_crown_web_fixtures.py, make_crown_mode_fixtures.py, build_crown_web.py,
+test_crown_modes.js and report_crown_performance.py, then rebuild static docs
+before staging. PERFORMANCE.md and mode-report.json distinguish instruction
+budgets at 150/252/300 MHz from hardware measurements. Keep the 60 Hz HDMI
+refresh cost separate from browser RGBA readback. The packed-palette RGB888
+scanout optimization is a fixture prototype, not deployed board firmware.
 
 Version 1.8 uses the intro's single rigid sword for forehand, backhand and thrust
 attacks, attached to four gauntlet poses. Run compile_crown_combat.py when changing

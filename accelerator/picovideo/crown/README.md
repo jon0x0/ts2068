@@ -1,4 +1,11 @@
-# The Crown 3D — browser release 1.8
+# The Crown 3D — browser release 1.9
+
+Release 1.9 adds 11 renderer/framebuffer profiles: 320×200, 256×192, 240×150,
+160×100 and 128×96, with INDEX8 and selected INDEX4 alternatives, plus two
+low-resolution-world/full-resolution-overlay hybrids. Select these under
+PicoVideo emulation; timing projections offer 150, 252 and 300 MHz. See
+[hardware performance analysis](PERFORMANCE.md) for measured model budgets,
+scanout costs, limits and physical acceptance work. The title stays 320×200.
 
 Release 1.8 adds a wrist-attached rigid sword and four steel gauntlet poses.
 A cycles forehand, backhand and thrust; F still fires the bow. The animation
@@ -151,8 +158,9 @@ are compiled to WebAssembly. This is the default for ordinary play.
 compiled to WebAssembly, executes `picovideo-arm.elf`. The ELF links the same
 renderer and actual resident graphics C sources. Assets reside in modeled
 read-only flash; game graphics use the normal 192 KiB arena (128,000 bytes
-allocated to the two 320x200 surfaces). The ARM fixture runs eight 25-row module
-slices, retires the prior frame, and calls the actual 640x480 scanout at the
+for two 320x200 INDEX8 surfaces, down to 12,288 bytes for 128x96 INDEX4).
+The ARM fixture runs up to eight 25-row module slices, retires the prior frame,
+and calls the actual 640x480 scanout at the
 logical pixel positions. The page displays modeled cycles, not hardware FPS.
 Instruction execution is substantially slower than fast mode.
 

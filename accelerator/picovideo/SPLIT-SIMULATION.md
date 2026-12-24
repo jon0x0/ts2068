@@ -54,11 +54,11 @@ For the entry scene at modeled 150 MHz:
 
 | Path | Draw cycles | Draw time |
 |---|---:|---:|
-| Row uploads | 6,047,791 | 40.32 ms |
-| Mapped back buffer | 5,912,263 | 39.42 ms |
+| Row uploads | 6,301,696 | 42.01 ms |
+| Mapped back buffer | 6,165,240 | 41.10 ms |
 
 That is about 2.2% less draw work. The separate fixture RGB scanout/readback is
-5,631,650 cycles (37.54 ms); it is not a physical HDMI/DMA frame-rate result.
+5,568,047 cycles (37.12 ms); it is not a physical HDMI/DMA frame-rate result.
 This confirms that per-pixel rendering remains the main modeled draw cost.
 
 ## Wire scene schema

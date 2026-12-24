@@ -1,9 +1,9 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.8'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.9'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
- let mode='fast',failures=0,inspecting=false;
+ let mode='fast',failures=0,inspecting=false,projectionMHz=252;
  function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
@@ -57,11 +57,11 @@
   }
   busy=false;
   if(data.type==='frame'){
-   state=data.state;mode=data.mode;ctx.putImageData(new ImageData(data.pixels,320,200),0,0);renderUI(state);
+   state=data.state;mode=data.mode;$('video').value=String(data.video);ctx.putImageData(new ImageData(data.pixels,320,200),0,0);renderUI(state);
    window.CrownAudio.consume(state,started&&!paused);
    status(!started?'Ready. Enter the dungeon to begin.':data.link?
-    `Split link · ${data.link.wireBytes} B/frame · ${data.link.linkMs.toFixed(2)} ms at assumed 100 kB/s${data.drawCycles?' · video draw '+(data.drawCycles/150000).toFixed(1)+' ms at modeled 150 MHz':''}`:
-    mode==='arm'?`PicoVideo HDMI ARM · draw ${(data.drawCycles/150000).toFixed(1)} ms + scanout ${(data.scanoutCycles/150000).toFixed(1)} ms at modeled 150 MHz`:`${state.visited} rooms explored · ${state.experience} XP · Drag the view; D-pad moves`);
+    `Split link · ${data.link.wireBytes} B/frame · ${data.link.linkMs.toFixed(2)} ms at assumed 100 kB/s${data.drawCycles?' · video draw '+(data.drawCycles/(projectionMHz*1000)).toFixed(1)+` ms at projected ${projectionMHz} MHz`:''}`:
+    mode==='arm'?`PicoVideo HDMI ARM · draw ${(data.drawCycles/(projectionMHz*1000)).toFixed(1)} ms + browser readback ${(data.scanoutCycles/(projectionMHz*1000)).toFixed(1)} ms at projected ${projectionMHz} MHz`:`${state.visited} rooms explored · ${state.experience} XP · Drag the view; D-pad moves`);
    failures=0;
   }else if(data.type==='save'){
    try{
@@ -88,6 +88,8 @@
   requestAnimationFrame(loop);
  }
  $('start').onclick=()=>{window.CrownAudio.unlock();begin()};
+ $('clock').onchange=()=>{projectionMHz=Number($('clock').value);status(`Timing projections use ${projectionMHz} MHz; physical frame rate requires board measurements.`)};
+ $('video').onchange=()=>{clearMotion();operation({type:'video',video:Number($('video').value)})};
  $('pause').onclick=()=>pause(!paused);$('continue').onclick=()=>pause(false);
  $('save').onclick=()=>operation({type:'save'});$('export').onclick=()=>operation({type:'save',export:true});
  $('load').onclick=()=>{
