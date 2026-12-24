@@ -13,6 +13,10 @@ The animated title is reused from the previous Crown cartridge conversion,
 with its original title/author notices. See assets/crown/title-provenance.md
 in the source archive.
 
+The small recessed red 3D edition tag was generated for this adaptation. The
+original gold Crown lettering is preserved. The current 320x200 title is
+compiled from the existing full-colour source poses and a shared 256-entry palette.
+
 PicoVideo resident graphics C sources are the same sources used by this
 project's accelerator. The source includes its upstream provenance notices.
 

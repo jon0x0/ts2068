@@ -1,4 +1,4 @@
-# The Crown 3D — browser release 1.3.1
+# The Crown 3D — browser release 1.4
 
 A complete three-level quest using the archived 120-room Crown map, original
 items and creature statistics, new animated art and the PicoVideo C renderer.
@@ -49,7 +49,18 @@ switching modes or leaving the window clears held touch controls.
 ## Playing
 
 The animated title from the previous cartridge conversion leads into the
-entry room. Recover the Crown on level three and return to the world.
+entry room, with the original gold Crown lettering and a small reddish inset
+**3D** tag above and slightly right of the WN. The original animation
+and author credits are retained. Recover the Crown on level three and return
+to the world.
+
+The dungeon already uses native 320x200 INDEX8 graphics. The title now also
+uses a 320x200, 256-colour indexed animation, compiled from the existing full-
+colour source poses rather than the old 256x192 Timex attribute conversion.
+All eight poses use one shared palette to avoid palette flicker. Source geometry
+is preserved with small dark side margins. Reduced-motion uses the matching
+320x200 indexed still. The title is displayed by the browser; dungeon rendering
+continues through the resident C or ARM instruction paths described below.
 
 | Command | Action |
 |---|---|
@@ -114,6 +125,7 @@ The source archive includes that exact dependency snapshot and license files.
 
 ```
 python3 tools/fetch_crown_web_vendor.py
+python3 tools/compile_crown_title.py
 bash tools/build_crown_arm_wasm.sh
 python3 tools/build_crown_web.py
 python3 tests/test_crown_game.py

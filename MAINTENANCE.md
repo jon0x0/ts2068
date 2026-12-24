@@ -2,7 +2,7 @@
 
 ## The Crown 3D / PicoVideo
 
-Browser release 1.3.1 is at `accelerator/picovideo/crown/`; its parent contains
+Browser release 1.4 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
 and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with
@@ -36,6 +36,14 @@ state now has 125 integers, including view tilt at index 123 and the fine
 heading (1/256 of an original angle unit) at index 124; update both
 rendering builds together. Existing saves default to a level horizon. The
 sword/gauntlet source is sword-intro-v3.png, based on the title hero.
+
+Version 1.4 keeps the dungeon's existing 320x200 INDEX8 mode and upgrades the
+title to the same dimensions/256-colour format. compile_crown_title.py compiles
+the eight unchanged full-colour source frames and the small recessed reddish
+3D tag against one shared palette. Keep the original gold Crown lettering;
+place the tag above and slightly right of the WN. The new GIF and reduced-motion PNG replace the
+older ECM title/overlay in the browser. Keep source hashes, format metadata,
+author credits and the title compiler in the source release.
 
 ## PicoCart video converter
 

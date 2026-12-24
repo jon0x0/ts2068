@@ -1,0 +1,20 @@
+{
+  "width": 320,
+  "height": 200,
+  "pixel_format": "INDEX8",
+  "palette_entries": 256,
+  "frames": 8,
+  "fps": 5,
+  "source_sha256": {
+    "frame_00.png": "c50f1b27054b1554f8e44d395d4d9bd552ceb469461fa560b7a44e2517569b10",
+    "frame_01.png": "074c15daf344145582a225e114951964d162050401bef06d412b13c0a10a7a68",
+    "frame_02.png": "29e5916d241d523ae16667a3c843ed303f72cdb519f3335003068afb6fbe679d",
+    "frame_03.png": "870ecd1056dfc624db080bfa9b6334877a612f4e3d6fd240e7f534218b35c046",
+    "frame_04.png": "0a864c9e987e9bdfe5d98b8ca7a9dcb7b295608bb138fa8a6c6262ef27f808aa",
+    "frame_05.png": "7cf4d308a812ac8a2f2dc2222d68c3ea7b6b4379262678603d57e6053cdbd1dc",
+    "frame_06.png": "995c477f47d5a63ecc25fbc20d15d9de71bf52cbc3652d4ab9d95882545e95ac",
+    "frame_07.png": "c50f1b27054b1554f8e44d395d4d9bd552ceb469461fa560b7a44e2517569b10"
+  },
+  "edition_badge_sha256": "e46b94194e0e83b5788ab1fd16281e37a90eb8490e0153911054e76ded415f98",
+  "original_crown_lettering_preserved": true
+}
