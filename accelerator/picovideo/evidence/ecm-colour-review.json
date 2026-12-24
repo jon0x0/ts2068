@@ -1,22 +1,41 @@
 {
   "passed": true,
-  "scope": "RGB332 source, identical source frame; weighted RGB error after 4x4 area averaging; not an extra-colours claim",
-  "reduction_percent": 95.39852397048246,
+  "hit_border_preserves_interior": true,
+  "review_sheet_scenes": 15,
+  "scope": "Actual native 8x1/pair-repeat validity; before/after image review; large ABA luminance reversals, excluding HUD/map. Not an RGB-fidelity or universal scene-recognition score.",
+  "before_v23_reversals": 0.5661375661375662,
+  "after_reversals": 0.03201058201058201,
+  "reduction_percent": 94.34579439252336,
   "scenes": [
     {
       "scene": "1-1",
-      "flat_error": 3127.5281901041667,
-      "dither_error": 121.28561197916666
+      "video": 17,
+      "large_luminance_reversals": 0.02962962962962963
+    },
+    {
+      "scene": "1-1",
+      "video": 18,
+      "large_luminance_reversals": 0.03201058201058201
     },
     {
       "scene": "1-16",
-      "flat_error": 2137.3322591145834,
-      "dither_error": 125.37932942708333
+      "video": 17,
+      "large_luminance_reversals": 0.006172839506172839
+    },
+    {
+      "scene": "1-16",
+      "video": 18,
+      "large_luminance_reversals": 0.004673721340388007
     },
     {
       "scene": "stress-close-dragon-0",
-      "flat_error": 2923.518522135417,
-      "dither_error": 130.12135416666666
+      "video": 17,
+      "large_luminance_reversals": 0.02548500881834215
+    },
+    {
+      "scene": "stress-close-dragon-0",
+      "video": 18,
+      "large_luminance_reversals": 0.022310405643738977
     }
   ]
 }

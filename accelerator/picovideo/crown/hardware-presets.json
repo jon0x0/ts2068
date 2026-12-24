@@ -46,14 +46,14 @@
     {
       "id": "ecm",
       "name": "PicoCart + native ECM",
-      "video": 18,
+      "video": 17,
       "renderer": 2,
       "engine": "fast",
       "architecture": "cart-ecm",
       "mhz": 300,
       "reserve": 20,
       "pace": true,
-      "description": "PicoCart renders 128×192 standard ECM with balanced colour-preserving ordered dithering. No ULA+ required. PUSH-compiled transfers; choose flat/fast ECM for maximum speed."
+      "description": "PicoCart renders full 256×192 standard ECM with a clear solid-colour palette: cool stone/steel and original saturated creature hues, without halftone noise. No ULA+ required. PUSH-compiled transfers; choose 128×192 clear colour for extra speed."
     }
   ]
 }

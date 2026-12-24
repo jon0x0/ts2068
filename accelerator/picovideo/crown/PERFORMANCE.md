@@ -8,25 +8,25 @@ For moving-camera comparisons and renderable native ECM/ECM_ULA+ profiles, use [
 
 | Profile | Two colour pages | Entry draw, ms at 300 MHz | Worst tested draw, ms at 300 MHz |
 |---|---:|---:|---:|
-| 320x200 INDEX8 | 128,000 B | 22.10 | 40.81 |
+| 320x200 INDEX8 | 128,000 B | 22.10 | 40.80 |
 | 256x192 INDEX8 | 98,304 B | 21.16 | 38.04 |
-| 240x150 INDEX8 | 72,000 B | 16.36 | 29.22 |
-| 160x100 INDEX8 | 32,000 B | 9.12 | 16.81 |
-| 320x200 INDEX4 | 64,000 B | 25.56 | 44.43 |
-| 256x192 INDEX4 | 49,152 B | 21.28 | 38.29 |
-| 160x100 INDEX4 | 16,000 B | 9.41 | 17.17 |
+| 240x150 INDEX8 | 72,000 B | 16.35 | 29.22 |
+| 160x100 INDEX8 | 32,000 B | 9.12 | 16.80 |
+| 320x200 INDEX4 | 64,000 B | 25.56 | 44.42 |
+| 256x192 INDEX4 | 49,152 B | 21.27 | 38.29 |
+| 160x100 INDEX4 | 16,000 B | 9.40 | 17.16 |
 | Hybrid 160x100 world / 320x200 overlays | 128,000 B | 12.34 | 27.01 |
 | 128x96 INDEX8 | 24,576 B | 7.80 | 14.85 |
-| 128x96 INDEX4 | 12,288 B | 8.10 | 15.23 |
+| 128x96 INDEX4 | 12,288 B | 8.10 | 15.22 |
 | Hybrid 128x96 world / 320x200 overlays | 128,000 B | 11.23 | 25.54 |
-| Hybrid 240x150 world / 320x200 overlays | 128,000 B | 18.56 | 34.90 |
-| ECM 256x192 | 24,576 B | 31.72 | 47.63 |
-| ECM 128x192 | 24,576 B | 21.01 | 35.47 |
-| ECM ULA+ 256x192 | 24,576 B | 38.57 | 55.61 |
-| ECM ULA+ 128x192 | 24,576 B | 24.61 | 39.43 |
-| ECM ULA+ 64x192 | 12,288 B | 26.11 | 40.04 |
-| ECM dither 256x192 | 24,576 B | 83.38 | 99.40 |
-| ECM dither 128x192 | 24,576 B | 41.20 | 55.80 |
+| Hybrid 240x150 world / 320x200 overlays | 128,000 B | 18.56 | 34.89 |
+| ECM 256x192 | 24,576 B | 31.77 | 47.67 |
+| ECM 128x192 | 24,576 B | 21.18 | 35.64 |
+| ECM ULA+ 256x192 | 24,576 B | 38.58 | 55.50 |
+| ECM ULA+ 128x192 | 24,576 B | 24.85 | 39.68 |
+| ECM ULA+ 64x192 | 12,288 B | 26.45 | 40.38 |
+| ECM clear colour 256x192 | 24,576 B | 30.77 | 46.67 |
+| ECM clear colour 128x192 | 24,576 B | 21.15 | 35.66 |
 
 INDEX4 means **16 colours on the complete bitmap**, not 256 colours selected independently per pixel. This test uses a shared 16-colour palette and packs high nibble first. The source sprites were already INDEX4, expanded into palette banks in the INDEX8 framebuffer. Changing the target to INDEX4 saves RAM but adds remapping/packing and can lose detail. It does not halve raycasting or lighting work.
 
@@ -87,8 +87,8 @@ Three paths were executed on the M33 model:
 | ECM ULA+ 256x192 | 3,617,196 | 1,343,291 | 1,580,748 |
 | ECM ULA+ 128x192 | 3,617,196 | 1,343,291 | 1,580,748 |
 | ECM ULA+ 64x192 | 3,911,340 | 1,300,283 | 1,598,604 |
-| ECM dither 256x192 | 3,617,196 | 1,343,291 | 1,580,748 |
-| ECM dither 128x192 | 3,617,196 | 1,343,291 | 1,580,748 |
+| ECM clear colour 256x192 | 3,617,196 | 1,343,291 | 1,580,748 |
+| ECM clear colour 128x192 | 3,617,196 | 1,343,291 | 1,580,748 |
 
 The browser RGBA readback is measured separately and is **not** charged as if it were hardware HDMI. The refresh probes include all 480 active output lines, including the 80-line letterbox and repeated-row copies. They exclude HDMI islands/audio generation, interrupt latency, bus contention, XIP cache stalls and electrical behaviour. The fixture uses -O2/newlib; the board uses -O3 and SDK/ROM memory routines. Their timings must not be treated as identical. A tiny rolling sample checksum is included. Model totals that exceed the CPU budget flag a performance risk; they do not establish how an unmeasured board behaves.
 
@@ -113,14 +113,14 @@ The reserve is an assumption, not a measurement. Values below are capped at the 
 | 128x96 INDEX8 | 7.0 / 16.7 | 27.3 / 30+ | 30+ / 30+ |
 | 128x96 INDEX4 | 5.3 / 14.7 | 21.8 / 30+ | 29.7 / 30+ |
 | Hybrid 128x96 world / 320x200 overlays | 0.0 / 0.0 | 6.9 / 12.5 | 11.9 / 17.5 |
-| Hybrid 240x150 world / 320x200 overlays | 0.0 / 0.0 | 5.0 / 9.1 | 8.7 / 12.8 |
-| ECM 256x192 | 0.7 / 3.7 | 10.2 / 13.3 | 9.2 / 12.3 |
-| ECM 128x192 | 0.9 / 5.0 | 13.7 / 17.8 | 12.4 / 16.5 |
+| Hybrid 240x150 world / 320x200 overlays | 0.0 / 0.0 | 5.0 / 9.2 | 8.7 / 12.8 |
+| ECM 256x192 | 0.7 / 3.7 | 10.2 / 13.2 | 9.2 / 12.2 |
+| ECM 128x192 | 0.9 / 5.0 | 13.7 / 17.7 | 12.3 / 16.4 |
 | ECM ULA+ 256x192 | 0.6 / 3.2 | 8.8 / 11.4 | 7.9 / 10.5 |
-| ECM ULA+ 128x192 | 0.8 / 4.5 | 12.4 / 16.0 | 11.2 / 14.8 |
-| ECM ULA+ 64x192 | 0.0 / 2.9 | 12.4 / 16.0 | 10.9 / 14.5 |
-| ECM dither 256x192 | 0.3 / 1.8 | 4.9 / 6.4 | 4.4 / 5.9 |
-| ECM dither 128x192 | 0.6 / 3.2 | 8.7 / 11.3 | 7.9 / 10.5 |
+| ECM ULA+ 128x192 | 0.8 / 4.4 | 12.3 / 15.9 | 11.1 / 14.7 |
+| ECM ULA+ 64x192 | 0.0 / 2.9 | 12.3 / 15.8 | 10.8 / 14.4 |
+| ECM clear colour 256x192 | 0.7 / 3.8 | 10.4 / 13.5 | 9.4 / 12.5 |
+| ECM clear colour 128x192 | 0.9 / 5.0 | 13.7 / 17.7 | 12.3 / 16.4 |
 
 The machine-readable report also contains 150 MHz budgets, individual scene costs, hashes and browser readback cycles.
 

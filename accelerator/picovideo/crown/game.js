@@ -1,6 +1,6 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.3'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.4'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
  let mode='fast',failures=0,inspecting=false,projectionMHz=252;
@@ -40,7 +40,7 @@
    for(const value of [rendererNames[renderer],(moving/(projectionMHz*1000)).toFixed(1),rate(budget),rate(warmBudget),(cold/(projectionMHz*1000)).toFixed(1)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr);
   }
  }
- Promise.all(['renderer-benchmarks.json?v=2.3','moving-benchmarks.json?v=2.3','hardware-presets.json?v=2.3','native-push-benchmarks.json?v=2.3'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
+ Promise.all(['renderer-benchmarks.json?v=2.4','moving-benchmarks.json?v=2.4','hardware-presets.json?v=2.4','native-push-benchmarks.json?v=2.4'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
  function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
@@ -150,7 +150,7 @@
  $('pace').onchange=()=>{customSettings();resetFPS();benchmarkTable()};
  $('architecture').onchange=()=>{customSettings();
   clearMotion();resetFPS();const a=$('architecture').value;
-  if(!CrownPerformance.valid(a,Number($('video').value))){const video=a==='cart-ecm'?18:a==='cart-ula'?15:11;$('video').value=String(video);operation({type:'video',video})}
+  if(!CrownPerformance.valid(a,Number($('video').value))){const video=a==='cart-ecm'?17:a==='cart-ula'?15:11;$('video').value=String(video);operation({type:'video',video})}
   if(a!=='dual'&&$('engine').value!=='fast'){$('engine').value='fast';operation({type:'mode',mode:'fast'})}
   operation({type:'target',architecture:a});
   benchmarkTable();

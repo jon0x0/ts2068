@@ -2,6 +2,13 @@
 
 ## The Crown 3D / PicoVideo
 
+Browser 2.4 replaces profiles 17/18 halftoning with clear solid-colour ECM
+palette adaptation and a red damage border. The ECM preset now uses full
+256x192 profile 17; 128-wide profile 18 remains the faster alternative.
+Review actual native pixels;
+4x4 averaged RGB error alone hides unacceptable checkerboard noise. Retain
+legal shared-BRIGHT 8x1 endpoint pairs and PUSH/preview parity.
+
 Browser 2.3 also returns focus to the canvas after selecting a preset. Keep
 Space routed to door opening when switching back to play; retain native
 keyboard activation for buttons while the game is paused.

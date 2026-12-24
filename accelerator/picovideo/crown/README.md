@@ -1,16 +1,17 @@
-# The Crown 3D — browser release 2.3
+# The Crown 3D — browser release 2.4
 
-Release 2.3 improves standard ECM colour fitting. The native ECM preset now
-uses balanced 128×192 ordered dithering to preserve greys, shadow depth and
-muted colour mixtures. A 256×192 Sierra Lite option provides fuller error
-diffusion. Both obey the original two-colours-per-8×1-strip / shared BRIGHT
-restriction; the extra perceived shades are spatial mixtures, not extra DAC
-colours. Old flat/fast modes remain selectable for maximum speed. The frame
-and PUSH-transfer budgets are benchmarked separately for the new modes.
-Nineteen profiles now produce 576 hardware configurations / 1728 reserve cases.
-`review_crown_ecm_colour.py` compares identical source frames and verifies
-lower weighted RGB error after 4×4 spatial averaging; that is a shading metric,
-not a claim of more physical palette colours.
+Release 2.4 replaces the noisy standard ECM halftone conversion with a
+solid-colour palette designed for readability. Profiles 17 (256×192, native ECM preset) and 18
+(128×192, faster option) use blue/cyan/white tones for neutral stone and
+steel, retain saturated creature/treasure hues, and fit legal two-colour 8×1
+strips without artificial dithering. A red damage border preserves the scene
+when hit. This deliberately recolours neutral artwork: it does not reproduce
+its RGB greys or add physical colours. The old flat/fast options remain.
+
+The previous 4×4 averaged RGB error metric failed to detect overwhelming
+black/white texture. Acceptance now includes native-scale visual reviews of
+entry, lake, creature, weapon and hit scenes, and a high-frequency alternation
+regression check. Nineteen profiles retain 576 targets / 1728 reserve cases.
 
 Preset changes return keyboard focus to the dungeon, so Space opens doors immediately after selecting a play preset.
 
