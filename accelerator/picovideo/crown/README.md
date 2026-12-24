@@ -1,5 +1,10 @@
 # The Crown 3D — browser release 2.0
 
+The [hardware configuration list](https://jon0x0.github.io/ts2068/accelerator/picovideo/crown/hardware-configurations.html) covers 324 benchmarked enhanced configurations plus 18 native ECM / ULA+ configurations
+awaiting Crown benchmarks, with selectable 10/20/30% reserve,
+cold/stationary projections and CSV/JSON downloads. Achieved board FPS stays
+empty until measured. Regenerate with `tools/report_crown_configurations.py`.
+
 The FPS display pairs measured **Browser actual** with **Hardware estimate**.
 ARM execution emulates individual instructions and browser RGBA readback, so
 its wall-clock speed can be substantially below the projected board rate.

@@ -2,6 +2,12 @@
 
 ## The Crown 3D / PicoVideo
 
+The playable Crown page links hardware-configurations.html: 324 benchmarked enhanced plus 18 native ECM / ULA+ configurations,
+1026 reserve scenarios, and CSV/JSON.
+Build runs report_crown_configurations.py against exact ARM ELF-bound evidence.
+Keep achieved board FPS null until actual measurements exist.
+
+
 Browser release 2.0 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
