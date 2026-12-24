@@ -1,15 +1,38 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.9'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.0'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
  let mode='fast',failures=0,inspecting=false,projectionMHz=252;
+ let fpsTimes=[],fpsKey='',benchmarks=null;
+ const rendererNames=['Grid raycaster','BSP sectors only','Sector 2.5D fast'];
+ function resetFPS(){fpsTimes=[];$('fps-live').textContent='Browser FPS: measuring…'}
+ function countFPS(data){
+  const key=data.mode+'/'+data.video+'/'+data.renderer;
+  if(key!==fpsKey){fpsKey=key;resetFPS()}
+  if(!started||paused)return;
+  const now=performance.now();fpsTimes.push(now);while(fpsTimes.length>2&&fpsTimes[0]<now-2500)fpsTimes.shift();
+  if(fpsTimes.length>1&&now-fpsTimes[0]>=500){const fps=(fpsTimes.length-1)*1000/(now-fpsTimes[0]);$('fps-live').textContent=`Browser FPS: ${fps.toFixed(1)}${data.drawCycles?' · modeled draw '+(data.drawCycles/(projectionMHz*1000)).toFixed(1)+' ms':''}`}
+ }
+ function benchmarkTable(){
+  const body=$('bench-rows');if(!benchmarks)return;
+  const video=Number($('video').value),refresh=benchmarks.refresh[video];body.replaceChildren();
+  for(let renderer=0;renderer<3;renderer++){
+   const rows=benchmarks.records.filter(r=>r.video===video&&r.renderer===renderer);if(!rows.length)continue;
+   const cold=Math.max(...rows.map(r=>r.samples[0].drawCycles)),warm=Math.max(...rows.map(r=>r.samples[1].drawCycles));
+   const reserve=Number($('reserve').value)/100,clock=projectionMHz*1e6,scanout=refresh?refresh[$('scanout').value]:0,available=Math.max(0,clock*(1-reserve)-scanout*60),budget=available/cold,warmBudget=available/warm,drawFps=Math.min(30,clock/cold);
+   if(renderer===Number($('renderer').value))$('fps-projection').textContent=`Projected hardware: ${budget>=30?'30+':budget.toFixed(1)}–${warmBudget>=30?'30+':warmBudget.toFixed(1)} fps at ${projectionMHz} MHz, ${reserve*100}% reserve (model)`;
+   const tr=document.createElement('tr');
+   for(const value of [rendererNames[renderer],(cold/(projectionMHz*1000)).toFixed(1),(warm/(projectionMHz*1000)).toFixed(1),drawFps.toFixed(1),budget>=30?'30+':budget.toFixed(1)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr);
+  }
+ }
+ fetch('renderer-benchmarks.json?v=2.0').then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(data=>{benchmarks=data;benchmarkTable()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
  function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
   if(!started)return;paused=value;clearMotion();commands='';$('pause-panel').hidden=!value;
   $('pause-reason').textContent=reason;$('pause').textContent=value?'Continue':'Pause';
-  if(!value)canvas.focus();
+  if(!value){resetFPS();canvas.focus()}
  }
  function operation(data){if(!ready)return;operations.push(data);pump()}
  function pump(){
@@ -57,7 +80,7 @@
   }
   busy=false;
   if(data.type==='frame'){
-   state=data.state;mode=data.mode;$('video').value=String(data.video);ctx.putImageData(new ImageData(data.pixels,320,200),0,0);renderUI(state);
+   state=data.state;mode=data.mode;$('video').value=String(data.video);$('renderer').value=String(data.renderer);ctx.putImageData(new ImageData(data.pixels,320,200),0,0);renderUI(state);countFPS(data);
    window.CrownAudio.consume(state,started&&!paused);
    status(!started?'Ready. Enter the dungeon to begin.':data.link?
     `Split link · ${data.link.wireBytes} B/frame · ${data.link.linkMs.toFixed(2)} ms at assumed 100 kB/s${data.drawCycles?' · video draw '+(data.drawCycles/(projectionMHz*1000)).toFixed(1)+` ms at projected ${projectionMHz} MHz`:''}`:
@@ -88,8 +111,18 @@
   requestAnimationFrame(loop);
  }
  $('start').onclick=()=>{window.CrownAudio.unlock();begin()};
- $('clock').onchange=()=>{projectionMHz=Number($('clock').value);status(`Timing projections use ${projectionMHz} MHz; physical frame rate requires board measurements.`)};
- $('video').onchange=()=>{clearMotion();operation({type:'video',video:Number($('video').value)})};
+ $('clock').onchange=()=>{projectionMHz=Number($('clock').value);benchmarkTable();status(`Timing projections use ${projectionMHz} MHz; physical frame rate requires board measurements.`)};
+ $('video').onchange=()=>{clearMotion();resetFPS();benchmarkTable();operation({type:'video',video:Number($('video').value)})};
+ $('renderer').onchange=()=>{clearMotion();resetFPS();benchmarkTable();operation({type:'renderer',renderer:Number($('renderer').value)})};
+ $('scanout').onchange=()=>benchmarkTable();
+ $('reserve').onchange=()=>benchmarkTable();
+ function candidate(video,mhz){
+  if(!ready){status('Wait for the renderer to load.');return}
+  clearMotion();resetFPS();projectionMHz=mhz;$('clock').value=String(mhz);$('scanout').value='optimized';$('reserve').value='20';$('video').value=String(video);$('renderer').value='2';benchmarkTable();
+  operation({type:'render-config',video,renderer:2});
+ }
+ $('candidate-balanced').onclick=()=>candidate(11,300);
+ $('candidate-full').onclick=()=>candidate(0,300);
  $('pause').onclick=()=>pause(!paused);$('continue').onclick=()=>pause(false);
  $('save').onclick=()=>operation({type:'save'});$('export').onclick=()=>operation({type:'save',export:true});
  $('load').onclick=()=>{

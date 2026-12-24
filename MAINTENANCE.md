@@ -2,7 +2,7 @@
 
 ## The Crown 3D / PicoVideo
 
-Browser release 1.9 is at `accelerator/picovideo/crown/`; its parent contains
+Browser release 2.0 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
 and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with
@@ -18,7 +18,15 @@ test_crown_modes.js and report_crown_performance.py, then rebuild static docs
 before staging. PERFORMANCE.md and mode-report.json distinguish instruction
 budgets at 150/252/300 MHz from hardware measurements. Keep the 60 Hz HDMI
 refresh cost separate from browser RGBA readback. The packed-palette RGB888
-scanout optimization is a fixture prototype, not deployed board firmware.
+scanout optimization uses the shared firmware kernel with PV_SCANOUT_FAST.
+
+Version 2.0 adds renderer IDs 0–2, profile 11 (240x150 hybrid), visibility/cache
+and lossless fast sprite sampling. Dense sword/hand copies add 30,720 ROM bytes.
+Run test_crown_sectors.py and test_crown_sectors.js, then report_crown_sectors.py.
+SECTORS.md and renderer-benchmarks.json must match the current ARM ELF hash.
+Live browser FPS is separate from projected hardware FPS; candidate presets
+use optimized scanout, 300 MHz and 20% CPU reserve. Projection controls
+never change a physical clock. test_scanout_lut.c checks crop/rotation modes.
 
 Version 1.8 uses the intro's single rigid sword for forehand, backhand and thrust
 attacks, attached to four gauntlet poses. Run compile_crown_combat.py when changing

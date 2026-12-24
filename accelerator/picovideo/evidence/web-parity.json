@@ -4,80 +4,80 @@
     {
       "scene": "1-1",
       "sha256": "9a0fe13a99a679ee81aaaaef2d28a52f2aa6df17d000e90ba26e47f79749d9d7",
-      "arm_cycles": 11733287,
-      "wall_ms": 546
+      "arm_cycles": 12411342,
+      "wall_ms": 543
     },
     {
       "scene": "1-16",
       "sha256": "8059dd5d305b2802e8dd87f2d84cff340c25b7ba95d3dc25b216b2c54dc41286",
-      "arm_cycles": 11781090,
-      "wall_ms": 556
+      "arm_cycles": 12418429,
+      "wall_ms": 515
     },
     {
       "scene": "2-3",
       "sha256": "d8cd35a078b380da69571a91720c0bcb543cc6ee251aa3e4a179fd5f86cc3512",
-      "arm_cycles": 11541515,
-      "wall_ms": 557
+      "arm_cycles": 12205023,
+      "wall_ms": 542
     },
     {
       "scene": "3-20",
       "sha256": "ed65b0477dc5863ab8733fefcd322b718032f17abd76f46335c869f5f376824e",
-      "arm_cycles": 15437950,
-      "wall_ms": 661
+      "arm_cycles": 16214670,
+      "wall_ms": 690
     },
     {
       "scene": "3-40",
       "sha256": "5d8fcaede586e16ab59021ec82de114c42bd216e2cb5fe1b91eca9f445b60871",
-      "arm_cycles": 11817519,
-      "wall_ms": 518
+      "arm_cycles": 12491802,
+      "wall_ms": 511
     },
     {
       "scene": "treasure-4-10",
       "sha256": "34a61e9791864f1930b079218d3416f48c975eb794413b155249cbee7e395f07",
-      "arm_cycles": 10836520,
-      "wall_ms": 536
+      "arm_cycles": 11459344,
+      "wall_ms": 465
     },
     {
       "scene": "treasure-4-100",
       "sha256": "a9b4f1e75db53c75444d40a4d6e6c6e98170f3afe5d56295ac8354a191415aea",
-      "arm_cycles": 10859642,
-      "wall_ms": 657
+      "arm_cycles": 11483865,
+      "wall_ms": 481
     },
     {
       "scene": "treasure-15-100",
       "sha256": "6992128dba438cca60a0fcb772128ddfdcde3609ffc59907ad57d58424023448",
-      "arm_cycles": 11111306,
-      "wall_ms": 470
+      "arm_cycles": 11736173,
+      "wall_ms": 480
     },
     {
       "scene": "stairs-down",
       "sha256": "95bc84cc8f9819fae98f0a172c39124a36d6f03684f7af8816355fdc04288946",
-      "arm_cycles": 14224481,
-      "wall_ms": 701
+      "arm_cycles": 14586271,
+      "wall_ms": 625
     },
     {
       "scene": "stairs-up",
       "sha256": "c51d4b8ccb57b402ce2fbb602b0731f85673b756c2f62ed6a886ad228359dfcb",
-      "arm_cycles": 10726822,
-      "wall_ms": 484
+      "arm_cycles": 11330006,
+      "wall_ms": 518
     },
     {
       "scene": "sword-contact-0",
       "sha256": "8c9de69a689362ac98a09752504f7611f8b2332edbad2f596929c106bfb205bd",
-      "arm_cycles": 15502549,
-      "wall_ms": 689
+      "arm_cycles": 16300881,
+      "wall_ms": 751
     },
     {
       "scene": "sword-contact-1",
       "sha256": "fd01526088fea36d929cd87a1747461a8f35fb256b9afa0c62d4b108947487e3",
-      "arm_cycles": 14774881,
-      "wall_ms": 698
+      "arm_cycles": 15573828,
+      "wall_ms": 737
     },
     {
       "scene": "sword-contact-2",
       "sha256": "3795460f07d9e5421677fd6ff2982752f3a85403a7c7e97c4fea628b88ff4741",
-      "arm_cycles": 13104199,
-      "wall_ms": 589
+      "arm_cycles": 13834219,
+      "wall_ms": 657
     }
   ]
 }

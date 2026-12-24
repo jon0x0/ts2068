@@ -8,17 +8,18 @@ These are **Cortex-M33 instruction-model estimates, not measured board frame rat
 
 | Profile | Two colour pages | Entry draw, ms at 300 MHz | Worst tested draw, ms at 300 MHz |
 |---|---:|---:|---:|
-| 320x200 INDEX8 | 128,000 B | 20.55 | 38.92 |
-| 256x192 INDEX8 | 98,304 B | 20.27 | 36.84 |
-| 240x150 INDEX8 | 72,000 B | 15.67 | 28.28 |
-| 160x100 INDEX8 | 32,000 B | 8.77 | 16.29 |
-| 320x200 INDEX4 | 64,000 B | 24.00 | 42.53 |
-| 256x192 INDEX4 | 49,152 B | 20.37 | 37.08 |
-| 160x100 INDEX4 | 16,000 B | 9.04 | 16.63 |
-| Hybrid 160x100 world / 320x200 overlays | 128,000 B | 11.82 | 26.19 |
-| 128x96 INDEX8 | 24,576 B | 7.51 | 14.41 |
-| 128x96 INDEX4 | 12,288 B | 7.80 | 14.77 |
-| Hybrid 128x96 world / 320x200 overlays | 128,000 B | 10.77 | 24.80 |
+| 320x200 INDEX8 | 128,000 B | 22.17 | 41.02 |
+| 256x192 INDEX8 | 98,304 B | 21.23 | 38.24 |
+| 240x150 INDEX8 | 72,000 B | 16.40 | 29.37 |
+| 160x100 INDEX8 | 32,000 B | 9.15 | 16.90 |
+| 320x200 INDEX4 | 64,000 B | 25.62 | 44.64 |
+| 256x192 INDEX4 | 49,152 B | 21.16 | 38.33 |
+| 160x100 INDEX4 | 16,000 B | 9.37 | 17.20 |
+| Hybrid 160x100 world / 320x200 overlays | 128,000 B | 12.36 | 27.14 |
+| 128x96 INDEX8 | 24,576 B | 7.82 | 14.94 |
+| 128x96 INDEX4 | 12,288 B | 8.08 | 15.27 |
+| Hybrid 128x96 world / 320x200 overlays | 128,000 B | 11.26 | 25.68 |
+| Hybrid 240x150 world / 320x200 overlays | 128,000 B | 18.41 | 34.86 |
 
 INDEX4 means **16 colours on the complete bitmap**, not 256 colours selected independently per pixel. This test uses a shared 16-colour palette and packs high nibble first. The source sprites were already INDEX4, expanded into palette banks in the INDEX8 framebuffer. Changing the target to INDEX4 saves RAM but adds remapping/packing and can lose detail. It does not halve raycasting or lighting work.
 
@@ -28,13 +29,13 @@ Changing profile rebuilds video resources and resets the scene-link baseline whi
 
 ## Exactly where the RGB888 reduction comes from
 
-This particular gain is a software scanline-preparation optimization at the same resolution and colours. It is not itself a new display mode. The measured prototype is crown_refresh_fast in host/crown_runtime.c; the physical adapter still calls the generic pv_render_line_rgb888. It is not enabled on boards yet.
+This particular gain is a software scanline-preparation optimization at the same resolution and colours. It is not itself a new display mode. The measured crown_refresh_fast wrapper calls the shared pv_render_line_rgb888_lut routine. The firmware adapter now uses it with PV_SCANOUT_FAST=ON.
 
-For the same 320×200 INDEX8 scene displayed inside 640×480, the M33 model reports **5,203,330 → 2,075,883 cycles per complete HDMI refresh**, a **60.1% reduction** (about 2.51× faster). This is separate from the cost of drawing the game frame.
+For the same 320×200 INDEX8 scene displayed inside 640×480, the M33 model reports **5,342,247 → 2,276,886 cycles per complete HDMI refresh**, a **57.4% reduction** (about 2.35× faster). This is separate from the cost of drawing the game frame.
 
 The generic path first fills all 640 output pixels with the border colour. For a picture row, it then overwrites all 640, using the X-map to fetch an indexed pixel, reading three RGB palette components, and combining them into a 32-bit output word. At 2× scaling, neighbouring pixels repeat the same source index and colour work.
 
-The prototype builds a 256-entry packed 32-bit RGB lookup once per refresh. On 320-wide rows it processes 320 source pixels, looks each colour up once, and writes two adjacent copies. The 160/128-wide cases use four/five copies. Picture rows skip the redundant border fill; true border rows are cleared normally. Noninteger scale factors retain their X-map but still benefit from the packed palette and removed clear.
+The model builds a 256-entry packed 32-bit RGB lookup once per refresh; firmware caches it until the active frame changes. On 320-wide rows it processes 320 source pixels, looks each colour up once, and writes two adjacent copies. The 160/128-wide cases use four/five copies. Picture rows skip the redundant border fill; true border rows are cleared normally. Noninteger scale factors retain their X-map but still benefit from the packed palette and removed clear.
 
 ```c
 // Conceptual old inner loop, 640 iterations:
@@ -46,9 +47,9 @@ packed = packed_palette[source[x]];
 out[2*x] = out[2*x+1] = packed;
 ```
 
-Both measurements keep the same repeated-vertical-row copies. Eliminating those copies by reusing DMA row pointers is a further optimization, not part of the 60.1% result. Likewise, the proposed RGB332 frame cache is a separate custom-mode design.
+Both measurements keep the same repeated-vertical-row copies. Eliminating those copies by reusing DMA row pointers is a further optimization, not part of this measured result. Likewise, the proposed RGB332 frame cache is a separate custom-mode design.
 
-A separate verification build compares **all 50,688,000 output pixels** across 165 native scene/profile cases with the generic RGB888 routine; every pixel matches. The exhaustive comparison is compiled out of the timed M33 build. See [scanout verification](https://jon0x0.github.io/ts2068/accelerator/picovideo/evidence/scanout-verification.json). Compiler/library and physical-timing limits below still apply.
+A separate verification build compares **all 55,296,000 output pixels** across 180 native scene/profile cases with the generic RGB888 routine; every pixel matches. The exhaustive comparison is compiled out of the timed M33 build. See [scanout verification](https://jon0x0.github.io/ts2068/accelerator/picovideo/evidence/scanout-verification.json). Compiler/library and physical-timing limits below still apply.
 
 ## HDMI refresh is a separate recurring cost
 
@@ -58,21 +59,22 @@ Three paths were executed on the M33 model:
 
 - **Current RGB888:** existing pv_render_line_rgb888 and the board repeated-row copy policy.
 - **Existing RGB565 alternative:** pv_render_line, with half-sized line copies; corresponds to PV_SCANOUT_RGB888=OFF. The game can still have 256 palette colours, quantized to 5/6/5 RGB output. This is distinct from a 4-bit/16-colour framebuffer.
-- **RGB888 prototype:** packed palette lookup plus explicit integer pixel repeats for 320, 160 and 128 widths. The output is checked against the current path. This lives in the fixture only; it is not enabled in the physical firmware.
+- **Optimized RGB888:** packed palette lookup plus explicit integer pixel repeats for 320, 160 and 128 widths. The output is checked against the current path. The shared pv_render_line_rgb888_lut routine is also enabled in the firmware adapter by PV_SCANOUT_FAST=ON.
 
-| Profile | Current RGB888 cycles / display refresh | RGB565 cycles | RGB888 prototype cycles |
+| Profile | Current RGB888 cycles / display refresh | RGB565 cycles | Optimized RGB888 cycles |
 |---|---:|---:|---:|
-| 320x200 INDEX8 | 5,203,330 | 3,030,590 | 2,075,883 |
-| 256x192 INDEX8 | 5,048,754 | 2,937,022 | 2,413,931 |
-| 240x150 INDEX8 | 4,237,230 | 2,445,790 | 2,178,983 |
-| 160x100 INDEX8 | 3,271,130 | 1,860,990 | 1,484,183 |
-| 320x200 INDEX4 | 5,331,328 | 3,543,988 | 2,139,883 |
-| 256x192 INDEX4 | 5,171,632 | 3,429,884 | 2,905,451 |
-| 160x100 INDEX4 | 3,335,128 | 2,117,688 | 1,500,183 |
-| Hybrid 160x100 world / 320x200 overlays | 5,203,330 | 3,030,590 | 2,075,883 |
-| 128x96 INDEX8 | 3,193,842 | 1,814,206 | 1,410,827 |
-| 128x96 INDEX4 | 3,255,280 | 2,060,636 | 1,423,115 |
-| Hybrid 128x96 world / 320x200 overlays | 5,203,330 | 3,030,590 | 2,075,883 |
+| 320x200 INDEX8 | 5,342,247 | 2,908,349 | 2,276,886 |
+| 256x192 INDEX8 | 5,182,879 | 2,820,053 | 3,592,422 |
+| 240x150 INDEX8 | 4,346,197 | 2,356,499 | 3,104,886 |
+| 160x100 INDEX8 | 3,350,147 | 1,804,649 | 1,564,586 |
+| 320x200 INDEX4 | 5,342,043 | 3,549,345 | 2,597,882 |
+| 256x192 INDEX4 | 5,182,683 | 3,435,409 | 3,716,258 |
+| 160x100 INDEX4 | 3,350,043 | 2,125,145 | 1,645,082 |
+| Hybrid 160x100 world / 320x200 overlays | 5,342,247 | 2,908,349 | 2,276,886 |
+| 128x96 INDEX8 | 3,270,463 | 1,760,501 | 1,482,822 |
+| 128x96 INDEX4 | 3,270,363 | 2,068,177 | 1,544,738 |
+| Hybrid 128x96 world / 320x200 overlays | 5,342,247 | 2,908,349 | 2,276,886 |
+| Hybrid 240x150 world / 320x200 overlays | 5,342,247 | 2,908,349 | 2,276,886 |
 
 The browser RGBA readback is measured separately and is **not** charged as if it were hardware HDMI. The refresh probes include all 480 active output lines, including the 80-line letterbox and repeated-row copies. They exclude HDMI islands/audio generation, interrupt latency, bus contention, XIP cache stalls and electrical behaviour. The fixture uses -O2/newlib; the board uses -O3 and SDK/ROM memory routines. Their timings must not be treated as identical. A tiny rolling sample checksum is included. Model totals that exceed the CPU budget flag a performance risk; they do not establish how an unmeasured board behaves.
 
@@ -84,26 +86,27 @@ A deliberately explicit estimate reserves 10% of the CPU for other work, charges
 
 The reserve is an assumption, not a measurement. Values below are capped at the present 30 scene-updates/s target. They are headroom comparisons, not predicted physical FPS. Zero means the assumed refresh/reserve budget is already exhausted.
 
-| Profile | Current RGB888 252 / 300 MHz | RGB565 252 / 300 MHz | RGB888 prototype 252 / 300 MHz |
+| Profile | Current RGB888 252 / 300 MHz | RGB565 252 / 300 MHz | Optimized RGB888 252 / 300 MHz |
 |---|---:|---:|---:|
-| 320x200 INDEX8 | 0.0 / 0.0 | 3.9 / 7.6 | 8.8 / 12.5 |
-| 256x192 INDEX8 | 0.0 / 0.0 | 4.6 / 8.5 | 7.4 / 11.3 |
-| 240x150 INDEX8 | 0.0 / 1.9 | 9.4 / 14.5 | 11.3 / 16.4 |
-| 160x100 INDEX8 | 6.2 / 15.1 | 23.6 / 30+ | 28.2 / 30+ |
-| 320x200 INDEX4 | 0.0 / 0.0 | 1.1 / 4.5 | 7.7 / 11.1 |
-| 256x192 INDEX4 | 0.0 / 0.0 | 1.9 / 5.8 | 4.7 / 8.6 |
-| 160x100 INDEX4 | 5.3 / 14.0 | 20.0 / 28.6 | 27.4 / 30+ |
-| Hybrid 160x100 world / 320x200 overlays | 0.0 / 0.0 | 5.7 / 11.2 | 13.0 / 18.5 |
-| 128x96 INDEX8 | 8.1 / 18.1 | 27.3 / 30+ | 30+ / 30+ |
-| 128x96 INDEX4 | 7.1 / 16.9 | 23.3 / 30+ | 30+ / 30+ |
-| Hybrid 128x96 world / 320x200 overlays | 0.0 / 0.0 | 6.0 / 11.9 | 13.7 / 19.6 |
+| 320x200 INDEX8 | 0.0 / 0.0 | 4.2 / 7.8 | 7.3 / 10.8 |
+| 256x192 INDEX8 | 0.0 / 0.0 | 5.0 / 8.8 | 1.0 / 4.7 |
+| 240x150 INDEX8 | 0.0 / 1.0 | 9.7 / 14.6 | 4.6 / 9.5 |
+| 160x100 INDEX8 | 5.1 / 13.6 | 23.4 / 30+ | 26.2 / 30+ |
+| 320x200 INDEX4 | 0.0 / 0.0 | 1.0 / 4.3 | 5.3 / 8.5 |
+| 256x192 INDEX4 | 0.0 / 0.0 | 1.8 / 5.6 | 0.3 / 4.1 |
+| 160x100 INDEX4 | 5.0 / 13.4 | 19.2 / 27.6 | 24.8 / 30+ |
+| Hybrid 160x100 world / 320x200 overlays | 0.0 / 0.0 | 6.4 / 11.7 | 11.1 / 16.4 |
+| 128x96 INDEX8 | 6.8 / 16.5 | 27.0 / 30+ | 30+ / 30+ |
+| 128x96 INDEX4 | 6.7 / 16.1 | 22.4 / 30+ | 29.3 / 30+ |
+| Hybrid 128x96 world / 320x200 overlays | 0.0 / 0.0 | 6.8 / 12.4 | 11.7 / 17.3 |
+| Hybrid 240x150 world / 320x200 overlays | 0.0 / 0.0 | 5.0 / 9.1 | 8.6 / 12.8 |
 
 The machine-readable report also contains 150 MHz budgets, individual scene costs, hashes and browser readback cycles.
 
 ## Practical route to more than 10 fps
 
 1. Prefer **240×150 or 320×200 detail with sharp 320×200 overlays** for normal play. Keep 128×96 as an optional low-end/reference mode. First combine colour-preserving scanout optimization with background/sprite caching; keep 256 colours unless RAM is the binding constraint.
-2. Test the existing **RGB565 scanout build**, and/or move the checked packed-palette RGB888 specialization into the real video adapter with row-deadline tests. Scanout optimization provides more benefit here than nibble packing.
+2. Test the existing **RGB565 scanout build**, and/or validate the integrated packed-palette RGB888 fast path against physical row deadlines. Scanout optimization provides more benefit here than nibble packing.
 3. Consider DMA pointer reuse for identical lines, instead of copying all repeated rows. This needs correct line-buffer lifetime, render-ahead and frame-retirement ownership; its additional benefit has not been measured here.
 4. For a custom hardware-friendly mode, evaluate fixed **RGB332** output or pre-expanded RGB565 rows feeding HSTX/DMA. RGB332 gives 256 fixed colours without arbitrary palette lookup; pre-expansion trades RAM for fewer refresh-time computations. Neither path is implemented or benchmarked here. A banked 4-bit scheme needs explicit bank metadata/overlays and will not automatically be faster than INDEX8.
 5. Keep hot rendering loops and lookup tables in SRAM where practical, avoid division per pixel, and cache static background/room work. The slowest tested close combat scene, not an empty room, must fit the admission budget.

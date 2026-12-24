@@ -2,7 +2,7 @@
 
 The preferred playing target is **240×150 or full 320×200 world detail with sharp 320×200 weapons/UI**. Keep 128×96 as an optional low-end/reference mode; it is not the preferred playing experience. First pursue background/sprite caching and the colour-preserving scanout optimization. A **custom layered renderer with a DMA-ready output cache** is the maximum-throughput candidate. The dungeon, creatures, weapon and HUD do not need to share one rendering resolution. HDMI only needs a valid final pixel stream. The fastest practical candidate below keeps the current artwork and animation geometry, but trades the arbitrary palette for fixed RGB332 colour precision. The existing RGB888 hybrid remains the colour-preserving option.
 
-This is a concrete, tested **packing/DMA-layout prototype**, not an installed hardware mode or a measured board frame rate. The 11 playable resolution/colour options are separate and already work in both browser backends. The proposed mode is defined in `firmware/graphics/pv_crown_dma_mode.h`; `tests/test_crown_dma_mode.c` checks it against the existing HDMI command-list builder.
+This is a concrete, tested **packing/DMA-layout prototype**, not an installed hardware mode or a measured board frame rate. The 12 playable resolution/colour options are separate and already work in both browser backends. The proposed mode is defined in `firmware/graphics/pv_crown_dma_mode.h`; `tests/test_crown_dma_mode.c` checks it against the existing HDMI command-list builder.
 
 ## What scanout optimization means
 
@@ -59,7 +59,7 @@ At 60 Hz, a 640×480 one-word-per-pixel RGB888 stream reads about **73.7 MB/s** 
 
 The current hybrid's worst tested draw is about 24.8 ms at projected 300 MHz, before this new cache-composition implementation. That suggests useful room inside a 100 ms target, but **the custom mode has no measured combined FPS yet**. Do not transfer the generic-mode budget table to this DMA design as if its IRQ, composition and bus costs had been measured.
 
-RGB332 uses a fixed 256-colour cube instead of our arbitrary 256-entry palette. Metal gradients, jewels, fire and water will lose precision, especially blue. HSTX leaves unused low component bits zero in this configuration: maximum output is E0/E0/C0, not full white. A source palette/gamma pass and optional spatial dithering need visual review; they cannot recover missing precision. This behaviour is discussed in the [RP2350 documentation feedback](https://github.com/raspberrypi/pico-feedback/issues/454). The RGB888 lookup/repeat prototype is a less intrusive path that keeps the current colours and already gives about 20 fps hybrid CPU headroom in the instruction model at 300 MHz.
+RGB332 uses a fixed 256-colour cube instead of our arbitrary 256-entry palette. Metal gradients, jewels, fire and water will lose precision, especially blue. HSTX leaves unused low component bits zero in this configuration: maximum output is E0/E0/C0, not full white. A source palette/gamma pass and optional spatial dithering need visual review; they cannot recover missing precision. This behaviour is discussed in the [RP2350 documentation feedback](https://github.com/raspberrypi/pico-feedback/issues/454). The integrated RGB888 lookup/repeat fast path is a less intrusive path that keeps the current colours and already gives about 20 fps hybrid CPU headroom in the instruction model at 300 MHz.
 
 ## General optimization priorities
 

@@ -1,4 +1,14 @@
-# The Crown 3D — browser release 1.9
+# The Crown 3D — browser release 2.0
+
+Release 2.0 adds three dungeon-renderer algorithms, a 240×150 world / sharp
+320×200 overlay hybrid, a live browser FPS counter, and projected hardware FPS
+for each renderer/profile using 150/252/300 MHz and a selectable scanout budget.
+See [sector/FPS comparison](SECTORS.md). BSP-only and the combined fast mode
+are reported separately; the latter culls hidden plane work and caches stationary
+wall geometry, decodes creature rows once and directly samples dense sword/hand pixels.
+The shared optimized RGB888 scanout is enabled by PV_SCANOUT_FAST in firmware.
+Candidate presets use a 20% CPU reserve; detailed controls allow 10/20/30%.
+The selected resolution, artwork, palette and rules are preserved.
 
 Release 1.9 adds 11 renderer/framebuffer profiles: 320×200, 256×192, 240×150,
 160×100 and 128×96, with INDEX8 and selected INDEX4 alternatives, plus two
