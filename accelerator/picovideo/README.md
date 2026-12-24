@@ -1,6 +1,8 @@
-# The Crown 3D — browser release 1.4.3
+# The Crown 3D — browser release 1.4.4
 
-Release 1.4.3 corrects the fire-blast frame's upward framing drift.
+Release 1.4.4 restores the original simple gold crossguard throughout the intro
+and gives the pigman a round-ended pig snout in all four animation poses.
+Release 1.4.3 corrected the fire-blast frame's upward framing drift.
 Release 1.4.2 straightened the king's sword in the thrust and return poses;
 release 1.4.1 restored it in both raised-shield intro poses.
 The title remains eight frames at 5 fps, 320×200 with 256 shared colours.

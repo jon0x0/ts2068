@@ -73,7 +73,7 @@
   },
   {
     "name": "pigman",
-    "sheet": "monsters/castle-folk.png",
+    "sheet": "monsters/castle-folk-pig-round-v2.png",
     "row": 2,
     "rows": 3,
     "id": 8,

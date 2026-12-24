@@ -17,13 +17,20 @@
   },
   "sword_repairs_sha256": {
     "frame_00-sword-v2.png": "264a64d8e7872507f0d97c901eb2d91ac9a21541a252788590d376b6d8158f04",
+    "frame_00-sword-v4.png": "93bc0c2aaa86aae339ef84803a44e41566ba54724b7d5dee688213226d0d54c2",
     "frame_01-sword-v1.png": "059de6b1ddcb298b1df6846bbc8d15752bbf4ce8e0eebab2c32ee40121de6b0e",
+    "frame_01-sword-v4.png": "b12c638e6746757710f2f20c26fe1af9a821061ffb49d7e0f902f6af4af4a9b2",
     "frame_02-sword-v1.png": "962a73bc94c40c713a9f746547eb370d086a3ea0e8980edefa7e9d95bb267f4e",
     "frame_02-sword-v3.png": "6790ae0f0e8526668bc1b4aa8e3aab419be9a9f86b30a09a379007518261204e",
+    "frame_02-sword-v4.png": "1c7b6672646bc92a80765b373b36070454e57a8977f4782e73ff5270412b2cb1",
     "frame_03-sword-v2.png": "5a11a261fe7f81881bdb895cf48f0ae4799ae45ec80b3116b41439879edda6ec",
+    "frame_03-sword-v4.png": "03065653e4844850355feef4398f845a8eab3c493bd0c07a1fe4dae804e1c9a6",
     "frame_05-sword-v2.png": "38ca7fdc864cad37250487dd7aa9dc0d8f1ea572605e175b8b0b27b062430403",
+    "frame_05-sword-v4.png": "43a5f6701936ab3133b455df838cbf39305b8f2b58ede50b0052466300fe029e",
     "frame_06-sword-v2.png": "bc8adb955e1e65622e9010119f9dd82519d651354369d718579a58bf4883a900",
-    "frame_07-sword-v2.png": "264a64d8e7872507f0d97c901eb2d91ac9a21541a252788590d376b6d8158f04"
+    "frame_06-sword-v4.png": "54c15c379c1d9e130180a3099ef8c22fe12c999a8a627cb53e20bb5c5f516f6f",
+    "frame_07-sword-v2.png": "264a64d8e7872507f0d97c901eb2d91ac9a21541a252788590d376b6d8158f04",
+    "frame_07-sword-v4.png": "93bc0c2aaa86aae339ef84803a44e41566ba54724b7d5dee688213226d0d54c2"
   },
   "edition_badge_sha256": "e46b94194e0e83b5788ab1fd16281e37a90eb8490e0153911054e76ded415f98",
   "original_crown_lettering_preserved": true
