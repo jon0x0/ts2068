@@ -10,6 +10,7 @@ e5a8766d39637d92ad2a4cb68adfb8ea57a64524160c1d2edb9c76596d8786da  the-crown-3d-b
 7dbc9f7aefded92965da8f4b051e06fbe64b61dfa6a56e3384b5be7322e2a4fa  the-crown-3d-browser-v1.4.5.zip
 827ede8966645ec762cfd26369dd7e38c437b1fd078466b3e09f73d4726e1265  the-crown-3d-browser-v1.4.zip
 ce620ab73526ff011496746cd7807f207d4597e4890d0bcdbe766b35f9953e06  the-crown-3d-browser-v1.5.zip
+1e02923b8ea8ffae3abfd774772719145d30f66b8de8e3fe490cb2bc24b998e9  the-crown-3d-browser-v1.6.zip
 96ee38dabe7ba904dce6bf0886860cba2a375f4645a1abdb55d880aa714d2369  the-crown-3d-source-v1.0.zip
 50528ef847175b6c22a77e6b65b572b0e5949bc62180c2c842220dd65f002ce4  the-crown-3d-source-v1.1.zip
 b4488e63f7804d12683479e6f97fe7069fb91289bde2bd0cfe2eed4035af277f  the-crown-3d-source-v1.2.zip
@@ -22,3 +23,4 @@ f22f237ad707704accdd0283a532cd72d29179dafce287dbc7a3272f6b6cda87  the-crown-3d-s
 31a7cd4f0b453ba5f00e6090c367bc40978fc7e62a3e317b16dbeb5c6af502f2  the-crown-3d-source-v1.4.5.zip
 5fa0decbfeb799528912d1e8778eb5c2cde3dedbdf80542c8019687ecbbeac6b  the-crown-3d-source-v1.4.zip
 ea75ffdc8bba7be48ba925765d72a7ace876cfcef620a3138f770f0df083b9e5  the-crown-3d-source-v1.5.zip
+9447a8bf068b7d8cd0d78df913647f9220a52568154d81b00209f5e158999ac7  the-crown-3d-source-v1.6.zip

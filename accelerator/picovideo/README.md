@@ -1,6 +1,15 @@
-# The Crown 3D — browser release 1.5
+# The Crown 3D — browser release 1.6
 
-Release 1.5 renders the original beach, lake and bridge water at ground level,
+Release 1.6 adds all 25 inspectable treasures, animated chest opening and a
+gauntleted retrieval/put-away sequence in the shared C renderer. G picks up;
+G, Space or the touch button skips/puts away. Combat and movement pause during
+inspection. Inventory offers Examine buttons, or [ / ] selection and G.
+The Crown has a larger, slower jewelled reveal with travelling highlights and
+sparkles. Pickup is committed once; saving/loading keeps the acquired item
+without replaying or duplicating it. Existing version-1 saves remain supported.
+Open inter-level doors show stone steps: down toward higher level numbers,
+up toward lower ones. The final vault remains a vault, not another descent.
+Release 1.5 rendered the original beach, lake and bridge water at ground level,
 with animated ripples, open sky and timber dock/bridge floors. Shoreline map
 strokes retain original game collision without becoming full-height walls;
 water outside the bridge's walking bounds remains visible. The first browser

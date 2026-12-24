@@ -22,6 +22,10 @@ HELP=[('Q / Z / O / P','North / south / west / east'),('Arrow keys','Turn and wa
       ('U then J','Use jumping ring'),('U then F','Use flame scroll'),('U then T','Use teleport gem'),
       ('I','Inventory'),('W','Wait / pause'),('H','Help'),('Y / N','Answer prompts')]
 VALUES=(0,20,50,15,30,300,200,75,125,75,50)
+ITEM_NAMES=('Small diamonds','Large diamonds','Small rubies','Large rubies','Gold statues',
+            'Silver statues','Bronze statues','Pearls','Gold rings','Sapphires','Bronze key',
+            'Silver key','Gold key','Crystal key','The Crown','Sword','Shield','Helmet','Armor',
+            'Jumping ring','Flame scroll','Teleport gem','Protection ring','Arrows','Potions')
 
 
 class CrownGame:
@@ -39,6 +43,7 @@ class CrownGame:
         self.level=1;self.room=1;self.direction=0;self.angle=48;self.pitch=0
         self.opened=set();self.secrets={};self.passages=set();self.visited=set();self.states={};self._grid_key=None
         self.modal='';self.finished='';self.message='Find the Crown in the third level, then return to the world.'
+        self.reveal=None;self.inventory_cursor=0
         self.use_pending=False;self.swap_pending=None;self.attack=None;self.render_attack=None;self.projectile=None
         self.enemy_animation=0;self.epoch=getattr(self,'epoch',0)+1
         self.hit_flash=0;self.search_notice=0;self.search_notice_ticks=0;self.notice_serial=0
@@ -155,6 +160,7 @@ class CrownGame:
         for y in range(32):
             for x in range(32):
                 char=cells[y][x] if y<22 else '#'
+                if self.room==40 and self.level<3 and self.level in self.opened and (x,y)==((13,11),(11,13))[self.level-1]:char='V'
                 if char=='#' and waterside and any(0<=xx<32 and 0<=yy<22 and cells[yy][xx]=='~'
                         for xx,yy in ((x-1,y),(x+1,y),(x,y-1),(x,y+1))):
                     # Original map strokes beside blue paper are shoreline/dock
@@ -169,7 +175,9 @@ class CrownGame:
                          1 if x==eb+1 and nb<=y<=sb and cells[y][eb] not in '#T' else \
                          2 if y==sb+1 and wb<=x<=eb and cells[sb][x] not in '#T' else \
                          3 if x==wb-1 and nb<=y<=sb and cells[y][wb] not in '#T' else -1
-                    if side>=0:char='E' if mask&(1<<side) else 'T'
+                    if side>=0:
+                        target=self.record['exits'][side]
+                        char=('V' if target//100>self.level else 'U') if mask&(1<<side) and target>100 else 'E' if mask&(1<<side) else 'T'
                 out.append(ord(char))
         self._render_grid_key=render_key;self._render_grid_value=bytes(out)
         return self._render_grid_value
@@ -201,7 +209,8 @@ class CrownGame:
                 int(self.projectile is not None),int(self.projectile['x']) if self.projectile else 0,
                 int(self.projectile['y']) if self.projectile else 0,
                 int(self.projectile['dx']*256) if self.projectile else 0,int(self.projectile['dy']*256) if self.projectile else 0,
-                self.hit_flash,self.search_notice if self.search_notice_ticks else 0]+message+[self.pitch,int(self.angle*256)%16384]
+                self.hit_flash,self.search_notice if self.search_notice_ticks else 0]+message+[self.pitch,int(self.angle*256)%16384,
+                    self.reveal['item'] if self.reveal else 0,self.reveal['age'] if self.reveal else 0]
 
     def move(self,dx,dy,discrete=False):
         nx=self.px+dx;nz=self.pz+dy;x=nx//256;y=nz//256
@@ -352,7 +361,9 @@ class CrownGame:
         if ahead=='locked':self.message='This stair door needs its matching key. Use U then K.';return
         if ahead=='exit_open':self.message='The passage is open. Walk forward.';return
         if ahead!='exit':self.message='Move close to an ordinary door and face it, then press Space.';return
-        self.passages.add((self.level,self.room,self.direction));self.message='Door opened. Walk forward.'
+        self.passages.add((self.level,self.room,self.direction))
+        target=self.record['exits'][self.direction]
+        self.message=(f'Stairs {"down" if target//100>self.level else "up"} to level {target//100}. Walk forward.' if target>100 else 'Door opened. Walk forward.')
 
     def grab(self):
         item,quantity=self.state['loot'];x,y=self.safe_point(*self.record['loot'])
@@ -363,6 +374,17 @@ class CrownGame:
         self.inventory[item]+=quantity;self.state['loot']=[0,0]
         self.message=f'Picked up {quantity} {DATA["items"][item-1]}.'
         if item<=15:self.cue('treasure')
+        self.inspect(item,pickup=True,quantity=quantity)
+
+    def inspect(self,item,pickup=False,quantity=None):
+        if type(item) is not int or not 1<=item<=25 or not self.inventory[item]:return False
+        self.reveal={'item':item,'quantity':quantity if quantity is not None else self.inventory[item],
+                     'age':0 if pickup else 100,'pickup':pickup}
+        self.reveal_clock=0
+        self.modal='treasure'
+        label=f'{ITEM_NAMES[item-1]} +{self.inventory[item]-1}' if 16<=item<=19 else f'{ITEM_NAMES[item-1]} - {self.reveal["quantity"]}.'
+        self.message=('THE CROWN! Return it to the world.' if item==15 else label)+' G / SPACE: PUT AWAY'
+        return True
 
     def search(self):
         self.notice_serial+=1;self.search_notice_ticks=45
@@ -382,7 +404,8 @@ class CrownGame:
             x,y=((13,11),(11,13),(8,13))[self.level-1];dx,dy=DIRECTIONS[self.direction]
             if (self.px//256+dx,self.pz//256+dy)!=(x,y):self.message='Face the locked door from the adjacent square.';return
             if not inv[10+self.level]:self.message='No matching key.';return
-            self.opened.add(self.level);self.message='The key opens the stair door.'
+            self.opened.add(self.level)
+            self.message=(f'The key opens stairs DOWN to level {self.level+1}.' if self.level<3 else 'The key opens the vault door.')
         elif key=='j' and inv[20] and self.level==1 and self.room==16:
             x=29 if self.px//256==16 else 16;y=2 if self.pz//256>=5 else 15
             x,y=self.safe_point(x,y);self.px=x*256+128;self.pz=y*256+128;self.message='The jumping ring carries you across the lake.'
@@ -402,14 +425,25 @@ class CrownGame:
             if key=='y':self.reset()
             elif key=='n':self.modal='ended'
             return
+        if self.modal=='treasure':
+            if key in ('g',' ','~','i','\x1b'):
+                self.reveal['age']=130
+            return
         if self.swap_pending:
             if key in 'yn':
                 lv,rm,item,quantity=self.swap_pending
-                if key=='y':self.states[(lv,rm)]['loot']=[item,self.inventory[item]];self.inventory[item]=quantity;self.message='Equipment exchanged.'
+                if key=='y':
+                    self.states[(lv,rm)]['loot']=[item,self.inventory[item]];self.inventory[item]=quantity
+                    self.inspect(item,pickup=True,quantity=quantity)
                 else:self.message='Left it there.'
                 self.swap_pending=None
             return
         if self.modal:
+            if self.modal=='inventory':
+                owned=[i for i in range(1,26) if self.inventory[i]]
+                if key in ('[',']'):
+                    self.inventory_cursor=(self.inventory_cursor+(1 if key==']' else -1))%max(1,len(owned));return
+                if key=='g' and owned:self.inspect(owned[self.inventory_cursor%len(owned)]);return
             if key not in ('w',) or self.modal!='wait':self.modal=''
             return
         if self.use_pending:
@@ -421,7 +455,9 @@ class CrownGame:
         elif key=='a':self.begin_attack(False)
         elif key=='f':self.begin_attack(True)
         elif key=='s':self.search();self.enemy_response()
-        elif key=='g':self.grab();self.enemy_response()
+        elif key=='g':
+            self.grab()
+            if not self.modal:self.enemy_response()
         elif key=='d':
             if not self.inventory[25]:self.message='No potions left.'
             else:self.inventory[25]-=1;self.hp=min(self.max_hp,self.hp+self.rng.randint(1,8));self.message='Feels good.'
@@ -436,6 +472,17 @@ class CrownGame:
         self.hit_flash=max(0,self.hit_flash-1);self.search_notice_ticks=max(0,self.search_notice_ticks-1)
         self.render_attack=None
         for key in commands[:16]:self.command(key)
+        if self.modal=='treasure' and self.reveal:
+            self.reveal_clock+=1
+            age=self.reveal['age']
+            if age<100 or age>=130:
+                # Let the Crown's lifted close-up linger before its hold state.
+                if self.reveal['item']!=15 or age<75 or age>=130 or self.reveal_clock%2==0:
+                    self.reveal['age']+=1
+            if self.reveal['age']>=145:
+                self.reveal=None;self.modal='';self.message='Treasure put away.'
+                self.enemy_due=max(self.enemy_due,self.frame+30)
+            return 128
         # Navigation also resumes play, just like a Crown movement command.
         # In particular, arrow controls must not get trapped in Wait/Help/Use.
         if (keys&15 or look or pitch or stick_turn or stick_walk) and not self.finished and not self.swap_pending:
@@ -525,5 +572,7 @@ class CrownGame:
             enemy=(dict(name=self.creature(enemy['kind'])['name'],hp=enemy['hp'],bearing=self.enemy_bearing()) if enemy else None),
             loot=(dict(name=DATA['items'][self.state['loot'][0]-1],quantity=self.state['loot'][1]) if self.state['loot'][0] else None),
             prompt='use' if self.use_pending else 'swap' if self.swap_pending else 'replay' if self.finished and self.modal!='ended' else '',
-            inventory=[dict(name=name,quantity=self.inventory[i+1],description=(f'{name} +{self.inventory[i+1]-1}' if 16<=i+1<=19 else f'{self.inventory[i+1]} {name}')) for i,name in enumerate(DATA['items']) if self.inventory[i+1]],
+            treasure=self.reveal,
+            inventory_cursor=self.inventory_cursor,
+            inventory=[dict(id=i+1,name=name,quantity=self.inventory[i+1],description=(f'{name} +{self.inventory[i+1]-1}' if 16<=i+1<=19 else f'{self.inventory[i+1]} {name}')) for i,name in enumerate(ITEM_NAMES) if self.inventory[i+1]],
             help=HELP)

@@ -1,11 +1,11 @@
 /* Complete local game rules plus PicoVideo resident C or M33 instruction core. */
-importScripts('vendor/pyodide/pyodide.js','picovideo.js?v=1.5','arm.js?v=1.5');
+importScripts('vendor/pyodide/pyodide.js','picovideo.js?v=1.6','arm.js?v=1.6');
 let python,game,fast,arm,json,mode='fast';
 const checked=async url=>{const r=await fetch(url);if(!r.ok)throw Error(`Missing game file: ${url}`);return r.text()};
 async function boot(){
  postMessage({type:'loading',text:'Preparing the dungeon…'});
  const [py,renderer,source,data,roster]=await Promise.all([
-  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo({locateFile:path=>path+'?v=1.5'}),checked('tools/crown_game.py?v=1.5'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json?v=1.1')]);
+  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo({locateFile:path=>path+'?v=1.6'}),checked('tools/crown_game.py?v=1.6'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json?v=1.1')]);
  python=py;fast=renderer;
  for(const path of ['/game/tools','/game/assets/crown/monsters'])python.FS.mkdirTree(path);
  python.FS.writeFile('/game/tools/crown_game.py',source);python.FS.writeFile('/game/assets/crown/game-data.json',data);python.FS.writeFile('/game/assets/crown/monsters/roster.json',roster);
@@ -39,7 +39,8 @@ onmessage=({data})=>{
   }else if(data.type==='load'){
    const saved=json.loads(data.json);try{game.restore(saved)}finally{saved.destroy()}
    await frame();
-  }else if(data.type==='new'){game.reset();await frame()}
+  }else if(data.type==='inspect'){game.inspect(data.item);await frame()}
+  else if(data.type==='new'){game.reset();await frame()}
   else if(data.type==='mode'){
    if(data.mode==='arm'&&!arm){postMessage({type:'loading',text:'Starting RP2350 instruction emulation…'});arm=new CrownArm();await arm.init()}
    mode=data.mode;await frame();

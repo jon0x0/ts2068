@@ -1,9 +1,9 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.5'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.6'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
- let mode='fast',failures=0;
+ let mode='fast',failures=0,inspecting=false;
  function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
@@ -21,19 +21,31 @@
  }
  function command(key){if(!started||paused)return;window.CrownAudio.unlock();commands+=key;canvas.focus()}
  function renderUI(s){
+  if(s.treasure&&!inspecting&&!$('player').classList.contains('is-full'))$('screen').scrollIntoView({block:'center'});
+  inspecting=!!s.treasure;
+  if(s.treasure)clearMotion();
   const text=JSON.stringify(s);if(text===lastUI)return;lastUI=text;
   $('room-title').textContent=s.name;$('room').textContent=`Level ${s.level} · Room ${s.room} · ${s.facing}`;
   $('stats').replaceChildren(...[`Life ${s.hp}/${s.max_hp}`,`Rank ${s.rank}`,`Arrows ${s.arrows}`,`Potions ${s.potions}`].map(t=>{const span=document.createElement('span');span.textContent=t;return span}));
   $('life').style.width=`${100*s.hp/s.max_hp}%`;
   $('enemy').textContent=s.enemy?`${s.enemy.name} · ${s.enemy.hp} life · ${s.enemy.bearing}`:'No creature nearby.';
   $('loot').textContent=s.loot?`${s.loot.name} · ${s.loot.quantity}`:'';$('message').textContent=s.message;
-  const choices=s.prompt==='use'?[['k','Key'],['j','Jump'],['f','Flame'],['t','Teleport']]:s.prompt?[['y','Yes'],['n','No']]:[];
+  const choices=s.treasure?[['g',s.treasure.age<100?'Skip / put away':'Put away']]:s.prompt==='use'?[['k','Key'],['j','Jump'],['f','Flame'],['t','Teleport']]:s.prompt?[['y','Yes'],['n','No']]:[];
   $('choices').replaceChildren(...choices.map(([key,label])=>{const button=document.createElement('button');button.textContent=`${key.toUpperCase()} · ${label}`;button.onclick=()=>command(key);return button}));
   const sheet=$('sheet');sheet.hidden=!['inventory','help','wait'].includes(s.modal);sheet.replaceChildren();
   if(!sheet.hidden){
    const title=document.createElement('strong');title.textContent=s.modal==='inventory'?`Inventory · ${s.experience} XP` : s.modal==='help'?'Crown keyboard commands':'Waiting. Press any key to continue.';sheet.append(title);
    const ul=document.createElement('ul'),items=s.modal==='inventory'?s.inventory.map(i=>i.description):s.modal==='help'?s.help.map(i=>`${i[0]}: ${i[1]}`):[];
-   for(const text of items){const li=document.createElement('li');li.textContent=text;ul.append(li)}sheet.append(ul);
+   for(const [index,text] of items.entries()){
+    const li=document.createElement('li');li.textContent=text+' ';
+    if(s.modal==='inventory'){
+     const item=s.inventory[index],button=document.createElement('button');button.textContent='Examine';button.setAttribute('aria-label','Examine '+item.name);
+     button.onclick=()=>{clearMotion();operation({type:'inspect',item:item.id})};li.append(button);
+     if(index===s.inventory_cursor%s.inventory.length)li.prepend('▸ ');
+    }
+    ul.append(li)
+   }sheet.append(ul);
+   if(s.modal==='inventory'){const hint=document.createElement('p');hint.textContent='[ / ] select · G examine · I return';sheet.append(hint)}
    const close=document.createElement('button');close.textContent='Return to game';close.onclick=()=>command('~');sheet.append(close);
   }
  }
@@ -150,6 +162,7 @@
   if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='Escape'){
+   if(state?.treasure){e.preventDefault();command('~');return}
    if($('player').classList.contains('immersive')){e.preventDefault();exitFullscreen();return}
    if(document.fullscreenElement)return;
    e.preventDefault();if(!e.repeat)pause(!paused);return;
