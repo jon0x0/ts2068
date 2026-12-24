@@ -1,4 +1,9 @@
-# The Crown 3D — browser release 1.7
+# The Crown 3D — browser release 1.7.1
+
+Release 1.7.1 replaces independently drawn intro swords with one shared rigid
+sword sprite. Every pose retains the same round gold pommel, grip, symmetric
+gold crossguard and straight blade. Only the whole sword rotates/scales; the
+compiler checks part visibility and alignment, the palette and loop seam.
 
 Release 1.7 adds a modeled PicoCart-to-PicoVideo HDMI split using actual PVA1
 register/queue/replay code, cached room geometry and scene deltas. Fast and
