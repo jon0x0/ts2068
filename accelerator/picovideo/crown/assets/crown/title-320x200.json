@@ -15,6 +15,10 @@
     "frame_06.png": "995c477f47d5a63ecc25fbc20d15d9de71bf52cbc3652d4ab9d95882545e95ac",
     "frame_07.png": "c50f1b27054b1554f8e44d395d4d9bd552ceb469461fa560b7a44e2517569b10"
   },
+  "sword_repairs_sha256": {
+    "frame_01-sword-v1.png": "059de6b1ddcb298b1df6846bbc8d15752bbf4ce8e0eebab2c32ee40121de6b0e",
+    "frame_02-sword-v1.png": "962a73bc94c40c713a9f746547eb370d086a3ea0e8980edefa7e9d95bb267f4e"
+  },
   "edition_badge_sha256": "e46b94194e0e83b5788ab1fd16281e37a90eb8490e0153911054e76ded415f98",
   "original_crown_lettering_preserved": true
 }

@@ -1,4 +1,4 @@
-# The Crown 3D — browser release 1.4
+# The Crown 3D — browser release 1.4.1
 
 A complete three-level quest using the archived 120-room Crown map, original
 items and creature statistics, new animated art and the PicoVideo C renderer.
