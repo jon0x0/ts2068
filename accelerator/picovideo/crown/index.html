@@ -9,7 +9,35 @@ canvas{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}c
 </style></head><body><main>
 <header><div><h1>THE CROWN <sup style="font:700 .45em ui-monospace,monospace;color:#ac443b;letter-spacing:0;vertical-align:super;text-shadow:0 -1px 1px #240504,0 1px 0 #cf6551">3D</sup></h1><p>A dungeon adventure for PicoVideo</p></div><a href="../../../">TS2068 projects</a></header>
 <div class="layout"><section aria-label="Dungeon view" id="player" class="player"><div class="screen" id="screen"><canvas id="view" width="320" height="200" tabindex="0" aria-label="The Crown. Drag the scenery with your finger to look around. Left D-pad walks and turns. Arrow keys also turn and walk. A attacks, F fires, Space opens doors."></canvas>
-<div class="veil" id="title"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The Crown 3D. 320 by 200, 256-colour animated title. Knight confronting a fire-breathing dragon. Original game ©1983 Games To Learn By, Inc. Written by Brian Walker." style="position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;background:#000"><style>.title-static{display:none}@media(prefers-reduced-motion:reduce){.title-animated{display:none}.title-static{display:inline}}</style><image class="title-animated" href="assets/crown/title-320x200.gif?v=1.4.4" width="320" height="200"/><image class="title-static" href="assets/crown/title-320x200-still.png?v=1.4.4" width="320" height="200"/></svg><div style="position:absolute;top:8px;left:8px;background:#081016e8;padding:6px 14px"><button id="start" disabled>Loading…</button></div></div>
+<div class="veil" id="title"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The Crown 3D. 320 by 200, 256-colour animated title. Knight confronting a fire-breathing dragon. Original game ©1983 Games To Learn By, Inc. Written by Brian Walker." style="position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;background:#000"><style>.title-static{display:none}@media(prefers-reduced-motion:reduce){.title-animated{display:none}.title-static{display:inline}}</style><image class="title-animated" href="assets/crown/title-320x200.gif?v=1.4.5" width="320" height="200"/><image class="title-static" href="assets/crown/title-320x200-still.png?v=1.4.5" width="320" height="200"/><!-- Inlined into the existing title SVG by build_crown_web.py. The reflection
+     follows its 8 x 200 ms loop; it never transforms the artwork itself. -->
+<defs>
+  <filter id="title-gold" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 1 -1.5 0 -0.65"/>
+    <feComponentTransfer><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer>
+  </filter>
+  <mask id="title-letters" maskUnits="userSpaceOnUse" x="110" y="126" width="182" height="43">
+    <image href="assets/crown/title-320x200-still.png?v=1.4.5" width="320" height="200" filter="url(#title-gold)"/>
+  </mask>
+  <linearGradient id="title-shine"><stop stop-color="#fff0b0" stop-opacity="0"/><stop offset=".4" stop-color="#fff0b0" stop-opacity=".4"/><stop offset=".55" stop-color="#fffef5"/><stop offset=".7" stop-color="#fff0b0" stop-opacity=".4"/><stop offset="1" stop-color="#fff0b0" stop-opacity="0"/></linearGradient>
+  <clipPath id="title-word-area"><path d="M112 126H152V148H112Z M152 134H267V169H152Z M267 132H289V169H267Z"/></clipPath>
+</defs>
+<g class="title-animated" aria-hidden="true" pointer-events="none">
+  <g clip-path="url(#title-word-area)" mask="url(#title-letters)">
+    <rect x="95" y="126" width="19" height="43" fill="url(#title-shine)">
+      <animate attributeName="x" values="95;95;284;284" keyTimes="0;.125;.75;1" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.125;.70;.75;1" dur="1.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <!-- The sweep reaches the edition badge, sparkles, then rests before reset. -->
+  <g transform="translate(283 124)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;.35;0;0" keyTimes="0;.75;.80;.86;.93;1" dur="1.6s" repeatCount="indefinite"/>
+    <path d="M-4 0H4M0-4V4" stroke="#ffbc8d" stroke-width="1"/>
+    <path d="M-2 0H2M0-2V2" stroke="#fffef4" stroke-width="1"/>
+    <rect x="-.5" y="-.5" width="1" height="1" fill="white"/>
+  </g>
+</g>
+</svg><div style="position:absolute;top:8px;left:8px;background:#081016e8;padding:6px 14px"><button id="start" disabled>Loading…</button></div></div>
 <div class="veil" id="pause-panel" hidden><h2>PAUSED</h2><p id="pause-reason">Your quest is safe here.</p><button id="continue">Continue</button></div></div>
 <div class="toolbar"><button id="pause">Pause</button><button id="save">Save game</button><button id="load">Resume saved</button><button id="export">Export save</button><button id="import">Import save</button><input id="save-file" type="file" accept="application/json,.json" hidden><button id="sound">Sound: on</button><button id="dpad-toggle" aria-pressed="true">D-pad: on</button><button id="fullscreen">Full screen</button><button id="restart">New quest</button></div>
 <div class="touch" aria-label="Movement controls"><div id="dpad" class="dpad" role="group" aria-label="Movement joystick"><button data-held="1" aria-label="Turn left">←</button><button data-held="4" aria-label="Walk forward">↑</button><button data-held="8" aria-label="Walk backward">↓</button><button data-held="2" aria-label="Turn right">→</button><i id="pad-knob" aria-hidden="true"></i></div></div>

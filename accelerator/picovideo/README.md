@@ -1,6 +1,10 @@
-# The Crown 3D — browser release 1.4.4
+# The Crown 3D — browser release 1.4.5
 
-Release 1.4.4 restores the original simple gold crossguard throughout the intro
+Release 1.4.5 restores a travelling reflection across the original Crown
+lettering, ending with a sparkle on the red 3D badge before each repeat.
+The browser SVG overlay follows the 1.6-second title cycle without moving or
+regenerating the source artwork; reduced-motion mode retains the still title.
+Release 1.4.4 restored the original simple gold crossguard throughout the intro
 and gives the pigman a round-ended pig snout in all four animation poses.
 Release 1.4.3 corrected the fire-blast frame's upward framing drift.
 Release 1.4.2 straightened the king's sword in the thrust and return poses;
