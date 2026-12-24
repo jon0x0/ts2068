@@ -1,11 +1,11 @@
 /* Complete local game rules plus PicoVideo resident C or M33 instruction core. */
-importScripts('vendor/pyodide/pyodide.js','picovideo.js?v=1.6','arm.js?v=1.6');
-let python,game,fast,arm,json,mode='fast';
+importScripts('vendor/pyodide/pyodide.js','picovideo.js?v=1.7','arm.js?v=1.7','split.js?v=1.7');
+let python,game,fast,arm,json,mode='fast',split;
 const checked=async url=>{const r=await fetch(url);if(!r.ok)throw Error(`Missing game file: ${url}`);return r.text()};
 async function boot(){
  postMessage({type:'loading',text:'Preparing the dungeon…'});
  const [py,renderer,source,data,roster]=await Promise.all([
-  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo({locateFile:path=>path+'?v=1.6'}),checked('tools/crown_game.py?v=1.6'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json?v=1.1')]);
+  loadPyodide({indexURL:'vendor/pyodide/'}),createPicoVideo({locateFile:path=>path+'?v=1.7'}),checked('tools/crown_game.py?v=1.7'),checked('assets/crown/game-data.json'),checked('assets/crown/monsters/roster.json?v=1.1')]);
  python=py;fast=renderer;
  for(const path of ['/game/tools','/game/assets/crown/monsters'])python.FS.mkdirTree(path);
  python.FS.writeFile('/game/tools/crown_game.py',source);python.FS.writeFile('/game/assets/crown/game-data.json',data);python.FS.writeFile('/game/assets/crown/monsters/roster.json',roster);
@@ -18,15 +18,28 @@ async function frame(keys=0,commands='',look=0,pitch=0,stickTurn=0,stickWalk=0){
  game.tick(keys,commands,look,pitch,stickTurn,stickWalk);
  const g=game.render_grid(),s=game.render_state();let grid,state;
  try{grid=new Uint8Array(g.toJs());state=new Int32Array(s.toJs())}finally{g.destroy();s.destroy()}
- let pixels,cycles=0;
- if(mode==='arm'){
-  pixels=await arm.frame(grid,state);cycles=arm.cycles;
+ let pixels,cycles=0,link=null,drawCycles=0,scanoutCycles=0;
+ const armMode=mode==='arm'||mode==='split-arm';
+ if(mode.startsWith('split')){
+  if(!split)split=new CrownSplit(async packet=>{
+   if(armMode)return arm.packet(packet);
+   fast.HEAPU8.set(packet,fast._crown_split_buffer());
+   const pushBytes=fast._crown_split_push_bytes(packet.length);
+   if(!pushBytes||fast._crown_split_submit(packet.length))throw Error('Split-link transfer failed');
+   return {pushBytes,reply:fast.HEAPU8.subarray(fast._crown_split_reply(),fast._crown_split_reply()+fast._crown_split_reply_bytes()).slice()};
+  });
+  link=await split.update(grid,state);
+  await new Promise(r=>setTimeout(r,link.linkMs));
+ }
+ if(armMode){
+  pixels=mode.startsWith('split')?await arm.render():await arm.frame(grid,state);
+  cycles=arm.cycles;drawCycles=arm.drawCycles;scanoutCycles=arm.scanoutCycles;
  }else{
-  fast.HEAPU8.set(grid,fast._crown_grid());fast.HEAP32.set(state,fast._crown_state()>>>2);
+  if(!mode.startsWith('split')){fast.HEAPU8.set(grid,fast._crown_grid());fast.HEAP32.set(state,fast._crown_state()>>>2);}
   const result=fast._crown_frame();if(result)throw Error(`PicoVideo frame failed (${result})`);
   pixels=new Uint8ClampedArray(fast.HEAPU8.buffer,fast._crown_pixels(),320*200*4).slice();
  }
- postMessage({type:'frame',pixels,state:jsonUI(),mode,cycles},[pixels.buffer]);
+ postMessage({type:'frame',pixels,state:jsonUI(),mode,cycles,drawCycles,scanoutCycles,link},[pixels.buffer]);
 }
 const ready=boot().catch(error=>{postMessage({type:'error',message:String(error)});throw error});
 let queue=Promise.resolve();
@@ -42,8 +55,9 @@ onmessage=({data})=>{
   }else if(data.type==='inspect'){game.inspect(data.item);await frame()}
   else if(data.type==='new'){game.reset();await frame()}
   else if(data.type==='mode'){
-   if(data.mode==='arm'&&!arm){postMessage({type:'loading',text:'Starting RP2350 instruction emulation…'});arm=new CrownArm();await arm.init()}
-   mode=data.mode;await frame();
+   if(!['fast','arm','split','split-arm'].includes(data.mode))throw Error('Unknown execution mode');
+   if((data.mode==='arm'||data.mode==='split-arm')&&!arm){postMessage({type:'loading',text:'Starting RP2350 instruction emulation…'});arm=new CrownArm();await arm.init()}
+   split=null;mode=data.mode;await frame();
   }
  }).catch(error=>postMessage({type:'error',operation:data.type,auto:data.auto,message:String(error)}));
 };

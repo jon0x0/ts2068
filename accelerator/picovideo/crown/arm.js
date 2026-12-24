@@ -1,7 +1,7 @@
 /* RP2350 Cortex-M33 instruction execution. Same ELF as native validation. */
 class CrownArm {
  async init(){
-  const [wasm,elf]=await Promise.all([fetch('rp2350.wasm?v=1.6').then(r=>{if(!r.ok)throw Error('ARM emulator unavailable');return r.arrayBuffer()}),fetch('picovideo-arm.elf?v=1.6').then(r=>r.arrayBuffer())]);
+  const [wasm,elf]=await Promise.all([fetch('rp2350.wasm?v=1.7').then(r=>{if(!r.ok)throw Error('ARM emulator unavailable');return r.arrayBuffer()}),fetch('picovideo-arm.elf?v=1.7').then(r=>r.arrayBuffer())]);
   this.api=(await WebAssembly.instantiate(wasm,{})).instance.exports;
   this.check(this.api.emu_create(),'CPU setup');this.symbols={};
   const bytes=new Uint8Array(elf),d=new DataView(elf),u16=n=>d.getUint16(n,true),u32=n=>d.getUint32(n,true);
@@ -29,16 +29,32 @@ class CrownArm {
  }
  check(code,operation){if(code)throw Error(`${operation} failed (${code})`)}
  write(address,data){const a=this.api;new Uint8Array(a.memory.buffer,a.emu_buffer(),data.length).set(data);this.check(a.emu_load(address,data.length),'ARM memory load')}
- async call(name){
+ async call(name,arg=0){
   const a=this.api,address=this.symbols[name];if(!address)throw Error(`Missing ARM entry: ${name}`);
-  this.check(a.emu_begin(address),'ARM call');let status=0;
+  this.check(a.emu_begin(address),'ARM call');
+  this.check(a.emu_arg0(arg),'ARM argument');let status=0;
   while(!(status=a.emu_run(2000)))await new Promise(r=>setTimeout(r,0));
   if(status!==1)throw Error(`ARM execution ${status===2?'fault':'budget exceeded'} at 0x${a.emu_pc().toString(16)}`);
   this.cycles=a.emu_cycles();return a.emu_result();
  }
  async frame(grid,state){
   this.write(this.grid,grid);this.write(this.state,new Uint8Array(state.buffer,state.byteOffset,state.byteLength));
-  this.check(await this.call('crown_frame'),'PicoVideo frame');
+  return this.render();
+ }
+ async packet(packet){
+  const address=await this.call('crown_split_buffer');this.write(address,packet);
+  const pushBytes=await this.call('crown_split_push_bytes',packet.length);
+  if(!pushBytes)throw Error('PicoCart PUSH compilation failed');
+  this.check(await this.call('crown_split_submit',packet.length),'Split-link submit');
+  const pointer=await this.call('crown_split_reply'),bytes=await this.call('crown_split_reply_bytes');
+  this.check(this.api.emu_read(pointer,bytes),'Split acknowledgement');
+  return {reply:new Uint8Array(this.api.memory.buffer,this.api.emu_buffer(),bytes).slice(),pushBytes};
+ }
+ async render(){
+  const a=this.api;
+  this.check(await this.call('crown_draw'),'PicoVideo draw');this.drawCycles=this.cycles;
+  this.check(await this.call('crown_scanout'),'PicoVideo scanout');this.scanoutCycles=this.cycles;
+  this.cycles=this.drawCycles+this.scanoutCycles;
   this.check(this.api.emu_read(this.pixels,320*200*4),'ARM scanout read');
   return new Uint8ClampedArray(this.api.memory.buffer,this.api.emu_buffer(),320*200*4).slice();
  }

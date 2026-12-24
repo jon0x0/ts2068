@@ -1,6 +1,6 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.6'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=1.7'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
  let mode='fast',failures=0,inspecting=false;
@@ -59,7 +59,9 @@
   if(data.type==='frame'){
    state=data.state;mode=data.mode;ctx.putImageData(new ImageData(data.pixels,320,200),0,0);renderUI(state);
    window.CrownAudio.consume(state,started&&!paused);
-   status(!started?'Ready. Enter the dungeon to begin.':mode==='arm'?`RP2350 instruction emulation · ${Math.round(data.cycles).toLocaleString()} modeled cycles/frame`:`${state.visited} rooms explored · ${state.experience} XP · Drag the view; D-pad moves`);
+   status(!started?'Ready. Enter the dungeon to begin.':data.link?
+    `Split link · ${data.link.wireBytes} B/frame · ${data.link.linkMs.toFixed(2)} ms at assumed 100 kB/s${data.drawCycles?' · video draw '+(data.drawCycles/150000).toFixed(1)+' ms at modeled 150 MHz':''}`:
+    mode==='arm'?`PicoVideo HDMI ARM · draw ${(data.drawCycles/150000).toFixed(1)} ms + scanout ${(data.scanoutCycles/150000).toFixed(1)} ms at modeled 150 MHz`:`${state.visited} rooms explored · ${state.experience} XP · Drag the view; D-pad moves`);
    failures=0;
   }else if(data.type==='save'){
    try{
@@ -148,7 +150,7 @@
  canvas.addEventListener('pointerdown',e=>{
   if(!started||paused||e.button!==0)return;
   const rect=canvas.getBoundingClientRect();
-  if(!touch.begin(e.pointerId,e.clientX,e.clientY,Math.min(rect.width,rect.height*1.6)))return;
+  if(!touch.begin(e.pointerId,e.clientX,e.clientY,Math.min(rect.width,rect.height*1.7)))return;
   e.preventDefault();canvas.setPointerCapture(e.pointerId);canvas.focus();window.CrownAudio.unlock();
  });
  canvas.addEventListener('pointermove',e=>{

@@ -1,6 +1,12 @@
-# The Crown 3D — browser release 1.6
+# The Crown 3D — browser release 1.7
 
-Release 1.6 adds all 25 inspectable treasures, animated chest opening and a
+Release 1.7 adds a modeled PicoCart-to-PicoVideo HDMI split using actual PVA1
+register/queue/replay code, cached room geometry and scene deltas. Fast and
+video-ARM modes expose modeled link bytes and isolate draw versus scanout cost.
+Game logic remains host Python, not a completed PicoCart ARM port. A private
+mapped framebuffer avoids local row uploads where the resident service supports
+it; the compatible upload fallback remains available and is pixel-compared.
+Release 1.6 added all 25 inspectable treasures, animated chest opening and a
 gauntleted retrieval/put-away sequence in the shared C renderer. G picks up;
 G, Space or the touch button skips/puts away. Combat and movement pause during
 inspection. Inventory offers Examine buttons, or [ / ] selection and G.
