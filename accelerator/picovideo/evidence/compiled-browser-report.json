@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "compiler": "Emscripten O3 + LTO",
+  "frames": 306,
+  "wasmSha256": "c5b2faf940cb4954a0a9964a1c5effe4c0923d603be1dd1dea61b6c88cc0d05c"
+}

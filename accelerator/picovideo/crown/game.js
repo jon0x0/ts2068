@@ -1,12 +1,15 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.1'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.2'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
  let mode='fast',failures=0,inspecting=false,projectionMHz=252;
- let fpsTimes=[],fpsKey='',benchmarks=null,movingBenchmarks=null;
+ let fpsTimes=[],fpsKey='',benchmarks=null,movingBenchmarks=null,hardwarePresets=null,presetId='browser',initialPresetApplied=false,projectedTarget=30,lastSimTick=performance.now();
  const rendererNames=['Grid raycaster','BSP sectors only','Sector 2.5D fast'];
- function resetFPS(){fpsTimes=[];$('fps-live').textContent='Browser actual: measuring…'}
+ function resetFPS(){fpsTimes=[];lastSimTick=performance.now();$('fps-live').textContent='Browser actual: measuring…'}
+ function enablePresets(){document.querySelectorAll('[data-preset]').forEach(b=>b.disabled=!(ready&&hardwarePresets));if(ready&&hardwarePresets&&!initialPresetApplied){initialPresetApplied=true;applyPreset('browser')}}
+ function customSettings(){presetId='custom';document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));$('preset-status').textContent='Custom settings. The estimates and pacing use the selected hardware target.'}
+ function hardwareSettings(video){return {architecture:$('architecture').value,video,mhz:projectionMHz,reserve:Number($('reserve').value)}}
  function countFPS(data){
   const key=data.mode+'/'+data.video+'/'+data.renderer;
   if(key!==fpsKey){fpsKey=key;resetFPS()}
@@ -17,18 +20,27 @@
  function benchmarkTable(){
   const body=$('bench-rows');if(!benchmarks||!movingBenchmarks)return;
   const video=Number($('video').value),refresh=benchmarks.refresh[video];body.replaceChildren();
+  $('scanout').disabled=$('architecture').value!=='dual';
+  if($('scanout').disabled)$('scanout').value='native';else if($('scanout').value==='native')$('scanout').value='optimized';
   for(let renderer=0;renderer<3;renderer++){
    const rows=benchmarks.records.filter(r=>r.video===video&&r.renderer===renderer);if(!rows.length)continue;
    const cold=Math.max(...rows.map(r=>r.samples[0].drawCycles)),warm=Math.max(...rows.map(r=>r.samples[1].drawCycles));
    const motion=movingBenchmarks.records.filter(r=>r.video===video&&r.renderer===renderer).flatMap(r=>r.samples.map(s=>s.drawCycles));if(!motion.length)continue;
-   const moving=Math.max(...motion),reserve=Number($('reserve').value)/100,clock=projectionMHz*1e6,scanout=refresh?refresh[$('scanout').value]:0,available=Math.max(0,clock*(1-reserve)-scanout*60),budget=available/moving,warmBudget=available/warm;
+   const moving=Math.max(...motion),settings=hardwareSettings(video),reserve=settings.reserve/100,scanout=refresh?refresh[$('scanout').value]:0;
+   if(!hardwarePresets||!CrownPerformance.valid(settings.architecture,video))continue;
+   const movingModel=CrownPerformance.project(hardwarePresets,settings,moving,scanout),warmModel=CrownPerformance.project(hardwarePresets,settings,warm,scanout),budget=movingModel.fps,warmBudget=warmModel.fps;
    const rate=n=>n>=30?'30+':Math.max(0,n).toFixed(1);
-   if(renderer===Number($('renderer').value))$('fps-projection').textContent=`Hardware estimate while moving: ${rate(budget)} fps · ${projectionMHz} MHz · ${reserve*100}% reserve`;
+   if(renderer===Number($('renderer').value)){
+    projectedTarget=Math.max(.5,budget);
+    const target=settings.architecture==='dual'?'PicoCart + PicoVideo':settings.architecture==='cart-ula'?'PicoCart + ULA+':'PicoCart + native ECM';
+    $('fps-projection').textContent=`${presetId==='browser'?'Reference ':''}${target} moving estimate: ${rate(budget)} fps · ${projectionMHz} MHz · ${reserve*100}% reserve`;
+    $('hardware-model-note').textContent=settings.architecture==='dual'?'Rendering and 60 Hz HDMI scanout share PicoVideo CPU time; compact scene updates come from PicoCart.':`PicoCart renders, packs and PUSH-compiles native output; the native display handles scanout. Serialized TS transfer estimate: ${movingModel.transferMs.toFixed(1)} ms/frame. Uses measured M33 PUSH generation and Z80 instruction counts, plus assumed bus waits/handshake. No overlap credit.`;
+   }
    const tr=document.createElement('tr');
    for(const value of [rendererNames[renderer],(moving/(projectionMHz*1000)).toFixed(1),rate(budget),rate(warmBudget),(cold/(projectionMHz*1000)).toFixed(1)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr);
   }
  }
- Promise.all(['renderer-benchmarks.json?v=2.1','moving-benchmarks.json?v=2.1'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving])=>{benchmarks=setup;movingBenchmarks=moving;benchmarkTable()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
+ Promise.all(['renderer-benchmarks.json?v=2.2','moving-benchmarks.json?v=2.2','hardware-presets.json?v=2.2','native-push-benchmarks.json?v=2.2'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
  function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
@@ -77,7 +89,7 @@
  worker.onmessage=({data})=>{
   if(data.type==='loading'){status(data.text);return}
   if(data.type==='ready'){
-   ready=true;busy=false;$('start').disabled=false;$('start').textContent='Enter the dungeon';
+   ready=true;busy=false;$('start').disabled=false;$('start').textContent='Enter the dungeon';enablePresets();
    status('Ready. Enter the dungeon to begin.');operation({type:'frame'});return;
   }
   busy=false;
@@ -85,11 +97,12 @@
    state=data.state;mode=data.mode;$('video').value=String(data.video);$('renderer').value=String(data.renderer);ctx.putImageData(new ImageData(data.pixels,320,200),0,0);renderUI(state);countFPS(data);
    $('fps-explanation').textContent=(mode==='arm'||mode==='split-arm')?
     'ARM instructions are emulated, including browser image readback. Browser FPS can be much lower than the hardware estimate. For smoother play choose the fast execution mode with the same graphics settings. Hardware FPS is a cycle-budget projection, not a board measurement.':
-    'Fast mode runs the same C graphics code as WebAssembly for smoother browser play. Browser FPS is measured here; hardware FPS is a separate cycle-budget projection, not a board measurement. The selected MHz changes the projection, not browser speed.';
+    `Compiled WebAssembly runs the same checked C graphics code. ${$('pace').checked?'Browser pacing targets the moving hardware estimate; game logic retains its 30 Hz tick rate.':'No hardware pacing: browser play runs as fast as this computer permits, up to 30 updates/s.'} The hardware estimate is separate from browser execution speed.`;
    window.CrownAudio.consume(state,started&&!paused);
-   status(!started?'Ready. Enter the dungeon to begin.':data.link?
+   status(!started?'Ready. Enter the dungeon to begin.':data.nativeTransfer?
+    `PicoCart native PUSH · ${data.nativeTransfer.parts} compiled bands · ${data.nativeTransfer.payloadBytes} native bytes · ${data.nativeTransfer.z80Tstates.toLocaleString()} base Z80 T-states + modeled waits`:data.link?
     `Split link · ${data.link.wireBytes} B/frame · ${data.link.linkMs.toFixed(2)} ms at assumed 100 kB/s${data.drawCycles?' · video draw '+(data.drawCycles/(projectionMHz*1000)).toFixed(1)+` ms at projected ${projectionMHz} MHz`:''}`:
-    mode==='arm'?`PicoVideo HDMI ARM · draw ${(data.drawCycles/(projectionMHz*1000)).toFixed(1)} ms + browser readback ${(data.scanoutCycles/(projectionMHz*1000)).toFixed(1)} ms at projected ${projectionMHz} MHz`:`${state.visited} rooms explored · ${state.experience} XP · Drag the view; D-pad moves`);
+    mode==='arm'?`Renderer ARM CPU · draw ${(data.drawCycles/(projectionMHz*1000)).toFixed(1)} ms + browser readback ${(data.scanoutCycles/(projectionMHz*1000)).toFixed(1)} ms at projected ${projectionMHz} MHz`:`${state.visited} rooms explored · ${state.experience} XP · Drag the view; D-pad moves`);
    failures=0;
   }else if(data.type==='save'){
    try{
@@ -109,26 +122,38 @@
  worker.onerror=event=>{busy=false;status(event.message||'Game worker failed. Refresh to retry.');if(started)pause(true,'The game worker stopped. Your exported and browser saves are preserved.')};
  function loop(time){
   pump();
-  if(ready&&started&&!paused&&!busy&&time-last>=1000/30){
+  const interval=1000/($('pace').checked?Math.min(30,projectedTarget):30);
+  if(ready&&started&&!paused&&!busy&&time-last>=interval){
    if(time-lastAuto>30000&&!state?.finished&&!state?.modal){lastAuto=time;operation({type:'save',auto:true})}
-   else{const view=touch.consumeLook();last=time;busy=true;worker.postMessage({type:'frame',keys:keys|pressed|touch.bits,commands,...view,stickTurn:touch.turn,stickWalk:touch.walk});pressed=0;commands=''}
+   else{const view=touch.consumeLook();last=time-(time-last)%interval;
+    const tickCount=$('pace').checked?Math.min(10,Math.max(1,Math.floor((time-lastSimTick)/(1000/30)))):1;
+    lastSimTick=$('pace').checked?lastSimTick+tickCount*(1000/30):time;if(time-lastSimTick>1000)lastSimTick=time;
+    busy=true;worker.postMessage({type:'frame',keys:keys|pressed|touch.bits,heldKeys:keys|touch.bits,commands,...view,stickTurn:touch.turn,stickWalk:touch.walk,tickCount});pressed=0;commands=''}
   }
   requestAnimationFrame(loop);
  }
  $('start').onclick=()=>{window.CrownAudio.unlock();begin()};
- $('clock').onchange=()=>{projectionMHz=Number($('clock').value);benchmarkTable();status(`Timing projections use ${projectionMHz} MHz; physical frame rate requires board measurements.`)};
- $('video').onchange=()=>{clearMotion();resetFPS();benchmarkTable();operation({type:'video',video:Number($('video').value)})};
- $('renderer').onchange=()=>{clearMotion();resetFPS();benchmarkTable();operation({type:'renderer',renderer:Number($('renderer').value)})};
- $('scanout').onchange=()=>benchmarkTable();
- $('reserve').onchange=()=>benchmarkTable();
- function candidate(video,mhz){
-  if(!ready){status('Wait for the renderer to load.');return}
-  clearMotion();resetFPS();projectionMHz=mhz;$('clock').value=String(mhz);$('scanout').value='optimized';$('reserve').value='20';$('video').value=String(video);$('renderer').value='2';benchmarkTable();
-  operation({type:'render-config',video,renderer:2});
+ $('clock').onchange=()=>{customSettings();projectionMHz=Number($('clock').value);benchmarkTable();status(`Renderer CPU projection: ${projectionMHz} MHz. Browser execution speed is independent.`)};
+ $('video').onchange=()=>{customSettings();clearMotion();resetFPS();if(!CrownPerformance.valid($('architecture').value,Number($('video').value)))$('architecture').value='dual';benchmarkTable();operation({type:'video',video:Number($('video').value)})};
+ $('renderer').onchange=()=>{customSettings();clearMotion();resetFPS();benchmarkTable();operation({type:'renderer',renderer:Number($('renderer').value)})};
+ $('scanout').onchange=()=>{customSettings();benchmarkTable()};
+ $('reserve').onchange=()=>{customSettings();benchmarkTable()};
+ function applyPreset(id){
+  if(!ready||!hardwarePresets)return;
+  const p=hardwarePresets.presets.find(p=>p.id===id);if(!p)return;
+  presetId=id;clearMotion();resetFPS();projectionMHz=p.mhz;$('clock').value=String(p.mhz);$('scanout').value='optimized';$('reserve').value=String(p.reserve);$('video').value=String(p.video);$('renderer').value=String(p.renderer);$('engine').value=p.engine;$('architecture').value=p.architecture;$('pace').checked=p.pace;
+  $('preset-status').textContent=p.description;document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===id)));
+  benchmarkTable();operation({type:'preset',video:p.video,mode:p.engine,architecture:p.architecture});
  }
- $('candidate-balanced').onclick=()=>candidate(11,300);
- $('candidate-full').onclick=()=>candidate(0,300);
- $('candidate-native').onclick=()=>candidate(15,300);
+ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>applyPreset(b.dataset.preset));
+ $('pace').onchange=()=>{customSettings();resetFPS();benchmarkTable()};
+ $('architecture').onchange=()=>{customSettings();
+  clearMotion();resetFPS();const a=$('architecture').value;
+  if(!CrownPerformance.valid(a,Number($('video').value))){const video=a==='cart-ecm'?13:a==='cart-ula'?15:11;$('video').value=String(video);operation({type:'video',video})}
+  if(a!=='dual'&&$('engine').value!=='fast'){$('engine').value='fast';operation({type:'mode',mode:'fast'})}
+  operation({type:'target',architecture:a});
+  benchmarkTable();
+ };
  $('pause').onclick=()=>pause(!paused);$('continue').onclick=()=>pause(false);
  $('save').onclick=()=>operation({type:'save'});$('export').onclick=()=>operation({type:'save',export:true});
  $('load').onclick=()=>{
@@ -168,7 +193,7 @@
   $('dpad-toggle').setAttribute('aria-pressed',String(padEnabled));
  }
  $('dpad-toggle').onclick=()=>{padEnabled=!padEnabled;clearMotion();showPad();try{localStorage.setItem('crown-dpad-off',padEnabled?'0':'1')}catch{}};showPad();
- $('engine').onchange=()=>{clearMotion();commands='';operation({type:'mode',mode:$('engine').value});status('Switching graphics execution…')};
+ $('engine').onchange=()=>{customSettings();clearMotion();commands='';if($('engine').value!=='fast')$('architecture').value='dual';resetFPS();benchmarkTable();operation({type:'mode',mode:$('engine').value});status('Switching graphics execution…')};
  document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>command(b.dataset.command));
  document.querySelectorAll('[data-held]').forEach(b=>{
   b.onclick=e=>{if(e.detail===0&&started&&!paused)pressed|=+b.dataset.held};

@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "nativeTransfer": {
+    "z80Hz": 3528000,
+    "assumedWaitTstatesPerFetchByte": 4,
+    "frameHandshakeTstates": 4096,
+    "overlapCredit": false
+  },
+  "presets": [
+    {
+      "id": "browser",
+      "name": "Regular browser play",
+      "video": 0,
+      "renderer": 2,
+      "engine": "fast",
+      "architecture": "dual",
+      "mhz": 300,
+      "reserve": 20,
+      "pace": false,
+      "description": "Full 320×200, 256 colours. Fast WebAssembly, up to 30 updates/s; no simulated hardware frame-rate limit."
+    },
+    {
+      "id": "dual",
+      "name": "Dual hardware · 256 colours",
+      "video": 11,
+      "renderer": 2,
+      "engine": "split",
+      "architecture": "dual",
+      "mhz": 300,
+      "reserve": 20,
+      "pace": true,
+      "description": "PicoCart rules + PicoVideo rendering/scanout. 240×150 world, sharp 320×200 overlays, 256 colours. Browser paced to the moving hardware estimate."
+    },
+    {
+      "id": "ula",
+      "name": "PicoCart + ULA+",
+      "video": 15,
+      "renderer": 2,
+      "engine": "fast",
+      "architecture": "cart-ula",
+      "mhz": 300,
+      "reserve": 20,
+      "pace": true,
+      "description": "PicoCart renders 128×192 ECM_ULA+; the native display handles scanout. Balanced detail. PUSH-compiles into modeled TS2068 display memory, with serialized transfer timing. Choose 64×192 for more speed."
+    },
+    {
+      "id": "ecm",
+      "name": "PicoCart + native ECM",
+      "video": 13,
+      "renderer": 2,
+      "engine": "fast",
+      "architecture": "cart-ecm",
+      "mhz": 300,
+      "reserve": 20,
+      "pace": true,
+      "description": "PicoCart renders 128×192 standard Timex ECM, without ULA+ or PicoVideo rendering. PUSH-compiles into modeled TS2068 display memory, with serialized transfer timing."
+    }
+  ]
+}

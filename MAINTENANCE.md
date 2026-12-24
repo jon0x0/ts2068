@@ -2,6 +2,20 @@
 
 ## The Crown 3D / PicoVideo
 
+Browser 2.2 adds four one-click play/architecture presets. Default browser and
+all hardware simulations use the actual C renderer compiled O3/LTO to WASM.
+ARM interpretation remains verification-only. Hardware pacing retains 30 Hz
+game ticks, with one-shot commands/drag deltas applied once per render update.
+Cart-only native targets use real native PUSH compilation and bounded Z80
+execution into HOME display RAM; preview pixels come from that transferred RAM.
+native-push-report.json contains measured M33 sender cycles/instruction counts;
+hardware-presets.json records explicit fetch-wait and handshake assumptions.
+504 configurations / 1512 reserve cases distinguish dual offload from Cart
+rendering. Never apply the local-PicoVideo scanout budget to Cart-only targets.
+Run test_crown_push.js, test_crown_compiled.js, test_crown_presets.js and
+test_crown_preset_worker.js. The renderer M33 ELF and moving-cycle hash remain
+unchanged; the isolated sender benchmark has its own ELF identity.
+
 Browser 2.1 adds 17 renderable profiles, including native ECM/ECM_ULA+ full,
 128x192 two-pixel blocks and ULA+ 64x192 attribute-only blocks. Native frame
 payloads stay on PicoVideo; only compact scene deltas cross the Cart link.
@@ -14,7 +28,7 @@ not just bitmap bytes. Source lives in modules/crown-native; scanout is shared
 in firmware/graphics/pv_ecm.c. Regenerate with make_crown_moving_fixtures.py,
 test_crown_moving.js and report_crown_configurations.py. No board FPS is claimed.
 
-Browser release 2.1 is at `accelerator/picovideo/crown/`; its parent contains
+Browser release 2.2 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
 and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with

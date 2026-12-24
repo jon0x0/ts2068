@@ -1,4 +1,28 @@
-# The Crown 3D — browser release 2.1
+# The Crown 3D — browser release 2.2
+
+Release 2.2 adds four presets: regular full-detail browser play; compiled
+dual-hardware simulation with a 240×150, 256-colour hybrid; PicoCart + ULA+;
+and PicoCart + native ECM. The native presets use 128×192 for balanced detail.
+64×192 ULA+ remains available for more speed. Every preset preserves the quest.
+
+The default is compiled WebAssembly browser play without a hardware frame cap.
+Hardware presets pace browser output to the estimated moving rate while game
+logic retains its 30 Hz tick rate. Full ARM execution is a separate, slower
+verification option; the normal presets do not interpret ARM instructions.
+The browser renderer is compiled with O3/LTO; the M33 render/cycle fixture is
+unchanged, and 306 optimized browser reference frames match exactly.
+
+Native Cart targets have a separate budget: Cart render/packing, measured PUSH
+generation cycles and executed Z80 instruction counts, plus explicit bus-wait
+and handshake assumptions. They do not subtract PicoVideo scanout from Cart.
+Actual C-generated PUSH streams execute into modeled TS2068 display RAM;
+the preview decodes that transferred memory. Four bands transfer full ECM,
+or two attribute-only bands retain the 64-wide mode's fixed F0 bitmap. M33/WASM
+sender programs, stack restoration, native memory and preview pixels match
+across 135 frames. This is not electrical GPIO or a complete TS CPU boot.
+
+The configuration table now has 504 target configurations / 1512 reserve cases.
+See the source guide `docs/crown-presets.md` for budgets and reproduction.
 
 Release 2.1 adds five renderable native Timex profiles: ECM 256×192 and
 128×192, ECM_ULA+ 256×192 and 128×192, and ECM_ULA+ 64×192. Reduced modes
@@ -8,7 +32,8 @@ Native output is real interleaved bitmap/8×1 attributes, not a browser filter.
 Colour quantization and coarse horizontal blocks trade detail for speed.
 
 The [hardware configuration list](https://jon0x0.github.io/ts2068/accelerator/picovideo/crown/hardware-configurations.html)
-now contains 459 renderable configurations, or 1377 CPU-reserve scenarios.
+contains 459 dual-hardware configurations plus 45 Cart-rendered native
+configurations, or 1512 CPU-reserve scenarios.
 Moving-camera FPS is primary. Eight moving frames per scene follow a short
 walking-and-turning loop through entry, dock/water and close-dragon views,
 after excluded initialization. Position and fine heading change every frame;
@@ -26,7 +51,9 @@ cell cache, RGB332 source frame and two immutable bitmap/attribute output pages.
 Reproduce: make_crown_web_fixtures.py, make_crown_mode_fixtures.py,
 test_crown_sectors.py, make_crown_moving_fixtures.py, build_crown_web.py
 --compile-only; then test_crown_modes.js, test_crown_sectors.js and
-test_crown_moving.js. Regenerate reports and run build_crown_web.py before staging.
+test_crown_moving.js. For v2.2, also run build_crown_push_bench.py,
+make_crown_push_fixtures.py and test_crown_push.js before the full build.
+Regenerate reports and run build_crown_web.py before staging.
 
 The FPS display pairs measured **Browser actual** with **Hardware estimate**.
 ARM execution emulates individual instructions and browser RGBA readback, so
