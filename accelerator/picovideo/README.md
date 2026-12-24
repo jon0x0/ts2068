@@ -1,6 +1,7 @@
-# The Crown 3D — browser release 1.4.2
+# The Crown 3D — browser release 1.4.3
 
-Release 1.4.2 straightens the king's sword in the thrust and return poses;
+Release 1.4.3 corrects the fire-blast frame's upward framing drift.
+Release 1.4.2 straightened the king's sword in the thrust and return poses;
 release 1.4.1 restored it in both raised-shield intro poses.
 The title remains eight frames at 5 fps, 320×200 with 256 shared colours.
 
