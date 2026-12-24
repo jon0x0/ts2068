@@ -44,7 +44,7 @@ class CrownGame:
         self.opened=set();self.secrets={};self.passages=set();self.visited=set();self.states={};self._grid_key=None
         self.modal='';self.finished='';self.message='Find the Crown in the third level, then return to the world.'
         self.reveal=None;self.inventory_cursor=0
-        self.use_pending=False;self.swap_pending=None;self.attack=None;self.render_attack=None;self.projectile=None
+        self.use_pending=False;self.swap_pending=None;self.attack=None;self.render_attack=None;self.projectile=None;self.sword_sequence=0
         self.enemy_animation=0;self.epoch=getattr(self,'epoch',0)+1
         self.hit_flash=0;self.search_notice=0;self.search_notice_ticks=0;self.notice_serial=0
         self.enemy_due=90
@@ -204,7 +204,7 @@ class CrownGame:
                 (enemy['y']*256+128 if enemy else 0),self.enemy_art(),int(enemy is not None),
                 lx*256+128,ly*256+128,self.state['loot'][0],self.hp,self.max_hp,self.level,self.room,
                 (3 if any(word in self.record['name'].lower() for word in ('bridge','dock')) else self.record['theme']),self.level*100+self.room,self.epoch,
-                self.attack['age'] if self.attack else 0,int(self.attack['bow']) if self.attack else 0,
+                (self.attack['age']|(self.attack.get('style',0)<<8)|(1024 if self.attack.get('contact') else 0)) if self.attack else 0,int(self.attack['bow']) if self.attack else 0,
                 self.enemy_pose(),
                 int(self.projectile is not None),int(self.projectile['x']) if self.projectile else 0,
                 int(self.projectile['y']) if self.projectile else 0,
@@ -315,6 +315,8 @@ class CrownGame:
         if bow:self.inventory[24]-=1
         if not self.enemy:self.message='You ready the bow.' if bow else 'You swing your sword.'
         self.attack={'bow':bow,'age':0,'room':(self.level,self.room)};self.render_attack=bow
+        if not bow:
+            self.attack['style']=self.sword_sequence%3;self.sword_sequence+=1
 
     def attack_hit(self,bow):
         if bow:
@@ -330,6 +332,7 @@ class CrownGame:
         elif not self.line_clear(enemy['x'],enemy['y']):self.message='Stone blocks your attack.'
         elif forward<=0 or across>forward*.85:self.message='Face the monster to strike it.'
         elif int(self.rng.random()*100+5*(self.inventory[16]-1))>=101-5*spec['armor']-5*self.character_level:
+            if self.attack:self.attack['contact']=True
             self.damage_enemy(int(self.rng.random()*4+self.rng.random()*4+1))
         else:self.message='Your sword missed.'
 
@@ -499,7 +502,7 @@ class CrownGame:
         if self.attack:
             self.attack['age']+=1;age=self.attack['age'];bow=self.attack['bow']
             if age==(19 if bow else 10):self.attack_hit(bow)
-            if age>=(30 if bow else 24):self.attack=None
+            if age>=(30 if bow else 35+2*bool(self.attack.get('contact'))):self.attack=None
         if self.frame>=self.enemy_due:self.enemy_turn()
         self.advance_arrow()
         if self.render_attack is not None:return 128|16|(512 if self.render_attack else 64)

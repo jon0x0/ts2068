@@ -28,15 +28,15 @@
   "mapping": [
     {
       "mapped": false,
-      "drawCycles": 6084234,
-      "scanoutCycles": 5759851,
-      "drawMsAt150MHz": 40.56156
+      "drawCycles": 6047791,
+      "scanoutCycles": 5631650,
+      "drawMsAt150MHz": 40.31860666666667
     },
     {
       "mapped": true,
-      "drawCycles": 5952714,
-      "scanoutCycles": 5759851,
-      "drawMsAt150MHz": 39.68476
+      "drawCycles": 5912263,
+      "scanoutCycles": 5631650,
+      "drawMsAt150MHz": 39.41508666666667
     }
   ],
   "frames": [
@@ -151,6 +151,39 @@
       "assumedBytesPerSecond": 100000
     },
     {
+      "backend": "resident",
+      "scene": "sword-contact-0",
+      "wireBytes": 1660,
+      "packets": 2,
+      "pushBytes": 6600,
+      "tstates": 31274,
+      "kind": 2,
+      "linkMs": 16.6,
+      "assumedBytesPerSecond": 100000
+    },
+    {
+      "backend": "resident",
+      "scene": "sword-contact-1",
+      "wireBytes": 84,
+      "packets": 1,
+      "pushBytes": 316,
+      "tstates": 1463,
+      "kind": 3,
+      "linkMs": 0.84,
+      "assumedBytesPerSecond": 100000
+    },
+    {
+      "backend": "resident",
+      "scene": "sword-contact-2",
+      "wireBytes": 84,
+      "packets": 1,
+      "pushBytes": 316,
+      "tstates": 1463,
+      "kind": 3,
+      "linkMs": 0.84,
+      "assumedBytesPerSecond": 100000
+    },
+    {
       "backend": "video-ARM",
       "scene": "1-1",
       "wireBytes": 1792,
@@ -160,8 +193,8 @@
       "kind": 2,
       "linkMs": 17.92,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 5952714,
-      "scanoutCycles": 5759851
+      "drawCycles": 5912263,
+      "scanoutCycles": 5631650
     },
     {
       "backend": "video-ARM",
@@ -173,8 +206,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 5974494,
-      "scanoutCycles": 5759851
+      "drawCycles": 5896993,
+      "scanoutCycles": 5631650
     },
     {
       "backend": "video-ARM",
@@ -186,8 +219,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 5776791,
-      "scanoutCycles": 5759851
+      "drawCycles": 5767427,
+      "scanoutCycles": 5631650
     },
     {
       "backend": "video-ARM",
@@ -199,8 +232,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 8262361,
-      "scanoutCycles": 5759851
+      "drawCycles": 9738633,
+      "scanoutCycles": 5631650
     },
     {
       "backend": "video-ARM",
@@ -212,8 +245,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 6051728,
-      "scanoutCycles": 5759851
+      "drawCycles": 6055165,
+      "scanoutCycles": 5631650
     },
     {
       "backend": "video-ARM",
@@ -225,8 +258,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 5096349,
-      "scanoutCycles": 5759851
+      "drawCycles": 5055282,
+      "scanoutCycles": 5631650
     },
     {
       "backend": "video-ARM",
@@ -238,8 +271,8 @@
       "kind": 3,
       "linkMs": 0.84,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 5132262,
-      "scanoutCycles": 5759851
+      "drawCycles": 5094961,
+      "scanoutCycles": 5631650
     },
     {
       "backend": "video-ARM",
@@ -251,8 +284,8 @@
       "kind": 3,
       "linkMs": 0.84,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 5376552,
-      "scanoutCycles": 5759851
+      "drawCycles": 5347032,
+      "scanoutCycles": 5631650
     },
     {
       "backend": "video-ARM",
@@ -264,8 +297,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 8222462,
-      "scanoutCycles": 5759851
+      "drawCycles": 8287494,
+      "scanoutCycles": 5631650
     },
     {
       "backend": "video-ARM",
@@ -277,8 +310,47 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 4968696,
-      "scanoutCycles": 5759851
+      "drawCycles": 4951801,
+      "scanoutCycles": 5631650
+    },
+    {
+      "backend": "video-ARM",
+      "scene": "sword-contact-0",
+      "wireBytes": 1660,
+      "packets": 2,
+      "pushBytes": 6600,
+      "tstates": 31274,
+      "kind": 2,
+      "linkMs": 16.6,
+      "assumedBytesPerSecond": 100000,
+      "drawCycles": 9736841,
+      "scanoutCycles": 5631650
+    },
+    {
+      "backend": "video-ARM",
+      "scene": "sword-contact-1",
+      "wireBytes": 84,
+      "packets": 1,
+      "pushBytes": 316,
+      "tstates": 1463,
+      "kind": 3,
+      "linkMs": 0.84,
+      "assumedBytesPerSecond": 100000,
+      "drawCycles": 9007832,
+      "scanoutCycles": 5631650
+    },
+    {
+      "backend": "video-ARM",
+      "scene": "sword-contact-2",
+      "wireBytes": 84,
+      "packets": 1,
+      "pushBytes": 316,
+      "tstates": 1463,
+      "kind": 3,
+      "linkMs": 0.84,
+      "assumedBytesPerSecond": 100000,
+      "drawCycles": 7314163,
+      "scanoutCycles": 5631650
     }
   ]
 }

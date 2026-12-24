@@ -1,4 +1,17 @@
-# The Crown 3D — browser release 1.7.1
+# The Crown 3D — browser release 1.8
+
+Release 1.8 adds a wrist-attached rigid sword and four steel gauntlet poses.
+A cycles forehand, backhand and thrust; F still fires the bow. The animation
+has a raised wind-up, a fast cut/contact and a slower return to guard.
+Confirmed melee damage holds the contact pose for two extra simulation ticks.
+Misses do not receive this hold. Damage rolls and range checks are unchanged;
+sword recovery now lasts 35 ticks (37 on contact), rather than 24.
+The 127-word scene protocol packs style and contact into the existing attack
+word, preserving split-mode compatibility. Source art and generation prompts
+are saved under assets/crown/combat; compile with tools/compile_crown_combat.py.
+Motion reference: Kubold’s FPP Melee Animset - Longsword Example Gameplay
+(https://www.youtube.com/watch?v=fTzDqkPDlgI), visually reviewed muted.
+No video frames or audio are included in the game.
 
 Release 1.7.1 replaces independently drawn intro swords with one shared rigid
 sword sprite. Every pose retains the same round gold pommel, grip, symmetric

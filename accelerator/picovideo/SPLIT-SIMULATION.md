@@ -29,7 +29,7 @@ assets there avoids transporting complete images through the TS2068 bus.
 ## Current measured model
 
 `tests/test_crown_split.js` writes `build/crown-game/split-report.json`.
-Ten scenes (including water, fire, treasures and both stair directions) match
+Thirteen scenes (including all three sword attacks, water, fire, treasures and both stair directions) match
 the direct path pixel-for-pixel through both receiver backends. Exact retries,
 bad delta bases, invalid checksums and full-state recovery are checked.
 
@@ -54,11 +54,11 @@ For the entry scene at modeled 150 MHz:
 
 | Path | Draw cycles | Draw time |
 |---|---:|---:|
-| Row uploads | 6,084,234 | 40.56 ms |
-| Mapped back buffer | 5,952,714 | 39.68 ms |
+| Row uploads | 6,047,791 | 40.32 ms |
+| Mapped back buffer | 5,912,263 | 39.42 ms |
 
 That is about 2.2% less draw work. The separate fixture RGB scanout/readback is
-5,759,851 cycles (38.40 ms); it is not a physical HDMI/DMA frame-rate result.
+5,631,650 cycles (37.54 ms); it is not a physical HDMI/DMA frame-rate result.
 This confirms that per-pixel rendering remains the main modeled draw cost.
 
 ## Wire scene schema

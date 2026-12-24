@@ -2,12 +2,20 @@
 
 ## The Crown 3D / PicoVideo
 
-Browser release 1.7.1 is at `accelerator/picovideo/crown/`; its parent contains
+Browser release 1.8 is at `accelerator/picovideo/crown/`; its parent contains
 browser/source ZIPs, checksums and quest/pixel-parity evidence. Development
 remains in the PicoVideoHDMI workspace. Build with `tools/build_crown_web.py`
 and `tools/build_crown_arm_wasm.sh`; stage only allowlisted files with
 `tools/stage_crown_pages.py`, then run `tools/check_crown_pages.py`.
 The source ZIP includes the exact Goship picoem dependency snapshot.
+
+Version 1.8 uses the intro's single rigid sword for forehand, backhand and thrust
+attacks, attached to four gauntlet poses. Run compile_crown_combat.py when changing
+its art, and preview_crown_combat.py for the native motion review. The 127-word
+scene packet packs attack age in bits 0–7, style in bits 8–9 and confirmed melee
+contact in bit 10 of field 17. Preserve the original hit roll at tick 10; recovery
+ends at tick 35, or 37 on contact. Keep both rendering builds in step and run the
+13-scene pixel/split tests plus the command-driven full quests.
 
 The browser runs the full local game coordinator with either resident C/WASM
 or actual Cortex-M33 graphics instruction emulation. It does not boot the
