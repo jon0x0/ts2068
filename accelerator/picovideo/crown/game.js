@@ -1,6 +1,6 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.8.1'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.8.1-keys1'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
  let mode='fast',failures=0,inspecting=false,projectionMHz=252;
@@ -55,7 +55,7 @@
    for(const value of [rendererNames[renderer],(moving/(projectionMHz*1000)).toFixed(1),rate(budget),rate(warmBudget),(cold/(projectionMHz*1000)).toFixed(1)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr);
   }
  }
- Promise.all(['renderer-benchmarks.json?v=2.8.1','moving-benchmarks.json?v=2.8.1','hardware-presets.json?v=2.8.1','native-push-benchmarks.json?v=2.8.1'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
+ Promise.all(['renderer-benchmarks.json?v=2.8.1-keys1','moving-benchmarks.json?v=2.8.1-keys1','hardware-presets.json?v=2.8.1-keys1','native-push-benchmarks.json?v=2.8.1-keys1'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
  function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
@@ -281,11 +281,14 @@
   }
   if(!started){if(ready&&e.key==='Enter'){e.preventDefault();begin()}return}
   if(paused)return;
-  if(bits[e.key]){e.preventDefault();keys|=bits[e.key];pressed|=bits[e.key];window.CrownAudio.unlock()}
+  if(bits[e.key]){e.preventDefault();keys|=bits[e.key];pressed|=bits[e.key];window.CrownAudio.unlock();canvas.focus()}
   else if(e.key.length===1){e.preventDefault();if(!e.repeat||'qzop'.includes(e.key.toLowerCase()))command(e.key.toLowerCase())}
   else if(e.key==='Enter'){e.preventDefault();command('~')}
  });
  addEventListener('keyup',e=>{if(bits[e.key]){e.preventDefault();keys&=~bits[e.key]}});
+ for(const control of document.querySelectorAll('.toolbar button,.session-controls>summary'))control.addEventListener('click',e=>{
+  if(e.detail>0&&started&&!paused&&!$('keyboard-guide-panel').open)canvas.focus();
+ });
  addEventListener('blur',clearMotion);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true,'Paused while this tab is hidden.')});
  requestAnimationFrame(loop);

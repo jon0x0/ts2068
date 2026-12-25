@@ -7,7 +7,7 @@ class CrownArm {
   this.compiled=enabled;
  }
  async init(){
-  const [wasm,elf]=await Promise.all([fetch('rp2350.wasm?v=2.8.1').then(r=>{if(!r.ok)throw Error('ARM emulator unavailable');return r.arrayBuffer()}),fetch('picovideo-arm.elf?v=2.8.1').then(r=>r.arrayBuffer())]);
+  const [wasm,elf]=await Promise.all([fetch('rp2350.wasm?v=2.8.1-keys1').then(r=>{if(!r.ok)throw Error('ARM emulator unavailable');return r.arrayBuffer()}),fetch('picovideo-arm.elf?v=2.8.1-keys1').then(r=>r.arrayBuffer())]);
   this.api=(await WebAssembly.instantiate(wasm,{})).instance.exports;
   this.check(this.api.emu_create(),'CPU setup');this.symbols={};
   const bytes=new Uint8Array(elf),d=new DataView(elf),u16=n=>d.getUint16(n,true),u32=n=>d.getUint32(n,true);
