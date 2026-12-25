@@ -1,9 +1,9 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.8.1-keys1'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.8.2'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
- let mode='fast',failures=0,inspecting=false,projectionMHz=252;
+ let mode='fast',failures=0,inspecting=false,projectionMHz=252,lastChoiceKey='';
  let fpsTimes=[],fpsKey='',benchmarks=null,movingBenchmarks=null,hardwarePresets=null,presetId='browser',initialPresetApplied=false,projectedTarget=30,lastSimTick=performance.now();
  const rendererNames=['Grid raycaster','BSP sectors only','Sector 2.5D fast'];
  function resetFPS(){fpsTimes=[];lastSimTick=performance.now();$('fps-live').textContent='Browser actual: measuring…'}
@@ -55,7 +55,7 @@
    for(const value of [rendererNames[renderer],(moving/(projectionMHz*1000)).toFixed(1),rate(budget),rate(warmBudget),(cold/(projectionMHz*1000)).toFixed(1)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr);
   }
  }
- Promise.all(['renderer-benchmarks.json?v=2.8.1-keys1','moving-benchmarks.json?v=2.8.1-keys1','hardware-presets.json?v=2.8.1-keys1','native-push-benchmarks.json?v=2.8.1-keys1'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
+ Promise.all(['renderer-benchmarks.json?v=2.8.2','moving-benchmarks.json?v=2.8.2','hardware-presets.json?v=2.8.2','native-push-benchmarks.json?v=2.8.2'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
  function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
@@ -83,8 +83,13 @@
   $('enemy').textContent=s.enemy?`${s.enemy.name} · ${s.enemy.hp} life · ${s.enemy.bearing}`:'No creature nearby.';
   $('loot').textContent=s.loot?s.loot.name+(s.loot.quantity==null?'':` · ${s.loot.quantity}`):'';$('message').textContent=s.message;
   const choosingEquipment=s.treasure&&s.prompt==='swap'&&s.treasure.age>=75&&s.treasure.age<130;
-  const choices=choosingEquipment?[['y','Exchange'],['n','Leave it']]:s.treasure?[['g',s.treasure.age<100?'Skip / put away':'Put away']]:s.prompt==='use'?[['k','Key'],['j','Jump'],['f','Flame'],['t','Teleport']]:s.prompt?[['y','Yes'],['n','No']]:[];
-  $('choices').replaceChildren(...choices.map(([key,label])=>{const button=document.createElement('button');button.textContent=`${key.toUpperCase()} · ${label}`;button.onclick=()=>command(key);return button}));
+  const choices=choosingEquipment?[['y','Equip'],['n','Leave']]:s.treasure?[['g',s.treasure.age<100?'Skip / put away':'Put away']]:s.prompt==='use'?[['k','Key'],['j','Jump'],['f','Flame'],['t','Teleport']]:s.prompt?[['y','Yes'],['n','No']]:[];
+  const choiceKey=choices.map(([key,label])=>key+':'+label).join('|');
+  if(choiceKey!==lastChoiceKey){
+   $('choices').replaceChildren(...choices.map(([key,label])=>{const button=document.createElement('button');button.textContent=`${key.toUpperCase()} · ${label}`;button.onclick=()=>command(key);return button}));
+   if(choices.length&&$('player').classList.contains('is-full'))requestAnimationFrame(()=>{document.querySelector('.control-rail').scrollTop=0;alignFullscreenPad()});
+   lastChoiceKey=choiceKey;
+  }
   const sheet=$('sheet');sheet.hidden=!['inventory','help','wait'].includes(s.modal);sheet.replaceChildren();
   if(!sheet.hidden){
    const title=document.createElement('strong');title.textContent=s.modal==='inventory'?`Inventory · ${s.experience} XP` : s.modal==='help'?'Crown keyboard commands':'Waiting. Press any key to continue.';sheet.append(title);

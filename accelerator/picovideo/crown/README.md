@@ -1,4 +1,13 @@
-# The Crown 3D — browser release 2.8.1
+# The Crown 3D — browser release 2.8.2
+
+Release 2.8.2 pins active choices at the top of the right-hand fullscreen rail.
+Equipment decisions read Y · Equip / N · Leave, and a newly appearing prompt
+returns the rail to its top without resetting scrolling every animation frame.
+The choice buttons stay in place during animation so a touch press is not
+interrupted by UI refreshes. All regular gameplay and session controls remain
+available. The equipment
+reveal still precedes the Y/N prompt; selecting Y applies the normal exchange.
+
 
 Release 2.8.1 updates fullscreen controls: the view occupies the full available
 height with no header, footer, metrics or status strip above/below it. The D-pad

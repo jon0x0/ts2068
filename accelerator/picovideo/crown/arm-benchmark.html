@@ -5,9 +5,9 @@
 <p>Actual game worker, ARM binary, WebAssembly CPU, Python game logic, moving view and pixel readback. No hardware pacing or animation-frame cap. These are browser execution rates, separate from hardware estimates.</p>
 <p id="status">Loading the game worker…</p><canvas id="view" width="320" height="200"></canvas>
 <table><thead><tr><th>Execution</th><th>Video</th><th>Moving FPS</th><th>Frames</th></tr></thead><tbody id="results"></tbody></table>
-<p><a href="./?v=2.8.1-keys1&amp;preset=dual&amp;engine=split-aot&amp;pace=0">Play compiled split ARM mode</a> · <a href="ARM-COMPILER.md">Compiler details</a></p>
+<p><a href="./?v=2.8.2&amp;preset=dual&amp;engine=split-aot&amp;pace=0">Play compiled split ARM mode</a> · <a href="ARM-COMPILER.md">Compiler details</a></p>
 <script>
-const worker=new Worker('game-worker.js?v=2.8.1-keys1'),canvas=document.getElementById('view'),ctx=canvas.getContext('2d'),status=document.getElementById('status');
+const worker=new Worker('game-worker.js?v=2.8.2'),canvas=document.getElementById('view'),ctx=canvas.getContext('2d'),status=document.getElementById('status');
 let pending,ready;
 const loaded=new Promise(resolve=>ready=resolve);
 worker.onmessage=({data})=>{
