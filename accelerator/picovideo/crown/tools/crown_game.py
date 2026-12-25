@@ -204,13 +204,16 @@ class CrownGame:
                 (enemy['y']*256+128 if enemy else 0),self.enemy_art(),int(enemy is not None),
                 lx*256+128,ly*256+128,self.state['loot'][0],self.hp,self.max_hp,self.level,self.room,
                 (3 if any(word in self.record['name'].lower() for word in ('bridge','dock')) else self.record['theme']),self.level*100+self.room,self.epoch,
-                (self.attack['age']|(self.attack.get('style',0)<<8)|(1024 if self.attack.get('contact') else 0)) if self.attack else 0,int(self.attack['bow']) if self.attack else 0,
+                (self.attack['age']|(self.attack.get('style',0)<<8)|(1024 if self.attack.get('contact') else 0)) if self.attack else 0,(int(self.attack['bow']) if self.attack else 0)|(self.glove_tier()<<8),
                 self.enemy_pose(),
                 int(self.projectile is not None),int(self.projectile['x']) if self.projectile else 0,
                 int(self.projectile['y']) if self.projectile else 0,
                 int(self.projectile['dx']*256) if self.projectile else 0,int(self.projectile['dy']*256) if self.projectile else 0,
                 self.hit_flash,self.search_notice if self.search_notice_ticks else 0]+message+[self.pitch,int(self.angle*256)%16384,
                     self.reveal['item'] if self.reveal else 0,self.reveal['age'] if self.reveal else 0]
+
+    def glove_tier(self):
+        return 0 if self.inventory[19]<=1 else 1 if self.inventory[19]<4 else 2
 
     def move(self,dx,dy,discrete=False):
         nx=self.px+dx;nz=self.pz+dy;x=nx//256;y=nz//256
@@ -321,7 +324,7 @@ class CrownGame:
     def attack_hit(self,bow):
         if bow:
             angle=self.angle*math.tau/64;dx=math.cos(angle);dy=math.sin(angle)
-            self.projectile={'x':self.px-dy*48,'y':self.pz+dx*48,'dx':dx,'dy':dy,'distance':0}
+            self.projectile={'x':self.px,'y':self.pz,'dx':dx,'dy':dy,'distance':0}
             self.message='Arrow away.';return
         if not self.enemy:return
         enemy=self.enemy;spec=self.creature(enemy['kind'])
@@ -373,9 +376,9 @@ class CrownGame:
         if not item:self.message='Nothing to take here.';return
         if (self.px/256-x-.5)**2+(self.pz/256-y-.5)**2>=4:self.message='Move closer to the treasure.';return
         if 16<=item<=19 and self.inventory[item]:
-            self.swap_pending=(self.level,self.room,item,quantity);self.message=f'Use {DATA["items"][item-1]} +{quantity-1}? Y/N';return
+            self.swap_pending=(self.level,self.room,item,quantity)
+            self.inspect(item,pickup=True,quantity=quantity);return
         self.inventory[item]+=quantity;self.state['loot']=[0,0]
-        self.message=f'Picked up {quantity} {DATA["items"][item-1]}.'
         if item<=15:self.cue('treasure')
         self.inspect(item,pickup=True,quantity=quantity)
 
@@ -385,9 +388,17 @@ class CrownGame:
                      'age':0 if pickup else 100,'pickup':pickup}
         self.reveal_clock=0
         self.modal='treasure'
-        label=f'{ITEM_NAMES[item-1]} +{self.inventory[item]-1}' if 16<=item<=19 else f'{ITEM_NAMES[item-1]} - {self.reveal["quantity"]}.'
-        self.message=('THE CROWN! Return it to the world.' if item==15 else label)+' G / SPACE: PUT AWAY'
+        self.reveal['named']=False
+        self.message='Opening the treasure chest...' if pickup else self.treasure_label()
+        if not pickup:self.reveal['named']=True
         return True
+
+    def treasure_label(self):
+        item=self.reveal['item'];quantity=self.reveal['quantity']
+        quality=quantity if self.swap_pending else self.inventory[item]
+        label=f'{ITEM_NAMES[item-1]} +{quality-1}' if 16<=item<=19 else f'{ITEM_NAMES[item-1]} - {quantity}.'
+        if self.swap_pending:return label+' EXCHANGE? Y/N'
+        return ('THE CROWN! Return it to the world.' if item==15 else label)+' G / SPACE: PUT AWAY'
 
     def search(self):
         self.notice_serial+=1;self.search_notice_ticks=45
@@ -429,8 +440,18 @@ class CrownGame:
             elif key=='n':self.modal='ended'
             return
         if self.modal=='treasure':
+            if self.swap_pending and key in ('y','n') and 75<=self.reveal['age']<130:
+                lv,rm,item,quantity=self.swap_pending
+                if key=='y':
+                    self.states[(lv,rm)]['loot']=[item,self.inventory[item]];self.inventory[item]=quantity
+                self.swap_pending=None
+                if key=='y':self.message=self.treasure_label()
+                else:self.reveal['age']=130;self.message='Left it there.'
+                return
             if key in ('g',' ','~','i','\x1b'):
                 self.reveal['age']=130
+                self.swap_pending=None
+                self.message='Putting treasure away.'
             return
         if self.swap_pending:
             if key in 'yn':
@@ -482,6 +503,8 @@ class CrownGame:
                 # Let the Crown's lifted close-up linger before its hold state.
                 if self.reveal['item']!=15 or age<75 or age>=130 or self.reveal_clock%2==0:
                     self.reveal['age']+=1
+            if 75<=self.reveal['age']<130 and not self.reveal.get('named'):
+                self.message=self.treasure_label();self.reveal['named']=True
             if self.reveal['age']>=145:
                 self.reveal=None;self.modal='';self.message='Treasure put away.'
                 self.enemy_due=max(self.enemy_due,self.frame+30)
@@ -566,6 +589,7 @@ class CrownGame:
     def ui(self):
         enemy=self.enemy
         return dict(level=self.level,room=self.room,name=self.record['name'],hp=self.hp,max_hp=self.max_hp,
+            gloves=('Leather gloves','Light plated leather gloves','Fine articulated gauntlets')[self.glove_tier()],
             experience=self.experience,rank=self.character_level,arrows=self.inventory[24],potions=self.inventory[25],
             facing=('North','East','South','West')[self.direction],message=self.message,modal=self.modal,
             audio=dict(epoch=self.epoch,sequence=self.sound_seq,events=self.sound_events),
@@ -573,7 +597,7 @@ class CrownGame:
             door=('Locked stair door: U then K uses the matching key.' if self.door_ahead()=='locked' else 'Door ahead: Space opens it, then walk forward.' if self.door_ahead()=='exit' else 'Open passage: walk forward to continue.' if self.door_ahead()=='exit_open' else ''),
             finished=self.finished,seed=self.seed,visited=len(self.visited),has_crown=bool(self.inventory[15]),
             enemy=(dict(name=self.creature(enemy['kind'])['name'],hp=enemy['hp'],bearing=self.enemy_bearing()) if enemy else None),
-            loot=(dict(name=DATA['items'][self.state['loot'][0]-1],quantity=self.state['loot'][1]) if self.state['loot'][0] else None),
+            loot=(dict(name='Unopened treasure chest',quantity=None) if self.state['loot'][0] else None),
             prompt='use' if self.use_pending else 'swap' if self.swap_pending else 'replay' if self.finished and self.modal!='ended' else '',
             treasure=self.reveal,
             inventory_cursor=self.inventory_cursor,

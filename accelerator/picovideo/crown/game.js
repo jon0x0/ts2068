@@ -1,13 +1,24 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.4'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.7'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
  let mode='fast',failures=0,inspecting=false,projectionMHz=252;
  let fpsTimes=[],fpsKey='',benchmarks=null,movingBenchmarks=null,hardwarePresets=null,presetId='browser',initialPresetApplied=false,projectedTarget=30,lastSimTick=performance.now();
  const rendererNames=['Grid raycaster','BSP sectors only','Sector 2.5D fast'];
  function resetFPS(){fpsTimes=[];lastSimTick=performance.now();$('fps-live').textContent='Browser actual: measuring…'}
- function enablePresets(){document.querySelectorAll('[data-preset]').forEach(b=>b.disabled=!(ready&&hardwarePresets));if(ready&&hardwarePresets&&!initialPresetApplied){initialPresetApplied=true;applyPreset('browser')}}
+ function enablePresets(){
+  document.querySelectorAll('[data-preset]').forEach(b=>b.disabled=!(ready&&hardwarePresets));
+  if(ready&&hardwarePresets&&!initialPresetApplied){
+   initialPresetApplied=true;const query=new URLSearchParams(location.search),requested=query.get('preset');
+   applyPreset(hardwarePresets.presets.some(p=>p.id===requested)?requested:'browser');
+   const engine=query.get('engine');
+   if(['arm-aot','split-aot','arm','split-arm'].includes(engine)){
+    customSettings();$('engine').value=engine;$('architecture').value='dual';operation({type:'mode',mode:engine});
+   }
+   if(query.get('pace')==='0'){$('pace').checked=false;benchmarkTable();$('preset-status').textContent+=' Hardware pacing off; estimates remain visible.'}
+  }
+ }
  function customSettings(){presetId='custom';document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));$('preset-status').textContent='Custom settings. The estimates and pacing use the selected hardware target.'}
  function hardwareSettings(video){return {architecture:$('architecture').value,video,mhz:projectionMHz,reserve:Number($('reserve').value)}}
  function countFPS(data){
@@ -40,7 +51,7 @@
    for(const value of [rendererNames[renderer],(moving/(projectionMHz*1000)).toFixed(1),rate(budget),rate(warmBudget),(cold/(projectionMHz*1000)).toFixed(1)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr);
   }
  }
- Promise.all(['renderer-benchmarks.json?v=2.4','moving-benchmarks.json?v=2.4','hardware-presets.json?v=2.4','native-push-benchmarks.json?v=2.4'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
+ Promise.all(['renderer-benchmarks.json?v=2.7','moving-benchmarks.json?v=2.7','hardware-presets.json?v=2.7','native-push-benchmarks.json?v=2.7'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
  function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
@@ -63,11 +74,12 @@
   if(s.treasure)clearMotion();
   const text=JSON.stringify(s);if(text===lastUI)return;lastUI=text;
   $('room-title').textContent=s.name;$('room').textContent=`Level ${s.level} · Room ${s.room} · ${s.facing}`;
-  $('stats').replaceChildren(...[`Life ${s.hp}/${s.max_hp}`,`Rank ${s.rank}`,`Arrows ${s.arrows}`,`Potions ${s.potions}`].map(t=>{const span=document.createElement('span');span.textContent=t;return span}));
+  $('stats').replaceChildren(...[`Life ${s.hp}/${s.max_hp}`,`Rank ${s.rank}`,`Arrows ${s.arrows}`,`Potions ${s.potions}`,s.gloves||'Leather gloves'].map(t=>{const span=document.createElement('span');span.textContent=t;return span}));
   $('life').style.width=`${100*s.hp/s.max_hp}%`;
   $('enemy').textContent=s.enemy?`${s.enemy.name} · ${s.enemy.hp} life · ${s.enemy.bearing}`:'No creature nearby.';
-  $('loot').textContent=s.loot?`${s.loot.name} · ${s.loot.quantity}`:'';$('message').textContent=s.message;
-  const choices=s.treasure?[['g',s.treasure.age<100?'Skip / put away':'Put away']]:s.prompt==='use'?[['k','Key'],['j','Jump'],['f','Flame'],['t','Teleport']]:s.prompt?[['y','Yes'],['n','No']]:[];
+  $('loot').textContent=s.loot?s.loot.name+(s.loot.quantity==null?'':` · ${s.loot.quantity}`):'';$('message').textContent=s.message;
+  const choosingEquipment=s.treasure&&s.prompt==='swap'&&s.treasure.age>=75&&s.treasure.age<130;
+  const choices=choosingEquipment?[['y','Exchange'],['n','Leave it']]:s.treasure?[['g',s.treasure.age<100?'Skip / put away':'Put away']]:s.prompt==='use'?[['k','Key'],['j','Jump'],['f','Flame'],['t','Teleport']]:s.prompt?[['y','Yes'],['n','No']]:[];
   $('choices').replaceChildren(...choices.map(([key,label])=>{const button=document.createElement('button');button.textContent=`${key.toUpperCase()} · ${label}`;button.onclick=()=>command(key);return button}));
   const sheet=$('sheet');sheet.hidden=!['inventory','help','wait'].includes(s.modal);sheet.replaceChildren();
   if(!sheet.hidden){
@@ -95,7 +107,8 @@
   busy=false;
   if(data.type==='frame'){
    state=data.state;mode=data.mode;$('video').value=String(data.video);$('renderer').value=String(data.renderer);ctx.putImageData(new ImageData(data.pixels,320,200),0,0);renderUI(state);countFPS(data);
-   $('fps-explanation').textContent=(mode==='arm'||mode==='split-arm')?
+   $('fps-explanation').textContent=(mode==='arm-aot'||mode==='split-aot')?
+    'Actual ARM Thumb instruction blocks are compiled to WebAssembly from the current ARM binary. Guest registers, memory and modeled cycle costs are retained; remaining instructions use the interpreter. Browser FPS measures this computer; the hardware FPS estimate remains separate.':(mode==='arm'||mode==='split-arm')?
     'ARM instructions are emulated, including browser image readback. Browser FPS can be much lower than the hardware estimate. For smoother play choose the fast execution mode with the same graphics settings. Hardware FPS is a cycle-budget projection, not a board measurement.':
     `Compiled WebAssembly runs the same checked C graphics code. ${$('pace').checked?'Browser pacing targets the moving hardware estimate; game logic retains its 30 Hz tick rate.':'No hardware pacing: browser play runs as fast as this computer permits, up to 30 updates/s.'} The hardware estimate is separate from browser execution speed.`;
    window.CrownAudio.consume(state,started&&!paused);
@@ -150,7 +163,7 @@
  $('pace').onchange=()=>{customSettings();resetFPS();benchmarkTable()};
  $('architecture').onchange=()=>{customSettings();
   clearMotion();resetFPS();const a=$('architecture').value;
-  if(!CrownPerformance.valid(a,Number($('video').value))){const video=a==='cart-ecm'?17:a==='cart-ula'?15:11;$('video').value=String(video);operation({type:'video',video})}
+  if(!CrownPerformance.valid(a,Number($('video').value))){const video=a==='cart-ecm'?12:a==='cart-ula'?15:11;$('video').value=String(video);operation({type:'video',video})}
   if(a!=='dual'&&$('engine').value!=='fast'){$('engine').value='fast';operation({type:'mode',mode:'fast'})}
   operation({type:'target',architecture:a});
   benchmarkTable();

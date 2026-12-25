@@ -1,4 +1,70 @@
-# The Crown 3D — browser release 2.4
+# The Crown 3D — browser release 2.7
+
+Release 2.7 publishes the compiled ARM instruction backend, current native ECM
+options, supplied bow animation, equipment-driven glove progression and delayed
+treasure-name reveal. See the linked implementation article for the exact
+emulation boundary and remaining work toward paired hardware.
+
+Sword and bow hands share a brown leather glove identity and colour palette.
+Starting Armor +0 gives leather gloves; Armor +1/+2 adds thin steel hand/wrist
+plates; Armor +3 or better uses a brighter articulated-steel finish. Leather
+finger pads and joints remain free for archery. Glove appearance is derived
+from equipped Armor, so saves restore it and exchanging weapons cannot change
+it. The bow retains the supplied Archery-Flex poses with renderer-drawn plates.
+
+Treasure names remain hidden while the chest opens and the hand lifts its
+contents. Identification appears at the visible close-up (animation age 75),
+including the Crown celebration. Nearby chests use a generic label. Equipment
+exchange choices appear after the incoming item is visible; skipping the
+animation does not reveal its name.
+
+The graphics execution menu now includes actual ARM instruction compilation,
+both directly and through the split PicoCart → PicoVideo link. Thumb basic
+blocks from the current ARM ELF are compiled to WebAssembly, with exact guest
+registers, RAM, pixels and modeled cycle totals checked against the interpreter.
+All 19 video modes and all three renderer algorithms pass. This is separate
+from the existing fast C-source renderer and preserves the selected graphics.
+
+On this computer, browser worker tests continuously turning the entry-room
+view measured 10.92 FPS for compiled ARM at 240×150 hybrid (11.63 with the split
+link), versus 4.95 for the interpreter. At 128×192 native ECM, the corresponding
+rates were 19.04 / 19.40 / 9.41 FPS. Each measurement uses three warm-up frames
+and twelve measured frames, Python game logic and pixel readback, with equal
+large CPU chunks and no hardware/animation-frame pacing. Small differences
+between direct and split results reflect test order and browser optimisation;
+they are not evidence of a split hardware speedup. These are short local
+browser measurements, not whole-game minima or physical board measurements.
+
+See `ARM-COMPILER.md`, `arm-aot-benchmarks.json` and `arm-benchmark.html`.
+Use `?preset=dual&engine=split-aot&pace=0` to try compiled ARM split rendering.
+Normal play uses animation-frame scheduling, so inactive/hidden tabs can run
+at about 1 FPS despite faster CPU rendering. The benchmark avoids that cap.
+The compiler improves host emulation speed; hardware cycle estimates do not
+receive a performance credit from it.
+
+The current bow uses the three user-supplied Archery-Flex frames: partial draw,
+full draw and release. The original PNGs are preserved; sprite compilation uses
+exact white as transparent and 160x90 cells so the thin arrow shaft and string
+remain visible. Placement preserves their full-width 16:9 framing. The flying
+arrow starts on the camera axis, removing its former sideways offset.
+
+Release 2.6 restores the native ECM speed preset to inexpensive endpoint
+fitting at 256x192 (profile 12), with 128x192 available in profile 13. Both
+keep the chosen boosted natural palette and stable cave visibility lighting.
+Sierra quality stays in profiles 17/18. A compact 16x12 nearby map replaces
+the oversized full-room inset. Blank HUD rows and covered map pixels are
+excluded from the Sierra pass; 128-wide source generation runs once per
+logical pixel. These changes are measured rather than credited as a guessed
+speedup. The fast preset trades smooth intermediate shades for speed.
+
+Release 2.5 trials the chosen Sierra Lite 1.35 contrast / 3.2 saturation look
+in playable standard ECM profiles 17 and 18. Cave terrain gets separate
+wall/floor/ceiling exposure, calibrated once per room to avoid brightness
+pumping. Original indexed colours feed cached native tables, without a host
+image quantizer or RGB332 source conversion. Cave terrain has eight ink steps
+per material/distance/plane; creature and weapon colours keep their own slots.
+The full 32x22 map and text are written separately into legal native ECM bytes.
+Bright damage borders preserve scene visibility. This is a local play trial.
 
 Release 2.4 replaces the noisy standard ECM halftone conversion with a
 solid-colour palette designed for readability. Profiles 17 (256×192, native ECM preset) and 18

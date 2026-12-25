@@ -1,58 +1,58 @@
 {
   "passed": true,
-  "rendererElfSha256": "62a4e074ae4a9cc93d56ab65edf7d5d5a727f776a6437296bd52744052b9ed14",
+  "rendererElfSha256": "4ecbdd46f1db4c17dcde70c458da82b3772ea3fa31538cb8cc7dbc662e07510e",
   "senderElfSha256": "a51636663eb55d7c71965e509aa2d236da62744b00e6a72d4035282db589cdde",
   "scope": "Measured M33 PUSH compiler cycles, exact M33/WASM sender bytes, bounded Z80 instruction execution into native RAM, restored stack and native preview pixel parity. Electrical fetch waits/handshakes are separate explicit assumptions.",
-  "frames": 189,
-  "movingFrames": 168,
+  "frames": 225,
+  "movingFrames": 200,
   "profiles": [
     {
       "video": 12,
-      "worstCodegenCycles": 121061,
-      "worstZ80BaseTstates": 91534,
-      "worstInstructionBytes": 13321,
+      "worstCodegenCycles": 132254,
+      "worstZ80BaseTstates": 98624,
+      "worstInstructionBytes": 15448,
       "payloadBytes": 12288
     },
     {
       "video": 13,
-      "worstCodegenCycles": 111765,
-      "worstZ80BaseTstates": 89454,
-      "worstInstructionBytes": 12697,
+      "worstCodegenCycles": 128684,
+      "worstZ80BaseTstates": 95384,
+      "worstInstructionBytes": 14476,
       "payloadBytes": 12288
     },
     {
       "video": 14,
-      "worstCodegenCycles": 141746,
-      "worstZ80BaseTstates": 101224,
-      "worstInstructionBytes": 16228,
+      "worstCodegenCycles": 140374,
+      "worstZ80BaseTstates": 102904,
+      "worstInstructionBytes": 16732,
       "payloadBytes": 12288
     },
     {
       "video": 15,
-      "worstCodegenCycles": 144196,
-      "worstZ80BaseTstates": 103944,
-      "worstInstructionBytes": 17044,
+      "worstCodegenCycles": 142243,
+      "worstZ80BaseTstates": 102764,
+      "worstInstructionBytes": 16690,
       "payloadBytes": 12288
     },
     {
       "video": 16,
-      "worstCodegenCycles": 72611,
-      "worstZ80BaseTstates": 54412,
-      "worstInstructionBytes": 9254,
+      "worstCodegenCycles": 72618,
+      "worstZ80BaseTstates": 54422,
+      "worstInstructionBytes": 9257,
       "payloadBytes": 6144
     },
     {
       "video": 17,
-      "worstCodegenCycles": 134081,
-      "worstZ80BaseTstates": 98294,
-      "worstInstructionBytes": 15349,
+      "worstCodegenCycles": 145631,
+      "worstZ80BaseTstates": 106354,
+      "worstInstructionBytes": 17767,
       "payloadBytes": 12288
     },
     {
       "video": 18,
-      "worstCodegenCycles": 125828,
-      "worstZ80BaseTstates": 96994,
-      "worstInstructionBytes": 14959,
+      "worstCodegenCycles": 145015,
+      "worstZ80BaseTstates": 105294,
+      "worstInstructionBytes": 17449,
       "payloadBytes": 12288
     }
   ],
@@ -61,592 +61,583 @@
       "video": 12,
       "name": "1-1",
       "step": 1,
-      "codegenCycles": 111009,
-      "z80BaseTstates": 88854,
-      "instructionBytes": 12517,
+      "codegenCycles": 118884,
+      "z80BaseTstates": 90644,
+      "instructionBytes": 13054,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "1-1",
       "step": 2,
-      "codegenCycles": 109427,
-      "z80BaseTstates": 87684,
-      "instructionBytes": 12166,
+      "codegenCycles": 118121,
+      "z80BaseTstates": 90064,
+      "instructionBytes": 12880,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "1-1",
       "step": 3,
-      "codegenCycles": 108195,
-      "z80BaseTstates": 86654,
-      "instructionBytes": 11857,
+      "codegenCycles": 116259,
+      "z80BaseTstates": 88704,
+      "instructionBytes": 12472,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "1-1",
       "step": 4,
-      "codegenCycles": 107922,
-      "z80BaseTstates": 86534,
-      "instructionBytes": 11821,
+      "codegenCycles": 115468,
+      "z80BaseTstates": 87904,
+      "instructionBytes": 12232,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "1-1",
       "step": 5,
-      "codegenCycles": 111191,
-      "z80BaseTstates": 89074,
-      "instructionBytes": 12583,
+      "codegenCycles": 117638,
+      "z80BaseTstates": 89614,
+      "instructionBytes": 12745,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "1-1",
       "step": 6,
-      "codegenCycles": 109063,
-      "z80BaseTstates": 87484,
-      "instructionBytes": 12106,
+      "codegenCycles": 117176,
+      "z80BaseTstates": 89354,
+      "instructionBytes": 12667,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "1-1",
       "step": 7,
-      "codegenCycles": 107012,
-      "z80BaseTstates": 86154,
-      "instructionBytes": 11707,
+      "codegenCycles": 115279,
+      "z80BaseTstates": 88064,
+      "instructionBytes": 12280,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "1-1",
       "step": 8,
-      "codegenCycles": 107852,
-      "z80BaseTstates": 86354,
-      "instructionBytes": 11767,
+      "codegenCycles": 116602,
+      "z80BaseTstates": 88914,
+      "instructionBytes": 12535,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "1-16",
       "step": 1,
+      "codegenCycles": 120991,
+      "z80BaseTstates": 83574,
+      "instructionBytes": 10933,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "1-16",
+      "step": 2,
+      "codegenCycles": 120837,
+      "z80BaseTstates": 83584,
+      "instructionBytes": 10936,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "1-16",
+      "step": 3,
+      "codegenCycles": 121026,
+      "z80BaseTstates": 83354,
+      "instructionBytes": 10867,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "1-16",
+      "step": 4,
+      "codegenCycles": 120648,
+      "z80BaseTstates": 82934,
+      "instructionBytes": 10741,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "1-16",
+      "step": 5,
+      "codegenCycles": 122076,
+      "z80BaseTstates": 84744,
+      "instructionBytes": 11284,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "1-16",
+      "step": 6,
+      "codegenCycles": 122034,
+      "z80BaseTstates": 84684,
+      "instructionBytes": 11266,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "1-16",
+      "step": 7,
       "codegenCycles": 120865,
-      "z80BaseTstates": 78744,
-      "instructionBytes": 9484,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 12,
-      "name": "1-16",
-      "step": 2,
-      "codegenCycles": 120809,
-      "z80BaseTstates": 78744,
-      "instructionBytes": 9484,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 12,
-      "name": "1-16",
-      "step": 3,
-      "codegenCycles": 120368,
-      "z80BaseTstates": 78094,
-      "instructionBytes": 9289,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 12,
-      "name": "1-16",
-      "step": 4,
-      "codegenCycles": 120179,
-      "z80BaseTstates": 77864,
-      "instructionBytes": 9220,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 12,
-      "name": "1-16",
-      "step": 5,
-      "codegenCycles": 120942,
-      "z80BaseTstates": 79154,
-      "instructionBytes": 9607,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 12,
-      "name": "1-16",
-      "step": 6,
-      "codegenCycles": 121061,
-      "z80BaseTstates": 79184,
-      "instructionBytes": 9616,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 12,
-      "name": "1-16",
-      "step": 7,
-      "codegenCycles": 120298,
-      "z80BaseTstates": 78034,
-      "instructionBytes": 9271,
+      "z80BaseTstates": 83094,
+      "instructionBytes": 10789,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "1-16",
       "step": 8,
-      "codegenCycles": 120095,
-      "z80BaseTstates": 77774,
-      "instructionBytes": 9193,
+      "codegenCycles": 120725,
+      "z80BaseTstates": 82914,
+      "instructionBytes": 10735,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "stress-close-dragon-0",
       "step": 1,
-      "codegenCycles": 114593,
-      "z80BaseTstates": 91534,
-      "instructionBytes": 13321,
+      "codegenCycles": 122293,
+      "z80BaseTstates": 93204,
+      "instructionBytes": 13822,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "stress-close-dragon-0",
       "step": 2,
-      "codegenCycles": 114495,
-      "z80BaseTstates": 91254,
-      "instructionBytes": 13237,
+      "codegenCycles": 123147,
+      "z80BaseTstates": 93604,
+      "instructionBytes": 13942,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "stress-close-dragon-0",
       "step": 3,
-      "codegenCycles": 110890,
-      "z80BaseTstates": 88714,
-      "instructionBytes": 12475,
+      "codegenCycles": 118009,
+      "z80BaseTstates": 90034,
+      "instructionBytes": 12871,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "stress-close-dragon-0",
       "step": 4,
-      "codegenCycles": 107754,
-      "z80BaseTstates": 86404,
-      "instructionBytes": 11782,
+      "codegenCycles": 115748,
+      "z80BaseTstates": 88164,
+      "instructionBytes": 12310,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "stress-close-dragon-0",
       "step": 5,
-      "codegenCycles": 109665,
-      "z80BaseTstates": 87864,
-      "instructionBytes": 12220,
+      "codegenCycles": 116917,
+      "z80BaseTstates": 89044,
+      "instructionBytes": 12574,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "stress-close-dragon-0",
       "step": 6,
-      "codegenCycles": 107971,
-      "z80BaseTstates": 86564,
-      "instructionBytes": 11830,
+      "codegenCycles": 116476,
+      "z80BaseTstates": 88784,
+      "instructionBytes": 12496,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "stress-close-dragon-0",
       "step": 7,
-      "codegenCycles": 106158,
-      "z80BaseTstates": 85434,
-      "instructionBytes": 11491,
+      "codegenCycles": 114516,
+      "z80BaseTstates": 87464,
+      "instructionBytes": 12100,
       "payloadBytes": 12288
     },
     {
       "video": 12,
       "name": "stress-close-dragon-0",
       "step": 8,
-      "codegenCycles": 107026,
-      "z80BaseTstates": 85864,
-      "instructionBytes": 11620,
+      "codegenCycles": 115370,
+      "z80BaseTstates": 88054,
+      "instructionBytes": 12277,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-1",
       "step": 1,
-      "codegenCycles": 106865,
-      "z80BaseTstates": 85664,
-      "instructionBytes": 11560,
+      "codegenCycles": 117001,
+      "z80BaseTstates": 89304,
+      "instructionBytes": 12652,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-1",
       "step": 2,
-      "codegenCycles": 106487,
-      "z80BaseTstates": 85384,
-      "instructionBytes": 11476,
+      "codegenCycles": 116644,
+      "z80BaseTstates": 88894,
+      "instructionBytes": 12529,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-1",
       "step": 3,
-      "codegenCycles": 106655,
-      "z80BaseTstates": 85684,
-      "instructionBytes": 11566,
+      "codegenCycles": 114971,
+      "z80BaseTstates": 87764,
+      "instructionBytes": 12190,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-1",
       "step": 4,
-      "codegenCycles": 106494,
-      "z80BaseTstates": 85554,
-      "instructionBytes": 11527,
+      "codegenCycles": 114432,
+      "z80BaseTstates": 87224,
+      "instructionBytes": 12028,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-1",
       "step": 5,
-      "codegenCycles": 109959,
-      "z80BaseTstates": 88214,
-      "instructionBytes": 12325,
+      "codegenCycles": 116343,
+      "z80BaseTstates": 88704,
+      "instructionBytes": 12472,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-1",
       "step": 6,
-      "codegenCycles": 107607,
-      "z80BaseTstates": 86474,
-      "instructionBytes": 11803,
+      "codegenCycles": 115419,
+      "z80BaseTstates": 87974,
+      "instructionBytes": 12253,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-1",
       "step": 7,
-      "codegenCycles": 105710,
-      "z80BaseTstates": 85164,
-      "instructionBytes": 11410,
+      "codegenCycles": 114705,
+      "z80BaseTstates": 87644,
+      "instructionBytes": 12154,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-1",
       "step": 8,
-      "codegenCycles": 106032,
-      "z80BaseTstates": 85264,
-      "instructionBytes": 11440,
+      "codegenCycles": 115314,
+      "z80BaseTstates": 88044,
+      "instructionBytes": 12274,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-16",
       "step": 1,
-      "codegenCycles": 104884,
-      "z80BaseTstates": 74544,
-      "instructionBytes": 8224,
+      "codegenCycles": 111534,
+      "z80BaseTstates": 81254,
+      "instructionBytes": 10237,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-16",
       "step": 2,
-      "codegenCycles": 104870,
-      "z80BaseTstates": 74554,
-      "instructionBytes": 8227,
+      "codegenCycles": 111149,
+      "z80BaseTstates": 80894,
+      "instructionBytes": 10129,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-16",
       "step": 3,
-      "codegenCycles": 104513,
-      "z80BaseTstates": 74134,
-      "instructionBytes": 8101,
+      "codegenCycles": 111401,
+      "z80BaseTstates": 81024,
+      "instructionBytes": 10168,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-16",
       "step": 4,
-      "codegenCycles": 104163,
-      "z80BaseTstates": 73694,
-      "instructionBytes": 7969,
+      "codegenCycles": 111562,
+      "z80BaseTstates": 81124,
+      "instructionBytes": 10198,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-16",
       "step": 5,
-      "codegenCycles": 104450,
-      "z80BaseTstates": 74094,
-      "instructionBytes": 8089,
+      "codegenCycles": 112787,
+      "z80BaseTstates": 82294,
+      "instructionBytes": 10549,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-16",
       "step": 6,
-      "codegenCycles": 104317,
-      "z80BaseTstates": 73964,
-      "instructionBytes": 8050,
+      "codegenCycles": 112899,
+      "z80BaseTstates": 82444,
+      "instructionBytes": 10594,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-16",
       "step": 7,
-      "codegenCycles": 104058,
-      "z80BaseTstates": 73634,
-      "instructionBytes": 7951,
+      "codegenCycles": 111443,
+      "z80BaseTstates": 81004,
+      "instructionBytes": 10162,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "1-16",
       "step": 8,
-      "codegenCycles": 104499,
-      "z80BaseTstates": 74124,
-      "instructionBytes": 8098,
+      "codegenCycles": 111352,
+      "z80BaseTstates": 81024,
+      "instructionBytes": 10168,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "stress-close-dragon-0",
       "step": 1,
-      "codegenCycles": 111765,
-      "z80BaseTstates": 89454,
-      "instructionBytes": 12697,
+      "codegenCycles": 120200,
+      "z80BaseTstates": 91584,
+      "instructionBytes": 13336,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "stress-close-dragon-0",
       "step": 2,
-      "codegenCycles": 111520,
-      "z80BaseTstates": 88994,
-      "instructionBytes": 12559,
+      "codegenCycles": 121523,
+      "z80BaseTstates": 92384,
+      "instructionBytes": 13576,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "stress-close-dragon-0",
       "step": 3,
-      "codegenCycles": 109000,
-      "z80BaseTstates": 87394,
-      "instructionBytes": 12079,
+      "codegenCycles": 116455,
+      "z80BaseTstates": 88864,
+      "instructionBytes": 12520,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "stress-close-dragon-0",
       "step": 4,
-      "codegenCycles": 106088,
-      "z80BaseTstates": 85224,
-      "instructionBytes": 11428,
+      "codegenCycles": 114607,
+      "z80BaseTstates": 87374,
+      "instructionBytes": 12073,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "stress-close-dragon-0",
       "step": 5,
-      "codegenCycles": 108279,
-      "z80BaseTstates": 86914,
-      "instructionBytes": 11935,
+      "codegenCycles": 115678,
+      "z80BaseTstates": 88224,
+      "instructionBytes": 12328,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "stress-close-dragon-0",
       "step": 6,
-      "codegenCycles": 106557,
-      "z80BaseTstates": 85674,
-      "instructionBytes": 11563,
+      "codegenCycles": 114691,
+      "z80BaseTstates": 87404,
+      "instructionBytes": 12082,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "stress-close-dragon-0",
       "step": 7,
-      "codegenCycles": 104968,
-      "z80BaseTstates": 84604,
-      "instructionBytes": 11242,
+      "codegenCycles": 113879,
+      "z80BaseTstates": 87034,
+      "instructionBytes": 11971,
       "payloadBytes": 12288
     },
     {
       "video": 13,
       "name": "stress-close-dragon-0",
       "step": 8,
-      "codegenCycles": 105234,
-      "z80BaseTstates": 84754,
-      "instructionBytes": 11287,
+      "codegenCycles": 114089,
+      "z80BaseTstates": 87204,
+      "instructionBytes": 12022,
       "payloadBytes": 12288
     },
     {
       "video": 14,
       "name": "1-1",
       "step": 1,
-      "codegenCycles": 135418,
-      "z80BaseTstates": 100454,
-      "instructionBytes": 15997,
+      "codegenCycles": 140290,
+      "z80BaseTstates": 98874,
+      "instructionBytes": 15523,
       "payloadBytes": 12288
     },
     {
       "video": 14,
       "name": "1-1",
       "step": 2,
-      "codegenCycles": 134725,
-      "z80BaseTstates": 99804,
-      "instructionBytes": 15802,
+      "codegenCycles": 139828,
+      "z80BaseTstates": 98134,
+      "instructionBytes": 15301,
       "payloadBytes": 12288
     },
     {
       "video": 14,
       "name": "1-1",
       "step": 3,
-      "codegenCycles": 133304,
-      "z80BaseTstates": 98494,
-      "instructionBytes": 15409,
+      "codegenCycles": 138582,
+      "z80BaseTstates": 96474,
+      "instructionBytes": 14803,
       "payloadBytes": 12288
     },
     {
       "video": 14,
       "name": "1-1",
       "step": 4,
-      "codegenCycles": 132891,
-      "z80BaseTstates": 98164,
-      "instructionBytes": 15310,
+      "codegenCycles": 138218,
+      "z80BaseTstates": 96174,
+      "instructionBytes": 14713,
       "payloadBytes": 12288
     },
     {
       "video": 14,
       "name": "1-1",
       "step": 5,
-      "codegenCycles": 135705,
-      "z80BaseTstates": 100724,
-      "instructionBytes": 16078,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-1",
-      "step": 6,
-      "codegenCycles": 134683,
-      "z80BaseTstates": 99794,
-      "instructionBytes": 15799,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-1",
-      "step": 7,
-      "codegenCycles": 132898,
-      "z80BaseTstates": 98154,
-      "instructionBytes": 15307,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-1",
-      "step": 8,
-      "codegenCycles": 132982,
-      "z80BaseTstates": 98144,
-      "instructionBytes": 15304,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-16",
-      "step": 1,
-      "codegenCycles": 120564,
-      "z80BaseTstates": 82254,
-      "instructionBytes": 10537,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-16",
-      "step": 2,
-      "codegenCycles": 120424,
-      "z80BaseTstates": 82124,
-      "instructionBytes": 10498,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-16",
-      "step": 3,
-      "codegenCycles": 120130,
-      "z80BaseTstates": 81714,
-      "instructionBytes": 10375,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-16",
-      "step": 4,
-      "codegenCycles": 120291,
-      "z80BaseTstates": 81794,
-      "instructionBytes": 10399,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-16",
-      "step": 5,
-      "codegenCycles": 121663,
-      "z80BaseTstates": 83294,
-      "instructionBytes": 10849,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-16",
-      "step": 6,
-      "codegenCycles": 121397,
-      "z80BaseTstates": 83114,
-      "instructionBytes": 10795,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-16",
-      "step": 7,
-      "codegenCycles": 120375,
-      "z80BaseTstates": 81894,
-      "instructionBytes": 10429,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "1-16",
-      "step": 8,
-      "codegenCycles": 119850,
-      "z80BaseTstates": 81504,
-      "instructionBytes": 10312,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 14,
-      "name": "stress-close-dragon-0",
-      "step": 1,
-      "codegenCycles": 140171,
+      "codegenCycles": 140374,
       "z80BaseTstates": 98964,
       "instructionBytes": 15550,
       "payloadBytes": 12288
     },
     {
       "video": 14,
-      "name": "stress-close-dragon-0",
+      "name": "1-1",
+      "step": 6,
+      "codegenCycles": 139723,
+      "z80BaseTstates": 98004,
+      "instructionBytes": 15262,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "1-1",
+      "step": 7,
+      "codegenCycles": 138659,
+      "z80BaseTstates": 96494,
+      "instructionBytes": 14809,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "1-1",
+      "step": 8,
+      "codegenCycles": 138176,
+      "z80BaseTstates": 96044,
+      "instructionBytes": 14674,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "1-16",
+      "step": 1,
+      "codegenCycles": 128733,
+      "z80BaseTstates": 81654,
+      "instructionBytes": 10357,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "1-16",
       "step": 2,
-      "codegenCycles": 141746,
+      "codegenCycles": 128677,
+      "z80BaseTstates": 81574,
+      "instructionBytes": 10333,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "1-16",
+      "step": 3,
+      "codegenCycles": 128285,
+      "z80BaseTstates": 81014,
+      "instructionBytes": 10165,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "1-16",
+      "step": 4,
+      "codegenCycles": 128250,
+      "z80BaseTstates": 80964,
+      "instructionBytes": 10150,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "1-16",
+      "step": 5,
+      "codegenCycles": 129328,
+      "z80BaseTstates": 82504,
+      "instructionBytes": 10612,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "1-16",
+      "step": 6,
+      "codegenCycles": 129209,
+      "z80BaseTstates": 82334,
+      "instructionBytes": 10561,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "1-16",
+      "step": 7,
+      "codegenCycles": 128397,
+      "z80BaseTstates": 81174,
+      "instructionBytes": 10213,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "1-16",
+      "step": 8,
+      "codegenCycles": 128047,
+      "z80BaseTstates": 80674,
+      "instructionBytes": 10063,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "stress-close-dragon-0",
+      "step": 1,
+      "codegenCycles": 135915,
       "z80BaseTstates": 101224,
       "instructionBytes": 16228,
       "payloadBytes": 12288
@@ -654,271 +645,280 @@
     {
       "video": 14,
       "name": "stress-close-dragon-0",
+      "step": 2,
+      "codegenCycles": 138071,
+      "z80BaseTstates": 102904,
+      "instructionBytes": 16732,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 14,
+      "name": "stress-close-dragon-0",
       "step": 3,
-      "codegenCycles": 138785,
-      "z80BaseTstates": 97184,
-      "instructionBytes": 15016,
+      "codegenCycles": 134536,
+      "z80BaseTstates": 99624,
+      "instructionBytes": 15748,
       "payloadBytes": 12288
     },
     {
       "video": 14,
       "name": "stress-close-dragon-0",
       "step": 4,
-      "codegenCycles": 136545,
-      "z80BaseTstates": 94304,
-      "instructionBytes": 14152,
+      "codegenCycles": 132135,
+      "z80BaseTstates": 97624,
+      "instructionBytes": 15148,
       "payloadBytes": 12288
     },
     {
       "video": 14,
       "name": "stress-close-dragon-0",
       "step": 5,
-      "codegenCycles": 138309,
-      "z80BaseTstates": 96344,
-      "instructionBytes": 14764,
+      "codegenCycles": 134004,
+      "z80BaseTstates": 99164,
+      "instructionBytes": 15610,
       "payloadBytes": 12288
     },
     {
       "video": 14,
       "name": "stress-close-dragon-0",
       "step": 6,
-      "codegenCycles": 137742,
-      "z80BaseTstates": 95464,
-      "instructionBytes": 14500,
+      "codegenCycles": 133157,
+      "z80BaseTstates": 98374,
+      "instructionBytes": 15373,
       "payloadBytes": 12288
     },
     {
       "video": 14,
       "name": "stress-close-dragon-0",
       "step": 7,
-      "codegenCycles": 136636,
-      "z80BaseTstates": 93924,
-      "instructionBytes": 14038,
+      "codegenCycles": 131778,
+      "z80BaseTstates": 97124,
+      "instructionBytes": 14998,
       "payloadBytes": 12288
     },
     {
       "video": 14,
       "name": "stress-close-dragon-0",
       "step": 8,
-      "codegenCycles": 136265,
-      "z80BaseTstates": 93784,
-      "instructionBytes": 13996,
+      "codegenCycles": 131428,
+      "z80BaseTstates": 96814,
+      "instructionBytes": 14905,
       "payloadBytes": 12288
     },
     {
       "video": 15,
       "name": "1-1",
       "step": 1,
-      "codegenCycles": 135691,
-      "z80BaseTstates": 100764,
-      "instructionBytes": 16090,
+      "codegenCycles": 141963,
+      "z80BaseTstates": 100484,
+      "instructionBytes": 16006,
       "payloadBytes": 12288
     },
     {
       "video": 15,
       "name": "1-1",
       "step": 2,
-      "codegenCycles": 135397,
-      "z80BaseTstates": 100334,
-      "instructionBytes": 15961,
+      "codegenCycles": 141914,
+      "z80BaseTstates": 100354,
+      "instructionBytes": 15967,
       "payloadBytes": 12288
     },
     {
       "video": 15,
       "name": "1-1",
       "step": 3,
-      "codegenCycles": 133640,
-      "z80BaseTstates": 98524,
-      "instructionBytes": 15418,
+      "codegenCycles": 140381,
+      "z80BaseTstates": 98334,
+      "instructionBytes": 15361,
       "payloadBytes": 12288
     },
     {
       "video": 15,
       "name": "1-1",
       "step": 4,
-      "codegenCycles": 133549,
-      "z80BaseTstates": 98624,
-      "instructionBytes": 15448,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-1",
-      "step": 5,
-      "codegenCycles": 136209,
-      "z80BaseTstates": 101014,
-      "instructionBytes": 16165,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-1",
-      "step": 6,
-      "codegenCycles": 135096,
-      "z80BaseTstates": 100034,
-      "instructionBytes": 15871,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-1",
-      "step": 7,
-      "codegenCycles": 133507,
-      "z80BaseTstates": 98584,
-      "instructionBytes": 15436,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-1",
-      "step": 8,
-      "codegenCycles": 133542,
-      "z80BaseTstates": 98504,
-      "instructionBytes": 15412,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-16",
-      "step": 1,
-      "codegenCycles": 119556,
-      "z80BaseTstates": 80264,
-      "instructionBytes": 9940,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-16",
-      "step": 2,
-      "codegenCycles": 119276,
-      "z80BaseTstates": 80034,
-      "instructionBytes": 9871,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-16",
-      "step": 3,
-      "codegenCycles": 119542,
-      "z80BaseTstates": 80264,
-      "instructionBytes": 9940,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-16",
-      "step": 4,
-      "codegenCycles": 119955,
-      "z80BaseTstates": 80604,
-      "instructionBytes": 10042,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-16",
-      "step": 5,
-      "codegenCycles": 120641,
-      "z80BaseTstates": 81334,
-      "instructionBytes": 10261,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-16",
-      "step": 6,
-      "codegenCycles": 120382,
-      "z80BaseTstates": 81154,
-      "instructionBytes": 10207,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-16",
-      "step": 7,
-      "codegenCycles": 119934,
-      "z80BaseTstates": 80674,
-      "instructionBytes": 10063,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "1-16",
-      "step": 8,
-      "codegenCycles": 119374,
-      "z80BaseTstates": 80184,
-      "instructionBytes": 9916,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "stress-close-dragon-0",
-      "step": 1,
-      "codegenCycles": 142992,
-      "z80BaseTstates": 102274,
-      "instructionBytes": 16543,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "stress-close-dragon-0",
-      "step": 2,
-      "codegenCycles": 144196,
-      "z80BaseTstates": 103944,
-      "instructionBytes": 17044,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "stress-close-dragon-0",
-      "step": 3,
-      "codegenCycles": 141088,
-      "z80BaseTstates": 99884,
-      "instructionBytes": 15826,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 15,
-      "name": "stress-close-dragon-0",
-      "step": 4,
-      "codegenCycles": 139800,
+      "codegenCycles": 140199,
       "z80BaseTstates": 98264,
       "instructionBytes": 15340,
       "payloadBytes": 12288
     },
     {
       "video": 15,
+      "name": "1-1",
+      "step": 5,
+      "codegenCycles": 142243,
+      "z80BaseTstates": 100864,
+      "instructionBytes": 16120,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-1",
+      "step": 6,
+      "codegenCycles": 141382,
+      "z80BaseTstates": 99664,
+      "instructionBytes": 15760,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-1",
+      "step": 7,
+      "codegenCycles": 140654,
+      "z80BaseTstates": 98574,
+      "instructionBytes": 15433,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-1",
+      "step": 8,
+      "codegenCycles": 140381,
+      "z80BaseTstates": 98414,
+      "instructionBytes": 15385,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-16",
+      "step": 1,
+      "codegenCycles": 128768,
+      "z80BaseTstates": 80894,
+      "instructionBytes": 10129,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-16",
+      "step": 2,
+      "codegenCycles": 128586,
+      "z80BaseTstates": 80634,
+      "instructionBytes": 10051,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-16",
+      "step": 3,
+      "codegenCycles": 128523,
+      "z80BaseTstates": 80544,
+      "instructionBytes": 10024,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-16",
+      "step": 4,
+      "codegenCycles": 128460,
+      "z80BaseTstates": 80454,
+      "instructionBytes": 9997,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-16",
+      "step": 5,
+      "codegenCycles": 129125,
+      "z80BaseTstates": 81404,
+      "instructionBytes": 10282,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-16",
+      "step": 6,
+      "codegenCycles": 129132,
+      "z80BaseTstates": 81424,
+      "instructionBytes": 10288,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-16",
+      "step": 7,
+      "codegenCycles": 128845,
+      "z80BaseTstates": 81004,
+      "instructionBytes": 10162,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "1-16",
+      "step": 8,
+      "codegenCycles": 128600,
+      "z80BaseTstates": 80654,
+      "instructionBytes": 10057,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "stress-close-dragon-0",
+      "step": 1,
+      "codegenCycles": 135698,
+      "z80BaseTstates": 101004,
+      "instructionBytes": 16162,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "stress-close-dragon-0",
+      "step": 2,
+      "codegenCycles": 137980,
+      "z80BaseTstates": 102764,
+      "instructionBytes": 16690,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "stress-close-dragon-0",
+      "step": 3,
+      "codegenCycles": 133836,
+      "z80BaseTstates": 98924,
+      "instructionBytes": 15538,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
+      "name": "stress-close-dragon-0",
+      "step": 4,
+      "codegenCycles": 132030,
+      "z80BaseTstates": 97394,
+      "instructionBytes": 15079,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 15,
       "name": "stress-close-dragon-0",
       "step": 5,
-      "codegenCycles": 141368,
-      "z80BaseTstates": 99944,
-      "instructionBytes": 15844,
+      "codegenCycles": 133927,
+      "z80BaseTstates": 98884,
+      "instructionBytes": 15526,
       "payloadBytes": 12288
     },
     {
       "video": 15,
       "name": "stress-close-dragon-0",
       "step": 6,
-      "codegenCycles": 140591,
-      "z80BaseTstates": 98854,
-      "instructionBytes": 15517,
+      "codegenCycles": 132723,
+      "z80BaseTstates": 98004,
+      "instructionBytes": 15262,
       "payloadBytes": 12288
     },
     {
       "video": 15,
       "name": "stress-close-dragon-0",
       "step": 7,
-      "codegenCycles": 139541,
-      "z80BaseTstates": 97354,
-      "instructionBytes": 15067,
+      "codegenCycles": 131953,
+      "z80BaseTstates": 97154,
+      "instructionBytes": 15007,
       "payloadBytes": 12288
     },
     {
       "video": 15,
       "name": "stress-close-dragon-0",
       "step": 8,
-      "codegenCycles": 139387,
-      "z80BaseTstates": 97474,
-      "instructionBytes": 15103,
+      "codegenCycles": 131701,
+      "z80BaseTstates": 96924,
+      "instructionBytes": 14938,
       "payloadBytes": 12288
     },
     {
@@ -970,9 +970,9 @@
       "video": 16,
       "name": "1-1",
       "step": 6,
-      "codegenCycles": 71253,
-      "z80BaseTstates": 52492,
-      "instructionBytes": 8678,
+      "codegenCycles": 71260,
+      "z80BaseTstates": 52502,
+      "instructionBytes": 8681,
       "payloadBytes": 6144
     },
     {
@@ -988,9 +988,9 @@
       "video": 16,
       "name": "1-1",
       "step": 8,
-      "codegenCycles": 70434,
-      "z80BaseTstates": 51302,
-      "instructionBytes": 8321,
+      "codegenCycles": 70448,
+      "z80BaseTstates": 51322,
+      "instructionBytes": 8327,
       "payloadBytes": 6144
     },
     {
@@ -1006,36 +1006,36 @@
       "video": 16,
       "name": "1-16",
       "step": 2,
-      "codegenCycles": 62762,
-      "z80BaseTstates": 40102,
-      "instructionBytes": 4961,
+      "codegenCycles": 62755,
+      "z80BaseTstates": 40092,
+      "instructionBytes": 4958,
       "payloadBytes": 6144
     },
     {
       "video": 16,
       "name": "1-16",
       "step": 3,
-      "codegenCycles": 62741,
-      "z80BaseTstates": 40072,
-      "instructionBytes": 4952,
+      "codegenCycles": 62734,
+      "z80BaseTstates": 40062,
+      "instructionBytes": 4949,
       "payloadBytes": 6144
     },
     {
       "video": 16,
       "name": "1-16",
       "step": 4,
-      "codegenCycles": 62860,
-      "z80BaseTstates": 40242,
-      "instructionBytes": 5003,
+      "codegenCycles": 62846,
+      "z80BaseTstates": 40222,
+      "instructionBytes": 4997,
       "payloadBytes": 6144
     },
     {
       "video": 16,
       "name": "1-16",
       "step": 5,
-      "codegenCycles": 63105,
-      "z80BaseTstates": 40592,
-      "instructionBytes": 5108,
+      "codegenCycles": 63091,
+      "z80BaseTstates": 40572,
+      "instructionBytes": 5102,
       "payloadBytes": 6144
     },
     {
@@ -1060,45 +1060,45 @@
       "video": 16,
       "name": "1-16",
       "step": 8,
-      "codegenCycles": 62790,
-      "z80BaseTstates": 40142,
-      "instructionBytes": 4973,
+      "codegenCycles": 62769,
+      "z80BaseTstates": 40112,
+      "instructionBytes": 4964,
       "payloadBytes": 6144
     },
     {
       "video": 16,
       "name": "stress-close-dragon-0",
       "step": 1,
-      "codegenCycles": 71988,
-      "z80BaseTstates": 53522,
-      "instructionBytes": 8987,
+      "codegenCycles": 72030,
+      "z80BaseTstates": 53582,
+      "instructionBytes": 9005,
       "payloadBytes": 6144
     },
     {
       "video": 16,
       "name": "stress-close-dragon-0",
       "step": 2,
-      "codegenCycles": 72611,
-      "z80BaseTstates": 54412,
-      "instructionBytes": 9254,
+      "codegenCycles": 72618,
+      "z80BaseTstates": 54422,
+      "instructionBytes": 9257,
       "payloadBytes": 6144
     },
     {
       "video": 16,
       "name": "stress-close-dragon-0",
       "step": 3,
-      "codegenCycles": 71456,
-      "z80BaseTstates": 52772,
-      "instructionBytes": 8762,
+      "codegenCycles": 71449,
+      "z80BaseTstates": 52762,
+      "instructionBytes": 8759,
       "payloadBytes": 6144
     },
     {
       "video": 16,
       "name": "stress-close-dragon-0",
       "step": 4,
-      "codegenCycles": 70875,
-      "z80BaseTstates": 51972,
-      "instructionBytes": 8522,
+      "codegenCycles": 70896,
+      "z80BaseTstates": 52002,
+      "instructionBytes": 8531,
       "payloadBytes": 6144
     },
     {
@@ -1132,79 +1132,124 @@
       "video": 16,
       "name": "stress-close-dragon-0",
       "step": 8,
-      "codegenCycles": 70630,
-      "z80BaseTstates": 51582,
-      "instructionBytes": 8405,
+      "codegenCycles": 70658,
+      "z80BaseTstates": 51622,
+      "instructionBytes": 8417,
       "payloadBytes": 6144
     },
     {
       "video": 17,
       "name": "1-1",
       "step": 1,
-      "codegenCycles": 131834,
-      "z80BaseTstates": 94984,
-      "instructionBytes": 14356,
+      "codegenCycles": 139422,
+      "z80BaseTstates": 97544,
+      "instructionBytes": 15124,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "1-1",
       "step": 2,
-      "codegenCycles": 130385,
-      "z80BaseTstates": 93154,
-      "instructionBytes": 13807,
+      "codegenCycles": 139471,
+      "z80BaseTstates": 97604,
+      "instructionBytes": 15142,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "1-1",
       "step": 3,
-      "codegenCycles": 130910,
-      "z80BaseTstates": 93664,
-      "instructionBytes": 13960,
+      "codegenCycles": 139128,
+      "z80BaseTstates": 97124,
+      "instructionBytes": 14998,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "1-1",
       "step": 4,
-      "codegenCycles": 130875,
-      "z80BaseTstates": 93894,
-      "instructionBytes": 14029,
+      "codegenCycles": 139443,
+      "z80BaseTstates": 97554,
+      "instructionBytes": 15127,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "1-1",
       "step": 5,
-      "codegenCycles": 132254,
-      "z80BaseTstates": 95884,
-      "instructionBytes": 14626,
+      "codegenCycles": 139555,
+      "z80BaseTstates": 97714,
+      "instructionBytes": 15175,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "1-1",
       "step": 6,
-      "codegenCycles": 131386,
-      "z80BaseTstates": 94684,
-      "instructionBytes": 14266,
+      "codegenCycles": 139667,
+      "z80BaseTstates": 97874,
+      "instructionBytes": 15223,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "1-1",
       "step": 7,
-      "codegenCycles": 130868,
-      "z80BaseTstates": 93604,
-      "instructionBytes": 13942,
+      "codegenCycles": 139758,
+      "z80BaseTstates": 98004,
+      "instructionBytes": 15262,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "1-1",
       "step": 8,
-      "codegenCycles": 130238,
+      "codegenCycles": 139429,
+      "z80BaseTstates": 97534,
+      "instructionBytes": 15121,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "1-16",
+      "step": 1,
+      "codegenCycles": 133409,
+      "z80BaseTstates": 93044,
+      "instructionBytes": 13774,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "1-16",
+      "step": 2,
+      "codegenCycles": 133255,
+      "z80BaseTstates": 92914,
+      "instructionBytes": 13735,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "1-16",
+      "step": 3,
+      "codegenCycles": 132807,
+      "z80BaseTstates": 92264,
+      "instructionBytes": 13540,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "1-16",
+      "step": 4,
+      "codegenCycles": 132688,
+      "z80BaseTstates": 91894,
+      "instructionBytes": 13429,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "1-16",
+      "step": 5,
+      "codegenCycles": 133535,
       "z80BaseTstates": 92964,
       "instructionBytes": 13750,
       "payloadBytes": 12288
@@ -1212,361 +1257,604 @@
     {
       "video": 17,
       "name": "1-16",
-      "step": 1,
-      "codegenCycles": 109854,
-      "z80BaseTstates": 84474,
-      "instructionBytes": 11203,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 17,
-      "name": "1-16",
-      "step": 2,
-      "codegenCycles": 110099,
-      "z80BaseTstates": 84754,
-      "instructionBytes": 11287,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 17,
-      "name": "1-16",
-      "step": 3,
-      "codegenCycles": 108636,
-      "z80BaseTstates": 83484,
-      "instructionBytes": 10906,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 17,
-      "name": "1-16",
-      "step": 4,
-      "codegenCycles": 107173,
-      "z80BaseTstates": 82454,
-      "instructionBytes": 10597,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 17,
-      "name": "1-16",
-      "step": 5,
-      "codegenCycles": 108496,
-      "z80BaseTstates": 83894,
-      "instructionBytes": 11029,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 17,
-      "name": "1-16",
       "step": 6,
-      "codegenCycles": 108559,
-      "z80BaseTstates": 83934,
-      "instructionBytes": 11041,
+      "codegenCycles": 133738,
+      "z80BaseTstates": 93174,
+      "instructionBytes": 13813,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "1-16",
       "step": 7,
-      "codegenCycles": 107838,
-      "z80BaseTstates": 82874,
-      "instructionBytes": 10723,
+      "codegenCycles": 132646,
+      "z80BaseTstates": 91914,
+      "instructionBytes": 13435,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "1-16",
       "step": 8,
-      "codegenCycles": 108587,
-      "z80BaseTstates": 83244,
-      "instructionBytes": 10834,
+      "codegenCycles": 132835,
+      "z80BaseTstates": 92194,
+      "instructionBytes": 13519,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "stress-close-dragon-0",
       "step": 1,
-      "codegenCycles": 134081,
-      "z80BaseTstates": 98294,
-      "instructionBytes": 15349,
+      "codegenCycles": 142362,
+      "z80BaseTstates": 101724,
+      "instructionBytes": 16378,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "stress-close-dragon-0",
       "step": 2,
-      "codegenCycles": 133129,
-      "z80BaseTstates": 97234,
-      "instructionBytes": 15031,
+      "codegenCycles": 141207,
+      "z80BaseTstates": 100084,
+      "instructionBytes": 15886,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "stress-close-dragon-0",
       "step": 3,
-      "codegenCycles": 132730,
-      "z80BaseTstates": 96264,
-      "instructionBytes": 14740,
+      "codegenCycles": 139618,
+      "z80BaseTstates": 97814,
+      "instructionBytes": 15205,
       "payloadBytes": 12288
     },
     {
       "video": 17,
       "name": "stress-close-dragon-0",
       "step": 4,
-      "codegenCycles": 131022,
-      "z80BaseTstates": 94064,
-      "instructionBytes": 14080,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 17,
-      "name": "stress-close-dragon-0",
-      "step": 5,
-      "codegenCycles": 131414,
-      "z80BaseTstates": 94644,
-      "instructionBytes": 14254,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 17,
-      "name": "stress-close-dragon-0",
-      "step": 6,
-      "codegenCycles": 130658,
-      "z80BaseTstates": 93584,
-      "instructionBytes": 13936,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 17,
-      "name": "stress-close-dragon-0",
-      "step": 7,
-      "codegenCycles": 130574,
-      "z80BaseTstates": 93144,
-      "instructionBytes": 13804,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 17,
-      "name": "stress-close-dragon-0",
-      "step": 8,
-      "codegenCycles": 129923,
-      "z80BaseTstates": 92474,
-      "instructionBytes": 13603,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-1",
-      "step": 1,
-      "codegenCycles": 121439,
-      "z80BaseTstates": 92964,
-      "instructionBytes": 13750,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-1",
-      "step": 2,
-      "codegenCycles": 120774,
-      "z80BaseTstates": 92294,
-      "instructionBytes": 13549,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-1",
-      "step": 3,
-      "codegenCycles": 120529,
-      "z80BaseTstates": 91974,
-      "instructionBytes": 13453,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-1",
-      "step": 4,
-      "codegenCycles": 121978,
-      "z80BaseTstates": 93224,
-      "instructionBytes": 13828,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-1",
-      "step": 5,
-      "codegenCycles": 124414,
-      "z80BaseTstates": 95254,
-      "instructionBytes": 14437,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-1",
-      "step": 6,
-      "codegenCycles": 122797,
-      "z80BaseTstates": 94194,
-      "instructionBytes": 14119,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-1",
-      "step": 7,
-      "codegenCycles": 121873,
-      "z80BaseTstates": 93114,
-      "instructionBytes": 13795,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-1",
-      "step": 8,
-      "codegenCycles": 120942,
-      "z80BaseTstates": 92344,
-      "instructionBytes": 13564,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-16",
-      "step": 1,
-      "codegenCycles": 104268,
-      "z80BaseTstates": 82594,
-      "instructionBytes": 10639,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-16",
-      "step": 2,
-      "codegenCycles": 104142,
-      "z80BaseTstates": 82434,
-      "instructionBytes": 10591,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-16",
-      "step": 3,
-      "codegenCycles": 103204,
-      "z80BaseTstates": 81784,
-      "instructionBytes": 10396,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-16",
-      "step": 4,
-      "codegenCycles": 102455,
-      "z80BaseTstates": 81404,
-      "instructionBytes": 10282,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-16",
-      "step": 5,
-      "codegenCycles": 103323,
-      "z80BaseTstates": 82174,
-      "instructionBytes": 10513,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-16",
-      "step": 6,
-      "codegenCycles": 103260,
-      "z80BaseTstates": 82094,
-      "instructionBytes": 10489,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-16",
-      "step": 7,
-      "codegenCycles": 102672,
-      "z80BaseTstates": 81514,
-      "instructionBytes": 10315,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "1-16",
-      "step": 8,
-      "codegenCycles": 103239,
-      "z80BaseTstates": 81804,
-      "instructionBytes": 10402,
-      "payloadBytes": 12288
-    },
-    {
-      "video": 18,
-      "name": "stress-close-dragon-0",
-      "step": 1,
-      "codegenCycles": 125828,
+      "codegenCycles": 139044,
       "z80BaseTstates": 96994,
       "instructionBytes": 14959,
       "payloadBytes": 12288
     },
     {
+      "video": 17,
+      "name": "stress-close-dragon-0",
+      "step": 5,
+      "codegenCycles": 138701,
+      "z80BaseTstates": 96494,
+      "instructionBytes": 14809,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "stress-close-dragon-0",
+      "step": 6,
+      "codegenCycles": 139044,
+      "z80BaseTstates": 96984,
+      "instructionBytes": 14956,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "stress-close-dragon-0",
+      "step": 7,
+      "codegenCycles": 138932,
+      "z80BaseTstates": 96824,
+      "instructionBytes": 14908,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "stress-close-dragon-0",
+      "step": 8,
+      "codegenCycles": 138813,
+      "z80BaseTstates": 96654,
+      "instructionBytes": 14857,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-1",
+      "step": 1,
+      "codegenCycles": 140325,
+      "z80BaseTstates": 98034,
+      "instructionBytes": 15271,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-1",
+      "step": 2,
+      "codegenCycles": 140773,
+      "z80BaseTstates": 98684,
+      "instructionBytes": 15466,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-1",
+      "step": 3,
+      "codegenCycles": 139940,
+      "z80BaseTstates": 97514,
+      "instructionBytes": 15115,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-1",
+      "step": 4,
+      "codegenCycles": 140213,
+      "z80BaseTstates": 97874,
+      "instructionBytes": 15223,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-1",
+      "step": 5,
+      "codegenCycles": 140465,
+      "z80BaseTstates": 98224,
+      "instructionBytes": 15328,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-1",
+      "step": 6,
+      "codegenCycles": 140535,
+      "z80BaseTstates": 98334,
+      "instructionBytes": 15361,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-1",
+      "step": 7,
+      "codegenCycles": 140703,
+      "z80BaseTstates": 98584,
+      "instructionBytes": 15436,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-1",
+      "step": 8,
+      "codegenCycles": 140255,
+      "z80BaseTstates": 97964,
+      "instructionBytes": 15250,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-16",
+      "step": 1,
+      "codegenCycles": 134053,
+      "z80BaseTstates": 93354,
+      "instructionBytes": 13867,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-16",
+      "step": 2,
+      "codegenCycles": 133899,
+      "z80BaseTstates": 93334,
+      "instructionBytes": 13861,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-16",
+      "step": 3,
+      "codegenCycles": 133346,
+      "z80BaseTstates": 92514,
+      "instructionBytes": 13615,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-16",
+      "step": 4,
+      "codegenCycles": 133493,
+      "z80BaseTstates": 92364,
+      "instructionBytes": 13570,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-16",
+      "step": 5,
+      "codegenCycles": 134340,
+      "z80BaseTstates": 93464,
+      "instructionBytes": 13900,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-16",
+      "step": 6,
+      "codegenCycles": 134515,
+      "z80BaseTstates": 93634,
+      "instructionBytes": 13951,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-16",
+      "step": 7,
+      "codegenCycles": 133402,
+      "z80BaseTstates": 92324,
+      "instructionBytes": 13558,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "1-16",
+      "step": 8,
+      "codegenCycles": 133605,
+      "z80BaseTstates": 92634,
+      "instructionBytes": 13651,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "stress-close-dragon-0",
+      "step": 1,
+      "codegenCycles": 143174,
+      "z80BaseTstates": 102094,
+      "instructionBytes": 16489,
+      "payloadBytes": 12288
+    },
+    {
       "video": 18,
       "name": "stress-close-dragon-0",
       "step": 2,
-      "codegenCycles": 125051,
-      "z80BaseTstates": 96274,
-      "instructionBytes": 14743,
+      "codegenCycles": 142187,
+      "z80BaseTstates": 100714,
+      "instructionBytes": 16075,
       "payloadBytes": 12288
     },
     {
       "video": 18,
       "name": "stress-close-dragon-0",
       "step": 3,
-      "codegenCycles": 122944,
-      "z80BaseTstates": 94354,
-      "instructionBytes": 14167,
+      "codegenCycles": 140325,
+      "z80BaseTstates": 98054,
+      "instructionBytes": 15277,
       "payloadBytes": 12288
     },
     {
       "video": 18,
       "name": "stress-close-dragon-0",
       "step": 4,
-      "codegenCycles": 121845,
-      "z80BaseTstates": 93184,
-      "instructionBytes": 13816,
+      "codegenCycles": 139800,
+      "z80BaseTstates": 97284,
+      "instructionBytes": 15046,
       "payloadBytes": 12288
     },
     {
       "video": 18,
       "name": "stress-close-dragon-0",
       "step": 5,
-      "codegenCycles": 122986,
-      "z80BaseTstates": 93904,
-      "instructionBytes": 14032,
+      "codegenCycles": 139513,
+      "z80BaseTstates": 96874,
+      "instructionBytes": 14923,
       "payloadBytes": 12288
     },
     {
       "video": 18,
       "name": "stress-close-dragon-0",
       "step": 6,
-      "codegenCycles": 121348,
-      "z80BaseTstates": 92794,
-      "instructionBytes": 13699,
+      "codegenCycles": 139940,
+      "z80BaseTstates": 97484,
+      "instructionBytes": 15106,
       "payloadBytes": 12288
     },
     {
       "video": 18,
       "name": "stress-close-dragon-0",
       "step": 7,
-      "codegenCycles": 121033,
-      "z80BaseTstates": 92354,
-      "instructionBytes": 13567,
+      "codegenCycles": 139723,
+      "z80BaseTstates": 97184,
+      "instructionBytes": 15016,
       "payloadBytes": 12288
     },
     {
       "video": 18,
       "name": "stress-close-dragon-0",
       "step": 8,
-      "codegenCycles": 119976,
-      "z80BaseTstates": 91374,
-      "instructionBytes": 13273,
+      "codegenCycles": 139688,
+      "z80BaseTstates": 97134,
+      "instructionBytes": 15001,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "natural-cave-3-3",
+      "step": 1,
+      "codegenCycles": 132254,
+      "z80BaseTstates": 98624,
+      "instructionBytes": 15448,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "natural-cave-3-3",
+      "step": 2,
+      "codegenCycles": 131876,
+      "z80BaseTstates": 98294,
+      "instructionBytes": 15349,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "natural-cave-3-3",
+      "step": 3,
+      "codegenCycles": 130917,
+      "z80BaseTstates": 97304,
+      "instructionBytes": 15052,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "natural-cave-3-3",
+      "step": 4,
+      "codegenCycles": 128565,
+      "z80BaseTstates": 95164,
+      "instructionBytes": 14410,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "natural-cave-3-3",
+      "step": 5,
+      "codegenCycles": 128460,
+      "z80BaseTstates": 94894,
+      "instructionBytes": 14329,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "natural-cave-3-3",
+      "step": 6,
+      "codegenCycles": 128719,
+      "z80BaseTstates": 95114,
+      "instructionBytes": 14395,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "natural-cave-3-3",
+      "step": 7,
+      "codegenCycles": 127977,
+      "z80BaseTstates": 94464,
+      "instructionBytes": 14200,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 12,
+      "name": "natural-cave-3-3",
+      "step": 8,
+      "codegenCycles": 129916,
+      "z80BaseTstates": 96444,
+      "instructionBytes": 14794,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 13,
+      "name": "natural-cave-3-3",
+      "step": 1,
+      "codegenCycles": 128537,
+      "z80BaseTstates": 95154,
+      "instructionBytes": 14407,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 13,
+      "name": "natural-cave-3-3",
+      "step": 2,
+      "codegenCycles": 128684,
+      "z80BaseTstates": 95384,
+      "instructionBytes": 14476,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 13,
+      "name": "natural-cave-3-3",
+      "step": 3,
+      "codegenCycles": 127606,
+      "z80BaseTstates": 94314,
+      "instructionBytes": 14155,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 13,
+      "name": "natural-cave-3-3",
+      "step": 4,
+      "codegenCycles": 124715,
+      "z80BaseTstates": 91584,
+      "instructionBytes": 13336,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 13,
+      "name": "natural-cave-3-3",
+      "step": 5,
+      "codegenCycles": 124057,
+      "z80BaseTstates": 90814,
+      "instructionBytes": 13105,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 13,
+      "name": "natural-cave-3-3",
+      "step": 6,
+      "codegenCycles": 124211,
+      "z80BaseTstates": 90994,
+      "instructionBytes": 13159,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 13,
+      "name": "natural-cave-3-3",
+      "step": 7,
+      "codegenCycles": 123770,
+      "z80BaseTstates": 90494,
+      "instructionBytes": 13009,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 13,
+      "name": "natural-cave-3-3",
+      "step": 8,
+      "codegenCycles": 127627,
+      "z80BaseTstates": 94304,
+      "instructionBytes": 14152,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "natural-cave-3-3",
+      "step": 1,
+      "codegenCycles": 145001,
+      "z80BaseTstates": 105434,
+      "instructionBytes": 17491,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "natural-cave-3-3",
+      "step": 2,
+      "codegenCycles": 145057,
+      "z80BaseTstates": 105474,
+      "instructionBytes": 17503,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "natural-cave-3-3",
+      "step": 3,
+      "codegenCycles": 145393,
+      "z80BaseTstates": 105974,
+      "instructionBytes": 17653,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "natural-cave-3-3",
+      "step": 4,
+      "codegenCycles": 145582,
+      "z80BaseTstates": 106274,
+      "instructionBytes": 17743,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "natural-cave-3-3",
+      "step": 5,
+      "codegenCycles": 145519,
+      "z80BaseTstates": 106224,
+      "instructionBytes": 17728,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "natural-cave-3-3",
+      "step": 6,
+      "codegenCycles": 145596,
+      "z80BaseTstates": 106304,
+      "instructionBytes": 17752,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "natural-cave-3-3",
+      "step": 7,
+      "codegenCycles": 145631,
+      "z80BaseTstates": 106354,
+      "instructionBytes": 17767,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 17,
+      "name": "natural-cave-3-3",
+      "step": 8,
+      "codegenCycles": 145309,
+      "z80BaseTstates": 105854,
+      "instructionBytes": 17617,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "natural-cave-3-3",
+      "step": 1,
+      "codegenCycles": 144427,
+      "z80BaseTstates": 104334,
+      "instructionBytes": 17161,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "natural-cave-3-3",
+      "step": 2,
+      "codegenCycles": 144616,
+      "z80BaseTstates": 104534,
+      "instructionBytes": 17221,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "natural-cave-3-3",
+      "step": 3,
+      "codegenCycles": 144308,
+      "z80BaseTstates": 104344,
+      "instructionBytes": 17164,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "natural-cave-3-3",
+      "step": 4,
+      "codegenCycles": 144686,
+      "z80BaseTstates": 104894,
+      "instructionBytes": 17329,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "natural-cave-3-3",
+      "step": 5,
+      "codegenCycles": 144665,
+      "z80BaseTstates": 104854,
+      "instructionBytes": 17317,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "natural-cave-3-3",
+      "step": 6,
+      "codegenCycles": 144791,
+      "z80BaseTstates": 105004,
+      "instructionBytes": 17362,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "natural-cave-3-3",
+      "step": 7,
+      "codegenCycles": 145015,
+      "z80BaseTstates": 105294,
+      "instructionBytes": 17449,
+      "payloadBytes": 12288
+    },
+    {
+      "video": 18,
+      "name": "natural-cave-3-3",
+      "step": 8,
+      "codegenCycles": 144700,
+      "z80BaseTstates": 104864,
+      "instructionBytes": 17320,
       "payloadBytes": 12288
     }
   ]

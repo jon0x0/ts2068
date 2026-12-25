@@ -3,97 +3,97 @@
   "profiles": [
     {
       "mode": 0,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 1,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 2,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 3,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 4,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 5,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 6,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 7,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 8,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 9,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 10,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 11,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 12,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 13,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 14,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 15,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 16,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 17,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     },
     {
       "mode": 18,
-      "frames": 15,
+      "frames": 24,
       "exact": true
     }
   ],

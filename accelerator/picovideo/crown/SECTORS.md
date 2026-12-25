@@ -8,7 +8,7 @@ The game was already 2.5D: a 2D tile map, raycast walls, textured horizontal pla
 
 - **Grid raycaster:** the original integer DDA traversal and full plane drawing.
 - **BSP sectors only:** binary axis-aligned subdivision compiles empty leaves into a 2 KiB cell-to-sector lookup. Each ray jumps over guaranteed empty DDA events, then keeps the original wall hit, texture coordinate, tie order and 64-event limit.
-- **Sector 2.5D fast:** adds visible floor/ceiling spans, skips world rendering under opaque overlays, and reuses stationary wall geometry. Creature and bow rows decode once per output row; sword and hand sampling reads lossless dense INDEX4 copies directly. These copies cost 30,720 extra ROM bytes and no persistent RAM. Animation still updates every frame.
+- **Sector 2.5D fast:** adds visible floor/ceiling spans, skips world rendering under opaque overlays, and reuses stationary wall geometry. Creature and bow rows decode once per output row; sword and hand sampling reads lossless dense INDEX4 copies directly. These copies cost 55,296 extra ROM bytes and no persistent RAM. Animation still updates every frame.
 
 This is not a full Doom wall-segment/portal engine. The Crown’s small grid rooms do not automatically benefit from a large BSP pipeline. Traversal-only can be slightly slower because bookkeeping exceeds the saved cell checks. The combined mode gains primarily from avoiding invisible work and caching stationary geometry.
 
@@ -16,31 +16,31 @@ Map changes rebuild the partition, including doors and stairs. Camera position/f
 
 ## Moving-camera hardware estimates — primary comparison
 
-Moving samples change position and fine heading on every frame after excluded initialization. Each of three scenes (entry, dock/water, close dragon) has eight frames on a short walking-and-turning loop within a safe open tile. All moving geometry-cache checks must be misses. Native C, WASM and M33 pixels match for all 1368 measured frames.
+Moving samples change position and fine heading on every frame after excluded initialization. Each of three scenes (entry, dock/water, close dragon) has eight frames on a short walking-and-turning loop within a safe open tile. All moving geometry-cache checks must be misses. Native C, WASM and M33 pixels match for all 1464 measured frames, including additional natural-cave movement for the standard native ECM profiles.
 
 The table uses the slowest moving frame across those 24 samples per configuration, the fast renderer, optimized 60 Hz scanout and a 20% CPU reserve. It is a representative workload, not a full-game bound. Native output stays on PicoVideo; no 12 KiB framebuffer transfer over the TS2068 bus is included.
 
 | Renderable profile | Estimated moving FPS @252 MHz | Estimated moving FPS @300 MHz |
 |---|---:|---:|
-| 320x200 INDEX8 | 8.4 | 13.4 |
-| 256x192 INDEX8 | 0.0 | 4.4 |
-| 240x150 INDEX8 | 3.9 | 10.8 |
+| 320x200 INDEX8 | 8.8 | 13.9 |
+| 256x192 INDEX8 | 0.0 | 4.6 |
+| 240x150 INDEX8 | 4.0 | 11.1 |
 | 160x100 INDEX8 | 30+ | 30+ |
-| 320x200 INDEX4 | 5.7 | 10.1 |
-| 256x192 INDEX4 | 0.0 | 3.4 |
+| 320x200 INDEX4 | 6.0 | 10.5 |
+| 256x192 INDEX4 | 0.0 | 3.5 |
 | 160x100 INDEX4 | 30+ | 30+ |
-| Hybrid 160x100 / sharp 320x200 | 13.5 | 21.4 |
+| Hybrid 160x100 / sharp 320x200 | 14.0 | 22.2 |
 | 128x96 INDEX8 | 30+ | 30+ |
 | 128x96 INDEX4 | 30+ | 30+ |
-| Hybrid 128x96 / sharp 320x200 | 14.5 | 22.9 |
-| Hybrid 240x150 / sharp 320x200 | 10.1 | 16.0 |
-| ECM 256x192 · flat / fast | 11.0 | 15.0 |
-| ECM 128x192 · flat / fast | 16.3 | 22.2 |
-| ECM_ULA+ 256x192 | 9.8 | 13.3 |
-| ECM_ULA+ 128x192 · two-pixel blocks | 16.0 | 21.8 |
-| ECM_ULA+ 64x192 · four-pixel blocks | 16.9 | 23.0 |
-| ECM clear colour 256x192 | 11.3 | 15.4 |
-| ECM clear colour 128x192 | 16.3 | 22.2 |
+| Hybrid 128x96 / sharp 320x200 | 15.0 | 23.8 |
+| Hybrid 240x150 / sharp 320x200 | 10.5 | 16.6 |
+| ECM fast vivid 256x192 | 10.9 | 14.8 |
+| ECM fast vivid 128x192 | 18.7 | 25.4 |
+| ECM_ULA+ 256x192 | 10.0 | 13.6 |
+| ECM_ULA+ 128x192 · two-pixel blocks | 16.4 | 22.3 |
+| ECM_ULA+ 64x192 · four-pixel blocks | 17.3 | 23.6 |
+| ECM Sierra vivid 256x192 | 5.3 | 7.3 |
+| ECM Sierra vivid 128x192 | 9.0 | 12.3 |
 
 Native ECM 128x192 uses two-pixel blocks. ECM_ULA+ 64x192 uses four-pixel blocks, an implicit F0 bitmap and only 6144 attribute bytes per output page. All five ECM profiles render real Timex DF bytes in both backends. Fitting routines are reused from the original MIT-licensed DOOM display adapter; Crown render/packing/scanout cycles are measured anew.
 
@@ -52,63 +52,63 @@ Every resolution/algorithm combination uses the same frozen entry-room, dock/wat
 
 | Profile | Algorithm | Cold draw ms @300 MHz | Stationary draw ms @300 MHz |
 |---|---|---:|---:|
-| 320x200 INDEX8 | Grid raycaster | 39.28 | 36.92 |
-| 320x200 INDEX8 | BSP sectors only | 39.69 | 37.02 |
-| 320x200 INDEX8 | Sector 2.5D fast | 28.15 | 24.51 |
-| 256x192 INDEX8 | Grid raycaster | 37.09 | 34.78 |
-| 256x192 INDEX8 | BSP sectors only | 37.48 | 34.86 |
-| 256x192 INDEX8 | Sector 2.5D fast | 26.70 | 23.30 |
-| 240x150 INDEX8 | Grid raycaster | 28.67 | 26.41 |
-| 240x150 INDEX8 | BSP sectors only | 29.06 | 26.49 |
-| 240x150 INDEX8 | Sector 2.5D fast | 20.94 | 17.63 |
-| 160x100 INDEX8 | Grid raycaster | 17.02 | 14.84 |
-| 160x100 INDEX8 | BSP sectors only | 17.38 | 14.89 |
-| 160x100 INDEX8 | Sector 2.5D fast | 12.55 | 9.55 |
-| 320x200 INDEX4 | Grid raycaster | 42.74 | 40.12 |
-| 320x200 INDEX4 | BSP sectors only | 43.15 | 40.22 |
-| 320x200 INDEX4 | Sector 2.5D fast | 31.61 | 27.72 |
-| 256x192 INDEX4 | Grid raycaster | 37.21 | 34.62 |
-| 256x192 INDEX4 | BSP sectors only | 37.59 | 34.70 |
-| 256x192 INDEX4 | Sector 2.5D fast | 26.81 | 23.14 |
-| 160x100 INDEX4 | Grid raycaster | 17.31 | 14.78 |
-| 160x100 INDEX4 | BSP sectors only | 17.66 | 14.84 |
-| 160x100 INDEX4 | Sector 2.5D fast | 12.83 | 9.50 |
-| Hybrid 160x100 / sharp 320x200 | Grid raycaster | 27.46 | 25.10 |
-| Hybrid 160x100 / sharp 320x200 | BSP sectors only | 27.82 | 25.15 |
-| Hybrid 160x100 / sharp 320x200 | Sector 2.5D fast | 18.74 | 15.57 |
-| 128x96 INDEX8 | Grid raycaster | 15.26 | 13.09 |
-| 128x96 INDEX8 | BSP sectors only | 15.61 | 13.13 |
-| 128x96 INDEX8 | Sector 2.5D fast | 11.16 | 8.28 |
-| 128x96 INDEX4 | Grid raycaster | 15.56 | 13.05 |
-| 128x96 INDEX4 | BSP sectors only | 15.91 | 13.09 |
-| 128x96 INDEX4 | Sector 2.5D fast | 11.47 | 8.24 |
-| Hybrid 128x96 / sharp 320x200 | Grid raycaster | 26.20 | 23.84 |
-| Hybrid 128x96 / sharp 320x200 | BSP sectors only | 26.55 | 23.88 |
-| Hybrid 128x96 / sharp 320x200 | Sector 2.5D fast | 17.69 | 14.61 |
-| Hybrid 240x150 / sharp 320x200 | Grid raycaster | 34.48 | 32.11 |
-| Hybrid 240x150 / sharp 320x200 | BSP sectors only | 34.86 | 32.19 |
-| Hybrid 240x150 / sharp 320x200 | Sector 2.5D fast | 24.03 | 20.62 |
-| ECM 256x192 · flat / fast | Grid raycaster | 48.41 | 41.84 |
-| ECM 256x192 · flat / fast | BSP sectors only | 48.80 | 41.92 |
-| ECM 256x192 · flat / fast | Sector 2.5D fast | 38.02 | 30.35 |
-| ECM 128x192 · flat / fast | Grid raycaster | 36.39 | 30.17 |
-| ECM 128x192 · flat / fast | BSP sectors only | 36.74 | 30.21 |
-| ECM 128x192 · flat / fast | Sector 2.5D fast | 27.88 | 20.95 |
-| ECM_ULA+ 256x192 | Grid raycaster | 56.12 | 45.24 |
-| ECM_ULA+ 256x192 | BSP sectors only | 56.51 | 45.32 |
-| ECM_ULA+ 256x192 | Sector 2.5D fast | 45.73 | 33.75 |
-| ECM_ULA+ 128x192 · two-pixel blocks | Grid raycaster | 40.43 | 30.43 |
-| ECM_ULA+ 128x192 · two-pixel blocks | BSP sectors only | 40.78 | 30.47 |
-| ECM_ULA+ 128x192 · two-pixel blocks | Sector 2.5D fast | 31.92 | 21.21 |
-| ECM_ULA+ 64x192 · four-pixel blocks | Grid raycaster | 41.13 | 28.59 |
-| ECM_ULA+ 64x192 · four-pixel blocks | BSP sectors only | 41.46 | 28.61 |
-| ECM_ULA+ 64x192 · four-pixel blocks | Sector 2.5D fast | 33.54 | 20.48 |
-| ECM clear colour 256x192 | Grid raycaster | 47.42 | 40.89 |
-| ECM clear colour 256x192 | BSP sectors only | 47.81 | 40.97 |
-| ECM clear colour 256x192 | Sector 2.5D fast | 37.02 | 29.40 |
-| ECM clear colour 128x192 | Grid raycaster | 36.41 | 30.27 |
-| ECM clear colour 128x192 | BSP sectors only | 36.75 | 30.31 |
-| ECM clear colour 128x192 | Sector 2.5D fast | 27.90 | 21.05 |
+| 320x200 INDEX8 | Grid raycaster | 39.25 | 36.90 |
+| 320x200 INDEX8 | BSP sectors only | 39.66 | 36.99 |
+| 320x200 INDEX8 | Sector 2.5D fast | 27.17 | 23.56 |
+| 256x192 INDEX8 | Grid raycaster | 37.50 | 35.20 |
+| 256x192 INDEX8 | BSP sectors only | 37.89 | 35.28 |
+| 256x192 INDEX8 | Sector 2.5D fast | 26.04 | 22.66 |
+| 240x150 INDEX8 | Grid raycaster | 28.99 | 26.74 |
+| 240x150 INDEX8 | BSP sectors only | 29.37 | 26.81 |
+| 240x150 INDEX8 | Sector 2.5D fast | 20.42 | 17.14 |
+| 160x100 INDEX8 | Grid raycaster | 17.25 | 15.07 |
+| 160x100 INDEX8 | BSP sectors only | 17.61 | 15.12 |
+| 160x100 INDEX8 | Sector 2.5D fast | 12.25 | 9.27 |
+| 320x200 INDEX4 | Grid raycaster | 42.70 | 40.11 |
+| 320x200 INDEX4 | BSP sectors only | 43.11 | 40.20 |
+| 320x200 INDEX4 | Sector 2.5D fast | 30.61 | 26.77 |
+| 256x192 INDEX4 | Grid raycaster | 37.60 | 35.04 |
+| 256x192 INDEX4 | BSP sectors only | 37.99 | 35.12 |
+| 256x192 INDEX4 | Sector 2.5D fast | 26.14 | 22.50 |
+| 160x100 INDEX4 | Grid raycaster | 17.52 | 15.02 |
+| 160x100 INDEX4 | BSP sectors only | 17.88 | 15.07 |
+| 160x100 INDEX4 | Sector 2.5D fast | 12.52 | 9.22 |
+| Hybrid 160x100 / sharp 320x200 | Grid raycaster | 27.85 | 25.50 |
+| Hybrid 160x100 / sharp 320x200 | BSP sectors only | 28.21 | 25.55 |
+| Hybrid 160x100 / sharp 320x200 | Sector 2.5D fast | 18.16 | 15.00 |
+| 128x96 INDEX8 | Grid raycaster | 15.48 | 13.33 |
+| 128x96 INDEX8 | BSP sectors only | 15.83 | 13.36 |
+| 128x96 INDEX8 | Sector 2.5D fast | 10.89 | 8.02 |
+| 128x96 INDEX4 | Grid raycaster | 15.77 | 13.29 |
+| 128x96 INDEX4 | BSP sectors only | 16.12 | 13.32 |
+| 128x96 INDEX4 | Sector 2.5D fast | 11.18 | 7.98 |
+| Hybrid 128x96 / sharp 320x200 | Grid raycaster | 26.60 | 24.25 |
+| Hybrid 128x96 / sharp 320x200 | BSP sectors only | 26.95 | 24.29 |
+| Hybrid 128x96 / sharp 320x200 | Sector 2.5D fast | 17.13 | 14.07 |
+| Hybrid 240x150 / sharp 320x200 | Grid raycaster | 34.77 | 32.41 |
+| Hybrid 240x150 / sharp 320x200 | BSP sectors only | 35.15 | 32.48 |
+| Hybrid 240x150 / sharp 320x200 | Sector 2.5D fast | 23.30 | 19.91 |
+| ECM fast vivid 256x192 | Grid raycaster | 43.15 | 39.02 |
+| ECM fast vivid 256x192 | BSP sectors only | 43.54 | 39.10 |
+| ECM fast vivid 256x192 | Sector 2.5D fast | 35.52 | 30.32 |
+| ECM fast vivid 128x192 | Grid raycaster | 30.07 | 26.28 |
+| ECM fast vivid 128x192 | BSP sectors only | 30.42 | 26.31 |
+| ECM fast vivid 128x192 | Sector 2.5D fast | 22.53 | 18.02 |
+| ECM_ULA+ 256x192 | Grid raycaster | 56.55 | 45.38 |
+| ECM_ULA+ 256x192 | BSP sectors only | 56.94 | 45.46 |
+| ECM_ULA+ 256x192 | Sector 2.5D fast | 45.09 | 32.84 |
+| ECM_ULA+ 128x192 · two-pixel blocks | Grid raycaster | 40.99 | 30.93 |
+| ECM_ULA+ 128x192 · two-pixel blocks | BSP sectors only | 41.34 | 30.96 |
+| ECM_ULA+ 128x192 · two-pixel blocks | Sector 2.5D fast | 31.49 | 20.72 |
+| ECM_ULA+ 64x192 · four-pixel blocks | Grid raycaster | 41.59 | 29.11 |
+| ECM_ULA+ 64x192 · four-pixel blocks | BSP sectors only | 41.92 | 29.13 |
+| ECM_ULA+ 64x192 · four-pixel blocks | Sector 2.5D fast | 33.05 | 20.04 |
+| ECM Sierra vivid 256x192 | Grid raycaster | 90.30 | 72.91 |
+| ECM Sierra vivid 256x192 | BSP sectors only | 90.68 | 72.99 |
+| ECM Sierra vivid 256x192 | Sector 2.5D fast | 82.67 | 64.20 |
+| ECM Sierra vivid 128x192 | Grid raycaster | 63.80 | 46.35 |
+| ECM Sierra vivid 128x192 | BSP sectors only | 64.15 | 46.39 |
+| ECM Sierra vivid 128x192 | Sector 2.5D fast | 56.26 | 38.10 |
 
 ## Projected hardware FPS
 
@@ -120,18 +120,18 @@ A zero budget means the assumed refresh/reserve cost exhausts the model. Optimiz
 
 | Candidate (fast renderer) | CPU MHz | Generic scanout cold / stationary fps | Optimized scanout cold / stationary fps |
 |---|---:|---:|---:|
-| 320x200 INDEX8 | 252 | 0.0 / 0.0 | 7.8 / 8.9 |
-| 320x200 INDEX8 | 300 | 0.0 / 0.0 | 12.3 / 14.2 |
-| 240x150 INDEX8 | 252 | 0.0 / 0.0 | 3.5 / 4.1 |
-| 240x150 INDEX8 | 300 | 0.0 / 0.0 | 9.6 / 11.4 |
-| Hybrid 240x150 / sharp 320x200 | 252 | 0.0 / 0.0 | 9.1 / 10.6 |
-| Hybrid 240x150 / sharp 320x200 | 300 | 0.0 / 0.0 | 14.4 / 16.8 |
-| Hybrid 160x100 / sharp 320x200 | 252 | 0.0 / 0.0 | 11.7 / 14.1 |
-| Hybrid 160x100 / sharp 320x200 | 300 | 0.0 / 0.0 | 18.5 / 22.3 |
-| Hybrid 128x96 / sharp 320x200 | 252 | 0.0 / 0.0 | 12.4 / 15.0 |
-| Hybrid 128x96 / sharp 320x200 | 300 | 0.0 / 0.0 | 19.6 / 23.7 |
-| 128x96 INDEX8 | 252 | 1.8 / 2.5 | 30.0 / 30.0 |
-| 128x96 INDEX8 | 300 | 13.3 / 18.0 | 30.0 / 30.0 |
+| 320x200 INDEX8 | 252 | 0.0 / 0.0 | 8.1 / 9.3 |
+| 320x200 INDEX8 | 300 | 0.0 / 0.0 | 12.8 / 14.7 |
+| 240x150 INDEX8 | 252 | 0.0 / 0.0 | 3.6 / 4.3 |
+| 240x150 INDEX8 | 300 | 0.0 / 0.0 | 9.8 / 11.7 |
+| Hybrid 240x150 / sharp 320x200 | 252 | 0.0 / 0.0 | 9.4 / 11.0 |
+| Hybrid 240x150 / sharp 320x200 | 300 | 0.0 / 0.0 | 14.9 / 17.4 |
+| Hybrid 160x100 / sharp 320x200 | 252 | 0.0 / 0.0 | 12.1 / 14.6 |
+| Hybrid 160x100 / sharp 320x200 | 300 | 0.0 / 0.0 | 19.1 / 23.1 |
+| Hybrid 128x96 / sharp 320x200 | 252 | 0.0 / 0.0 | 12.8 / 15.6 |
+| Hybrid 128x96 / sharp 320x200 | 300 | 0.0 / 0.0 | 20.3 / 24.7 |
+| 128x96 INDEX8 | 252 | 1.9 / 2.6 | 30.0 / 30.0 |
+| 128x96 INDEX8 | 300 | 13.6 / 18.5 | 30.0 / 30.0 |
 
 ## Choosing a useful option
 

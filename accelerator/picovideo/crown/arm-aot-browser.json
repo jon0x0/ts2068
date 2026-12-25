@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-25",
+  "scope": "Current-release browser game worker: continuous entry-room turning, Python game logic and pixel readback; three warm-up and twelve measured frames per configuration; no RAF/hardware pacing cap; equal large CPU chunks for both engines.",
+  "elfSha256": "4ecbdd46f1db4c17dcde70c458da82b3772ea3fa31538cb8cc7dbc662e07510e",
+  "wasmSha256": "eb548de20d42ef4b123eac0c8d284b3dfc1bc3daaf0317b6817db705249083a9",
+  "rows": [
+    [
+      "ARM interpreter",
+      "240×150 hybrid",
+      "4.95",
+      "12"
+    ],
+    [
+      "Compiled ARM blocks",
+      "240×150 hybrid",
+      "10.92",
+      "12"
+    ],
+    [
+      "Split + compiled ARM",
+      "240×150 hybrid",
+      "11.63",
+      "12"
+    ],
+    [
+      "ARM interpreter",
+      "128×192 ECM",
+      "9.41",
+      "12"
+    ],
+    [
+      "Compiled ARM blocks",
+      "128×192 ECM",
+      "19.04",
+      "12"
+    ],
+    [
+      "Split + compiled ARM",
+      "128×192 ECM",
+      "19.40",
+      "12"
+    ]
+  ]
+}

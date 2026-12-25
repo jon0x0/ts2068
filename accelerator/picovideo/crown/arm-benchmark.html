@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crown ARM instruction benchmark</title>
+<style>body{background:#091018;color:#dfded4;font:16px system-ui;max-width:900px;margin:32px auto;padding:0 20px}canvas{width:640px;max-width:100%;image-rendering:pixelated}td,th{text-align:left;padding:10px 16px;border-bottom:1px solid #455261}table{border-collapse:collapse}a{color:#eac382}</style>
+<h1>Crown ARM instruction benchmark</h1>
+<p>Actual game worker, ARM binary, WebAssembly CPU, Python game logic, moving view and pixel readback. No hardware pacing or animation-frame cap. These are browser execution rates, separate from hardware estimates.</p>
+<p id="status">Loading the game worker…</p><canvas id="view" width="320" height="200"></canvas>
+<table><thead><tr><th>Execution</th><th>Video</th><th>Moving FPS</th><th>Frames</th></tr></thead><tbody id="results"></tbody></table>
+<p><a href="./?v=2.7&amp;preset=dual&amp;engine=split-aot&amp;pace=0">Play compiled split ARM mode</a> · <a href="ARM-COMPILER.md">Compiler details</a></p>
+<script>
+const worker=new Worker('game-worker.js?v=2.7'),canvas=document.getElementById('view'),ctx=canvas.getContext('2d'),status=document.getElementById('status');
+let pending,ready;
+const loaded=new Promise(resolve=>ready=resolve);
+worker.onmessage=({data})=>{
+ if(data.type==='loading'){status.textContent=data.text;return}
+ if(data.type==='ready'){ready();return}
+ if(data.type==='frame')ctx.putImageData(new ImageData(data.pixels,320,200),0,0);
+ if(data.type==='error'){status.textContent=data.message;if(pending){pending.reject(Error(data.message));pending=null}return}
+ if(pending&&data.type===pending.type){const p=pending;pending=null;p.resolve(data)}
+};
+const send=(message,type='frame')=>new Promise((resolve,reject)=>{if(pending)throw Error('Overlapping benchmark operation');pending={resolve,reject,type};worker.postMessage(message)});
+(async()=>{
+ await loaded;const save=await send({type:'save'},'save');
+ const frames=12;
+ for(const [video,label] of [[11,'240×150 hybrid'],[13,'128×192 ECM']]){
+  await send({type:'render-config',video,renderer:2});
+  for(const [mode,name] of [['arm','ARM interpreter'],['arm-aot','Compiled ARM blocks'],['split-aot','Split + compiled ARM']]){
+   status.textContent=`Measuring ${name}, ${label}…`;
+   await send({type:'mode',mode,cooperative:false});await send({type:'load',json:save.json});
+   for(let i=0;i<3;i++)await send({type:'frame',keys:2,heldKeys:2,tickCount:1});
+   const start=performance.now();
+   for(let i=0;i<frames;i++)await send({type:'frame',keys:2,heldKeys:2,tickCount:1});
+   const fps=frames*1000/(performance.now()-start),row=document.createElement('tr');
+   for(const value of [name,label,fps.toFixed(2),String(frames)]){const cell=document.createElement('td');cell.textContent=value;row.append(cell)}
+   document.getElementById('results').append(row);
+  }
+ }
+ status.textContent='Complete. Every measured frame turns the camera. Startup and warm-up frames excluded.';worker.terminate();
+})().catch(error=>{status.textContent='Benchmark failed: '+error;worker.terminate()});
+</script></html>

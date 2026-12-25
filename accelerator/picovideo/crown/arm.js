@@ -1,7 +1,13 @@
 /* RP2350 Cortex-M33 instruction execution. Same ELF as native validation. */
 class CrownArm {
+ constructor({compiled=false,cooperative=true}={}){this.compiled=compiled;this.cooperative=cooperative}
+ setCompiled(enabled){
+  if(!this.api.emu_aot_enable)throw Error('Compiled ARM module unavailable; rebuild the ARM emulator');
+  this.check(this.api.emu_aot_enable(enabled?1:0),'ARM binary compilation image check');
+  this.compiled=enabled;
+ }
  async init(){
-  const [wasm,elf]=await Promise.all([fetch('rp2350.wasm?v=2.4').then(r=>{if(!r.ok)throw Error('ARM emulator unavailable');return r.arrayBuffer()}),fetch('picovideo-arm.elf?v=2.4').then(r=>r.arrayBuffer())]);
+  const [wasm,elf]=await Promise.all([fetch('rp2350.wasm?v=2.7').then(r=>{if(!r.ok)throw Error('ARM emulator unavailable');return r.arrayBuffer()}),fetch('picovideo-arm.elf?v=2.7').then(r=>r.arrayBuffer())]);
   this.api=(await WebAssembly.instantiate(wasm,{})).instance.exports;
   this.check(this.api.emu_create(),'CPU setup');this.symbols={};
   const bytes=new Uint8Array(elf),d=new DataView(elf),u16=n=>d.getUint16(n,true),u32=n=>d.getUint32(n,true);
@@ -24,6 +30,7 @@ class CrownArm {
     this.symbols[new TextDecoder().decode(bytes.subarray(at,end))]=u32(e+4);
    }
   }
+  this.setCompiled(this.compiled);
   this.check(await this.call('crown_init'),'PicoVideo init');
   this.grid=await this.call('crown_grid');this.state=await this.call('crown_state');this.pixels=await this.call('crown_pixels');
  }
@@ -33,7 +40,11 @@ class CrownArm {
   const a=this.api,address=this.symbols[name];if(!address)throw Error(`Missing ARM entry: ${name}`);
   this.check(a.emu_begin(address),'ARM call');
   this.check(a.emu_arg0(arg),'ARM argument');let status=0;
-  while(!(status=a.emu_run(2000)))await new Promise(r=>setTimeout(r,0));
+  // Rendering already runs in a dedicated worker. Compiled calls must not
+  // incur timer throttling between CPU slices (especially in background tabs).
+  while(!(status=a.emu_run(this.compiled||!this.cooperative?100000:2000))){
+   if(!this.compiled&&this.cooperative)await new Promise(r=>setTimeout(r,0));
+  }
   if(status!==1)throw Error(`ARM execution ${status===2?'fault':'budget exceeded'} at 0x${a.emu_pc().toString(16)}`);
   this.cycles=a.emu_cycles();return a.emu_result();
  }
