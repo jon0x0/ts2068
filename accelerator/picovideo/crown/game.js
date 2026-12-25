@@ -1,6 +1,6 @@
 /* Static Pages player: input and audio on the main thread, game/graphics in a worker. */
 (()=>{
- const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.8'),touch=new CrownTouch();
+ const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d',{alpha:false}),worker=new Worker('game-worker.js?v=2.8.1'),touch=new CrownTouch();
  const bits={ArrowLeft:1,ArrowRight:2,ArrowUp:4,ArrowDown:8},SAVE='crown-3d-save-v1';
  let ready=false,started=false,paused=false,busy=true,keys=0,pressed=0,commands='',state=null,last=0,lastAuto=performance.now(),operations=[],lastUI='';
  let mode='fast',failures=0,inspecting=false,projectionMHz=252;
@@ -55,7 +55,7 @@
    for(const value of [rendererNames[renderer],(moving/(projectionMHz*1000)).toFixed(1),rate(budget),rate(warmBudget),(cold/(projectionMHz*1000)).toFixed(1)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}body.append(tr);
   }
  }
- Promise.all(['renderer-benchmarks.json?v=2.8','moving-benchmarks.json?v=2.8','hardware-presets.json?v=2.8','native-push-benchmarks.json?v=2.8'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
+ Promise.all(['renderer-benchmarks.json?v=2.8.1','moving-benchmarks.json?v=2.8.1','hardware-presets.json?v=2.8.1','native-push-benchmarks.json?v=2.8.1'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}))).then(([setup,moving,presets,push])=>{benchmarks=setup;movingBenchmarks=moving;hardwarePresets={...presets,nativePush:push};benchmarkTable();enablePresets()}).catch(()=>{$('bench-note').textContent='Controlled comparison is unavailable. Live browser FPS remains available.'});
  function clearMotion(){keys=pressed=0;touch.clear();$('pad-knob').style.transform='translate(0,0)'}
  function status(text){$('status').textContent=text}
  function pause(value,reason='Your quest is safe here.'){
@@ -186,8 +186,34 @@
  };
  $('restart').onclick=()=>{if(!started||confirm('Start a new quest? Your browser save will remain available.')){begin();operation({type:'new'})}};
  $('sound').textContent=window.CrownAudio.muted()?'Sound: off':'Sound: on';$('sound').onclick=()=>{$('sound').textContent=window.CrownAudio.toggle()?'Sound: off':'Sound: on'};
+ let guideWasPaused=false;
+ $('keyboard-guide').onclick=()=>{
+  guideWasPaused=paused;clearMotion();if(started&&!paused)pause(true,'Keyboard guide is open.');
+  $('keyboard-guide-panel').showModal();$('keyboard-guide-close').focus();
+ };
+ $('keyboard-guide-close').onclick=()=>$('keyboard-guide-panel').close();
+ $('keyboard-guide-panel').addEventListener('keydown',e=>e.stopPropagation());
+ $('keyboard-guide-panel').addEventListener('close',()=>{if(started&&!guideWasPaused)pause(false);else if(started)canvas.focus()});
+ function alignFullscreenPad(){
+  if(!$('player').classList.contains('is-full'))return;
+  const player=$('player').getBoundingClientRect(),attack=document.querySelector('#actions [data-command="a"]').getBoundingClientRect(),half=$('dpad').offsetHeight/2;
+  const center=Math.max(half+8,Math.min(player.height-half-8,attack.top+attack.height/2-player.top));
+  $('player').style.setProperty('--attack-row',center+'px');
+ }
+ if(typeof ResizeObserver!=='undefined'){
+  const layoutObserver=new ResizeObserver(()=>requestAnimationFrame(alignFullscreenPad));
+  for(const id of ['player','system-controls','actions','choices'])layoutObserver.observe($(id));
+ }
+ document.querySelector('.control-rail').addEventListener('scroll',alignFullscreenPad,{passive:true});
+ addEventListener('resize',alignFullscreenPad);
+ let wasFullscreen=false,utilitiesWereOpen=true;
  function syncFullscreen(){
   const full=document.fullscreenElement===$('player')||$('player').classList.contains('immersive');
+  if(full!==wasFullscreen){
+   if(full){utilitiesWereOpen=$('system-controls').open;if(innerHeight<600)$('system-controls').open=false}
+   else $('system-controls').open=utilitiesWereOpen;
+   wasFullscreen=full;
+  }
   $('player').classList.toggle('is-full',full);document.body.classList.toggle('game-full',full);
   $('fullscreen').textContent=full?'Exit full screen':'Full screen';$('fullscreen').setAttribute('aria-pressed',String(full));clearMotion();
  }
@@ -202,7 +228,7 @@
    if(!$('player').requestFullscreen)throw Error('Use full-window mode');
    await $('player').requestFullscreen();
   }catch{$('player').classList.add('immersive')}
-  syncFullscreen();canvas.focus();
+  syncFullscreen();requestAnimationFrame(alignFullscreenPad);canvas.focus();
  };
  document.addEventListener('fullscreenchange',syncFullscreen);
  let padEnabled=true;try{padEnabled=localStorage.getItem('crown-dpad-off')!=='1'}catch{}

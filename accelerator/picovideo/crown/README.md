@@ -1,4 +1,13 @@
-# The Crown 3D — browser release 2.8
+# The Crown 3D — browser release 2.8.1
+
+Release 2.8.1 updates fullscreen controls: the view occupies the full available
+height with no header, footer, metrics or status strip above/below it. The D-pad
+is on the left and follows the height of the side-by-side A/F attack row. The
+remaining gameplay controls sit below A/F; non-gameplay controls are grouped at
+the upper right. The right rail scrolls on compact displays and Game & display
+starts collapsed on short screens. A Keyboard guide button opens a modal guide,
+pauses play while reading, and restores the prior pause state when closed.
+
 
 The bare app URL defaults to optimized browser play: O3/LTO WebAssembly,
 sector renderer 2, 320×200 INDEX8 and hardware pacing off. Hardware presets
