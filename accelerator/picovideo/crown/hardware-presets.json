@@ -46,14 +46,15 @@
     {
       "id": "ecm",
       "name": "PicoCart + native ECM",
-      "video": 12,
+      "video": 13,
       "renderer": 2,
       "engine": "fast",
       "architecture": "cart-ecm",
       "mhz": 300,
       "reserve": 20,
       "pace": true,
-      "description": "Fast 256×192 native ECM: cached contrast 1.35 / saturation 3.2 colours and stable cave lighting, with inexpensive endpoint fitting. Compact nearby map. Sierra quality modes remain selectable at a lower hardware frame rate."
+      "description": "Fast textured 128×192 native ECM: ordered gray shading, stable cave lighting and compact nearby map. 300 MHz with 20% reserve; paced to the moving hardware estimate including native PUSH transfer. Full-width and Sierra quality modes remain selectable."
     }
-  ]
+  ],
+  "defaultPreset": "browser"
 }

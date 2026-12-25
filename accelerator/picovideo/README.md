@@ -1,4 +1,27 @@
-# The Crown 3D — browser release 2.7
+# The Crown 3D — browser release 2.8
+
+The bare app URL defaults to optimized browser play: O3/LTO WebAssembly,
+sector renderer 2, 320×200 INDEX8 and hardware pacing off. Hardware presets
+remain deliberate alternatives; the initial worker also uses renderer 2.
+
+Release 2.8 ECM speed update: the native ECM preset selects 128×192 ordered texture
+(profile 13), retaining cave exposure and dark gray floor detail without Sierra
+error propagation. Profile 12 runs the same converter at full width. Pair fitting
+uses the actual indexed palette RGB, with a stable 4×4 threshold pattern; HUD and
+covered map pixels are skipped. No extra framebuffer or control RAM is added.
+Sierra remains available in profiles 17/18. Hardware FPS tables include the new
+moving instruction costs and native PUSH-transfer budget.
+
+Release 2.8 ECM colour update: profiles 12/13 and 17/18 now use the earlier study's
+material-separated ramps throughout the dungeon, rather than only in caves.
+Cool stone, dark neutral walking surfaces with gray texture, a separate roof ramp and brown timber
+prevent the warm source art collapsing to yellow/red/black. Water has blue
+body colours, cyan crests and pale glints. Contrast 1.35 / saturation 3.2 and
+room-stable cave exposure remain; this is a cached indexed approximation of
+the study, not its host-side median-cut image quantizer. Fast ordered shading
+and optional Sierra Lite share the colour preparation. Native ECM still has
+its standard colours and legal two-colour 8x1 strips. The compact map remains.
+Cave glove remapping and palette invalidation also preserve equipment changes.
 
 Release 2.7 publishes the compiled ARM instruction backend, current native ECM
 options, supplied bow animation, equipment-driven glove progression and delayed

@@ -28,15 +28,15 @@
   "mapping": [
     {
       "mapped": false,
-      "drawCycles": 6563285,
-      "scanoutCycles": 5696466,
-      "drawMsAt150MHz": 43.75523333333334
+      "drawCycles": 6623313,
+      "scanoutCycles": 5696467,
+      "drawMsAt150MHz": 44.15542
     },
     {
       "mapped": true,
-      "drawCycles": 6430989,
-      "scanoutCycles": 5696466,
-      "drawMsAt150MHz": 42.87326
+      "drawCycles": 6491065,
+      "scanoutCycles": 5696467,
+      "drawMsAt150MHz": 43.27376666666667
     }
   ],
   "frames": [
@@ -292,8 +292,8 @@
       "kind": 2,
       "linkMs": 17.92,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 6430989,
-      "scanoutCycles": 5696466
+      "drawCycles": 6491065,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -305,8 +305,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 6505128,
-      "scanoutCycles": 5696466
+      "drawCycles": 6539682,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -318,8 +318,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 6215927,
-      "scanoutCycles": 5696466
+      "drawCycles": 6257831,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -331,8 +331,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 10286457,
-      "scanoutCycles": 5696466
+      "drawCycles": 10329484,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -344,8 +344,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 6490438,
-      "scanoutCycles": 5696466
+      "drawCycles": 6525132,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -357,8 +357,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 5494993,
-      "scanoutCycles": 5696466
+      "drawCycles": 5528661,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -370,8 +370,8 @@
       "kind": 3,
       "linkMs": 0.84,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 5530194,
-      "scanoutCycles": 5696466
+      "drawCycles": 5548768,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -383,8 +383,8 @@
       "kind": 3,
       "linkMs": 0.84,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 5788142,
-      "scanoutCycles": 5696466
+      "drawCycles": 5801215,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -396,8 +396,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 8863390,
-      "scanoutCycles": 5696466
+      "drawCycles": 8887297,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -409,8 +409,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 5381116,
-      "scanoutCycles": 5696466
+      "drawCycles": 5436651,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -422,8 +422,8 @@
       "kind": 2,
       "linkMs": 16.6,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 10455948,
-      "scanoutCycles": 5696466
+      "drawCycles": 10532227,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -435,8 +435,8 @@
       "kind": 3,
       "linkMs": 0.84,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 9696825,
-      "scanoutCycles": 5696466
+      "drawCycles": 9768879,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -448,8 +448,8 @@
       "kind": 3,
       "linkMs": 0.84,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 7944365,
-      "scanoutCycles": 5696466
+      "drawCycles": 8005307,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -461,8 +461,8 @@
       "kind": 3,
       "linkMs": 0.88,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 12690891,
-      "scanoutCycles": 5696466
+      "drawCycles": 12783065,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -474,8 +474,8 @@
       "kind": 3,
       "linkMs": 0.84,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 12761932,
-      "scanoutCycles": 5696466
+      "drawCycles": 12852786,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -487,8 +487,8 @@
       "kind": 3,
       "linkMs": 0.84,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 12609764,
-      "scanoutCycles": 5696466
+      "drawCycles": 12700145,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -500,8 +500,8 @@
       "kind": 3,
       "linkMs": 0.88,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 8912196,
-      "scanoutCycles": 5696466
+      "drawCycles": 8977665,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -513,8 +513,8 @@
       "kind": 3,
       "linkMs": 0.88,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 12799207,
-      "scanoutCycles": 5696466
+      "drawCycles": 12890573,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -526,8 +526,8 @@
       "kind": 3,
       "linkMs": 0.88,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 9015269,
-      "scanoutCycles": 5696466
+      "drawCycles": 9080738,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -539,8 +539,8 @@
       "kind": 3,
       "linkMs": 0.88,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 12960361,
-      "scanoutCycles": 5696466
+      "drawCycles": 13052801,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -552,8 +552,8 @@
       "kind": 3,
       "linkMs": 0.88,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 9015492,
-      "scanoutCycles": 5696466
+      "drawCycles": 9080961,
+      "scanoutCycles": 5696467
     },
     {
       "backend": "video-ARM",
@@ -565,8 +565,8 @@
       "kind": 3,
       "linkMs": 0.88,
       "assumedBytesPerSecond": 100000,
-      "drawCycles": 12960584,
-      "scanoutCycles": 5696466
+      "drawCycles": 13053024,
+      "scanoutCycles": 5696467
     }
   ]
 }

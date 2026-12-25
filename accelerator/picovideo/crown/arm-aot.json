@@ -1,10 +1,10 @@
 {
   "format": 1,
   "compiler": "Thumb basic-block AOT / Rust LLVM / WebAssembly",
-  "elfSha256": "4ecbdd46f1db4c17dcde70c458da82b3772ea3fa31538cb8cc7dbc662e07510e",
-  "flashBytes": 787509,
-  "instructions": 17726,
-  "blocks": 4565,
+  "elfSha256": "cc2c8d62a898398d6d3decf9ac28854d7ce52a31b0bbe87459ee16c5d5f40e6c",
+  "flashBytes": 789097,
+  "instructions": 18226,
+  "blocks": 4653,
   "maxBlockInstructions": 24,
-  "wasmSha256": "eb548de20d42ef4b123eac0c8d284b3dfc1bc3daaf0317b6817db705249083a9"
+  "wasmSha256": "b69a854558e7123e7e3997c01188a8ebe25d77f52bd6ea2d20b694ed69b6c55a"
 }

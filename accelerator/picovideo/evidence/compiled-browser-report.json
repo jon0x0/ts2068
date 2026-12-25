@@ -2,5 +2,5 @@
   "passed": true,
   "compiler": "Emscripten O3 + LTO",
   "frames": 342,
-  "wasmSha256": "a9f6a8963e618a140c9ea4e6be20d75c1845999bc24e07b10b9ecc7568a28f21"
+  "wasmSha256": "f9155e7af1f669bb8401ce649eab45dada63010adf4e3a393e85a02756071e3d"
 }

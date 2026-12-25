@@ -4,134 +4,134 @@
     {
       "scene": "1-1",
       "sha256": "9a0fe13a99a679ee81aaaaef2d28a52f2aa6df17d000e90ba26e47f79749d9d7",
-      "arm_cycles": 12127455,
-      "wall_ms": 305
+      "arm_cycles": 12187532,
+      "wall_ms": 231
     },
     {
       "scene": "1-16",
       "sha256": "8059dd5d305b2802e8dd87f2d84cff340c25b7ba95d3dc25b216b2c54dc41286",
-      "arm_cycles": 12201594,
-      "wall_ms": 163
+      "arm_cycles": 12236149,
+      "wall_ms": 120
     },
     {
       "scene": "2-3",
       "sha256": "d8cd35a078b380da69571a91720c0bcb543cc6ee251aa3e4a179fd5f86cc3512",
-      "arm_cycles": 11912393,
-      "wall_ms": 170
+      "arm_cycles": 11954298,
+      "wall_ms": 100
     },
     {
       "scene": "3-20",
       "sha256": "2551c33e3c9df9afb6e729bd96f937aaa62e074f17001db17548aac4c337eb4e",
-      "arm_cycles": 15982923,
-      "wall_ms": 222
+      "arm_cycles": 16025951,
+      "wall_ms": 149
     },
     {
       "scene": "3-40",
       "sha256": "5d8fcaede586e16ab59021ec82de114c42bd216e2cb5fe1b91eca9f445b60871",
-      "arm_cycles": 12186904,
-      "wall_ms": 113
+      "arm_cycles": 12221599,
+      "wall_ms": 103
     },
     {
       "scene": "treasure-4-10",
       "sha256": "34a61e9791864f1930b079218d3416f48c975eb794413b155249cbee7e395f07",
-      "arm_cycles": 11191459,
-      "wall_ms": 94
+      "arm_cycles": 11225128,
+      "wall_ms": 88
     },
     {
       "scene": "treasure-4-100",
       "sha256": "a9b4f1e75db53c75444d40a4d6e6c6e98170f3afe5d56295ac8354a191415aea",
-      "arm_cycles": 11226660,
-      "wall_ms": 96
+      "arm_cycles": 11245235,
+      "wall_ms": 90
     },
     {
       "scene": "treasure-15-100",
       "sha256": "6992128dba438cca60a0fcb772128ddfdcde3609ffc59907ad57d58424023448",
-      "arm_cycles": 11484608,
-      "wall_ms": 121
+      "arm_cycles": 11497682,
+      "wall_ms": 89
     },
     {
       "scene": "stairs-down",
       "sha256": "95bc84cc8f9819fae98f0a172c39124a36d6f03684f7af8816355fdc04288946",
-      "arm_cycles": 14559856,
-      "wall_ms": 246
+      "arm_cycles": 14583764,
+      "wall_ms": 134
     },
     {
       "scene": "stairs-up",
       "sha256": "c51d4b8ccb57b402ce2fbb602b0731f85673b756c2f62ed6a886ad228359dfcb",
-      "arm_cycles": 11077582,
-      "wall_ms": 167
+      "arm_cycles": 11133118,
+      "wall_ms": 87
     },
     {
       "scene": "sword-contact-0",
       "sha256": "a2eb4f4e4b5e5aa6b7a0cca6b89f07583bac155eb9d5951542464845f2823761",
-      "arm_cycles": 16152414,
-      "wall_ms": 208
+      "arm_cycles": 16228694,
+      "wall_ms": 135
     },
     {
       "scene": "sword-contact-1",
       "sha256": "17a75b93ab7bb5d4c64581de34a2188079a651b8350a14bbd0a0884730ea3970",
-      "arm_cycles": 15393291,
-      "wall_ms": 156
+      "arm_cycles": 15465346,
+      "wall_ms": 127
     },
     {
       "scene": "sword-contact-2",
       "sha256": "88c9cf0672fecc8ef9cddfcbbea971732ce08952afee7110bd639849dcd0148d",
-      "arm_cycles": 13640831,
-      "wall_ms": 131
+      "arm_cycles": 13701774,
+      "wall_ms": 112
     },
     {
       "scene": "bow-forward-8",
       "sha256": "cf411b18445a3d0a4acd585d980b2f0453d278a09db17c870891579853d5cf1a",
-      "arm_cycles": 18387357,
-      "wall_ms": 208
+      "arm_cycles": 18479532,
+      "wall_ms": 144
     },
     {
       "scene": "bow-forward-12",
       "sha256": "5fdffa93d76320bd7726a35ba2208eb8ff8d46bd309b214d9feaf6f100ed04c7",
-      "arm_cycles": 18458398,
-      "wall_ms": 176
+      "arm_cycles": 18549253,
+      "wall_ms": 150
     },
     {
       "scene": "bow-forward-19",
       "sha256": "205e41121b04c2a6e62871869019595bcca06d52ab87c1969199840c27e6447c",
-      "arm_cycles": 18306230,
-      "wall_ms": 177
+      "arm_cycles": 18396612,
+      "wall_ms": 159
     },
     {
       "scene": "gloves-0-0",
       "sha256": "5924c9cd5886c9e83dc88f148cb0e51489500ff406df33e3942482f8b4f77994",
-      "arm_cycles": 14608662,
-      "wall_ms": 176
+      "arm_cycles": 14674132,
+      "wall_ms": 142
     },
     {
       "scene": "gloves-0-1",
       "sha256": "5fdffa93d76320bd7726a35ba2208eb8ff8d46bd309b214d9feaf6f100ed04c7",
-      "arm_cycles": 18495673,
-      "wall_ms": 181
+      "arm_cycles": 18587040,
+      "wall_ms": 190
     },
     {
       "scene": "gloves-1-0",
       "sha256": "e149100fa8621466437b2a0b6dd8a20d2a986f96dede778bc98c5681572cfb9f",
-      "arm_cycles": 14711735,
-      "wall_ms": 158
+      "arm_cycles": 14777205,
+      "wall_ms": 159
     },
     {
       "scene": "gloves-1-1",
       "sha256": "314070c9b49329bf198cd0b1bacfa26f64ff8287173739c4ec47527d43feeb38",
-      "arm_cycles": 18656827,
-      "wall_ms": 214
+      "arm_cycles": 18749268,
+      "wall_ms": 201
     },
     {
       "scene": "gloves-2-0",
       "sha256": "8dfc81dfa683b31df175c3925b82f1065639f60b2679a877e8eb8c9daa6d9764",
-      "arm_cycles": 14711958,
-      "wall_ms": 172
+      "arm_cycles": 14777428,
+      "wall_ms": 159
     },
     {
       "scene": "gloves-2-1",
       "sha256": "6b2dea53d2b15a1de0f9e11029191ff6b4dadc5c0e076fecdbfb7800d8ece951",
-      "arm_cycles": 18657050,
-      "wall_ms": 191
+      "arm_cycles": 18749491,
+      "wall_ms": 175
     }
   ]
 }

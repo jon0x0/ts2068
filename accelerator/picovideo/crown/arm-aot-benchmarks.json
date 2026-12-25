@@ -2,276 +2,276 @@
   "passed": true,
   "format": 1,
   "compiler": "Thumb basic-block AOT / Rust LLVM / WebAssembly",
-  "elfSha256": "4ecbdd46f1db4c17dcde70c458da82b3772ea3fa31538cb8cc7dbc662e07510e",
-  "flashBytes": 787509,
-  "instructions": 17726,
-  "blocks": 4565,
+  "elfSha256": "cc2c8d62a898398d6d3decf9ac28854d7ce52a31b0bbe87459ee16c5d5f40e6c",
+  "flashBytes": 789097,
+  "instructions": 18226,
+  "blocks": 4653,
   "maxBlockInstructions": 24,
-  "wasmSha256": "eb548de20d42ef4b123eac0c8d284b3dfc1bc3daaf0317b6817db705249083a9",
+  "wasmSha256": "b69a854558e7123e7e3997c01188a8ebe25d77f52bd6ea2d20b694ed69b6c55a",
   "frames": 22,
   "movingFrames": 12,
-  "aotInstructions": 494311086,
+  "aotInstructions": 518770233,
   "records": [
     {
       "scene": "1-1",
-      "interpreterMs": 252.313,
-      "interpreterCycles": 12127455,
-      "aotMs": 244.317,
-      "aotCycles": 12127455
+      "interpreterMs": 266.23380000000003,
+      "interpreterCycles": 12187532,
+      "aotMs": 270.40700000000004,
+      "aotCycles": 12187532
     },
     {
       "scene": "1-16",
-      "interpreterMs": 237.87350000000004,
-      "interpreterCycles": 12201594,
-      "aotMs": 128.10479999999984,
-      "aotCycles": 12201594
+      "interpreterMs": 265.01890000000003,
+      "interpreterCycles": 12236149,
+      "aotMs": 149.18529999999998,
+      "aotCycles": 12236149
     },
     {
       "scene": "2-3",
-      "interpreterMs": 233.1232,
-      "interpreterCycles": 11912393,
-      "aotMs": 156.01919999999996,
-      "aotCycles": 11912393
+      "interpreterMs": 237.24869999999987,
+      "interpreterCycles": 11954298,
+      "aotMs": 121.43650000000002,
+      "aotCycles": 11954298
     },
     {
       "scene": "3-20",
-      "interpreterMs": 312.05269999999996,
-      "interpreterCycles": 15982923,
-      "aotMs": 184.03480000000013,
-      "aotCycles": 15982923
+      "interpreterMs": 343.0287000000001,
+      "interpreterCycles": 16025951,
+      "aotMs": 178.64080000000013,
+      "aotCycles": 16025951
     },
     {
       "scene": "3-40",
-      "interpreterMs": 244.1608000000001,
-      "interpreterCycles": 12186904,
-      "aotMs": 121.38689999999997,
-      "aotCycles": 12186904
+      "interpreterMs": 247.35829999999987,
+      "interpreterCycles": 12221599,
+      "aotMs": 135.87660000000005,
+      "aotCycles": 12221599
     },
     {
       "scene": "treasure-4-10",
-      "interpreterMs": 251.0581000000002,
-      "interpreterCycles": 11191459,
-      "aotMs": 136.64299999999957,
-      "aotCycles": 11191459
+      "interpreterMs": 222.82979999999998,
+      "interpreterCycles": 11225128,
+      "aotMs": 114.55809999999974,
+      "aotCycles": 11225128
     },
     {
       "scene": "treasure-4-100",
-      "interpreterMs": 237.4088999999999,
-      "interpreterCycles": 11226660,
-      "aotMs": 161.8114999999998,
-      "aotCycles": 11226660
+      "interpreterMs": 218.08419999999978,
+      "interpreterCycles": 11245235,
+      "aotMs": 106.38009999999986,
+      "aotCycles": 11245235
     },
     {
       "scene": "treasure-15-100",
-      "interpreterMs": 222.29230000000007,
-      "interpreterCycles": 11484608,
-      "aotMs": 98.39679999999998,
-      "aotCycles": 11484608
+      "interpreterMs": 230.1837999999998,
+      "interpreterCycles": 11497682,
+      "aotMs": 121.78640000000041,
+      "aotCycles": 11497682
     },
     {
       "scene": "stairs-down",
-      "interpreterMs": 278.9919,
-      "interpreterCycles": 14559856,
-      "aotMs": 144.69989999999962,
-      "aotCycles": 14559856
+      "interpreterMs": 294.10040000000026,
+      "interpreterCycles": 14583764,
+      "aotMs": 152.89449999999988,
+      "aotCycles": 14583764
     },
     {
       "scene": "stairs-up",
-      "interpreterMs": 213.20460000000048,
-      "interpreterCycles": 11077582,
-      "aotMs": 106.1190000000006,
-      "aotCycles": 11077582
+      "interpreterMs": 231.8822,
+      "interpreterCycles": 11133118,
+      "aotMs": 96.61340000000018,
+      "aotCycles": 11133118
     },
     {
       "scene": "sword-contact-0",
-      "interpreterMs": 326.59569999999985,
-      "interpreterCycles": 16152414,
-      "aotMs": 150.55639999999948,
-      "aotCycles": 16152414
+      "interpreterMs": 355.8073999999997,
+      "interpreterCycles": 16228694,
+      "aotMs": 143.73869999999988,
+      "aotCycles": 16228694
     },
     {
       "scene": "sword-contact-1",
-      "interpreterMs": 295.7464,
-      "interpreterCycles": 15393291,
-      "aotMs": 136.7547000000004,
-      "aotCycles": 15393291
+      "interpreterMs": 313.6809000000003,
+      "interpreterCycles": 15465346,
+      "aotMs": 152.04109999999946,
+      "aotCycles": 15465346
     },
     {
       "scene": "sword-contact-2",
-      "interpreterMs": 295.1145999999999,
-      "interpreterCycles": 13640831,
-      "aotMs": 124.2464,
-      "aotCycles": 13640831
+      "interpreterMs": 283.09159999999974,
+      "interpreterCycles": 13701774,
+      "aotMs": 123.16849999999977,
+      "aotCycles": 13701774
     },
     {
       "scene": "bow-forward-8",
-      "interpreterMs": 341.66530000000057,
-      "interpreterCycles": 18387357,
-      "aotMs": 157.5712999999996,
-      "aotCycles": 18387357
+      "interpreterMs": 352.04110000000037,
+      "interpreterCycles": 18479532,
+      "aotMs": 164.9385000000002,
+      "aotCycles": 18479532
     },
     {
       "scene": "bow-forward-12",
-      "interpreterMs": 329.9167000000007,
-      "interpreterCycles": 18458398,
-      "aotMs": 163.70489999999972,
-      "aotCycles": 18458398
+      "interpreterMs": 340.35390000000007,
+      "interpreterCycles": 18549253,
+      "aotMs": 155.14710000000014,
+      "aotCycles": 18549253
     },
     {
       "scene": "bow-forward-19",
-      "interpreterMs": 356.8878999999997,
-      "interpreterCycles": 18306230,
-      "aotMs": 161.54839999999967,
-      "aotCycles": 18306230
+      "interpreterMs": 373.72260000000006,
+      "interpreterCycles": 18396612,
+      "aotMs": 155.27390000000014,
+      "aotCycles": 18396612
     },
     {
       "scene": "gloves-0-0",
-      "interpreterMs": 300.02639999999974,
-      "interpreterCycles": 14608662,
-      "aotMs": 138.65089999999964,
-      "aotCycles": 14608662
+      "interpreterMs": 299.77379999999994,
+      "interpreterCycles": 14674132,
+      "aotMs": 148.97180000000026,
+      "aotCycles": 14674132
     },
     {
       "scene": "gloves-0-1",
-      "interpreterMs": 329.85199999999986,
-      "interpreterCycles": 18495673,
-      "aotMs": 163.98019999999997,
-      "aotCycles": 18495673
+      "interpreterMs": 354.7635,
+      "interpreterCycles": 18587040,
+      "aotMs": 183.45190000000002,
+      "aotCycles": 18587040
     },
     {
       "scene": "gloves-1-0",
-      "interpreterMs": 271.1883000000007,
-      "interpreterCycles": 14711735,
-      "aotMs": 143.57660000000033,
-      "aotCycles": 14711735
+      "interpreterMs": 313.8805000000002,
+      "interpreterCycles": 14777205,
+      "aotMs": 151.16719999999987,
+      "aotCycles": 14777205
     },
     {
       "scene": "gloves-1-1",
-      "interpreterMs": 350.02490000000034,
-      "interpreterCycles": 18656827,
-      "aotMs": 191.1744000000017,
-      "aotCycles": 18656827
+      "interpreterMs": 364.1179000000011,
+      "interpreterCycles": 18749268,
+      "aotMs": 179.82480000000032,
+      "aotCycles": 18749268
     },
     {
       "scene": "gloves-2-0",
-      "interpreterMs": 278.72530000000006,
-      "interpreterCycles": 14711958,
-      "aotMs": 145.08719999999994,
-      "aotCycles": 14711958
+      "interpreterMs": 294.22860000000037,
+      "interpreterCycles": 14777428,
+      "aotMs": 176.22999999999956,
+      "aotCycles": 14777428
     },
     {
       "scene": "gloves-2-1",
-      "interpreterMs": 357.9838,
-      "interpreterCycles": 18657050,
-      "aotMs": 177.61499999999978,
-      "aotCycles": 18657050
+      "interpreterMs": 451.9333000000006,
+      "interpreterCycles": 18749491,
+      "aotMs": 242.60889999999927,
+      "aotCycles": 18749491
     }
   ],
   "profiles": [
     {
       "video": 0,
       "renderer": 0,
-      "cycles": 12129086
+      "cycles": 12189162
     },
     {
       "video": 0,
       "renderer": 1,
-      "cycles": 12250965
+      "cycles": 12310019
     },
     {
       "video": 0,
       "renderer": 2,
-      "cycles": 11995580
+      "cycles": 12103180
     },
     {
       "video": 1,
       "renderer": 2,
-      "cycles": 11709379
+      "cycles": 11821143
     },
     {
       "video": 2,
       "renderer": 2,
-      "cycles": 10407771
+      "cycles": 10491432
     },
     {
       "video": 3,
       "renderer": 2,
-      "cycles": 8410184
+      "cycles": 8451663
     },
     {
       "video": 4,
       "renderer": 2,
-      "cycles": 13284708
+      "cycles": 13131692
     },
     {
       "video": 5,
       "renderer": 2,
-      "cycles": 11995483
+      "cycles": 11799007
     },
     {
       "video": 6,
       "renderer": 2,
-      "cycles": 8747812
+      "cycles": 8516275
     },
     {
       "video": 7,
       "renderer": 2,
-      "cycles": 9194778
+      "cycles": 9233648
     },
     {
       "video": 8,
       "renderer": 2,
-      "cycles": 8041844
+      "cycles": 8075626
     },
     {
       "video": 9,
       "renderer": 2,
-      "cycles": 8385260
+      "cycles": 8149970
     },
     {
       "video": 10,
       "renderer": 2,
-      "cycles": 8887710
+      "cycles": 8922830
     },
     {
       "video": 11,
       "renderer": 2,
-      "cycles": 10782942
+      "cycles": 10837681
     },
     {
       "video": 12,
       "renderer": 2,
-      "cycles": 10771353
+      "cycles": 19340355
     },
     {
       "video": 13,
       "renderer": 2,
-      "cycles": 6924975
+      "cycles": 13935218
     },
     {
       "video": 14,
       "renderer": 2,
-      "cycles": 13222747
+      "cycles": 13365640
     },
     {
       "video": 15,
       "renderer": 2,
-      "cycles": 9391453
+      "cycles": 9533562
     },
     {
       "video": 16,
       "renderer": 2,
-      "cycles": 9958532
+      "cycles": 10024433
     },
     {
       "video": 17,
       "renderer": 2,
-      "cycles": 24817290
+      "cycles": 25912280
     },
     {
       "video": 18,
       "renderer": 2,
-      "cycles": 17048929
+      "cycles": 17343554
     }
   ],
   "splitFrames": 3,
@@ -279,29 +279,29 @@
     {
       "video": 0,
       "frames": 4,
-      "interpreterMs": 883.4033000000018,
-      "aotMs": 436.77280000000246,
-      "interpreterFps": 4.527943239514718,
-      "aotFps": 9.15807944084425,
-      "speedup": 2.0225693999259953
+      "interpreterMs": 1031.2281999999977,
+      "aotMs": 480.24929999999586,
+      "interpreterFps": 3.8788698757462305,
+      "aotFps": 8.329007455086419,
+      "speedup": 2.1472768414238326
     },
     {
       "video": 11,
       "frames": 4,
-      "interpreterMs": 911.0316000000021,
-      "aotMs": 446.1448999999993,
-      "interpreterFps": 4.390627064966782,
-      "aotFps": 8.965697019062654,
-      "speedup": 2.042008325097975
+      "interpreterMs": 862.9521000000022,
+      "aotMs": 416.0191999999952,
+      "interpreterFps": 4.635251481513272,
+      "aotFps": 9.61494084888401,
+      "speedup": 2.074308349230065
     },
     {
       "video": 13,
       "frames": 4,
-      "interpreterMs": 570.9845000000023,
-      "aotMs": 244.2968000000037,
-      "interpreterFps": 7.005444105750653,
-      "aotFps": 16.373525973324004,
-      "speedup": 2.337257385278864
+      "interpreterMs": 840.6909000000051,
+      "aotMs": 435.3111000000026,
+      "interpreterFps": 4.757991314048928,
+      "aotFps": 9.188830700618421,
+      "speedup": 1.9312415879126446
     }
   ],
   "timing": "Node wall time incl. readback; identical large chunks for both engines, hardware FPS unchanged"
